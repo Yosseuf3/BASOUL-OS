@@ -15,13 +15,13 @@ const publicKey = forge.pki.publicKeyFromPem(keys.publicKey.export({ type: 'spki
 const digest = () => forge.md.sha256.create().update('BASOUL synthetic security regression');
 
 test('official forge is semver-compatible with both Expo parents; no local crypto patch', () => {
-  assert.equal(require('node-forge/package.json').version, '1.4.2');
-  assert.equal(lock.packages['node_modules/node-forge'].version, '1.4.2');
+  assert.equal(require('node-forge/package.json').version, '1.4.4');
+  assert.equal(lock.packages['node_modules/node-forge'].version, '1.4.4');
   assert.equal(lock.packages['node_modules/expo/node_modules/@expo/cli'].dependencies['node-forge'], '^1.3.3');
   assert.equal(lock.packages['node_modules/@expo/code-signing-certificates'].dependencies['node-forge'], '^1.3.3');
   assert.equal(manifest.scripts.postinstall, undefined);
   assert.equal(manifest.overrides['node-forge'], undefined);
-  assert.equal(lock.packages['node_modules/zod'].version, '4.6.6');
+  assert.equal(Object.keys(lock.packages).some(path => path.endsWith('node_modules/zod')), false);
 });
 
 test('valid RSA signature verifies and altered message is rejected', () => {

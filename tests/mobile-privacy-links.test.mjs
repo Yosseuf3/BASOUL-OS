@@ -30,7 +30,7 @@ test('both compliance actions open exact public HTTPS URLs without identity or s
     // onPress deliberately returns void; openURL resolves on the microtask queue.
     await Promise.resolve();
   }
-  assert.deepEqual(calls, ['https://os.basoul.net/privacy', 'https://os.basoul.net/account-deletion']);
+  assert.deepEqual(calls, ['https://legal.basoul.net/privacy', 'https://legal.basoul.net/account-deletion']);
   assert.equal(app.state[0], null);
 });
 

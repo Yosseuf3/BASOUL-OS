@@ -6,8 +6,8 @@ import { YvlButton } from "./yvl-primitives";
 // Release prerequisite: publish and approve both public pages before shipping.
 // No account identifier, session or document is appended to these URLs.
 const links = [
-  { label: "سياسة الخصوصية / Privacy policy", url: "https://os.basoul.net/privacy" },
-  { label: "طلب حذف الحساب / Request account deletion", url: "https://os.basoul.net/account-deletion" },
+  { label: "سياسة الخصوصية / Privacy policy", url: "https://legal.basoul.net/privacy" },
+  { label: "طلب حذف الحساب / Request account deletion", url: "https://legal.basoul.net/account-deletion" },
 ] as const;
 
 export function PrivacyLinks() {
