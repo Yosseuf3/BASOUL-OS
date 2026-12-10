@@ -1,0 +1,2243 @@
+{
+  "definers": [
+    {
+      "name": "private.current_app_user_id",
+      "signature": "",
+      "config": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.is_org_member",
+      "signature": "p_org uuid",
+      "config": [
+        "search_path=public, auth, pg_temp",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.audit_row_change",
+      "signature": "",
+      "config": [
+        "search_path=public, private, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.can_admin_org",
+      "signature": "p_org uuid",
+      "config": [
+        "search_path=public, auth, pg_temp",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.can_account_org",
+      "signature": "p_org uuid",
+      "config": [
+        "search_path=public, auth, pg_temp",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.create_organization_with_owner",
+      "signature": "p_legal_name text, p_display_name text, p_base_currency character, p_tax_number text, p_timezone text",
+      "config": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.has_org_role",
+      "signature": "p_organization_id uuid, p_role_code text",
+      "config": [
+        "search_path=public, auth, pg_temp",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.handle_new_auth_user",
+      "signature": "",
+      "config": [
+        "search_path=public, auth, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.post_purchase_invoice_authenticated_impl",
+      "signature": "p_invoice_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.post_credit_note_authenticated_impl",
+      "signature": "p_credit_note_id uuid",
+      "config": [
+        "search_path=\"\"",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.reverse_purchase_invoice_authenticated_impl",
+      "signature": "p_invoice_id uuid, p_reversal_date date, p_reason text",
+      "config": [
+        "search_path=\"\"",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_assert_sales_adjustment_note_ready",
+      "signature": "p_note_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_assert_sales_invoice_ready",
+      "signature": "p_invoice_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_next_document_number",
+      "signature": "p_organization_id uuid, p_prefix text",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_prepare_journal_source",
+      "signature": "",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_prepare_sales_credit_note",
+      "signature": "p_credit_note_id uuid, p_actor_user_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_prepare_sales_invoice",
+      "signature": "p_invoice_id uuid, p_actor_user_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_validate_sales_adjustment_note",
+      "signature": "p_note_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.zatca_validate_sales_invoice",
+      "signature": "p_invoice_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X*/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": false,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.save_manual_journal_draft",
+      "signature": "p_entry_id uuid, p_organization_id uuid, p_branch_id uuid, p_entry_date date, p_reference text, p_description text, p_lines jsonb, p_user_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.canonical_membership_role",
+      "signature": "p_org uuid",
+      "config": [
+        "search_path=public, auth, pg_temp",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.create_and_post_general_disbursement",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_purpose text, p_beneficiary_name text, p_reference text, p_lines jsonb, p_user_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "public.post_manual_journal",
+      "signature": "p_entry_id uuid, p_user_id uuid",
+      "config": [
+        "search_path=public, pg_temp"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.accept_organization_invitation_secure",
+      "signature": "p_token text",
+      "config": [
+        "search_path=pg_catalog, public, auth, private"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": false,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.mobile_post_sales_invoice",
+      "signature": "p_invoice_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.has_accounting_capability",
+      "signature": "p_org uuid, p_capability text",
+      "config": [
+        "search_path=\"\"",
+        "row_security=off"
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.post_sales_invoice_authenticated_impl",
+      "signature": "p_invoice_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.post_payment_authenticated_impl",
+      "signature": "p_payment_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.create_sales_receipt_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.create_supplier_payment_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.create_sales_invoice_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_customer_id uuid, p_invoice_date date, p_due_date date, p_currency text, p_document_type text, p_lines jsonb",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    },
+    {
+      "name": "private.create_general_disbursement_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_purpose text, p_beneficiary_name text, p_reference text, p_lines jsonb",
+      "config": [
+        "search_path=\"\""
+      ],
+      "acl": [
+        "postgres=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "hasAuthUid": true,
+      "hasCapability": true,
+      "review": "Source review only; inherited ACLs and call graph must be evaluated, not automatic safe/unsafe classification"
+    }
+  ],
+  "tablesWithoutRls": [],
+  "viewsWithoutSecurityInvoker": [],
+  "policies": [
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "account_groups",
+      "permissive": "PERMISSIVE",
+      "policyname": "account_groups_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "account_groups",
+      "permissive": "PERMISSIVE",
+      "policyname": "account_groups_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "account_groups",
+      "permissive": "PERMISSIVE",
+      "policyname": "account_groups_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "account_groups",
+      "permissive": "PERMISSIVE",
+      "policyname": "account_groups_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_locks",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_locks_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_locks",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_locks_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_locks",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_locks_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_locks",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_locks_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_settings",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_settings_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_settings",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_settings_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_settings",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_settings_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounting_settings",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounting_settings_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(auth_user_id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "app_users",
+      "permissive": "PERMISSIVE",
+      "policyname": "app_users_select_self",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "audit_logs",
+      "permissive": "PERMISSIVE",
+      "policyname": "audit_logs_org_member",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_accounts_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_accounts_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_accounts_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_accounts_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM bank_statements bs\n  WHERE ((bs.id = bank_statement_lines.bank_statement_id) AND private.is_org_member(bs.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_statement_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_statement_lines_org_member",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM bank_statements bs\n  WHERE ((bs.id = bank_statement_lines.bank_statement_id) AND private.is_org_member(bs.organization_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_statements",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_statements_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_statements",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_statements_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_statements",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_statements_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "bank_statements",
+      "permissive": "PERMISSIVE",
+      "policyname": "bank_statements_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "branches",
+      "permissive": "PERMISSIVE",
+      "policyname": "branches_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "branches",
+      "permissive": "PERMISSIVE",
+      "policyname": "branches_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "branches",
+      "permissive": "PERMISSIVE",
+      "policyname": "branches_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "branches",
+      "permissive": "PERMISSIVE",
+      "policyname": "branches_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "contacts",
+      "permissive": "PERMISSIVE",
+      "policyname": "contacts_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "cost_centers",
+      "permissive": "PERMISSIVE",
+      "policyname": "cost_centers_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "cost_centers",
+      "permissive": "PERMISSIVE",
+      "policyname": "cost_centers_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "cost_centers",
+      "permissive": "PERMISSIVE",
+      "policyname": "cost_centers_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "cost_centers",
+      "permissive": "PERMISSIVE",
+      "policyname": "cost_centers_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM credit_notes cn\n  WHERE ((cn.id = credit_note_allocations.credit_note_id) AND private.is_org_member(cn.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "credit_note_allocations",
+      "permissive": "PERMISSIVE",
+      "policyname": "credit_note_allocations_org_member",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM credit_notes cn\n  WHERE ((cn.id = credit_note_allocations.credit_note_id) AND private.is_org_member(cn.organization_id))))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_locations_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM credit_notes cn\n  WHERE ((cn.id = credit_note_lines.credit_note_id) AND private.is_org_member(cn.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "credit_note_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "credit_note_lines_org_member",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM credit_notes cn\n  WHERE ((cn.id = credit_note_lines.credit_note_id) AND private.is_org_member(cn.organization_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "credit_notes",
+      "permissive": "PERMISSIVE",
+      "policyname": "credit_notes_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "credit_notes",
+      "permissive": "PERMISSIVE",
+      "policyname": "credit_notes_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "credit_notes",
+      "permissive": "PERMISSIVE",
+      "policyname": "credit_notes_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "credit_notes",
+      "permissive": "PERMISSIVE",
+      "policyname": "credit_notes_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "true",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "currencies",
+      "permissive": "PERMISSIVE",
+      "policyname": "currencies_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "exchange_rates",
+      "permissive": "PERMISSIVE",
+      "policyname": "exchange_rates_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "exchange_rates",
+      "permissive": "PERMISSIVE",
+      "policyname": "exchange_rates_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "exchange_rates",
+      "permissive": "PERMISSIVE",
+      "policyname": "exchange_rates_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "exchange_rates",
+      "permissive": "PERMISSIVE",
+      "policyname": "exchange_rates_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM fiscal_years fy\n  WHERE ((fy.id = fiscal_periods.fiscal_year_id) AND private.is_org_member(fy.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_periods",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_periods_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_movements",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_movements_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_movements",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_movements_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM fiscal_years fy\n  WHERE ((fy.id = fiscal_periods.fiscal_year_id) AND private.can_admin_org(fy.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_periods",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_periods_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_periods",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_periods_org_write_insert",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM fiscal_years fy\n  WHERE ((fy.id = fiscal_periods.fiscal_year_id) AND private.can_admin_org(fy.organization_id))))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM fiscal_years fy\n  WHERE ((fy.id = fiscal_periods.fiscal_year_id) AND private.can_admin_org(fy.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_periods",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_periods_org_write_update",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM fiscal_years fy\n  WHERE ((fy.id = fiscal_periods.fiscal_year_id) AND private.can_admin_org(fy.organization_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_years",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_years_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_years",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_years_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_years",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_years_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "fiscal_years",
+      "permissive": "PERMISSIVE",
+      "policyname": "fiscal_years_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_locations_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_locations_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_locations_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_movements",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_movements_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inventory_movements",
+      "permissive": "PERMISSIVE",
+      "policyname": "inventory_movements_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "items",
+      "permissive": "PERMISSIVE",
+      "policyname": "items_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "items",
+      "permissive": "PERMISSIVE",
+      "policyname": "items_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "items",
+      "permissive": "PERMISSIVE",
+      "policyname": "items_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "items",
+      "permissive": "PERMISSIVE",
+      "policyname": "items_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "PERMISSIVE",
+      "policyname": "journal_entries_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "PERMISSIVE",
+      "policyname": "journal_entries_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "PERMISSIVE",
+      "policyname": "journal_entries_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "PERMISSIVE",
+      "policyname": "journal_entries_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM journal_entries je\n  WHERE ((je.id = journal_lines.journal_entry_id) AND private.is_org_member(je.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "journal_lines_org_member",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM journal_entries je\n  WHERE ((je.id = journal_lines.journal_entry_id) AND private.is_org_member(je.organization_id))))"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_number_sequences",
+      "permissive": "PERMISSIVE",
+      "policyname": "journal_sequences_org_member",
+      "schemaname": "public",
+      "with_check": "private.is_org_member(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "opening_balance_batches",
+      "permissive": "PERMISSIVE",
+      "policyname": "opening_batches_org_member",
+      "schemaname": "public",
+      "with_check": "private.is_org_member(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM opening_balance_batches ob\n  WHERE ((ob.id = opening_balance_lines.batch_id) AND private.is_org_member(ob.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "opening_balance_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "opening_balance_lines_org_member",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM opening_balance_batches ob\n  WHERE ((ob.id = opening_balance_lines.batch_id) AND private.is_org_member(ob.organization_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_users",
+      "permissive": "PERMISSIVE",
+      "policyname": "organization_users_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_users",
+      "permissive": "PERMISSIVE",
+      "policyname": "organization_users_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_users",
+      "permissive": "PERMISSIVE",
+      "policyname": "organization_users_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_users",
+      "permissive": "PERMISSIVE",
+      "policyname": "organization_users_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organizations",
+      "permissive": "PERMISSIVE",
+      "policyname": "organizations_select_member",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organizations",
+      "permissive": "PERMISSIVE",
+      "policyname": "organizations_update_admin",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "permissive": "PERMISSIVE",
+      "policyname": "payments_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "projects",
+      "permissive": "PERMISSIVE",
+      "policyname": "projects_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "projects",
+      "permissive": "PERMISSIVE",
+      "policyname": "projects_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "projects",
+      "permissive": "PERMISSIVE",
+      "policyname": "projects_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "projects",
+      "permissive": "PERMISSIVE",
+      "policyname": "projects_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "purchase_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "purchase_invoices_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "roles_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "roles_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "roles_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "roles_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_invoices_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tax_codes",
+      "permissive": "PERMISSIVE",
+      "policyname": "tax_codes_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tax_codes",
+      "permissive": "PERMISSIVE",
+      "policyname": "tax_codes_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tax_codes",
+      "permissive": "PERMISSIVE",
+      "policyname": "tax_codes_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_orders o\n  WHERE ((o.id = sales_order_lines.order_id) AND private.is_org_member(o.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_order_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_order_lines_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_orders o\n  WHERE ((o.id = sales_order_lines.order_id) AND private.can_account_org(o.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_order_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_order_lines_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_order_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_order_lines_write_insert",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM sales_orders o\n  WHERE ((o.id = sales_order_lines.order_id) AND private.can_account_org(o.organization_id))))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_orders o\n  WHERE ((o.id = sales_order_lines.order_id) AND private.can_account_org(o.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_order_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_order_lines_write_update",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM sales_orders o\n  WHERE ((o.id = sales_order_lines.order_id) AND private.can_account_org(o.organization_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_orders",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_orders_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_orders",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_orders_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_orders",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_orders_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_orders",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_orders_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_quotes q\n  WHERE ((q.id = sales_quote_lines.quote_id) AND private.is_org_member(q.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quote_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quote_lines_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_quotes q\n  WHERE ((q.id = sales_quote_lines.quote_id) AND private.can_account_org(q.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quote_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quote_lines_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quote_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quote_lines_write_insert",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM sales_quotes q\n  WHERE ((q.id = sales_quote_lines.quote_id) AND private.can_account_org(q.organization_id))))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_quotes q\n  WHERE ((q.id = sales_quote_lines.quote_id) AND private.can_account_org(q.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quote_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quote_lines_write_update",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM sales_quotes q\n  WHERE ((q.id = sales_quote_lines.quote_id) AND private.can_account_org(q.organization_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quotes",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quotes_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quotes",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quotes_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quotes",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quotes_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_quotes",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_quotes_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_account_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tax_codes",
+      "permissive": "PERMISSIVE",
+      "policyname": "tax_codes_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_account_org(organization_id)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.is_org_member(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "user_roles_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "user_roles_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "user_roles_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "user_roles",
+      "permissive": "PERMISSIVE",
+      "policyname": "user_roles_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "true",
+      "roles": [
+        "service_role"
+      ],
+      "tablename": "zatca_document_sequences",
+      "permissive": "PERMISSIVE",
+      "policyname": "zatca_document_sequences_service_only",
+      "schemaname": "public",
+      "with_check": "true"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM ((payments p\n     JOIN organization_users ou ON (((ou.organization_id = p.organization_id) AND ou.is_active)))\n     JOIN app_users au ON (((au.id = ou.user_id) AND au.is_active)))\n  WHERE ((p.id = payment_lines.payment_id) AND (au.auth_user_id = ( SELECT auth.uid() AS uid)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payment_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "payment_lines_select_member",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "RESTRICTIVE",
+      "policyname": "manual_journal_rpc_insert_only",
+      "schemaname": "public",
+      "with_check": "(source_type IS DISTINCT FROM 'manual_journal'::text)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM payments p\n  WHERE ((p.id = payment_allocations.payment_id) AND private.has_accounting_capability(p.organization_id, 'payments.write'::text) AND ((payment_allocations.sales_invoice_id IS NULL) OR (EXISTS ( SELECT 1\n           FROM sales_invoices si\n          WHERE ((si.id = payment_allocations.sales_invoice_id) AND (si.organization_id = p.organization_id))))) AND ((payment_allocations.purchase_invoice_id IS NULL) OR (EXISTS ( SELECT 1\n           FROM purchase_invoices pi\n          WHERE ((pi.id = payment_allocations.purchase_invoice_id) AND (pi.organization_id = p.organization_id))))))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payment_allocations",
+      "permissive": "PERMISSIVE",
+      "policyname": "payment_allocations_org_write",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM payments p\n  WHERE ((p.id = payment_allocations.payment_id) AND private.has_accounting_capability(p.organization_id, 'payments.write'::text) AND ((payment_allocations.sales_invoice_id IS NULL) OR (EXISTS ( SELECT 1\n           FROM sales_invoices si\n          WHERE ((si.id = payment_allocations.sales_invoice_id) AND (si.organization_id = p.organization_id))))) AND ((payment_allocations.purchase_invoice_id IS NULL) OR (EXISTS ( SELECT 1\n           FROM purchase_invoices pi\n          WHERE ((pi.id = payment_allocations.purchase_invoice_id) AND (pi.organization_id = p.organization_id))))))))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(source_type IS DISTINCT FROM 'manual_journal'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "RESTRICTIVE",
+      "policyname": "manual_journal_rpc_update_only",
+      "schemaname": "public",
+      "with_check": "(source_type IS DISTINCT FROM 'manual_journal'::text)"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(source_type IS DISTINCT FROM 'manual_journal'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_entries",
+      "permissive": "RESTRICTIVE",
+      "policyname": "manual_journal_rpc_delete_only",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_lines",
+      "permissive": "RESTRICTIVE",
+      "policyname": "manual_journal_line_rpc_insert_only",
+      "schemaname": "public",
+      "with_check": "(NOT (EXISTS ( SELECT 1\n   FROM journal_entries je\n  WHERE ((je.id = journal_lines.journal_entry_id) AND (je.source_type = 'manual_journal'::text)))))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(NOT (EXISTS ( SELECT 1\n   FROM journal_entries je\n  WHERE ((je.id = journal_lines.journal_entry_id) AND (je.source_type = 'manual_journal'::text)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_lines",
+      "permissive": "RESTRICTIVE",
+      "policyname": "manual_journal_line_rpc_update_only",
+      "schemaname": "public",
+      "with_check": "(NOT (EXISTS ( SELECT 1\n   FROM journal_entries je\n  WHERE ((je.id = journal_lines.journal_entry_id) AND (je.source_type = 'manual_journal'::text)))))"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(NOT (EXISTS ( SELECT 1\n   FROM journal_entries je\n  WHERE ((je.id = journal_lines.journal_entry_id) AND (je.source_type = 'manual_journal'::text)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "journal_lines",
+      "permissive": "RESTRICTIVE",
+      "policyname": "manual_journal_line_rpc_delete_only",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_memberships",
+      "permissive": "PERMISSIVE",
+      "policyname": "organization_memberships_select_own",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_invitations",
+      "permissive": "PERMISSIVE",
+      "policyname": "team admins can create invitations",
+      "schemaname": "public",
+      "with_check": "((invited_by = ( SELECT auth.uid() AS uid)) AND private.can_admin_org(organization_id) AND (EXISTS ( SELECT 1\n   FROM roles target\n  WHERE ((target.id = organization_invitations.role_id) AND (target.organization_id = organization_invitations.organization_id) AND (target.code = ANY (ARRAY['admin'::text, 'viewer'::text]))))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_invitations",
+      "permissive": "PERMISSIVE",
+      "policyname": "team admins can read invitations",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.can_admin_org(organization_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "organization_invitations",
+      "permissive": "PERMISSIVE",
+      "policyname": "team admins can update invitations",
+      "schemaname": "public",
+      "with_check": "private.can_admin_org(organization_id)"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "contacts",
+      "permissive": "PERMISSIVE",
+      "policyname": "contacts_org_write_insert",
+      "schemaname": "public",
+      "with_check": "(((type = ANY (ARRAY['customer'::contact_type, 'both'::contact_type])) AND private.has_accounting_capability(organization_id, 'sales.write'::text)) OR ((type = ANY (ARRAY['supplier'::contact_type, 'both'::contact_type])) AND private.has_accounting_capability(organization_id, 'purchases.write'::text)))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(private.has_accounting_capability(organization_id, 'sales.write'::text) OR private.has_accounting_capability(organization_id, 'purchases.write'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "contacts",
+      "permissive": "PERMISSIVE",
+      "policyname": "contacts_org_write_update",
+      "schemaname": "public",
+      "with_check": "(((type = ANY (ARRAY['customer'::contact_type, 'both'::contact_type])) AND private.has_accounting_capability(organization_id, 'sales.write'::text)) OR ((type = ANY (ARRAY['supplier'::contact_type, 'both'::contact_type])) AND private.has_accounting_capability(organization_id, 'purchases.write'::text)))"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(private.has_accounting_capability(organization_id, 'sales.write'::text) OR private.has_accounting_capability(organization_id, 'purchases.write'::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "contacts",
+      "permissive": "PERMISSIVE",
+      "policyname": "contacts_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_invoices_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.has_accounting_capability(organization_id, 'sales.write'::text)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.has_accounting_capability(organization_id, 'sales.write'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_invoices_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.has_accounting_capability(organization_id, 'sales.write'::text)"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.has_accounting_capability(organization_id, 'sales.write'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_invoices_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_invoices si\n  WHERE ((si.id = sales_invoice_lines.invoice_id) AND private.has_accounting_capability(si.organization_id, 'sales.write'::text))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_invoice_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_invoice_lines_org_write",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM sales_invoices si\n  WHERE ((si.id = sales_invoice_lines.invoice_id) AND private.has_accounting_capability(si.organization_id, 'sales.write'::text))))"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "purchase_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "purchase_invoices_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.has_accounting_capability(organization_id, 'purchases.write'::text)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.has_accounting_capability(organization_id, 'purchases.write'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "purchase_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "purchase_invoices_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.has_accounting_capability(organization_id, 'purchases.write'::text)"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.has_accounting_capability(organization_id, 'purchases.write'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "purchase_invoices",
+      "permissive": "PERMISSIVE",
+      "policyname": "purchase_invoices_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(EXISTS ( SELECT 1\n   FROM purchase_invoices pi\n  WHERE ((pi.id = purchase_invoice_lines.invoice_id) AND private.has_accounting_capability(pi.organization_id, 'purchases.write'::text))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "purchase_invoice_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "purchase_invoice_lines_org_write",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM purchase_invoices pi\n  WHERE ((pi.id = purchase_invoice_lines.invoice_id) AND private.has_accounting_capability(pi.organization_id, 'purchases.write'::text))))"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "permissive": "PERMISSIVE",
+      "policyname": "payments_org_write_insert",
+      "schemaname": "public",
+      "with_check": "private.has_accounting_capability(organization_id, 'payments.write'::text)"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "private.has_accounting_capability(organization_id, 'payments.write'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "permissive": "PERMISSIVE",
+      "policyname": "payments_org_write_update",
+      "schemaname": "public",
+      "with_check": "private.has_accounting_capability(organization_id, 'payments.write'::text)"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "private.has_accounting_capability(organization_id, 'payments.write'::text)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payments",
+      "permissive": "PERMISSIVE",
+      "policyname": "payments_org_write_delete",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM sales_invoices si\n  WHERE ((si.id = sales_invoice_lines.invoice_id) AND private.is_org_member(si.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "sales_invoice_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "sales_invoice_lines_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM purchase_invoices pi\n  WHERE ((pi.id = purchase_invoice_lines.invoice_id) AND private.is_org_member(pi.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "purchase_invoice_lines",
+      "permissive": "PERMISSIVE",
+      "policyname": "purchase_invoice_lines_org_select",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM payments p\n  WHERE ((p.id = payment_allocations.payment_id) AND private.is_org_member(p.organization_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "payment_allocations",
+      "permissive": "PERMISSIVE",
+      "policyname": "payment_allocations_org_select",
+      "schemaname": "public",
+      "with_check": null
+    }
+  ],
+  "roles": [
+    {
+      "role": "anon",
+      "bypassrls": false,
+      "superuser": false
+    },
+    {
+      "role": "authenticated",
+      "bypassrls": false,
+      "superuser": false
+    },
+    {
+      "role": "service_role",
+      "bypassrls": true,
+      "superuser": false
+    }
+  ]
+}

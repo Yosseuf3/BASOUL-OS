@@ -1,0 +1,4 @@
+
+> basoul-accounting@1.8.0-alpha.1 typecheck
+> tsc --noEmit
+

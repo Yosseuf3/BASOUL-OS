@@ -1,0 +1,32 @@
+{
+  "command": [
+    "semgrep",
+    "scan",
+    "--config",
+    "/rules/javascript",
+    "--config",
+    "/rules/typescript",
+    "--config",
+    "/rules/python",
+    "--metrics",
+    "off",
+    "--disable-version-check",
+    "--no-git-ignore",
+    "--json",
+    "--exclude",
+    ".git",
+    "--exclude",
+    "node_modules",
+    "--exclude",
+    "*lock*",
+    "/source"
+  ],
+  "exitCode": 0,
+  "status": "COMPLETED_WITH_ERRORS",
+  "durationSeconds": 169.43,
+  "resultCount": 656,
+  "errorCount": 12,
+  "sourceReadOnly": true,
+  "network": "none",
+  "codeSnippetsOrSecretsInReport": false
+}

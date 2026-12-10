@@ -1,0 +1,288 @@
+[
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/android-security-release.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/basoul-android-preview-build.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": true,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/basoul-android-preview-status.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": true,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/basoul-ios-development-build.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": true,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/basoul-ios-simulator-build.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": true,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/basoul-ios-simulator-status.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": true,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/basoul-phase-6-mobile-runtime.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/cad-gateway.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/upload-artifact@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/experiment-zod4-compat.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": true,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/publish-basoul-beta1-release.yml",
+    "actions": [
+      "actions/checkout@v4"
+    ],
+    "writePermissions": true,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/publish-basoul-beta2-release.yml",
+    "actions": [
+      "actions/checkout@v4"
+    ],
+    "writePermissions": true,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/publish-basoul-rc2-release.yml",
+    "actions": [
+      "actions/checkout@v4"
+    ],
+    "writePermissions": true,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/publish-basoul-v4-release.yml",
+    "actions": [
+      "actions/checkout@v4"
+    ],
+    "writePermissions": true,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": ".github/workflows/quality.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4",
+      "actions/checkout@v4",
+      "actions/setup-node@v4",
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": true,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": ".github/workflows/android-preview.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": true,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": ".github/workflows/ci.yml",
+    "actions": [
+      "actions/checkout@v4",
+      "actions/setup-node@v4"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": ".github/workflows/mobile-quality.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": ".github/workflows/quality.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": ".github/workflows/ci.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": ".github/workflows/quality.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "yosseuf-hq",
+    "commit": "d3050901985784a87d181bb638d210dc566d7db7",
+    "path": ".github/workflows/ci.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  },
+  {
+    "repo": "YOSSEUF-R2-Research-Lab",
+    "commit": "57add42ee2f98247b40e4e36441533825d6b01a5",
+    "path": ".github/workflows/ci.yml",
+    "actions": [
+      "actions/checkout@v5",
+      "actions/setup-node@v5"
+    ],
+    "writePermissions": false,
+    "advisoryContinueOnError": false,
+    "paidBuildTriggerPresent": false,
+    "auditAction": "READ ONLY: no workflow dispatched"
+  }
+]

@@ -1,0 +1,4 @@
+# Preserve the exact historical source bytes verified by the local replay harness.
+tests/accounting-db/historical/schema.sql -text
+tests/accounting-db/historical/platform-prelude.sql -text
+tests/accounting-db/historical/routine-acls.sql -text

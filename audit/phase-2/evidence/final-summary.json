@@ -1,0 +1,54 @@
+{
+  "status": "PARTIAL",
+  "originalP2FindingsAccounted": 4,
+  "supplementaryFindings": 3,
+  "originalDispositions": [
+    {
+      "id": "BAS-ACC-REPRO-001",
+      "disposition": "FIXED_AND_VERIFIED_LOCALLY"
+    },
+    {
+      "id": "BAS-ACC-SCHEMA-001",
+      "disposition": "BLOCKED_CURRENT_AUTHORITATIVE_SCHEMA"
+    },
+    {
+      "id": "BAS-QUALITY-COVERAGE-001",
+      "disposition": "PARTIAL_HISTORICAL_RUNTIME_COVERAGE"
+    },
+    {
+      "id": "BAS-ACC-CONCURRENCY-001",
+      "disposition": "BLOCKED_CURRENT_CORE; CONFIRMED_HISTORICAL_MODEL_FAILURE"
+    }
+  ],
+  "supplementaryDispositions": [
+    {
+      "id": "BAS-P2-CANONICAL-ACTIVE-001",
+      "disposition": "FIXED_AND_VERIFIED_LOCALLY"
+    },
+    {
+      "id": "BAS-P2-ALLOCATION-TENANT-001",
+      "disposition": "FIXED_AND_VERIFIED_LOCALLY"
+    },
+    {
+      "id": "BAS-P2-PERIOD-SERIALIZATION-001",
+      "disposition": "BLOCKED_AUTHORITY_AND_PERIOD_CLOSE_CONTRACT"
+    }
+  ],
+  "existingTestsPassed": 25,
+  "historicalDatabaseChecks": 39,
+  "historicalDatabasePassed": 37,
+  "historicalDatabaseFailed": 2,
+  "missingCurrentRoutineAuthorities": 12,
+  "missingEvenHistorical": 1,
+  "sourceCommits": [
+    "a9a5d4c9c9f7e7198fdba6084b025283a716fe32",
+    "1df68fc7e1235550b08f44161ca22cb5ef432398",
+    "104dfe049e26961633ae67dc96c3e28dae479eed",
+    "7fe8e61cd13d7ee46486b98209f365208681b1e3",
+    "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48"
+  ],
+  "result": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+  "productionMutations": 0,
+  "existingUserSourceMutations": 0,
+  "paidBuilds": 0
+}

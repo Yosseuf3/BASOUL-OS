@@ -1,0 +1,5 @@
+
+> basoul-platform@4.0.0 validate:a11y
+> node scripts/validate-accessibility.mjs
+
+Accessibility baseline valid: 5 structural checks passed.

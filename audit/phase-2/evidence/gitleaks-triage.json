@@ -1,0 +1,7 @@
+{
+  "candidateCount": 1,
+  "confirmedSecrets": 0,
+  "path": "mobile/BETA2_FINAL_RUNTIME_GATE.md",
+  "line": 20,
+  "conclusion": "Unchanged EAS build UUID reference, same documented false positive as Phase 1. No credential values copied or tested. No suppression added."
+}

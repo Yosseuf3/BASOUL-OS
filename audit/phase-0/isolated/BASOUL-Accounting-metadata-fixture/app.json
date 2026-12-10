@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "BASOUL Accounting",
+    "slug": "basoul-accounting-mobile",
+    "version": "0.2.0",
+    "android": {
+      "package": "net.basoul.accounting",
+      "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.ACCESS_LOCAL_NETWORK",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/BASOUL_App_Icon_1024.png",
+        "backgroundColor": "#07152B"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "dd22950d-5cf3-42b4-af27-082e2f162839"
+      }
+    }
+  }
+}

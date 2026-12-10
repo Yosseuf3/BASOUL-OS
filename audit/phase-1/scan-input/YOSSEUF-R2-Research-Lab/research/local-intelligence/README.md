@@ -1,0 +1,2 @@
+# Local & Offline Intelligence
+Questions: which Arabic, English, planning, summary, retrieval, and private-document tasks work locally; how should hybrid routing detect privacy and hardware constraints? Risks include uncontrolled downloads, weak devices, licensing, and false privacy assumptions. Hardware RAM, storage, accelerator, thermal, and runtime requirements must be documented before model selection. Candidate: R2-LOCAL-001.

@@ -1,0 +1,7 @@
+refs/heads/main 57add42ee2f98247b40e4e36441533825d6b01a5
+refs/remotes/origin/HEAD 57add42ee2f98247b40e4e36441533825d6b01a5
+refs/remotes/origin/agent/basoul-visual-unification a64e777d0747bc77eb7606c0beb4a0ef3ee54109
+refs/remotes/origin/agent/legal-copyright-holder 9336e0b9aeb08c230c85361d24fc9b1a01f05309
+refs/remotes/origin/agent/research-foundation-hardening 92ed765919f4c89aaa91d31b6165bd54246131a5
+refs/remotes/origin/main 57add42ee2f98247b40e4e36441533825d6b01a5
+refs/tags/v0.1.0 9a47612784247a8add51ce768f4ce239b9466b84

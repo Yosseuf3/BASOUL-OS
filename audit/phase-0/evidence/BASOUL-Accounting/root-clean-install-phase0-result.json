@@ -1,0 +1,5 @@
+{
+  "command": "npm ci --ignore-scripts --no-audit --no-fund",
+  "exitCode": 1,
+  "context": "Isolated canonical Accounting clone; no root lockfile; no unlocked install attempted"
+}

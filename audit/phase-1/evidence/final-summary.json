@@ -1,0 +1,23 @@
+{
+  "status": "PARTIAL",
+  "accounted": 60,
+  "dispositions": {
+    "BLOCKED": 3,
+    "FIXED_AND_VERIFIED_LOCALLY": 52,
+    "RETAINED_SOURCE_FIXED_PRODUCTION_UNVERIFIED": 2,
+    "DEFERRED_REQUIRES_APPROVAL": 3
+  },
+  "highAdvisoryUrls": [
+    "https://github.com/advisories/GHSA-qr28-fpjm-wq7f",
+    "https://github.com/advisories/GHSA-5p2g-fcmc-qvqq",
+    "https://github.com/advisories/GHSA-w3rx-r6r6-pgpr"
+  ],
+  "criticalAdvisories": 0,
+  "automatedSemgrepGaps": 12,
+  "manualGapReviews": 12,
+  "testsPassed": 467,
+  "phase2": "AWAIT_ENGINEERING_REVIEW",
+  "productionMutations": 0,
+  "existingWorktreeSourceMutations": 0,
+  "paidBuilds": 0
+}

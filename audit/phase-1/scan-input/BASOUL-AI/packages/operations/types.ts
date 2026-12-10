@@ -1,0 +1,6 @@
+export type DataState = "fresh" | "stale" | "partial" | "unavailable";
+export type Evidence = { id: string; source: string; url?: string; observedAt: number; confidence: number; kind: "fact" | "inference" | "recommendation" };
+export type RepositoryRecord = { id: string; name: string; owner: string; version: string; branch: string; release: string; ci: string; deployment: string; roadmap: string; dependencies: string[]; risks: string[]; updatedAt: number; source: string; dataState: DataState };
+export type EngineeringDecision = { id: string; title: string; domain: "ADR" | "release" | "architecture" | "naming" | "boundary" | "security" | "deployment" | "design-system" | "limitation" | "postponed"; status: "proposed" | "accepted" | "superseded"; source: string; supersededBy?: string; versions: string[]; repositories: string[]; confidence: number; lastVerifiedAt: number };
+export type GroundedInsight = { facts: Evidence[]; inferences: Evidence[]; recommendations: Evidence[]; confidence: number; decisionInfluence: EngineeringDecision[] };
+export type ConnectorHealth = { id: string; state: "healthy" | "degraded" | "offline"; latencyMs: number; errorCount: number; fallbackActive: boolean; lastSuccessAt?: number; contentLogged: false };

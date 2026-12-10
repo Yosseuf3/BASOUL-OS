@@ -1,0 +1,23 @@
+✔ button defaults to a safe form type and exposes busy state (18.8711ms)
+✔ form fields preserve label and error associations (7.9698ms)
+✔ component CSS uses logical properties and Foundation variables (7.5457ms)
+✔ all themes expose the same semantic contract (5.5014ms)
+✔ primary and secondary text meet AA in every theme (4.4624ms)
+✔ token scales have required platform anchors (0.9401ms)
+✔ foundation CSS is RTL-safe and supports reduced motion (19.6354ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 336.1439
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

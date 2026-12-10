@@ -1,0 +1,45 @@
+npm notice run basoul-platform@4.0.0 build
+npm notice run next build --webpack
+▲ Next.js 16.4.3 (webpack)
+✓ Running next.config.mjs took 53ms
+
+  Creating an optimized production build ...
+⚠ Compiled with warnings in 17.1s
+
+./node_modules/@pascal-app/core/dist/registry/registry.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@pascal-app/core/dist/registry/registry.js
+./node_modules/@pascal-app/core/dist/registry/index.js
+./node_modules/@pascal-app/core/dist/index.js
+./features/architecture/pascal-runtime-viewer.tsx
+./app/architecture/page.tsx
+
+⚠ Compiled with warnings in 50s
+
+./node_modules/@pascal-app/core/dist/registry/registry.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@pascal-app/core/dist/registry/registry.js
+./node_modules/@pascal-app/core/dist/services/movement.js
+./node_modules/@pascal-app/core/dist/index.js
+./features/architecture/pascal-runtime-viewer.tsx
+./app/architecture/page.tsx
+
+✓ Compiled successfully in 68s
+  Running TypeScript ...
+  Finished TypeScript in 31.3s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/23) ...
+Error occurred prerendering page "/_global-error". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Supabase environment variables are missing.
+    at 75990 (E:\Codex\Repos\BASOUL-OS\audit\2026-11-18\source\BASOUL-OS\.next\server\chunks\6790.js:1:6164)
+    at g (E:\Codex\Repos\BASOUL-OS\audit\2026-11-18\source\BASOUL-OS\.next\server\webpack-runtime.js:1:135)
+    at 73470 (E:\Codex\Repos\BASOUL-OS\audit\2026-11-18\source\BASOUL-OS\.next\server\chunks\6790.js:1:5596)
+    at Object.g [as require] (E:\Codex\Repos\BASOUL-OS\audit\2026-11-18\source\BASOUL-OS\.next\server\webpack-runtime.js:1:135) {
+  digest: '2067709831'
+}
+Export encountered an error on /_global-error/page: /_global-error, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null

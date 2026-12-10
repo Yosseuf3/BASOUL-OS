@@ -1,0 +1,4 @@
+.basoul-session-picker{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:.8rem}
+.basoul-session-picker select{min-block-size:2.45rem;max-inline-size:18rem;padding:0 2rem 0 .7rem;border:1px solid var(--bp-border);border-radius:var(--bp-radius-md);background:var(--bp-raised);color:var(--bp-text)}
+.basoul-memory-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-block-start:1rem}
+@media(max-width:620px){.basoul-session-picker select{max-inline-size:12rem}}

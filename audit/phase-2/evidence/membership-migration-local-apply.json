@@ -1,0 +1,6 @@
+{
+  "target": "Disposable network-none local historical_replay only",
+  "exitCode": 0,
+  "migration": "supabase/migrations/20261122113227_require_active_canonical_accounting_membership.sql",
+  "productionMutations": 0
+}

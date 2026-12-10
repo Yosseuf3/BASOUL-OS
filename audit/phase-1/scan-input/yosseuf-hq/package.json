@@ -1,0 +1,44 @@
+{
+  "name": "yosseuf-hq",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "npm run validate:registry && npm run validate:phase0 && npm run validate:design-system && npm run validate:foundation && npm run validate:docs && npm run validate:governance",
+    "validate:registry": "node scripts/validate-registry.mjs",
+    "validate:phase0": "node scripts/validate-phase0.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "validate:foundation": "node scripts/validate-foundation.mjs",
+    "validate:design-system": "node scripts/validate-design-system.mjs",
+    "validate:docs": "node scripts/validate-docs.mjs",
+    "validate:governance": "node scripts/validate-governance.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "analyze": "node scripts/analyze-bundle.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "nanoid": "3.3.18",
+    "postcss": "8.5.25",
+    "sharp": "0.35.5"
+  },
+  "type": "module"
+}

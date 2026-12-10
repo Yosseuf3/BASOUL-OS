@@ -1,0 +1,5 @@
+export type TranscriptCitation = { label: string; startMs: number; endMs: number };
+export type MeetingRecord = { agenda: string[]; notes: string[]; decisions: string[]; actionItems: string[]; unresolvedQuestions: string[]; citations: TranscriptCitation[]; speakerLabels: string[]; rawAudioRetained: false; memoryProposals: { text: string; approved: boolean }[] };
+export function createMeetingRecord(): MeetingRecord { return { agenda: [], notes: [], decisions: [], actionItems: [], unresolvedQuestions: [], citations: [], speakerLabels: ["Speaker 1"], rawAudioRetained: false, memoryProposals: [] }; }
+export type PresentationSession = { slideCount: number; currentSlide: number; presenterNotes: string[]; timedCues: { atMs: number; cue: string }[]; audienceQuestions: string[]; answerDrafts: string[]; citations: string[]; paused: boolean; privatePresenterMode: boolean; autoAdvance: false };
+export function createPresentationSession(slideCount: number): PresentationSession { return { slideCount, currentSlide: 1, presenterNotes: [], timedCues: [], audienceQuestions: [], answerDrafts: [], citations: [], paused: true, privatePresenterMode: true, autoAdvance: false }; }

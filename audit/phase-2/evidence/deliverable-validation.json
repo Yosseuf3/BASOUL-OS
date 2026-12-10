@@ -1,0 +1,19 @@
+{
+  "requiredReports": 11,
+  "originalFindings": 4,
+  "supplementaryFindings": 3,
+  "allFindingFieldsComplete": true,
+  "evidenceReferencesExist": true,
+  "preservedInputHashes": 3155,
+  "rootQualityGates": 6,
+  "rootGateFailures": 0,
+  "existingUnitTestsPassed": 25,
+  "historicalFinancialChecks": 39,
+  "historicalPass": 37,
+  "historicalFail": 2,
+  "currentProductionSchema": "BLOCKED",
+  "sourceCommit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+  "productionMutations": 0,
+  "existingUserSourceMutations": 0,
+  "paidBuilds": 0
+}

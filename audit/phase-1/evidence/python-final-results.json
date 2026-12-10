@@ -1,0 +1,63 @@
+[
+  {
+    "step": "python-final-venv",
+    "command": [
+      "/usr/local/bin/python",
+      "-m",
+      "venv",
+      "/tmp/final"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "python-final-clean-install",
+    "command": [
+      "/tmp/final/bin/pip",
+      "install",
+      "--require-hashes",
+      "-r",
+      "/source/tools/cad-ingestion/requirements.lock"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "python-final-consistency",
+    "command": [
+      "/tmp/final/bin/pip",
+      "check"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "python-final-test-tools",
+    "command": [
+      "/tmp/final/bin/pip",
+      "install",
+      "httpx==0.28.1"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "python-final-regression",
+    "command": [
+      "/tmp/final/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/source/tools/cad-ingestion",
+      "-p",
+      "test_security.py",
+      "-v"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "python-final-freeze",
+    "command": [
+      "/tmp/final/bin/pip",
+      "freeze"
+    ],
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "requirement": "Allocation versus reversal",
+    "test": "direct-allocation-before-reversal",
+    "historicalResult": "PASS_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Reversal versus allocation",
+    "test": "reversal-before-direct-allocation",
+    "historicalResult": "FAIL_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Double payment",
+    "test": "double-payment",
+    "historicalResult": "PASS_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Double reversal",
+    "test": "double-reversal",
+    "historicalResult": "PASS_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Period close versus posting",
+    "test": "period-close-before-posting-obeys-commit-contract",
+    "historicalResult": "PASS_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Posting versus period close",
+    "test": "posting-before-period-close-obeys-commit-contract",
+    "historicalResult": "FAIL_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Cross-tenant allocation",
+    "test": "cross-tenant-allocation-rejected",
+    "historicalResult": "PASS_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  },
+  {
+    "requirement": "Duplicate posting",
+    "test": "double-purchase-post",
+    "historicalResult": "PASS_HISTORICAL_MODEL",
+    "currentSchemaResult": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED"
+  }
+]

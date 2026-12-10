@@ -1,0 +1,5 @@
+
+> basoul-platform@4.0.0 check:release
+> node scripts/check-release-consistency.mjs
+
+Release consistency verified: platform v4.0.0, mobile v4.0.0

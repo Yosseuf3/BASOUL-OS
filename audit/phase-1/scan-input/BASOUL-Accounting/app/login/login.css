@@ -1,0 +1,21 @@
+.basoulLogin{position:relative;min-height:100svh;display:grid;place-items:center;padding:32px 20px;overflow:hidden;background:radial-gradient(circle at 18% 18%,rgba(34,108,255,.12),transparent 32%),radial-gradient(circle at 82% 82%,rgba(124,58,237,.10),transparent 30%),linear-gradient(145deg,#07101f 0%,#090d1b 54%,#0b1020 100%)}
+.basoulLoginAmbient{position:absolute;inset:0;pointer-events:none;opacity:.38;background-image:linear-gradient(rgba(66,153,225,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(66,153,225,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,transparent,black 18%,black 80%,transparent)}
+.basoulLoginShell{position:relative;z-index:1;width:min(100%,510px);padding:34px;border:1px solid rgba(78,172,255,.22);border-radius:24px;background:linear-gradient(155deg,rgba(14,29,52,.96),rgba(8,17,33,.97));box-shadow:0 34px 90px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.025)}
+.basoulLoginBrandRow{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid rgba(56,178,246,.13)}
+.basoulLoginLogo{display:block;width:min(225px,57%);height:auto;max-height:68px;object-fit:contain;filter:none;transform:none}
+.basoulLoginLanguage{min-width:112px}.basoulLoginLanguage form{margin:0}.basoulLoginLanguage button,.basoulLoginLanguage select{min-height:42px;border:1px solid rgba(78,172,255,.24)!important;border-radius:11px!important;background:rgba(11,27,49,.82)!important;color:#e7f1ff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.025);font-size:12px!important;font-weight:800!important;letter-spacing:.01em}
+.basoulLoginKicker{margin-bottom:10px;color:#41b9ff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.basoulLoginShell h1{margin:0 0 10px;color:#fff;font-size:clamp(2rem,4vw,2.7rem);line-height:1.04;letter-spacing:-.03em}
+.basoulLoginLead{max-width:43ch;margin:0 0 28px;color:#8fa3bf;font-size:14px;line-height:1.75}
+.basoulLoginAuth .stack{display:grid;gap:15px}
+.basoulLoginAuth .field{display:grid;gap:8px;color:#a7b7cb;font-size:12px;font-weight:700}
+.basoulLoginAuth .field input{width:100%;min-height:48px;padding:0 14px;border:1px solid rgba(70,145,218,.25);border-radius:12px;outline:none;background:#071426;color:#fff;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.basoulLoginAuth .field input:focus{border-color:#34b6ff;background:#09182d;box-shadow:0 0 0 3px rgba(52,182,255,.11)}
+.basoulLoginAuth .button{min-height:48px;border:0;border-radius:12px;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#2f6df6,#35b8f6);color:#fff;box-shadow:0 10px 25px rgba(47,109,246,.18)}
+.basoulLoginAuth .button.secondary{border:1px solid rgba(84,139,202,.28);background:rgba(12,28,50,.72);box-shadow:none;color:#dbe8f7}
+.basoulLoginAuth .button:disabled{cursor:not-allowed;opacity:.62}
+.basoulLoginAuth .message{padding:11px 13px;border:1px solid rgba(56,178,246,.18);border-radius:10px;background:rgba(9,26,47,.75);color:#b8c8da;font-size:13px;line-height:1.5}
+.basoulLoginFoot{display:flex;align-items:center;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(56,178,246,.11);color:#7188a5;font-size:10px;font-weight:500;letter-spacing:.015em}
+.basoulLoginDot{width:7px;height:7px;border-radius:50%;background:#36d7b7;box-shadow:0 0 14px rgba(54,215,183,.72)}
+[dir="rtl"] .basoulLoginKicker{letter-spacing:.1em}
+@media(max-width:640px){.basoulLogin{padding:18px 14px}.basoulLoginShell{padding:24px 20px;border-radius:20px}.basoulLoginBrandRow{align-items:center;gap:14px}.basoulLoginLogo{width:min(200px,58%)}.basoulLoginShell h1{font-size:2rem}.basoulLoginLead{font-size:14px}.basoulLoginLanguage{min-width:96px}}

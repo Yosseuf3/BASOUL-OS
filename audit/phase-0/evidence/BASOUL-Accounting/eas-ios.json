@@ -1,0 +1,17 @@
+{
+  "repository": "BASOUL-Accounting",
+  "projectId": "dd22950d-5cf3-42b4-af27-082e2f162839",
+  "platform": "ios",
+  "toolVersion": "eas-cli/27.10.0 win32-x64 node-v24.18.0",
+  "command": "eas build:list --platform ios --limit 10 --json --non-interactive",
+  "exitCode": 0,
+  "status": "COMPLETED",
+  "builds": [],
+  "fixture": "Metadata-only config uses committed project ID and identity fields, excludes runtime plugins; not a modified product config or a build test",
+  "sourceIdentifier": "net.basoul.accounting",
+  "sourceIosIdentifier": null,
+  "expectedSourceVersion": "0.2.0",
+  "expectedAndroidBuild": 2,
+  "productionMutations": 0,
+  "buildsTriggered": 0
+}

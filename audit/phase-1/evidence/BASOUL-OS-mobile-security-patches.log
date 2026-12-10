@@ -1,0 +1,104 @@
+
+> yosseuf-platform-mobile@4.0.0 test:security-patches
+> node scripts/test-security-patches.mjs
+
+TAP version 13
+# Subtest: official forge is semver-compatible with both Expo parents; no local crypto patch
+not ok 1 - official forge is semver-compatible with both Expo parents; no local crypto patch
+  ---
+  duration_ms: 8.4841
+  type: 'test'
+  location: 'E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-OS\\mobile\\scripts\\test-security-patches.mjs:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '1.4.3' !== '1.4.2'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1.4.2'
+  actual: '1.4.3'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Codex/Worktrees/basoul-p1/BASOUL-OS/mobile/scripts/test-security-patches.mjs:18:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: valid RSA signature verifies and altered message is rejected
+ok 2 - valid RSA signature verifies and altered message is rejected
+  ---
+  duration_ms: 127.8065
+  type: 'test'
+  ...
+# Subtest: canonical DigestInfo works with and without NULL parameters
+ok 3 - canonical DigestInfo works with and without NULL parameters
+  ---
+  duration_ms: 4.3842
+  type: 'test'
+  ...
+# Subtest: rejects extra nested DigestAlgorithm element
+ok 4 - rejects extra nested DigestAlgorithm element
+  ---
+  duration_ms: 2.6506
+  type: 'test'
+  ...
+# Subtest: rejects NULL parameters containing bytes
+ok 5 - rejects NULL parameters containing bytes
+  ---
+  duration_ms: 0.9222
+  type: 'test'
+  ...
+# Subtest: rejects non-minimal DigestInfo length
+ok 6 - rejects non-minimal DigestInfo length
+  ---
+  duration_ms: 1.0836
+  type: 'test'
+  ...
+# Subtest: rejects non-minimal nested algorithm length
+ok 7 - rejects non-minimal nested algorithm length
+  ---
+  duration_ms: 1.2491
+  type: 'test'
+  ...
+# Subtest: rejects non-canonical OID
+ok 8 - rejects non-canonical OID
+  ---
+  duration_ms: 1.2101
+  type: 'test'
+  ...
+# Subtest: rejects indefinite DigestInfo length
+ok 9 - rejects indefinite DigestInfo length
+  ---
+  duration_ms: 1.3566
+  type: 'test'
+  ...
+# Subtest: certificate chain accepts trusted issuer and rejects invalid signature
+ok 10 - certificate chain accepts trusted issuer and rejects invalid signature
+  ---
+  duration_ms: 190.038
+  type: 'test'
+  ...
+# Subtest: Expo certificate tooling loads and PEM Buffer handling works
+ok 11 - Expo certificate tooling loads and PEM Buffer handling works
+  ---
+  duration_ms: 4.5247
+  type: 'test'
+  ...
+# Subtest: Expo synthetic signing credentials round-trip and reject mismatched private key
+ok 12 - Expo synthetic signing credentials round-trip and reject mismatched private key
+  ---
+  duration_ms: 395.2716
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 776.1222

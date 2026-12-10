@@ -1,0 +1,45 @@
+[
+  {
+    "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "path": "docs/baselines/production/README.md",
+    "blob": "31b0eba557afa306157ea9e02ced1fcb3af7f323",
+    "sha256": "ab513d8bb207c1bf81d5843f1d5d849c65a314f3d712a7246720dba490889e2a",
+    "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+  },
+  {
+    "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+    "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+    "sha256": "a984401bd9c290780e454958fa513585b12486fb26a93d98912178f84cf8e4cd",
+    "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+  },
+  {
+    "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "path": "docs/baselines/production/accounting-production-schema-2026-08-24.json",
+    "blob": "58af5a1605db26446dfb281f29705d7ff1516fa8",
+    "sha256": "046cb240e90240cf49549e0cdf122dead4e9f2648a246bccb593531690d7ad3b",
+    "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+  },
+  {
+    "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "path": "docs/baselines/production/accounting-production-policies-2026-08-24.json",
+    "blob": "39676ca8f3196b2633a466225478757610d63978",
+    "sha256": "cd8b0332cb249460e9ed04526e57d1925068650fa9ca783b29b70b74225f95f8",
+    "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+  },
+  {
+    "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "path": "supabase/rehearsal/000_production_baseline_prelude.sql",
+    "blob": "99441706ff609a611a5c112000e8d961b575c764",
+    "sha256": "f1b6309a48a7a1cb1627441cc9406544033884af20dd3d09e7b24c37c4351fc0",
+    "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+  },
+  {
+    "path": "DERIVED:routine-acls.sql",
+    "sha256": "8861e0c7ef5f02d952b0fef437d4a95d4a9f64a815280c9af059f2a24cd6ce85",
+    "sourceCommit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "sourcePath": "docs/baselines/production/accounting-production-schema-2026-08-24.json",
+    "sourceMetadataSha256": "046cb240e90240cf49549e0cdf122dead4e9f2648a246bccb593531690d7ad3b",
+    "authority": "Exact deterministic EXECUTE privilege projection of captured routine_grants; 57 unique function identities / 219 grant records. Local fixture only; no production SQL promoted."
+  }
+]

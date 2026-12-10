@@ -1,0 +1,591 @@
+[
+  {
+    "canonical_finding_id": "BAS-ACC-REPRO-001",
+    "original_finding_ids": [
+      "ACC-REPRO-001"
+    ],
+    "original_severities": [
+      {
+        "id": "ACC-REPRO-001",
+        "severity": "HIGH"
+      }
+    ],
+    "upstream_advisory_severities": [],
+    "source_locations": [
+      {
+        "original_id": "ACC-REPRO-001",
+        "path": "package.json",
+        "line_start": 13,
+        "line_end": 22,
+        "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8"
+      }
+    ],
+    "evidence": [
+      "Canonical tree has no root package-lock.json/yarn.lock/pnpm-lock.yaml; all root dependencies use latest. evidence/BASOUL-Accounting/install.log shows npm ci ENOLOCK/EUSAGE.",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json",
+      "evidence/lock-reproducibility.json",
+      "evidence/quality-results.json"
+    ],
+    "reproduction_status": [
+      {
+        "original_id": "ACC-REPRO-001",
+        "status": "BASELINE_EVIDENCE_RECONCILED_SOURCE_UNCHANGED",
+        "evidence": "node audit/2026-11-18/run-checks.mjs BASOUL-Accounting install"
+      }
+    ],
+    "acceptance_tests": [
+      "Fresh npm ci --ignore-scripts succeeds without lock changes; repeat builds resolve identical dependency graph."
+    ],
+    "dependencies": [],
+    "related_canonical_ids": [],
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "current_verification_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "root_cause": "Accounting web dependencies are not reproducibly locked",
+    "finding_type": "APPLICATION_OR_CONTROL_DEFECT",
+    "normalized_severity": "HIGH",
+    "execution_priority": "E1_BUSINESS_OR_TENANT_BOUNDARY",
+    "primary_phase": "P2",
+    "confidence": "HIGH",
+    "production_exposure": {
+      "category": "DEPLOYED_SOURCE_MATCH_ONLY",
+      "deploymentId": "dpl_ppkcPga7utsUKhXdqYBeveqDFjip",
+      "productionCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "sourceBlobMatch": true,
+      "confirmedProductionExposed": false,
+      "limitation": "Alias/deployed source correlation; no live runtime reachability/configuration/exploit test under metadata-only policy"
+    },
+    "evidence_quality": "Q2_SOURCE_OR_METADATA; LIVE_STATE_UNVERIFIED",
+    "proposed_remediation": "Pin compatible dependency versions and commit a root lockfile under supported Node 22.",
+    "rollback_requirements": "Retain audited source/lock/schema and approved identity. Later source changes must be revertible; database migrations/production rollback need explicit separate approval and reviewed inverse/backup plan.",
+    "current_status": "CONFIRMED",
+    "actionable": true,
+    "production_release_gates": [],
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "phase2_evidence": [
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json",
+      "evidence/lock-reproducibility.json",
+      "evidence/quality-results.json"
+    ],
+    "disposition": "FIXED_AND_VERIFIED_LOCALLY",
+    "phase2_reason": "Exact root dependency pins and lock; two clean npm ci runs keep identical lock hash; Node22 typecheck, 25 tests, local production build and both audits pass.",
+    "ID": "BAS-ACC-REPRO-001",
+    "severity": "HIGH",
+    "exact_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": [
+      "package.json"
+    ],
+    "line_range": [
+      [
+        13,
+        22
+      ]
+    ],
+    "impact": "Accounting web dependencies are not reproducibly locked; Exact root dependency pins and lock; two clean npm ci runs keep identical lock hash; Node22 typecheck, 25 tests, local production build and both audits pass.",
+    "reproduction": "node audit/2026-11-18/run-checks.mjs BASOUL-Accounting install; npm run test:accounting-db:historical (historical model only)",
+    "remediation": "Pin compatible dependency versions and commit a root lockfile under supported Node 22.",
+    "acceptance_test": [
+      "Fresh npm ci --ignore-scripts succeeds without lock changes; repeat builds resolve identical dependency graph."
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "RETAINED_SOURCE_FIXED; HISTORICAL_REVALIDATION_ONLY; PRODUCTION_UNVERIFIED"
+  },
+  {
+    "canonical_finding_id": "BAS-ACC-SCHEMA-001",
+    "original_finding_ids": [
+      "ACC-SCHEMA-001"
+    ],
+    "original_severities": [
+      {
+        "id": "ACC-SCHEMA-001",
+        "severity": "HIGH"
+      }
+    ],
+    "upstream_advisory_severities": [],
+    "source_locations": [
+      {
+        "original_id": "ACC-SCHEMA-001",
+        "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql",
+        "line_start": 7,
+        "line_end": 7,
+        "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8"
+      }
+    ],
+    "evidence": [
+      "Migration explicitly refers to production schema rather than full definitions; no tracked CREATE FUNCTION definitions for post_credit_note_core, post_payment or assert_open_period.",
+      "evidence/accounting-schema-inventory.json",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json",
+      "evidence/schema-inventory.json",
+      "evidence/schema-replay-results.json",
+      "evidence/historical-acl-renderer-gap.json"
+    ],
+    "reproduction_status": [
+      {
+        "original_id": "ACC-SCHEMA-001",
+        "status": "BASELINE_EVIDENCE_RECONCILED_SOURCE_UNCHANGED",
+        "evidence": "Search all canonical SQL for CREATE FUNCTION definitions of the named core functions; compare sql-object-index.json."
+      }
+    ],
+    "acceptance_tests": [
+      "Empty local PostgreSQL can reconstruct the schema and run ledger, payment/reversal, period-lock and credit-note tests with no production dependency."
+    ],
+    "dependencies": [],
+    "related_canonical_ids": [],
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "current_verification_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "root_cause": "Production accounting function bodies are not fully versioned",
+    "finding_type": "APPLICATION_OR_CONTROL_DEFECT",
+    "normalized_severity": "HIGH",
+    "execution_priority": "E1_BUSINESS_OR_TENANT_BOUNDARY",
+    "primary_phase": "P2",
+    "confidence": "HIGH",
+    "production_exposure": {
+      "category": "DEPLOYED_SOURCE_MATCH_ONLY",
+      "deploymentId": "dpl_ppkcPga7utsUKhXdqYBeveqDFjip",
+      "productionCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "sourceBlobMatch": true,
+      "confirmedProductionExposed": false,
+      "limitation": "Alias/deployed source correlation; no live runtime reachability/configuration/exploit test under metadata-only policy"
+    },
+    "evidence_quality": "Q2_SOURCE_OR_METADATA; LIVE_STATE_UNVERIFIED",
+    "proposed_remediation": "Commit a reviewed baseline and complete migration bodies, preserving deployed signatures and ACLs.",
+    "rollback_requirements": "Retain audited source/lock/schema and approved identity. Later source changes must be revertible; database migrations/production rollback need explicit separate approval and reviewed inverse/backup plan.",
+    "current_status": "CONFIRMED",
+    "actionable": true,
+    "production_release_gates": [],
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "phase2_evidence": [
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json",
+      "evidence/schema-inventory.json",
+      "evidence/schema-replay-results.json",
+      "evidence/historical-acl-renderer-gap.json"
+    ],
+    "disposition": "BLOCKED_CURRENT_AUTHORITATIVE_SCHEMA",
+    "phase2_reason": "Canonical-only replay fails missing public.organizations. Eleven of twelve missing migration-tree routine definitions have historical candidates; save_purchase_invoice_draft has none in available sources. Historical candidate is not approved current core. Routine-ACL renderer omission repaired in the historical fixture only.",
+    "ID": "BAS-ACC-SCHEMA-001",
+    "severity": "HIGH",
+    "exact_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": [
+      "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql"
+    ],
+    "line_range": [
+      [
+        7,
+        7
+      ]
+    ],
+    "impact": "Production accounting function bodies are not fully versioned; Canonical-only replay fails missing public.organizations. Eleven of twelve missing migration-tree routine definitions have historical candidates; save_purchase_invoice_draft has none in available sources. Historical candidate is not approved current core. Routine-ACL renderer omission repaired in the historical fixture only.",
+    "reproduction": "Search all canonical SQL for CREATE FUNCTION definitions of the named core functions; compare sql-object-index.json.; npm run test:accounting-db:historical (historical model only)",
+    "remediation": "Commit a reviewed baseline and complete migration bodies, preserving deployed signatures and ACLs.",
+    "acceptance_test": [
+      "Empty local PostgreSQL can reconstruct the schema and run ledger, payment/reversal, period-lock and credit-note tests with no production dependency."
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "BLOCKED_AUTHORITATIVE_CURRENT_SCHEMA"
+  },
+  {
+    "canonical_finding_id": "BAS-QUALITY-COVERAGE-001",
+    "original_finding_ids": [
+      "QUALITY-COVERAGE-001"
+    ],
+    "original_severities": [
+      {
+        "id": "QUALITY-COVERAGE-001",
+        "severity": "MEDIUM"
+      }
+    ],
+    "upstream_advisory_severities": [],
+    "source_locations": [
+      {
+        "original_id": "QUALITY-COVERAGE-001",
+        "path": "tests/purchase-invoice-reversal-v204.test.mjs",
+        "line_start": 8,
+        "line_end": 9,
+        "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8"
+      }
+    ],
+    "evidence": [
+      "evidence/BASOUL-Accounting/unit.log: 25 tests pass; source assertions check regex presence rather than executing posting or concurrency SQL.",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json"
+    ],
+    "reproduction_status": [
+      {
+        "original_id": "QUALITY-COVERAGE-001",
+        "status": "BASELINE_EVIDENCE_RECONCILED_SOURCE_UNCHANGED",
+        "evidence": "Inspect tests and run node --experimental-test-coverage --test tests/*.test.mjs in canonical copy."
+      }
+    ],
+    "acceptance_tests": [
+      "Exercise double posting, double reversal, payment/reversal races, closed periods, cross-tenant accounts, all-or-nothing journal/inventory/VAT side effects."
+    ],
+    "dependencies": [
+      {
+        "id": "BAS-ACC-SCHEMA-001",
+        "kind": "Complete local schema prerequisite for meaningful financial runtime tests"
+      }
+    ],
+    "related_canonical_ids": [],
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "current_verification_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "root_cause": "Accounting financial regressions mainly assert source text",
+    "finding_type": "APPLICATION_OR_CONTROL_DEFECT",
+    "normalized_severity": "MEDIUM",
+    "execution_priority": "E1_BUSINESS_OR_TENANT_BOUNDARY",
+    "primary_phase": "P2",
+    "confidence": "HIGH",
+    "production_exposure": {
+      "category": "DEPLOYED_SOURCE_MATCH_ONLY",
+      "deploymentId": "dpl_ppkcPga7utsUKhXdqYBeveqDFjip",
+      "productionCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "sourceBlobMatch": true,
+      "confirmedProductionExposed": false,
+      "limitation": "Alias/deployed source correlation; no live runtime reachability/configuration/exploit test under metadata-only policy"
+    },
+    "evidence_quality": "Q2_SOURCE_OR_METADATA; LIVE_STATE_UNVERIFIED",
+    "proposed_remediation": "Add actual local PostgreSQL invariant and concurrent-session tests using a complete schema baseline.",
+    "rollback_requirements": "Retain audited source/lock/schema and approved identity. Later source changes must be revertible; database migrations/production rollback need explicit separate approval and reviewed inverse/backup plan.",
+    "current_status": "CONFIRMED",
+    "actionable": true,
+    "production_release_gates": [],
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "phase2_evidence": [
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json"
+    ],
+    "disposition": "PARTIAL_HISTORICAL_RUNTIME_COVERAGE",
+    "phase2_reason": "Added real PostgreSQL authorization and financial/concurrency tests: final 37/39 pass, two unresolved failures. Original 25 source regressions still pass. Complete current-schema acceptance cannot be established.",
+    "ID": "BAS-QUALITY-COVERAGE-001",
+    "severity": "MEDIUM",
+    "exact_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": [
+      "tests/purchase-invoice-reversal-v204.test.mjs"
+    ],
+    "line_range": [
+      [
+        8,
+        9
+      ]
+    ],
+    "impact": "Accounting financial regressions mainly assert source text; Added real PostgreSQL authorization and financial/concurrency tests: final 37/39 pass, two unresolved failures. Original 25 source regressions still pass. Complete current-schema acceptance cannot be established.",
+    "reproduction": "Inspect tests and run node --experimental-test-coverage --test tests/*.test.mjs in canonical copy.; npm run test:accounting-db:historical (historical model only)",
+    "remediation": "Add actual local PostgreSQL invariant and concurrent-session tests using a complete schema baseline.",
+    "acceptance_test": [
+      "Exercise double posting, double reversal, payment/reversal races, closed periods, cross-tenant accounts, all-or-nothing journal/inventory/VAT side effects."
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "EXPANDED_HISTORICAL_RUNTIME_COVERAGE; CURRENT_SCHEMA_COVERAGE_BLOCKED"
+  },
+  {
+    "canonical_finding_id": "BAS-ACC-CONCURRENCY-001",
+    "original_finding_ids": [
+      "ACC-CONCURRENCY-001"
+    ],
+    "original_severities": [
+      {
+        "id": "ACC-CONCURRENCY-001",
+        "severity": "HIGH"
+      }
+    ],
+    "upstream_advisory_severities": [],
+    "source_locations": [
+      {
+        "original_id": "ACC-CONCURRENCY-001",
+        "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+        "line_start": 43,
+        "line_end": 52,
+        "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8"
+      }
+    ],
+    "evidence": [
+      "Reversal locks purchase_invoices before allocation/balance checks; supplier-payment helper also locks parent. Direct payment_allocations write policy remains present and core post_payment body is absent.",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json"
+    ],
+    "reproduction_status": [
+      {
+        "original_id": "ACC-CONCURRENCY-001",
+        "status": "POTENTIAL",
+        "evidence": "Review migration 20260926131618 payment_allocations_org_write and 20260927084006 supplier helper; local full-core race NOT TESTED."
+      }
+    ],
+    "acceptance_tests": [
+      "Concurrent payment/reversal schedules yield at most one valid outcome; no paid-and-reversed invoice, duplicate journals or negative outstanding; direct allocation writes cannot bypass checks."
+    ],
+    "dependencies": [
+      {
+        "id": "BAS-ACC-SCHEMA-001",
+        "kind": "Complete local schema prerequisite for meaningful financial runtime tests"
+      }
+    ],
+    "related_canonical_ids": [],
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "current_verification_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "root_cause": "Payment/reversal safety cannot be established for all write paths",
+    "finding_type": "POTENTIAL_RISK",
+    "normalized_severity": "HIGH",
+    "execution_priority": "E2_VALIDATE_BEFORE_FIX",
+    "primary_phase": "P2",
+    "confidence": "MEDIUM",
+    "production_exposure": {
+      "category": "DEPLOYED_SOURCE_MATCH_ONLY",
+      "deploymentId": "dpl_ppkcPga7utsUKhXdqYBeveqDFjip",
+      "productionCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "sourceBlobMatch": true,
+      "confirmedProductionExposed": false,
+      "limitation": "Alias/deployed source correlation; no live runtime reachability/configuration/exploit test under metadata-only policy"
+    },
+    "evidence_quality": "Q2_SOURCE_OR_METADATA; LIVE_STATE_UNVERIFIED",
+    "proposed_remediation": "Restore core SQL, enforce identical invoice locking/reversal checks for every allocation and posting path, and add database constraints where possible.",
+    "rollback_requirements": "Retain audited source/lock/schema and approved identity. Later source changes must be revertible; database migrations/production rollback need explicit separate approval and reviewed inverse/backup plan.",
+    "current_status": "POTENTIAL",
+    "actionable": true,
+    "production_release_gates": [],
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "phase2_evidence": [
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json"
+    ],
+    "disposition": "BLOCKED_CURRENT_CORE; CONFIRMED_HISTORICAL_MODEL_FAILURE",
+    "phase2_reason": "Five helper/double-post schedules serialize correctly. Direct allocation racing reversal succeeds twice and produces paid=115, credited=115, outstanding=-115. Core allocation validator/post_payment definitions lack reviewed current production authority; no financial-body rewrite invented.",
+    "ID": "BAS-ACC-CONCURRENCY-001",
+    "severity": "HIGH",
+    "exact_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": [
+      "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql"
+    ],
+    "line_range": [
+      [
+        43,
+        52
+      ]
+    ],
+    "impact": "Payment/reversal safety cannot be established for all write paths; Five helper/double-post schedules serialize correctly. Direct allocation racing reversal succeeds twice and produces paid=115, credited=115, outstanding=-115. Core allocation validator/post_payment definitions lack reviewed current production authority; no financial-body rewrite invented.",
+    "reproduction": "Review migration 20260926131618 payment_allocations_org_write and 20260927084006 supplier helper; local full-core race NOT TESTED.; npm run test:accounting-db:historical (historical model only)",
+    "remediation": "Restore core SQL, enforce identical invoice locking/reversal checks for every allocation and posting path, and add database constraints where possible.",
+    "acceptance_test": [
+      "Concurrent payment/reversal schedules yield at most one valid outcome; no paid-and-reversed invoice, duplicate journals or negative outstanding; direct allocation writes cannot bypass checks."
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "BLOCKED_AUTHORITATIVE_CURRENT_SCHEMA"
+  },
+  {
+    "canonical_finding_id": "BAS-P2-CANONICAL-ACTIVE-001",
+    "original_finding_ids": [],
+    "primary_phase": "P2",
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "normalized_severity": "HIGH",
+    "confidence": "CONFIRMED_LOCAL_SOURCE_AND_HISTORICAL_REPRODUCTION",
+    "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "source_locations": [
+      {
+        "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+        "line_start": 4,
+        "line_end": 18,
+        "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8"
+      }
+    ],
+    "root_cause": "An inactive canonical membership with active legacy accountant membership could post a purchase through a SECURITY DEFINER endpoint.",
+    "impact": "An inactive canonical membership with active legacy accountant membership could post a purchase through a SECURITY DEFINER endpoint.",
+    "disposition": "FIXED_AND_VERIFIED_LOCALLY",
+    "reproduction": "Run inactive-canonical-membership-cannot-post: before guard SQL succeeds; final guard rejects with capability error.",
+    "proposed_remediation": "Require active canonical membership before the unchanged legacy capability matrix; refuse unexpected original body.",
+    "acceptance_tests": [
+      "Inactive actor rejected; active owner/member flows retained; EXECUTE ACLs unchanged; guard rejects unexpected body."
+    ],
+    "phase2_evidence": [
+      "evidence/db-acceptance/results.json",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/membership-fix-provenance.json"
+    ],
+    "production_status": "UNVERIFIED; NO PRODUCTION MUTATION",
+    "ID": "BAS-P2-CANONICAL-ACTIVE-001",
+    "severity": "HIGH",
+    "exact_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": [
+      "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql"
+    ],
+    "line_range": [
+      [
+        4,
+        18
+      ]
+    ],
+    "remediation": "Require active canonical membership before the unchanged legacy capability matrix; refuse unexpected original body.",
+    "acceptance_test": [
+      "Inactive actor rejected; active owner/member flows retained; EXECUTE ACLs unchanged; guard rejects unexpected body."
+    ],
+    "evidence": [
+      "evidence/db-acceptance/results.json",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/membership-fix-provenance.json"
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "RETAINED_SOURCE_FIXED; HISTORICAL_REVALIDATION_ONLY; PRODUCTION_UNVERIFIED"
+  },
+  {
+    "canonical_finding_id": "BAS-P2-ALLOCATION-TENANT-001",
+    "original_finding_ids": [],
+    "primary_phase": "P2",
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "normalized_severity": "HIGH",
+    "confidence": "CONFIRMED_LOCAL_POLICY_AND_HISTORICAL_REPRODUCTION",
+    "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "source_locations": [
+      {
+        "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+        "line_start": 52,
+        "line_end": 53,
+        "audited_commit": "28820e1703613783f918b64dc4ce9015637ab7e8"
+      }
+    ],
+    "root_cause": "Organization A payment could allocate to and settle organization B invoice through the direct allocation policy.",
+    "impact": "Organization A payment could allocate to and settle organization B invoice through the direct allocation policy.",
+    "disposition": "FIXED_AND_VERIFIED_LOCALLY",
+    "reproduction": "Before policy guard, authenticated A inserts payment and allocation to B then posts payment; B balance becomes paid=115. Final insert and retarget fail RLS and B remains unpaid.",
+    "proposed_remediation": "Narrow existing USING and WITH CHECK to require each invoice organization to equal the payment organization; retain existing policy role/command.",
+    "acceptance_tests": [
+      "Cross-tenant insert/update rejected; same-tenant direct payment accepted; prior helper flows pass; unexpected policy guard rejects."
+    ],
+    "phase2_evidence": [
+      "evidence/db-final-after-fix/results.json",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/allocation-fix-provenance.json"
+    ],
+    "production_status": "UNVERIFIED; NO PRODUCTION MUTATION",
+    "ID": "BAS-P2-ALLOCATION-TENANT-001",
+    "severity": "HIGH",
+    "exact_commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": [
+      "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql"
+    ],
+    "line_range": [
+      [
+        52,
+        53
+      ]
+    ],
+    "remediation": "Narrow existing USING and WITH CHECK to require each invoice organization to equal the payment organization; retain existing policy role/command.",
+    "acceptance_test": [
+      "Cross-tenant insert/update rejected; same-tenant direct payment accepted; prior helper flows pass; unexpected policy guard rejects."
+    ],
+    "evidence": [
+      "evidence/db-final-after-fix/results.json",
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/allocation-fix-provenance.json"
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "RETAINED_SOURCE_FIXED; HISTORICAL_REVALIDATION_ONLY; PRODUCTION_UNVERIFIED"
+  },
+  {
+    "canonical_finding_id": "BAS-P2-PERIOD-SERIALIZATION-001",
+    "original_finding_ids": [],
+    "primary_phase": "P2",
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "normalized_severity": "MEDIUM",
+    "confidence": "HIGH observed interleaving; MEDIUM business-contract implication",
+    "audited_commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "resulting_commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+    "source_locations": [
+      {
+        "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+        "line_start": 1799,
+        "line_end": 1804,
+        "audited_commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88"
+      }
+    ],
+    "root_cause": "Period closure commits while an already validated posting transaction remains open; no shared synchronization was observed.",
+    "impact": "Period closure commits while an already validated posting transaction remains open; no shared synchronization was observed.",
+    "disposition": "BLOCKED_AUTHORITY_AND_PERIOD_CLOSE_CONTRACT",
+    "reproduction": "Hold validated posting transaction with PgSleep; authenticated period close commits while posting is still held; posting later commits.",
+    "proposed_remediation": "Obtain authoritative period-close and posting definitions and approve commit-order semantics before changing shared locking.",
+    "acceptance_tests": [
+      "Approved posting/closure interleavings serialize as specified; closed-period postings reject without partial effects."
+    ],
+    "phase2_evidence": [
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json"
+    ],
+    "production_status": "UNVERIFIED; NO PRODUCTION MUTATION",
+    "ID": "BAS-P2-PERIOD-SERIALIZATION-001",
+    "severity": "MEDIUM",
+    "exact_commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+    "path": [
+      "docs/baselines/production/accounting-production-schema-2026-08-24.sql"
+    ],
+    "line_range": [
+      [
+        1799,
+        1804
+      ]
+    ],
+    "remediation": "Obtain authoritative period-close and posting definitions and approve commit-order semantics before changing shared locking.",
+    "acceptance_test": [
+      "Approved posting/closure interleavings serialize as specified; closed-period postings reject without partial effects."
+    ],
+    "evidence": [
+      "evidence/db-authoritative-acl-rehearsal/results.json",
+      "evidence/db-authoritative-acl-rehearsal/transcripts.json"
+    ],
+    "phase2r_resulting_commit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+    "phase2r_current_verification": "BLOCKED; Accounting project INACTIVE in authorized CLI management metadata; connector permission denied",
+    "phase2r_evidence": [
+      "evidence/accounting-project-access.json",
+      "evidence/cli-management-projects.json",
+      "evidence/historical-concurrency/results.json",
+      "evidence/historical-concurrency/transcripts.json"
+    ],
+    "phase2r_status": "DOCUMENTED_CONTRACT; CONFIRMED_HISTORICAL_VIOLATION; CURRENT_IMPLEMENTATION_BLOCKED"
+  }
+]

@@ -1,0 +1,1851 @@
+{
+  "canonicalCommit": "a5cb200be93d791cbd3414802ede5f77d7998745",
+  "migrations": [
+    {
+      "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+      "version": "20260816223419",
+      "sha256": "b10a3cb52b15353fbe2e65717291f57defefd2be83790fa3f579577230176860",
+      "lines": 27,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_next_document_number",
+          "lineStart": 12
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_tlv_field",
+          "lineStart": 13
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_phase1_qr_payload",
+          "lineStart": 14
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_sales_invoice",
+          "lineStart": 15
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_sales_credit_note",
+          "lineStart": 16
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_journal_source",
+          "lineStart": 17
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_guard_sales_invoice",
+          "lineStart": 19
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_guard_sales_invoice_lines",
+          "lineStart": 21
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_guard_sales_credit_note",
+          "lineStart": 23
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_guard_credit_note_lines",
+          "lineStart": 25
+        },
+        {
+          "kind": "table",
+          "name": "public.zatca_document_sequences",
+          "lineStart": 2
+        },
+        {
+          "kind": "trigger",
+          "name": "zatca_prepare_source_before_journal",
+          "lineStart": 18
+        },
+        {
+          "kind": "trigger",
+          "name": "zatca_guard_sales_invoice",
+          "lineStart": 20
+        },
+        {
+          "kind": "trigger",
+          "name": "zatca_guard_sales_invoice_lines",
+          "lineStart": 22
+        },
+        {
+          "kind": "trigger",
+          "name": "zatca_guard_sales_credit_note",
+          "lineStart": 24
+        },
+        {
+          "kind": "trigger",
+          "name": "zatca_guard_credit_note_lines",
+          "lineStart": 26
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260816223641_zatca_phase1_readiness_gate.sql",
+      "version": "20260816223641",
+      "sha256": "c89c4cf5c1a3675bf1445d7d113ec9af14f171bdad88208fcc7409eb1acd1964",
+      "lines": 5,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_journal_source",
+          "lineStart": 3
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_phase1_readiness",
+          "lineStart": 4
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260816224500_zatca_contact_vat_registration_cleanup.sql",
+      "version": "20260816224500",
+      "sha256": "21b9a4fb2752a0868b2e52c9a0c0881c8ff74397a04b263c60156f2e39049629",
+      "lines": 3,
+      "objects": []
+    },
+    {
+      "path": "supabase/migrations/20260816224700_zatca_audit_schema_alignment.sql",
+      "version": "20260816224700",
+      "sha256": "5db0412fc3d2f5ca79277af39b64bba6850a1b6e2f4018a00bec8a0626db316c",
+      "lines": 4,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_sales_invoice",
+          "lineStart": 2
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_sales_credit_note",
+          "lineStart": 3
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+      "version": "20260816233257",
+      "sha256": "01e0df474faca4d5b66f7267a81551bda483132f45bdd28f9e7e9e8f3c567b2b",
+      "lines": 77,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_validate_sales_adjustment_note",
+          "lineStart": 6
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_assert_sales_adjustment_note_ready",
+          "lineStart": 38
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_sales_credit_note",
+          "lineStart": 41
+        },
+        {
+          "kind": "function",
+          "name": "public.post_sales_debit_note",
+          "lineStart": 43
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_journal_source",
+          "lineStart": 66
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_phase1_readiness",
+          "lineStart": 76
+        },
+        {
+          "kind": "view",
+          "name": "public.sales_invoice_balance_v",
+          "lineStart": 68
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260816233332_zatca_phase1_note_immutability_v122.sql",
+      "version": "20260816233332",
+      "sha256": "626d4f10b8ba5c1b9571b79320f93707d274772c7aad8695402fcf4bc1c3fd7c",
+      "lines": 2,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_guard_sales_credit_note",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260816233556_zatca_phase1_balance_view_security_v122.sql",
+      "version": "20260816233556",
+      "sha256": "be51f009f1c8db554f35d0f8d896379a22d0f6b340c9aaf11d9141ba86be1fb5",
+      "lines": 2,
+      "objects": []
+    },
+    {
+      "path": "supabase/migrations/20260816233800_zatca_phase1_note_rpc_guard_v122.sql",
+      "version": "20260816233800",
+      "sha256": "fdcbaf315ae1665b34fc9f030e77107f2d5acdeab10bdbffabc1d307f7ee6fca",
+      "lines": 4,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.post_credit_note",
+          "lineStart": 2
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql",
+      "version": "20260816234056",
+      "sha256": "ec1db758c622ef7a91e99740e824fe4e94e7f756376578be2c6e8b7397bf9b30",
+      "lines": 5,
+      "objects": []
+    },
+    {
+      "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+      "version": "20260816234302",
+      "sha256": "a3ad8099d80b2a0371a9312df94b72bb0c28158767d38ebd5bd5f1b402585b4b",
+      "lines": 19,
+      "objects": []
+    },
+    {
+      "path": "supabase/migrations/20260817003500_v1_3_legacy_invoice_returns_compatibility.sql",
+      "version": "20260817003500",
+      "sha256": "8e8c43bda3bdf3ed8a9e3ec38fa346b24e5065aa350192741b78288fb5bdccf7",
+      "lines": 55,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_validate_sales_adjustment_note",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+      "version": "20260817021700",
+      "sha256": "25f23e332169a0d6bd089ca498c42ec72b6c1f911b6098498dbc464779af91dd",
+      "lines": 32,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.zatca_validate_sales_invoice",
+          "lineStart": 1
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_assert_sales_invoice_ready",
+          "lineStart": 28
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_journal_source",
+          "lineStart": 30
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_phase1_readiness",
+          "lineStart": 31
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql",
+      "version": "20260817220000",
+      "sha256": "09b06fc4668937af1961840644075ddf290a12036f5ba8d57995c3974a6b2449",
+      "lines": 65,
+      "objects": [
+        {
+          "kind": "view",
+          "name": "public.inventory_availability_v",
+          "lineStart": 13
+        },
+        {
+          "kind": "view",
+          "name": "public.vat_transactions_v",
+          "lineStart": 42
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql",
+      "version": "20260820143000",
+      "sha256": "039010f199142fccfdf0ba6e03a8d828acdac0edf591debcab65304d92d5198e",
+      "lines": 52,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.create_and_post_sales_receipt",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+      "version": "20260821165500",
+      "sha256": "894a3cecd459c44ce2a5e848a58740419624501dc21e33547591ab2cfe4d22b8",
+      "lines": 144,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.create_and_post_sales_invoice",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+      "version": "20260821195000",
+      "sha256": "49e8359ed85dd7ee5a6033a888892a9ac6a3337b4786d9d12c7148d90a902c2f",
+      "lines": 74,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.assert_sales_credit_note_within_source",
+          "lineStart": 3
+        },
+        {
+          "kind": "function",
+          "name": "public.zatca_prepare_journal_source",
+          "lineStart": 27
+        },
+        {
+          "kind": "function",
+          "name": "public.process_purchase_credit_note_inventory",
+          "lineStart": 44
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_purchase_credit_note_inventory",
+          "lineStart": 66
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+      "version": "20260821201000",
+      "sha256": "43571f58954365baec2e8ddb03954192d3021a46ec8d02da6885256d8f40345a",
+      "lines": 80,
+      "objects": [
+        {
+          "kind": "policy",
+          "name": "zatca_document_sequences_service_only",
+          "table": "public.zatca_document_sequences",
+          "lineStart": 4
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql",
+      "version": "20260821201100",
+      "sha256": "842e05ba0a9f0000ab4916325ddc53cf960bee714cc36c6892053fbdec518c5d",
+      "lines": 39,
+      "objects": []
+    },
+    {
+      "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+      "version": "20260822011500",
+      "sha256": "27324d0ce09cd3174a02bb91cfe70bdd471e38e5a5cc515e41944419e1c2b48f",
+      "lines": 30,
+      "objects": [
+        {
+          "kind": "table",
+          "name": "public.organization_invitations",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql",
+      "version": "20260822012500",
+      "sha256": "37119d96c20e599c0a6a86e3e1704fc668250e4aeef906b2f0f4ec29cf397ba6",
+      "lines": 33,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.accept_organization_invitation",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260828214000_account_hierarchy_v150.sql",
+      "version": "20260828214000",
+      "sha256": "5cb0af78f7d65e45c77aaafe2cec07f0a612de019574ad87d634baf169c5a102",
+      "lines": 156,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.validate_account_hierarchy",
+          "lineStart": 65
+        },
+        {
+          "kind": "function",
+          "name": "public.reject_manual_posting_to_control_account",
+          "lineStart": 131
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_accounts_validate_hierarchy",
+          "lineStart": 125
+        },
+        {
+          "kind": "trigger",
+          "name": "trg_journal_lines_reject_control_account",
+          "lineStart": 153
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+      "version": "20260828232500",
+      "sha256": "d895d17bf1e07d1c2fae11eb1bf6350cd7ad8a00d682c34b6633567a5607d497",
+      "lines": 177,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.accept_organization_invitation_secure",
+          "lineStart": 79
+        },
+        {
+          "kind": "function",
+          "name": "public.accept_organization_invitation",
+          "lineStart": 166
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+      "version": "20260829014500",
+      "sha256": "1c269b8ca1f935462b69104e1c635991cb09c5efdeb0d6aa74919af0f6bba122",
+      "lines": 183,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.create_and_post_general_disbursement",
+          "lineStart": 49
+        },
+        {
+          "kind": "table",
+          "name": "public.payment_lines",
+          "lineStart": 17
+        },
+        {
+          "kind": "policy",
+          "name": "payment_lines_select_member",
+          "table": "public.payment_lines",
+          "lineStart": 37
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+      "version": "20260829203000",
+      "sha256": "ba002bd1627b9e66857e416ccafabf3f7e7809e38c492da5a51a632f32dfc696",
+      "lines": 309,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.save_manual_journal_draft",
+          "lineStart": 5
+        },
+        {
+          "kind": "function",
+          "name": "public.post_manual_journal",
+          "lineStart": 167
+        },
+        {
+          "kind": "policy",
+          "name": "manual_journal_rpc_insert_only",
+          "table": "public.journal_entries",
+          "lineStart": 262
+        },
+        {
+          "kind": "policy",
+          "name": "manual_journal_rpc_update_only",
+          "table": "public.journal_entries",
+          "lineStart": 267
+        },
+        {
+          "kind": "policy",
+          "name": "manual_journal_rpc_delete_only",
+          "table": "public.journal_entries",
+          "lineStart": 273
+        },
+        {
+          "kind": "policy",
+          "name": "manual_journal_line_rpc_insert_only",
+          "table": "public.journal_lines",
+          "lineStart": 278
+        },
+        {
+          "kind": "policy",
+          "name": "manual_journal_line_rpc_update_only",
+          "table": "public.journal_lines",
+          "lineStart": 286
+        },
+        {
+          "kind": "policy",
+          "name": "manual_journal_line_rpc_delete_only",
+          "table": "public.journal_lines",
+          "lineStart": 298
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+      "version": "20260831151239",
+      "sha256": "ea5a67bf32a8a4393b17b83beb9d836c1ca59cf1176e46ac3914f06540ea562d",
+      "lines": 124,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.canonical_membership_role",
+          "lineStart": 56
+        },
+        {
+          "kind": "function",
+          "name": "private.is_org_member",
+          "lineStart": 75
+        },
+        {
+          "kind": "function",
+          "name": "private.has_org_role",
+          "lineStart": 92
+        },
+        {
+          "kind": "function",
+          "name": "private.can_admin_org",
+          "lineStart": 103
+        },
+        {
+          "kind": "function",
+          "name": "private.can_account_org",
+          "lineStart": 114
+        },
+        {
+          "kind": "table",
+          "name": "public.organization_memberships",
+          "lineStart": 1
+        },
+        {
+          "kind": "policy",
+          "name": "organization_memberships_select_own",
+          "table": "public.organization_memberships",
+          "lineStart": 19
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+      "version": "20260831190000",
+      "sha256": "5f684182029b369753a7a99a8e65cee48eb033b44e1d3f0e69c9b65aaac90b1a",
+      "lines": 183,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.accept_organization_invitation_secure",
+          "lineStart": 52
+        },
+        {
+          "kind": "function",
+          "name": "public.accept_organization_invitation",
+          "lineStart": 172
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260904183500_fix_onboarding_canonical_membership_v191.sql",
+      "version": "20260904183500",
+      "sha256": "7e2fc237db7f58d52761cda34a45c267380973078ee4614712b950a477638a3c",
+      "lines": 150,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.create_organization_with_owner",
+          "lineStart": 1
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+      "version": "20260926131618",
+      "sha256": "a8c6c738f5730017a8a3695163f3ebcd03a03c927590eee670e6949b16440164",
+      "lines": 57,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.has_accounting_capability",
+          "lineStart": 4
+        },
+        {
+          "kind": "policy",
+          "name": "contacts_org_write_insert",
+          "table": "public.contacts",
+          "lineStart": 24
+        },
+        {
+          "kind": "policy",
+          "name": "contacts_org_write_update",
+          "table": "public.contacts",
+          "lineStart": 25
+        },
+        {
+          "kind": "policy",
+          "name": "contacts_org_write_delete",
+          "table": "public.contacts",
+          "lineStart": 26
+        },
+        {
+          "kind": "policy",
+          "name": "sales_invoices_org_write_insert",
+          "table": "public.sales_invoices",
+          "lineStart": 31
+        },
+        {
+          "kind": "policy",
+          "name": "sales_invoices_org_write_update",
+          "table": "public.sales_invoices",
+          "lineStart": 32
+        },
+        {
+          "kind": "policy",
+          "name": "sales_invoices_org_write_delete",
+          "table": "public.sales_invoices",
+          "lineStart": 33
+        },
+        {
+          "kind": "policy",
+          "name": "sales_invoice_lines_org_write",
+          "table": "public.sales_invoice_lines",
+          "lineStart": 35
+        },
+        {
+          "kind": "policy",
+          "name": "purchase_invoices_org_write_insert",
+          "table": "public.purchase_invoices",
+          "lineStart": 40
+        },
+        {
+          "kind": "policy",
+          "name": "purchase_invoices_org_write_update",
+          "table": "public.purchase_invoices",
+          "lineStart": 41
+        },
+        {
+          "kind": "policy",
+          "name": "purchase_invoices_org_write_delete",
+          "table": "public.purchase_invoices",
+          "lineStart": 42
+        },
+        {
+          "kind": "policy",
+          "name": "purchase_invoice_lines_org_write",
+          "table": "public.purchase_invoice_lines",
+          "lineStart": 44
+        },
+        {
+          "kind": "policy",
+          "name": "payments_org_write_insert",
+          "table": "public.payments",
+          "lineStart": 49
+        },
+        {
+          "kind": "policy",
+          "name": "payments_org_write_update",
+          "table": "public.payments",
+          "lineStart": 50
+        },
+        {
+          "kind": "policy",
+          "name": "payments_org_write_delete",
+          "table": "public.payments",
+          "lineStart": 51
+        },
+        {
+          "kind": "policy",
+          "name": "payment_allocations_org_write",
+          "table": "public.payment_allocations",
+          "lineStart": 53
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+      "version": "20260926132513",
+      "sha256": "c424f01e18904af754ae57306263fbf2733d77ea266b94919eb811258f90c15c",
+      "lines": 67,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.save_sales_invoice_draft",
+          "lineStart": 11
+        },
+        {
+          "kind": "function",
+          "name": "private.mobile_post_sales_invoice",
+          "lineStart": 49
+        },
+        {
+          "kind": "function",
+          "name": "public.mobile_post_sales_invoice",
+          "lineStart": 62
+        },
+        {
+          "kind": "policy",
+          "name": "sales_invoice_lines_org_select",
+          "table": "public.sales_invoice_lines",
+          "lineStart": 5
+        },
+        {
+          "kind": "policy",
+          "name": "purchase_invoice_lines_org_select",
+          "table": "public.purchase_invoice_lines",
+          "lineStart": 7
+        },
+        {
+          "kind": "policy",
+          "name": "payment_allocations_org_select",
+          "table": "public.payment_allocations",
+          "lineStart": 9
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql",
+      "version": "20260926143900",
+      "sha256": "9f7784bd5db5151f413945359d00ce0d6d490d42f5d69d29218933944feb3602",
+      "lines": 8,
+      "objects": []
+    },
+    {
+      "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+      "version": "20260927084006",
+      "sha256": "06e6bacffaed42ae7f625e12697ee546cd224511bb8cd37c415513933370592e",
+      "lines": 201,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.post_sales_invoice_authenticated_impl",
+          "lineStart": 6
+        },
+        {
+          "kind": "function",
+          "name": "private.post_purchase_invoice_authenticated_impl",
+          "lineStart": 20
+        },
+        {
+          "kind": "function",
+          "name": "private.post_payment_authenticated_impl",
+          "lineStart": 34
+        },
+        {
+          "kind": "function",
+          "name": "private.create_sales_receipt_authenticated_impl",
+          "lineStart": 48
+        },
+        {
+          "kind": "function",
+          "name": "private.create_supplier_payment_authenticated_impl",
+          "lineStart": 65
+        },
+        {
+          "kind": "function",
+          "name": "private.create_sales_invoice_authenticated_impl",
+          "lineStart": 99
+        },
+        {
+          "kind": "function",
+          "name": "private.create_general_disbursement_authenticated_impl",
+          "lineStart": 116
+        },
+        {
+          "kind": "function",
+          "name": "public.post_sales_invoice_authenticated",
+          "lineStart": 133
+        },
+        {
+          "kind": "function",
+          "name": "public.post_purchase_invoice_authenticated",
+          "lineStart": 137
+        },
+        {
+          "kind": "function",
+          "name": "public.post_payment_authenticated",
+          "lineStart": 141
+        },
+        {
+          "kind": "function",
+          "name": "public.create_sales_receipt_authenticated",
+          "lineStart": 145
+        },
+        {
+          "kind": "function",
+          "name": "public.create_supplier_payment_authenticated",
+          "lineStart": 151
+        },
+        {
+          "kind": "function",
+          "name": "public.create_sales_invoice_authenticated",
+          "lineStart": 157
+        },
+        {
+          "kind": "function",
+          "name": "public.create_general_disbursement_authenticated",
+          "lineStart": 163
+        },
+        {
+          "kind": "function",
+          "name": "public.mobile_post_sales_invoice",
+          "lineStart": 171
+        },
+        {
+          "kind": "function",
+          "name": "public.mobile_post_purchase_invoice",
+          "lineStart": 175
+        },
+        {
+          "kind": "function",
+          "name": "public.mobile_create_sales_receipt",
+          "lineStart": 179
+        },
+        {
+          "kind": "function",
+          "name": "public.mobile_create_supplier_payment",
+          "lineStart": 185
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+      "version": "20260928134730",
+      "sha256": "8d5562372631b35d56a77b92c57f0868b841b89b9a073ac7e57dc0928fed3b9e",
+      "lines": 120,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "public.prevent_posted_document_mutation",
+          "lineStart": 13
+        },
+        {
+          "kind": "function",
+          "name": "private.reverse_purchase_invoice_authenticated_impl",
+          "lineStart": 35
+        },
+        {
+          "kind": "function",
+          "name": "public.reverse_purchase_invoice_authenticated",
+          "lineStart": 89
+        },
+        {
+          "kind": "function",
+          "name": "private.post_credit_note_authenticated_impl",
+          "lineStart": 92
+        },
+        {
+          "kind": "function",
+          "name": "public.post_credit_note",
+          "lineStart": 106
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261122113227_require_active_canonical_accounting_membership.sql",
+      "version": "20261122113227",
+      "sha256": "769c72bc92b7297c2e437f9c0190561a129d4c7ee9704455c88d707b3900d9f6",
+      "lines": 31,
+      "objects": [
+        {
+          "kind": "function",
+          "name": "private.has_accounting_capability",
+          "lineStart": 15
+        }
+      ]
+    },
+    {
+      "path": "supabase/migrations/20261122113623_enforce_allocation_invoice_organization.sql",
+      "version": "20261122113623",
+      "sha256": "1a2c9f5c2bc552bc3564e14fb743fd5a51d404d7eaea7faadbfceb7efde46f91",
+      "lines": 48,
+      "objects": []
+    }
+  ],
+  "historicalMigrationVersions": [
+    {
+      "name": "accounting_foundation_v01",
+      "version": "20260815215437"
+    },
+    {
+      "name": "accounting_posting_engine_v02",
+      "version": "20260815215452"
+    },
+    {
+      "name": "accounting_v04_production_core",
+      "version": "20260815215515"
+    },
+    {
+      "name": "accounting_v04_rls_hardening",
+      "version": "20260815215539"
+    },
+    {
+      "name": "accounting_v04_security_completion",
+      "version": "20260815215557"
+    },
+    {
+      "name": "financial_integrity_v03_tables",
+      "version": "20260815221146"
+    },
+    {
+      "name": "financial_integrity_v03_functions",
+      "version": "20260815221206"
+    },
+    {
+      "name": "financial_integrity_v03_views",
+      "version": "20260815221223"
+    },
+    {
+      "name": "financial_integrity_v03_security",
+      "version": "20260815221240"
+    },
+    {
+      "name": "accounting_posting_engine_v02_completion",
+      "version": "20260815221358"
+    },
+    {
+      "name": "canonical_reporting_views_v02",
+      "version": "20260815221438"
+    },
+    {
+      "name": "accounting_v04_correctness_reversal",
+      "version": "20260815221537"
+    },
+    {
+      "name": "rls_initplan_performance_fix",
+      "version": "20260815221650"
+    },
+    {
+      "name": "application_layer_v05_auth_onboarding",
+      "version": "20260815221958"
+    },
+    {
+      "name": "application_layer_v05_role_authorization",
+      "version": "20260815222046"
+    },
+    {
+      "name": "application_layer_v05_rls_helper_recursion_fix",
+      "version": "20260815222135"
+    },
+    {
+      "name": "application_layer_v05_private_security_boundary",
+      "version": "20260815222235"
+    },
+    {
+      "name": "fix_audit_trigger_rls_posting",
+      "version": "20260815231724"
+    },
+    {
+      "name": "fix_payment_post_refresh_invoice_status",
+      "version": "20260815232200"
+    },
+    {
+      "name": "organization_profile_and_logo_v07",
+      "version": "20260816004049"
+    },
+    {
+      "name": "organization_logo_storage_rls",
+      "version": "20260816005808"
+    },
+    {
+      "name": "organization_logos_select_admin",
+      "version": "20260816010512"
+    },
+    {
+      "name": "add_contact_address_fields",
+      "version": "20260816123603"
+    },
+    {
+      "name": "add_organization_region",
+      "version": "20260816125054"
+    },
+    {
+      "name": "sales_quotes_orders_v1",
+      "version": "20260816181450"
+    },
+    {
+      "name": "v1_1_items_inventory_foundation",
+      "version": "20260816184002"
+    },
+    {
+      "name": "v1_1_inventory_integrity_security",
+      "version": "20260816184626"
+    },
+    {
+      "name": "v1_1_perpetual_inventory_posting",
+      "version": "20260816184853"
+    },
+    {
+      "name": "v1_1_inventory_sales_returns",
+      "version": "20260816184931"
+    },
+    {
+      "name": "v1_1_inventory_account_requirements",
+      "version": "20260816185015"
+    },
+    {
+      "name": "v1_1_inventory_purchase_account_guard",
+      "version": "20260816185047"
+    },
+    {
+      "name": "zatca_phase1_foundation",
+      "version": "20260816223419"
+    },
+    {
+      "name": "zatca_phase1_readiness_gate",
+      "version": "20260816223641"
+    },
+    {
+      "name": "zatca_contact_vat_registration_cleanup",
+      "version": "20260816224318"
+    },
+    {
+      "name": "zatca_audit_schema_alignment",
+      "version": "20260816224425"
+    },
+    {
+      "name": "zatca_phase1_validation_layer_v121",
+      "version": "20260816231942"
+    },
+    {
+      "name": "zatca_phase1_credit_debit_notes_v122",
+      "version": "20260816233257"
+    },
+    {
+      "name": "zatca_phase1_note_immutability_v122",
+      "version": "20260816233332"
+    },
+    {
+      "name": "zatca_phase1_balance_view_security_v122",
+      "version": "20260816233556"
+    },
+    {
+      "name": "zatca_phase1_note_rpc_guard_v122",
+      "version": "20260816233800"
+    },
+    {
+      "name": "zatca_phase1_note_rpc_permissions_v122",
+      "version": "20260816234056"
+    },
+    {
+      "name": "zatca_security_hardening_v122",
+      "version": "20260816234302"
+    },
+    {
+      "name": "v1_3_inventory_alerts_and_vat_reporting",
+      "version": "20260817000145"
+    },
+    {
+      "name": "v1_3_legacy_invoice_returns_compatibility",
+      "version": "20260817002938"
+    },
+    {
+      "name": "cleanup_test_invoice_001",
+      "version": "20260817083622"
+    },
+    {
+      "name": "atomic_sales_receipt_posting",
+      "version": "20260820115054"
+    },
+    {
+      "name": "atomic_sales_invoice_issue_and_post",
+      "version": "20260821135550"
+    },
+    {
+      "name": "fix_regression_defects_sales_returns_purchase_returns_rpc_acl",
+      "version": "20260821165040"
+    },
+    {
+      "name": "security_rls_and_fk_index_hardening",
+      "version": "20260821171315"
+    },
+    {
+      "name": "split_authenticated_all_policies",
+      "version": "20260821171445"
+    },
+    {
+      "name": "team_access_v140",
+      "version": "20260821223723"
+    },
+    {
+      "name": "team_invitation_accept_v140",
+      "version": "20260821225023"
+    }
+  ],
+  "missingDefinitions": [
+    {
+      "name": "public.has_org_role",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.has_org_role",
+          "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+          "line": 55
+        },
+        {
+          "name": "public.has_org_role",
+          "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+          "line": 55
+        },
+        {
+          "name": "public.has_org_role",
+          "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+          "line": 66
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.has_org_role",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 601,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.has_org_role",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2095,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.has_org_role",
+          "blob": "d639c09922a964bd2e3f58907aa3102efbe35f0a",
+          "path": "supabase/rehearsal/003_forward.sql",
+          "line": 9,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "tenant-reference-boundaries",
+        "schema-replay"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_organization_id uuid, p_role_code text",
+          "definitionSha256": "90bf46a3c748d12d89362ae86530e9a79f22b206bb2e99895da85ba9cd761547"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.can_admin_org",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.can_admin_org",
+          "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+          "line": 66
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.can_admin_org",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 386,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 1880,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "d19ace00a6de7edd52de0d6a533223ce45c1bc4e",
+          "path": "supabase/rehearsal/001_baseline.sql",
+          "line": 40,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "d639c09922a964bd2e3f58907aa3102efbe35f0a",
+          "path": "supabase/rehearsal/003_forward.sql",
+          "line": 12,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "2c57cca446d742c25911879de24de31061c9c624",
+          "path": "supabase/rehearsal/004_rollback.sql",
+          "line": 17,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "tenant-reference-boundaries",
+        "schema-replay"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_org uuid",
+          "definitionSha256": "a80c6911b4366f558e59f4be9c11e9a0d7e132c9d121a201b383dab4914989f4"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.assert_same_organization_account",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.assert_same_organization_account",
+          "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+          "line": 56
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+          "line": 60
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+          "line": 61
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+          "line": 81
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+          "line": 36
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 83
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.assert_same_organization_account",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 373,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 1867,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "tenant-reference-boundaries",
+        "schema-replay"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_organization_id uuid, p_account_id uuid",
+          "definitionSha256": "b7f1fbe2c2ba77828b630c4170570301499827137a1b502847d4ed790cd9d96e"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.assert_open_period",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.assert_open_period",
+          "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+          "line": 56
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.assert_open_period",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 305,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.assert_open_period",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 1799,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "closed-period-post",
+        "period-close-post-race"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_organization_id uuid, p_entry_date date",
+          "definitionSha256": "50e4c9f4550a8b98b7ecd5004182801bd233a0932b4d6a0d606ea6e913f06ac7"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.next_journal_number",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.next_journal_number",
+          "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+          "line": 56
+        },
+        {
+          "name": "public.next_journal_number",
+          "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+          "line": 151
+        },
+        {
+          "name": "public.next_journal_number",
+          "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+          "line": 110
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.next_journal_number",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 615,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.next_journal_number",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2109,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "balanced-journal",
+        "duplicate-posting",
+        "all-or-nothing-post",
+        "tenant-reference-boundaries"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_organization_id uuid",
+          "definitionSha256": "c495ba3f36f7b79a6086e04e3257f8d199452c91b8a9ee52400f9c422f3440f9"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.post_credit_note_core",
+      "classification": "RENAMED_CORE_ORIGIN_REQUIRES_RECONSTRUCTION",
+      "references": [
+        {
+          "name": "public.post_credit_note_core",
+          "path": "supabase/migrations/20260816233800_zatca_phase1_note_rpc_guard_v122.sql",
+          "line": 3
+        },
+        {
+          "name": "public.post_credit_note_core",
+          "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+          "line": 84
+        },
+        {
+          "name": "public.post_credit_note_core",
+          "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+          "line": 103
+        },
+        {
+          "name": "public.post_credit_note_core",
+          "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+          "line": 110
+        },
+        {
+          "name": "public.post_credit_note_core",
+          "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+          "line": 111
+        }
+      ],
+      "renamedFrom": [
+        {
+          "from": "public.post_credit_note",
+          "to": "public.post_credit_note_core",
+          "path": "supabase/migrations/20260816233800_zatca_phase1_note_rpc_guard_v122.sql",
+          "line": 1
+        }
+      ],
+      "historyCandidates": [
+        {
+          "name": "public.post_credit_note_core",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 627,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_credit_note_core",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2121,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "credit-note-atomicity",
+        "over-return",
+        "payment-reversal-race",
+        "VAT-inventory-reversal"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_credit_note_id uuid, p_user_id uuid",
+          "definitionSha256": "7ca26f49f4ff228e66caa71a981714983dc7f865d148bcbd85d90082d3a5aef2"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.post_sales_invoice",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+          "line": 123
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+          "line": 55
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+          "line": 56
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+          "line": 58
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+          "line": 65
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+          "line": 66
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 17
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 192
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 193
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.post_sales_invoice",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 725,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2219,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "balanced-journal",
+        "duplicate-posting",
+        "all-or-nothing-post",
+        "tenant-reference-boundaries"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_invoice_id uuid, p_user_id uuid",
+          "definitionSha256": "e11c6233903e2032810a593bf1692d64e6682fde56999c21c6a185e442ee8dc3"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.ensure_default_inventory_location",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.ensure_default_inventory_location",
+          "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+          "line": 58
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.ensure_default_inventory_location",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 582,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.ensure_default_inventory_location",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2076,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "insufficient-stock",
+        "concurrent-stock-issue",
+        "inventory-ledger-consistency"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_organization_id uuid, p_branch_id uuid",
+          "definitionSha256": "82c656121e26300fa00ef6c070d66f2422db24aced007b0cd67fd8db08a23019"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.post_purchase_invoice",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.post_purchase_invoice",
+          "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+          "line": 55
+        },
+        {
+          "name": "public.post_purchase_invoice",
+          "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+          "line": 56
+        },
+        {
+          "name": "public.post_purchase_invoice",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 31
+        },
+        {
+          "name": "public.post_purchase_invoice",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 192
+        },
+        {
+          "name": "public.post_purchase_invoice",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 193
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.post_purchase_invoice",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 676,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_purchase_invoice",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2170,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "balanced-journal",
+        "duplicate-posting",
+        "all-or-nothing-post",
+        "tenant-reference-boundaries"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_invoice_id uuid, p_user_id uuid",
+          "definitionSha256": "491b500c08711b67930424894a28b8ad03d153893f71c4c449cba01f0e6e7750"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.post_payment",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.post_payment",
+          "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+          "line": 55
+        },
+        {
+          "name": "public.post_payment",
+          "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+          "line": 56
+        },
+        {
+          "name": "public.post_payment",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 45
+        },
+        {
+          "name": "public.post_payment",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 95
+        },
+        {
+          "name": "public.post_payment",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 192
+        },
+        {
+          "name": "public.post_payment",
+          "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+          "line": 193
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.post_payment",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 1680,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_payment",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 3174,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "overpayment",
+        "parallel-payments",
+        "payment-reversal-race"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_payment_id uuid, p_user_id uuid",
+          "definitionSha256": "fb4a1f232d9a9a7895e7dd5a0e88fc87f88fdf90499ae53bafce7939ca6864f5"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.create_organization_with_owner",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.create_organization_with_owner",
+          "path": "components/onboarding-form.tsx",
+          "line": 24,
+          "kind": "STATIC_CLIENT_RPC"
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [
+        {
+          "name": "public.create_organization_with_owner",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 537,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.create_organization_with_owner",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2031,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "affectedFinancialTests": [
+        "tenant-reference-boundaries",
+        "schema-replay"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "HISTORICAL_CANDIDATE_ONLY",
+      "historicalDefinition": [
+        {
+          "signature": "p_legal_name text, p_display_name text, p_base_currency character, p_tax_number text, p_timezone text",
+          "definitionSha256": "321ea2ecfc3ddbe0908a217e91007ba43f263b6e651c8e59d0c6dfdb11196d91"
+        }
+      ],
+      "availableInHistoricalPlusCanonical": true
+    },
+    {
+      "name": "public.save_purchase_invoice_draft",
+      "classification": "NO_TRACKED_CREATE_DEFINITION",
+      "references": [
+        {
+          "name": "public.save_purchase_invoice_draft",
+          "path": "mobile/lib/accounting-data.ts",
+          "line": 390,
+          "kind": "STATIC_CLIENT_RPC"
+        }
+      ],
+      "renamedFrom": [],
+      "historyCandidates": [],
+      "affectedFinancialTests": [
+        "tenant-reference-boundaries",
+        "schema-replay"
+      ],
+      "sourceStatus": "Static inventory; overload signatures/dynamic SQL not fully resolved",
+      "authority": "MISSING_AUTHORITATIVE_DEFINITION",
+      "historicalDefinition": [],
+      "availableInHistoricalPlusCanonical": false
+    }
+  ],
+  "tablesReferencedWithoutCanonicalCreate": [
+    "public.organization_users",
+    "public.app_users",
+    "public.user_roles",
+    "public.roles",
+    "public.organizations",
+    "public.contacts",
+    "public.sales_invoices",
+    "public.credit_notes",
+    "public.audit_logs",
+    "public.journal_entries",
+    "public.sales_invoice_lines",
+    "public.credit_note_lines",
+    "public.accounting_settings",
+    "public.journal_lines",
+    "public.tax_codes",
+    "public.payment_allocations",
+    "public.payments",
+    "public.credit_note_allocations",
+    "public.items",
+    "public.inventory_movements",
+    "public.sales_orders",
+    "public.sales_order_lines",
+    "public.purchase_invoices",
+    "public.purchase_invoice_lines",
+    "public.inventory_availability_v",
+    "public.branches",
+    "public.accounts",
+    "public.cost_centers",
+    "public.projects",
+    "public.fiscal_periods",
+    "public.fiscal_years",
+    "public.currencies",
+    "public.purchase_invoice_balance_v"
+  ],
+  "counts": {
+    "canonicalMigrations": 34,
+    "historicalTables": 45,
+    "historicalFunctions": 57,
+    "localTables": 47,
+    "localFunctions": 88,
+    "localTriggers": 22,
+    "localPolicies": 146,
+    "localViews": 12
+  },
+  "coreAuthority": "Historical source is exact and executable; effective current production body/signature/ACL provenance is BLOCKED. No historical schema promoted into migrations.",
+  "historicalSource": [
+    {
+      "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "path": "docs/baselines/production/README.md",
+      "blob": "31b0eba557afa306157ea9e02ced1fcb3af7f323",
+      "sha256": "ab513d8bb207c1bf81d5843f1d5d849c65a314f3d712a7246720dba490889e2a",
+      "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+    },
+    {
+      "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+      "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+      "sha256": "a984401bd9c290780e454958fa513585b12486fb26a93d98912178f84cf8e4cd",
+      "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+    },
+    {
+      "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "path": "docs/baselines/production/accounting-production-schema-2026-08-24.json",
+      "blob": "58af5a1605db26446dfb281f29705d7ff1516fa8",
+      "sha256": "046cb240e90240cf49549e0cdf122dead4e9f2648a246bccb593531690d7ad3b",
+      "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+    },
+    {
+      "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "path": "docs/baselines/production/accounting-production-policies-2026-08-24.json",
+      "blob": "39676ca8f3196b2633a466225478757610d63978",
+      "sha256": "cd8b0332cb249460e9ed04526e57d1925068650fa9ca783b29b70b74225f95f8",
+      "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+    },
+    {
+      "commit": "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "path": "supabase/rehearsal/000_production_baseline_prelude.sql",
+      "blob": "99441706ff609a611a5c112000e8d961b575c764",
+      "sha256": "f1b6309a48a7a1cb1627441cc9406544033884af20dd3d09e7b24c37c4351fc0",
+      "authority": "Historical committed read-only metadata capture and local-only replay; not verified current production schema; not promoted to migrations"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+@import "../../yvl-tokens/generated/yvl.css";
+@import "./identity.css";
+
+:root {
+  /* BASOUL approved identity board is the visual authority. */
+  --basoul-background: var(--basoul-identity-background);
+  --basoul-surface: #11182A;
+  --basoul-surface-raised: var(--basoul-identity-neutral-surface);
+  --basoul-text-primary: var(--basoul-identity-text-primary);
+  --basoul-text-secondary: var(--basoul-identity-text-secondary);
+  --basoul-text-muted: #94A3B8;
+  --basoul-border: color-mix(in srgb, var(--basoul-identity-secondary) 18%, var(--basoul-identity-neutral-surface));
+  --basoul-electric: var(--basoul-identity-primary);
+  --basoul-sky: var(--basoul-identity-secondary);
+  --basoul-violet: var(--basoul-identity-violet);
+  --basoul-cyan: #00E0D1;
+  --basoul-amber: #F59E0B;
+  --basoul-success: var(--yvl-color-success);
+  --basoul-warning: var(--yvl-color-warning);
+  --basoul-danger: var(--yvl-color-danger);
+  --basoul-focus: var(--basoul-identity-secondary);
+  --basoul-disabled: #64748B;
+  --basoul-gradient-electric: linear-gradient(135deg, var(--basoul-electric) 0%, var(--basoul-sky) 100%);
+  --basoul-gradient-violet: linear-gradient(135deg, var(--basoul-violet) 0%, var(--basoul-electric) 100%);
+  --basoul-gradient-cyan: linear-gradient(135deg, var(--basoul-sky) 0%, var(--basoul-cyan) 100%);
+  --basoul-glow-blue: 0 0 28px rgb(37 99 235 / 0.24);
+  --basoul-glow-soft: 0 18px 60px rgb(37 99 235 / 0.12);
+
+  /* Product-family semantics from the approved board. */
+  --basoul-product-ai: var(--basoul-electric);
+  --basoul-product-os: var(--basoul-sky);
+  --basoul-product-one: #F59E0B;
+  --basoul-product-labs: var(--basoul-violet);
+
+  /* Compatibility bridge. YVL keeps mechanics; BASOUL owns identity. */
+  --ys-surface-canvas: var(--basoul-background);
+  --ys-surface-base: var(--basoul-surface);
+  --ys-surface-subtle: color-mix(in srgb, var(--basoul-surface) 82%, var(--basoul-background));
+  --ys-surface-raised: var(--basoul-surface-raised);
+  --ys-text-primary: var(--basoul-text-primary);
+  --ys-text-secondary: var(--basoul-text-secondary);
+  --ys-text-muted: var(--basoul-text-muted);
+  --ys-border-default: var(--basoul-border);
+  --ys-border-strong: color-mix(in srgb, var(--basoul-sky) 34%, var(--basoul-surface-raised));
+  --ys-action-primary: var(--basoul-electric);
+  --ys-action-primary-hover: #1D4ED8;
+  --basoul-accent: var(--ys-action-primary);
+  --ys-status-success: var(--basoul-success);
+  --ys-status-warning: var(--basoul-warning);
+  --ys-status-danger: var(--basoul-danger);
+  --ys-status-danger-border: color-mix(in srgb, var(--basoul-danger) 58%, var(--basoul-border));
+  --ys-status-danger-subtle: color-mix(in srgb, var(--basoul-danger) 10%, var(--basoul-surface));
+  --ys-status-info: var(--basoul-sky);
+  --ys-focus-ring: var(--basoul-focus);
+  --ys-space-2: var(--yvl-space-2);
+  --ys-space-4: var(--yvl-space-3);
+  --ys-space-6: var(--yvl-space-4);
+  --ys-space-8: var(--yvl-space-5);
+  --ys-space-10: var(--yvl-space-6);
+  --ys-radius-sm: var(--yvl-radius-sm);
+  --ys-radius-md: var(--yvl-radius-md);
+  --ys-radius-lg: var(--yvl-radius-lg);
+  --ys-radius-xl: var(--yvl-radius-xl);
+  --ys-motion-duration-fast: var(--yvl-duration-fast);
+  --ys-motion-duration-normal: var(--yvl-duration-normal);
+  --ys-motion-duration-slow: var(--yvl-duration-slow);
+  --ys-shadow-overlay: var(--basoul-glow-soft);
+  --surface: var(--basoul-surface);
+  --surface-2: var(--basoul-surface-raised);
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: var(--yvl-line-height-normal);
+  background: var(--basoul-background);
+  color: var(--basoul-text-primary);
+}
+
+h1, h2, h3, .logo strong {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: var(--yvl-line-height-tight);
+  letter-spacing: -0.02em;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  transition-duration: var(--yvl-duration-fast);
+  transition-timing-function: var(--yvl-easing-standard);
+}
+
+:focus-visible {
+  outline-color: var(--basoul-focus);
+}

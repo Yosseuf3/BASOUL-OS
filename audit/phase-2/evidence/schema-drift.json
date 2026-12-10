@@ -1,0 +1,906 @@
+{
+  "comparison": "Historical captured metadata versus historical+canonical local catalog; NOT production drift verification",
+  "functions": [
+    {
+      "name": "public.has_org_role",
+      "signature": "p_organization_id uuid, p_role_code text",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "0c118d6a6a8a49795e20d4e30abb7a8d17ab0bd403c3c949a8f67b0ae4d8b915",
+      "localHash": "0c118d6a6a8a49795e20d4e30abb7a8d17ab0bd403c3c949a8f67b0ae4d8b915"
+    },
+    {
+      "name": "private.current_app_user_id",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "9ca9dcaf3e749504115634ddae8069056b7a18f63a63d39665c855bdde47f040",
+      "localHash": "9ca9dcaf3e749504115634ddae8069056b7a18f63a63d39665c855bdde47f040"
+    },
+    {
+      "name": "private.is_org_member",
+      "signature": "p_org uuid",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "d19adf5504acb094b3974cbe40c539053f5c9cfecd4ac1290b15529bc727a5c8",
+      "localHash": "da7f64a15b83357a0cce310341ebd11c1b911dac69726e371ebc9c178dbc6563"
+    },
+    {
+      "name": "private.audit_row_change",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "299a817fc149629ee70a5e436c268bdd9adac08cf0af7d5289301aa4756b66f9",
+      "localHash": "299a817fc149629ee70a5e436c268bdd9adac08cf0af7d5289301aa4756b66f9"
+    },
+    {
+      "name": "private.can_admin_org",
+      "signature": "p_org uuid",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "b4239bc0a65a2b71475806647a978df76789626dab35bc17665661008684239d",
+      "localHash": "440b2c442faae73048496c9640aee1eafea1ffb06f8855b9068fc17e96c48dde"
+    },
+    {
+      "name": "private.can_account_org",
+      "signature": "p_org uuid",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "81f96ae12b7e1997ccba54f0ee1b3dde46f03c8d090b83192b8512200b5144ba",
+      "localHash": "cb4c18d8c05f28985fe63ee1671e2c8a9bf74fb5a078416d5de359d889498c98"
+    },
+    {
+      "name": "private.create_organization_with_owner",
+      "signature": "p_legal_name text, p_display_name text, p_base_currency character, p_tax_number text, p_timezone text",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "0be48c9a458bf2a8a58be212c52c85dde2371537069d6315c1370336c4e1499b",
+      "localHash": "28fe801e768eff1547b468494408e644bc320790754347109d0342dfc148d770"
+    },
+    {
+      "name": "private.has_org_role",
+      "signature": "p_organization_id uuid, p_role_code text",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "3a76396cb641416f335c2d22c5eab6224f33b97eb392ba75b02e13cfd99c799e",
+      "localHash": "f5506c55111c77a7dca6c7d65a1833c64eb0e7d60dfa5324da31cc1964f916f6"
+    },
+    {
+      "name": "private.handle_new_auth_user",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "19f28c94892519f13db99c804d64eb4f3f6383bdf8cbd779a7c8177c31fd5a9f",
+      "localHash": "19f28c94892519f13db99c804d64eb4f3f6383bdf8cbd779a7c8177c31fd5a9f"
+    },
+    {
+      "name": "public.accept_organization_invitation",
+      "signature": "p_token text",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "7005c6795ea7f9682b1c8faf782fa6e0d944dd45c805301bc9e808e672fb9447",
+      "localHash": "7e8b1fc99792a282a1e46f725fc7fe99a00c11557e9299eaa7141cd73ba7271d"
+    },
+    {
+      "name": "public.assert_accounting_date_unlocked",
+      "signature": "p_organization_id uuid, p_date date",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "85a73fe7940643243af4a53840f9f13fa6338be196484623fa38c31a51d1068d",
+      "localHash": "85a73fe7940643243af4a53840f9f13fa6338be196484623fa38c31a51d1068d"
+    },
+    {
+      "name": "public.assert_open_period",
+      "signature": "p_organization_id uuid, p_entry_date date",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "6e25325b3038e21b4c6ed21f3ba644ce7d531951a85bce64f34432cfc980216a",
+      "localHash": "6e25325b3038e21b4c6ed21f3ba644ce7d531951a85bce64f34432cfc980216a"
+    },
+    {
+      "name": "public.assert_sales_credit_note_within_source",
+      "signature": "p_note_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "932e062f3cf0b53b7f89dc848e79bd83aa7288f81a8f1165f346793a9411af2d",
+      "localHash": "932e062f3cf0b53b7f89dc848e79bd83aa7288f81a8f1165f346793a9411af2d"
+    },
+    {
+      "name": "public.assert_same_organization_account",
+      "signature": "p_organization_id uuid, p_account_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "c5ca63b155b23924b375f025dbfe3461dd999779f83e6aa46c6c028c29601acc",
+      "localHash": "c5ca63b155b23924b375f025dbfe3461dd999779f83e6aa46c6c028c29601acc"
+    },
+    {
+      "name": "public.can_account_org",
+      "signature": "p_org uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "f2e91a425082106c8018e6b7909fa96d53d5db2759cfb5617fe3fdc7f0e0b398",
+      "localHash": "f2e91a425082106c8018e6b7909fa96d53d5db2759cfb5617fe3fdc7f0e0b398"
+    },
+    {
+      "name": "public.can_admin_org",
+      "signature": "p_org uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "74c7b3a9842a906ef1ddb1b57e27571c1d4a2b836c96f23f96c5a29454e8b31f",
+      "localHash": "74c7b3a9842a906ef1ddb1b57e27571c1d4a2b836c96f23f96c5a29454e8b31f"
+    },
+    {
+      "name": "public.close_fiscal_period",
+      "signature": "p_period_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "395d9d07b12279174237ec1d0fbf1b8fb83e7baedf31e3454594013698bff114",
+      "localHash": "395d9d07b12279174237ec1d0fbf1b8fb83e7baedf31e3454594013698bff114"
+    },
+    {
+      "name": "public.create_and_post_sales_invoice",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_customer_id uuid, p_invoice_date date, p_due_date date, p_currency text, p_document_type text, p_lines jsonb, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "b8c9659a1bd955c4dd49d7b38b80861280a06e490307331376f9702fb9b690a1",
+      "localHash": "b8c9659a1bd955c4dd49d7b38b80861280a06e490307331376f9702fb9b690a1"
+    },
+    {
+      "name": "public.create_organization_with_owner",
+      "signature": "p_legal_name text, p_display_name text, p_base_currency character, p_tax_number text, p_timezone text",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "006f390b54863accfd1a51b26f9f061bfe2f7e5974e01278d9464bd90f91ecbc",
+      "localHash": "006f390b54863accfd1a51b26f9f061bfe2f7e5974e01278d9464bd90f91ecbc"
+    },
+    {
+      "name": "public.current_app_user_id",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "f429a2a6c57d1174d2dc40023c70ad095819a1fd04dc2b9bff6bbf8398c087df",
+      "localHash": "f429a2a6c57d1174d2dc40023c70ad095819a1fd04dc2b9bff6bbf8398c087df"
+    },
+    {
+      "name": "public.enforce_control_account_rule",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "ee329150fdf906869a9e9d288b7d39826223d3cc3adfafa37109c384cc7fe6ca",
+      "localHash": "ee329150fdf906869a9e9d288b7d39826223d3cc3adfafa37109c384cc7fe6ca"
+    },
+    {
+      "name": "public.is_org_member",
+      "signature": "p_org uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "642160773a513b727e0ad86c538cbc5cf30ec5d9d6654a6af39f44ade38cd1b0",
+      "localHash": "642160773a513b727e0ad86c538cbc5cf30ec5d9d6654a6af39f44ade38cd1b0"
+    },
+    {
+      "name": "public.ensure_default_inventory_location",
+      "signature": "p_organization_id uuid, p_branch_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "e484ece2b5855f514a4d9d9b9f7d1bed9d6c1b650bacbe0f42088040750cc940",
+      "localHash": "e484ece2b5855f514a4d9d9b9f7d1bed9d6c1b650bacbe0f42088040750cc940"
+    },
+    {
+      "name": "public.post_credit_note",
+      "signature": "p_credit_note_id uuid, p_user_id uuid",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "c6eab6f8875ba426d9f83d9425bf49fb87b9c228f7962406198a2f980554ace8",
+      "localHash": "ed82e8a4c93e22d35202669b7ac5fe38b24ede031db90e71082b9666603420c1"
+    },
+    {
+      "name": "public.next_journal_number",
+      "signature": "p_organization_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "a4cc82e526ecf918f4fe4b89d960c718d158e582fed8b6905c86d62724c56ece",
+      "localHash": "a4cc82e526ecf918f4fe4b89d960c718d158e582fed8b6905c86d62724c56ece"
+    },
+    {
+      "name": "public.post_credit_note_core",
+      "signature": "p_credit_note_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "42bedd4dce4343be40f66ac49b15f61865ae64e70addc142a5c160691f0c35c8",
+      "localHash": "42bedd4dce4343be40f66ac49b15f61865ae64e70addc142a5c160691f0c35c8"
+    },
+    {
+      "name": "public.post_opening_balance_batch",
+      "signature": "p_batch_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "84bed906a5748dded60940677e5b3524232003352f28acfe82931736a841ff00",
+      "localHash": "84bed906a5748dded60940677e5b3524232003352f28acfe82931736a841ff00"
+    },
+    {
+      "name": "public.post_payment",
+      "signature": "p_payment_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "af0909dcc7e6f681a95c92ae5ed88c82a98d6f0eedd44ded236ddeace2242259",
+      "localHash": "af0909dcc7e6f681a95c92ae5ed88c82a98d6f0eedd44ded236ddeace2242259"
+    },
+    {
+      "name": "private.post_purchase_invoice_authenticated_impl",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "8a5c35aa0fdaefca8be38d868c822e8a641d1436dfc04fd140e23e6b4364da10"
+    },
+    {
+      "name": "public.mobile_create_sales_receipt",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "48691f7550192289b81b9a0e9c5746b0a4fe62744dfbd01af716accd0f223eea"
+    },
+    {
+      "name": "public.post_purchase_invoice",
+      "signature": "p_invoice_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "38b26b5208c9e6603c950e93573fc3a31261fc236998f9ece5fe2ed188b26721",
+      "localHash": "38b26b5208c9e6603c950e93573fc3a31261fc236998f9ece5fe2ed188b26721"
+    },
+    {
+      "name": "public.create_and_post_sales_receipt",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "061ef9c2a6eb48bce6c12a49240db7132847b307f5ae98ff38a6386e351c3aab",
+      "localHash": "061ef9c2a6eb48bce6c12a49240db7132847b307f5ae98ff38a6386e351c3aab"
+    },
+    {
+      "name": "public.mobile_create_supplier_payment",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "b56bae01bda438339fefc2f9dc13aaf445705b930c2ca6bed9bc2755bc44e7a6"
+    },
+    {
+      "name": "public.post_sales_debit_note",
+      "signature": "p_note_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "6a7c511f9fc8ea457c525c5e1f49a0d079e15d7afe07991c61385a9ea1786233",
+      "localHash": "6a7c511f9fc8ea457c525c5e1f49a0d079e15d7afe07991c61385a9ea1786233"
+    },
+    {
+      "name": "private.post_credit_note_authenticated_impl",
+      "signature": "p_credit_note_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "764b827f0cc029a0760a0fea4a42f5dd12bd117cda153f5d57efdd83770aed71"
+    },
+    {
+      "name": "public.reverse_purchase_invoice_authenticated",
+      "signature": "p_invoice_id uuid, p_reversal_date date, p_reason text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "ef34369a9af0ae1645547f347222ea34df27d40a283f38dda2e65c5132e92088"
+    },
+    {
+      "name": "private.reverse_purchase_invoice_authenticated_impl",
+      "signature": "p_invoice_id uuid, p_reversal_date date, p_reason text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "f3a41f619d313517ee3cdade2fc1421af0c697cb586cd308e3df26997e3059fc"
+    },
+    {
+      "name": "public.post_sales_invoice",
+      "signature": "p_invoice_id uuid, p_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "08e49e72bc3aaeca41a47cfa1d0c7b58bf52f450b730674d9de0dc7a22df16ab",
+      "localHash": "08e49e72bc3aaeca41a47cfa1d0c7b58bf52f450b730674d9de0dc7a22df16ab"
+    },
+    {
+      "name": "public.prevent_posted_document_mutation",
+      "signature": "",
+      "state": "CHANGED_OR_FORMATTED_BY_CANONICAL_REPLAY",
+      "historicalHash": "f897a28ebe6409a89b37033f06bb77d82692604647cd73aec60e695515e20494",
+      "localHash": "2d3fbe9940967cf5960ad54fee3105c51bf244d7ec76fe1e0874431f847da8c2"
+    },
+    {
+      "name": "public.prevent_posted_journal_line_mutation",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "4ab861c2daa8bc6d4d45e2d36be25fa8cae77d70da791a8b8923fabc70234ec9",
+      "localHash": "4ab861c2daa8bc6d4d45e2d36be25fa8cae77d70da791a8b8923fabc70234ec9"
+    },
+    {
+      "name": "public.validate_inventory_movement_org",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "bd83608b654e0cd3054c680ac1acf85c06adfd8c4d47639e919158b5eadf6006",
+      "localHash": "bd83608b654e0cd3054c680ac1acf85c06adfd8c4d47639e919158b5eadf6006"
+    },
+    {
+      "name": "public.prevent_posted_journal_mutation",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "68f282f2482f808d912a5dc23b875e5a7a411cd06c5a2bdece9cfd3dc10b050d",
+      "localHash": "68f282f2482f808d912a5dc23b875e5a7a411cd06c5a2bdece9cfd3dc10b050d"
+    },
+    {
+      "name": "public.process_purchase_credit_note_inventory",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "2e779ee541504b332b999a0b6dabb6e65f2f7fb77bf03b00e26c471110e37ed3",
+      "localHash": "2e779ee541504b332b999a0b6dabb6e65f2f7fb77bf03b00e26c471110e37ed3"
+    },
+    {
+      "name": "public.refresh_invoice_payment_status",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "c982f7ca29ed57ca02dc0163d5b22929acd63100f7fbc4c103c27acc9ea1ee68",
+      "localHash": "c982f7ca29ed57ca02dc0163d5b22929acd63100f7fbc4c103c27acc9ea1ee68"
+    },
+    {
+      "name": "public.reverse_journal_entry",
+      "signature": "p_journal_entry_id uuid, p_reversal_date date, p_user_id uuid, p_reason text",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "a91a0972b7d3a69711f398167f16921aac4f3ddeabdb4fbc8b02b4a5cfc89853",
+      "localHash": "a91a0972b7d3a69711f398167f16921aac4f3ddeabdb4fbc8b02b4a5cfc89853"
+    },
+    {
+      "name": "public.validate_item_org_refs",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "b5bb0e123325c33d820ceccdfc7321e653effe9a5d28f821138a66eeb06276b8",
+      "localHash": "b5bb0e123325c33d820ceccdfc7321e653effe9a5d28f821138a66eeb06276b8"
+    },
+    {
+      "name": "public.validate_journal_posting",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "c13ead6be276c3d2f8ec6504be426daabee15318c83665a45bcb4c4a5fce76cd",
+      "localHash": "c13ead6be276c3d2f8ec6504be426daabee15318c83665a45bcb4c4a5fce76cd"
+    },
+    {
+      "name": "public.validate_payment_allocation",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "cec8f8de56e3bef48e02251cc374a91ea0b95ac01e9161911b0c5d3f528d06a6",
+      "localHash": "cec8f8de56e3bef48e02251cc374a91ea0b95ac01e9161911b0c5d3f528d06a6"
+    },
+    {
+      "name": "public.zatca_assert_sales_adjustment_note_ready",
+      "signature": "p_note_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "50550629e0b4c05df1e6adffb46be13f3f8b6a9d4129b3d7d141b15032ef8fc6",
+      "localHash": "50550629e0b4c05df1e6adffb46be13f3f8b6a9d4129b3d7d141b15032ef8fc6"
+    },
+    {
+      "name": "public.zatca_assert_sales_invoice_ready",
+      "signature": "p_invoice_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "aaacaddb2373cc697e23a11a053a511d26c26861ee56c3121b2923399b972f3e",
+      "localHash": "aaacaddb2373cc697e23a11a053a511d26c26861ee56c3121b2923399b972f3e"
+    },
+    {
+      "name": "public.zatca_guard_credit_note_lines",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "5d47309745ed489bae7c0eba45b1342c012d0a5abd4a894b08690a4733b4f5dc",
+      "localHash": "5d47309745ed489bae7c0eba45b1342c012d0a5abd4a894b08690a4733b4f5dc"
+    },
+    {
+      "name": "public.zatca_guard_sales_credit_note",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "d4acd8c3504dfd4a28c44ba7a570cc236b30981b334603444143483e1ac48362",
+      "localHash": "d4acd8c3504dfd4a28c44ba7a570cc236b30981b334603444143483e1ac48362"
+    },
+    {
+      "name": "public.zatca_guard_sales_invoice",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "44482460a549131e7b0491e98a6468a75f5bad07801c511f986fd52b444a31db",
+      "localHash": "44482460a549131e7b0491e98a6468a75f5bad07801c511f986fd52b444a31db"
+    },
+    {
+      "name": "public.zatca_guard_sales_invoice_lines",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "04508460150957265460e6e6ad64282fd6569954baa012a08f6f599d8d100fb0",
+      "localHash": "04508460150957265460e6e6ad64282fd6569954baa012a08f6f599d8d100fb0"
+    },
+    {
+      "name": "public.zatca_next_document_number",
+      "signature": "p_organization_id uuid, p_prefix text",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "ae04a81b8559c44a5ab02745cf88d81577ce689aee53be5063bc7d949c31873b",
+      "localHash": "ae04a81b8559c44a5ab02745cf88d81577ce689aee53be5063bc7d949c31873b"
+    },
+    {
+      "name": "public.zatca_phase1_qr_payload",
+      "signature": "p_seller_name text, p_vat_number text, p_timestamp timestamp with time zone, p_total numeric, p_vat_total numeric",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "336e9da623c60fc5e959c48454fa85659d60df45f574c9d2bafa0e04b70beb85",
+      "localHash": "336e9da623c60fc5e959c48454fa85659d60df45f574c9d2bafa0e04b70beb85"
+    },
+    {
+      "name": "public.zatca_phase1_readiness",
+      "signature": "p_organization_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "d56f685cc588d7e373a0d8aec6b7797a7599f585eb2d5798cb76300f88dba7cf",
+      "localHash": "d56f685cc588d7e373a0d8aec6b7797a7599f585eb2d5798cb76300f88dba7cf"
+    },
+    {
+      "name": "public.zatca_prepare_journal_source",
+      "signature": "",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "f911c126f849db258961acdbc44178c8a469ea610e8aba644d99dc65d3bdfb41",
+      "localHash": "f911c126f849db258961acdbc44178c8a469ea610e8aba644d99dc65d3bdfb41"
+    },
+    {
+      "name": "public.zatca_prepare_sales_credit_note",
+      "signature": "p_credit_note_id uuid, p_actor_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "6fca21fceb6be8b8bedcceff1ad404bcda65688994666e87a9fc43bc30a57932",
+      "localHash": "6fca21fceb6be8b8bedcceff1ad404bcda65688994666e87a9fc43bc30a57932"
+    },
+    {
+      "name": "public.zatca_prepare_sales_invoice",
+      "signature": "p_invoice_id uuid, p_actor_user_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "df2d194b207427dad511affaed816a7c2ae0e59145be1248c6d832f211fa4653",
+      "localHash": "df2d194b207427dad511affaed816a7c2ae0e59145be1248c6d832f211fa4653"
+    },
+    {
+      "name": "public.zatca_tlv_field",
+      "signature": "p_tag integer, p_value text",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "dc989667c4696e1417eb8f53e933e3e76ea7eb9c56f4149f95bb8102d575d006",
+      "localHash": "dc989667c4696e1417eb8f53e933e3e76ea7eb9c56f4149f95bb8102d575d006"
+    },
+    {
+      "name": "public.zatca_validate_sales_adjustment_note",
+      "signature": "p_note_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "2d98a62a1e547ec42c868349070da3292ec5babc912d492f60ab00d99c126647",
+      "localHash": "2d98a62a1e547ec42c868349070da3292ec5babc912d492f60ab00d99c126647"
+    },
+    {
+      "name": "public.zatca_validate_sales_invoice",
+      "signature": "p_invoice_id uuid",
+      "state": "IDENTICAL_HISTORICAL_BODY",
+      "historicalHash": "689aaf9ebc0e709bd6475afed00bf34916aca74972f32b54734667780265d846",
+      "localHash": "689aaf9ebc0e709bd6475afed00bf34916aca74972f32b54734667780265d846"
+    },
+    {
+      "name": "public.validate_account_hierarchy",
+      "signature": "",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "d528c3d08e63f8d5ec9e74f6192fa5d726fde57204e3acb6ffa906ca2ab0815a"
+    },
+    {
+      "name": "public.reject_manual_posting_to_control_account",
+      "signature": "",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "6e3251a120a54e309d2e38b969149be2c41018a93c4d97a4e7571597ab1bb804"
+    },
+    {
+      "name": "public.save_manual_journal_draft",
+      "signature": "p_entry_id uuid, p_organization_id uuid, p_branch_id uuid, p_entry_date date, p_reference text, p_description text, p_lines jsonb, p_user_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "0de3755a7f56f05dbda9f64fcb698f2f87898c240bc3ec265d1b8be39f58856f"
+    },
+    {
+      "name": "private.canonical_membership_role",
+      "signature": "p_org uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "ff562f6d8853ffb96a87fa34eb6737bdc5e59b246b96b0ed3a28268a29e2e9b0"
+    },
+    {
+      "name": "public.create_and_post_general_disbursement",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_purpose text, p_beneficiary_name text, p_reference text, p_lines jsonb, p_user_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "6d84b811d52225243facbe4e963c04d2d001b91df8d4448f14880891d127a164"
+    },
+    {
+      "name": "public.post_manual_journal",
+      "signature": "p_entry_id uuid, p_user_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "5d128d279c49dc717ab1103f8c33c1887c3f0eaa1fca3ad3ae98272a6214b232"
+    },
+    {
+      "name": "private.accept_organization_invitation_secure",
+      "signature": "p_token text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "ec6f32247f3fc1e4d4059d351899083ab5233e6decd736eaf648eb5eb3bb7041"
+    },
+    {
+      "name": "public.save_sales_invoice_draft",
+      "signature": "p_invoice_id uuid, p_organization_id uuid, p_branch_id uuid, p_customer_id uuid, p_invoice_date date, p_due_date date, p_currency text, p_document_type text, p_lines jsonb",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "ca362158ce69c831cb7f0f8245fcc55c02ee665214a87b68cc0d368a89882e60"
+    },
+    {
+      "name": "private.mobile_post_sales_invoice",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "9e8cd14d171b250be60a5254b3720825287272056979503dba2e64ae4dade145"
+    },
+    {
+      "name": "public.mobile_post_sales_invoice",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "e08ec137e195da8c407cea9ee32a057f38e0ca5e861de6e0c4b3d3e3f4837049"
+    },
+    {
+      "name": "private.has_accounting_capability",
+      "signature": "p_org uuid, p_capability text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "0b5b49696d4c0abeb187403b3f3f3642cf93467f256333589d0767d58b83624d"
+    },
+    {
+      "name": "public.post_sales_invoice_authenticated",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "36328be153235d1b1869ca2d8daccc8807e038145ab64fdb9eb7e504f9d3da99"
+    },
+    {
+      "name": "public.post_purchase_invoice_authenticated",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "b2e55b93dea3ccfd603e4343ad95b47f443157a9c587ef54bc7f12b7c46ccf20"
+    },
+    {
+      "name": "public.post_payment_authenticated",
+      "signature": "p_payment_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "1ade2c8144b84620ba9084621cf8de77a2707234e7e55af0febd8aca4a24c50c"
+    },
+    {
+      "name": "public.create_sales_receipt_authenticated",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "32b9f6953c6cea8bf749092afe1f7049790fc2fb836796600c1785658842de92"
+    },
+    {
+      "name": "public.create_supplier_payment_authenticated",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "60fb4d2e71241e9a8b38e2591abd37d0c2cf49aee7291e6253430e5c4a184e7d"
+    },
+    {
+      "name": "public.create_sales_invoice_authenticated",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_customer_id uuid, p_invoice_date date, p_due_date date, p_currency text, p_document_type text, p_lines jsonb",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "f1e7cdad1b698013ae912716916f9d86771dc42cc7b0c9a6dba12add12ffe40d"
+    },
+    {
+      "name": "public.create_general_disbursement_authenticated",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_purpose text, p_beneficiary_name text, p_reference text, p_lines jsonb",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "00ff169bdcd61b7cf44344228c93ce6edc366144817404896df2dd66bfca1f71"
+    },
+    {
+      "name": "private.post_sales_invoice_authenticated_impl",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "544c7aadb407cd105fed846629fb376efa2f5db0ec512980dbf9224d1eba6415"
+    },
+    {
+      "name": "private.post_payment_authenticated_impl",
+      "signature": "p_payment_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "cc9996f99a4f3ecebb082a1c3f81c72921335e8f2822b56977646c8b8be3424e"
+    },
+    {
+      "name": "private.create_sales_receipt_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "56e54da15d567ec1a9b1c51a22ef01a95800e691c606d37dd28135bd90020e94"
+    },
+    {
+      "name": "private.create_supplier_payment_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_invoice_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_amount numeric, p_reference text",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "d45304c41966c2c19458a3601740a757633496048e4bbaa3a61cc25cc3054161"
+    },
+    {
+      "name": "private.create_sales_invoice_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_customer_id uuid, p_invoice_date date, p_due_date date, p_currency text, p_document_type text, p_lines jsonb",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "65dca3aa0779855531c7854beeb53ace27f15bd8154a6d9113a66a640106c16a"
+    },
+    {
+      "name": "private.create_general_disbursement_authenticated_impl",
+      "signature": "p_organization_id uuid, p_branch_id uuid, p_payment_no text, p_payment_date date, p_bank_account_id uuid, p_purpose text, p_beneficiary_name text, p_reference text, p_lines jsonb",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "8d668022a6c699657c98c0801f0ff096dfbe0ec12f5a01cf3970ea64ecb253a9"
+    },
+    {
+      "name": "public.mobile_post_purchase_invoice",
+      "signature": "p_invoice_id uuid",
+      "state": "ADDED_IN_REHEARSAL",
+      "historicalHash": null,
+      "localHash": "ff3c8461ec0c445bc7f3992b5a8becc1232d1248d6abd86d1356cc78cdc4ef5a"
+    }
+  ],
+  "capturedMigrationVersionsAbsentCanonicalFiles": [
+    {
+      "name": "accounting_foundation_v01",
+      "version": "20260815215437"
+    },
+    {
+      "name": "accounting_posting_engine_v02",
+      "version": "20260815215452"
+    },
+    {
+      "name": "accounting_v04_production_core",
+      "version": "20260815215515"
+    },
+    {
+      "name": "accounting_v04_rls_hardening",
+      "version": "20260815215539"
+    },
+    {
+      "name": "accounting_v04_security_completion",
+      "version": "20260815215557"
+    },
+    {
+      "name": "financial_integrity_v03_tables",
+      "version": "20260815221146"
+    },
+    {
+      "name": "financial_integrity_v03_functions",
+      "version": "20260815221206"
+    },
+    {
+      "name": "financial_integrity_v03_views",
+      "version": "20260815221223"
+    },
+    {
+      "name": "financial_integrity_v03_security",
+      "version": "20260815221240"
+    },
+    {
+      "name": "accounting_posting_engine_v02_completion",
+      "version": "20260815221358"
+    },
+    {
+      "name": "canonical_reporting_views_v02",
+      "version": "20260815221438"
+    },
+    {
+      "name": "accounting_v04_correctness_reversal",
+      "version": "20260815221537"
+    },
+    {
+      "name": "rls_initplan_performance_fix",
+      "version": "20260815221650"
+    },
+    {
+      "name": "application_layer_v05_auth_onboarding",
+      "version": "20260815221958"
+    },
+    {
+      "name": "application_layer_v05_role_authorization",
+      "version": "20260815222046"
+    },
+    {
+      "name": "application_layer_v05_rls_helper_recursion_fix",
+      "version": "20260815222135"
+    },
+    {
+      "name": "application_layer_v05_private_security_boundary",
+      "version": "20260815222235"
+    },
+    {
+      "name": "fix_audit_trigger_rls_posting",
+      "version": "20260815231724"
+    },
+    {
+      "name": "fix_payment_post_refresh_invoice_status",
+      "version": "20260815232200"
+    },
+    {
+      "name": "organization_profile_and_logo_v07",
+      "version": "20260816004049"
+    },
+    {
+      "name": "organization_logo_storage_rls",
+      "version": "20260816005808"
+    },
+    {
+      "name": "organization_logos_select_admin",
+      "version": "20260816010512"
+    },
+    {
+      "name": "add_contact_address_fields",
+      "version": "20260816123603"
+    },
+    {
+      "name": "add_organization_region",
+      "version": "20260816125054"
+    },
+    {
+      "name": "sales_quotes_orders_v1",
+      "version": "20260816181450"
+    },
+    {
+      "name": "v1_1_items_inventory_foundation",
+      "version": "20260816184002"
+    },
+    {
+      "name": "v1_1_inventory_integrity_security",
+      "version": "20260816184626"
+    },
+    {
+      "name": "v1_1_perpetual_inventory_posting",
+      "version": "20260816184853"
+    },
+    {
+      "name": "v1_1_inventory_sales_returns",
+      "version": "20260816184931"
+    },
+    {
+      "name": "v1_1_inventory_account_requirements",
+      "version": "20260816185015"
+    },
+    {
+      "name": "v1_1_inventory_purchase_account_guard",
+      "version": "20260816185047"
+    },
+    {
+      "name": "zatca_contact_vat_registration_cleanup",
+      "version": "20260816224318"
+    },
+    {
+      "name": "zatca_audit_schema_alignment",
+      "version": "20260816224425"
+    },
+    {
+      "name": "zatca_phase1_validation_layer_v121",
+      "version": "20260816231942"
+    },
+    {
+      "name": "v1_3_inventory_alerts_and_vat_reporting",
+      "version": "20260817000145"
+    },
+    {
+      "name": "v1_3_legacy_invoice_returns_compatibility",
+      "version": "20260817002938"
+    },
+    {
+      "name": "cleanup_test_invoice_001",
+      "version": "20260817083622"
+    },
+    {
+      "name": "atomic_sales_receipt_posting",
+      "version": "20260820115054"
+    },
+    {
+      "name": "atomic_sales_invoice_issue_and_post",
+      "version": "20260821135550"
+    },
+    {
+      "name": "fix_regression_defects_sales_returns_purchase_returns_rpc_acl",
+      "version": "20260821165040"
+    },
+    {
+      "name": "security_rls_and_fk_index_hardening",
+      "version": "20260821171315"
+    },
+    {
+      "name": "split_authenticated_all_policies",
+      "version": "20260821171445"
+    },
+    {
+      "name": "team_access_v140",
+      "version": "20260821223723"
+    },
+    {
+      "name": "team_invitation_accept_v140",
+      "version": "20260821225023"
+    }
+  ],
+  "canonicalVersionsAbsentHistoricalLedger": [
+    {
+      "path": "supabase/migrations/20260816224500_zatca_contact_vat_registration_cleanup.sql",
+      "version": "20260816224500"
+    },
+    {
+      "path": "supabase/migrations/20260816224700_zatca_audit_schema_alignment.sql",
+      "version": "20260816224700"
+    },
+    {
+      "path": "supabase/migrations/20260817003500_v1_3_legacy_invoice_returns_compatibility.sql",
+      "version": "20260817003500"
+    },
+    {
+      "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+      "version": "20260817021700"
+    },
+    {
+      "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql",
+      "version": "20260817220000"
+    },
+    {
+      "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql",
+      "version": "20260820143000"
+    },
+    {
+      "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+      "version": "20260821165500"
+    },
+    {
+      "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+      "version": "20260821195000"
+    },
+    {
+      "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+      "version": "20260821201000"
+    },
+    {
+      "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql",
+      "version": "20260821201100"
+    },
+    {
+      "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+      "version": "20260822011500"
+    },
+    {
+      "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql",
+      "version": "20260822012500"
+    },
+    {
+      "path": "supabase/migrations/20260828214000_account_hierarchy_v150.sql",
+      "version": "20260828214000"
+    },
+    {
+      "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+      "version": "20260828232500"
+    },
+    {
+      "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+      "version": "20260829014500"
+    },
+    {
+      "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+      "version": "20260829203000"
+    },
+    {
+      "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+      "version": "20260831151239"
+    },
+    {
+      "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+      "version": "20260831190000"
+    },
+    {
+      "path": "supabase/migrations/20260904183500_fix_onboarding_canonical_membership_v191.sql",
+      "version": "20260904183500"
+    },
+    {
+      "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+      "version": "20260926131618"
+    },
+    {
+      "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+      "version": "20260926132513"
+    },
+    {
+      "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql",
+      "version": "20260926143900"
+    },
+    {
+      "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+      "version": "20260927084006"
+    },
+    {
+      "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+      "version": "20260928134730"
+    },
+    {
+      "path": "supabase/migrations/20261122113227_require_active_canonical_accounting_membership.sql",
+      "version": "20261122113227"
+    },
+    {
+      "path": "supabase/migrations/20261122113623_enforce_allocation_invoice_organization.sql",
+      "version": "20261122113623"
+    }
+  ],
+  "currentProduction": "BLOCKED; no hosted query or wake"
+}

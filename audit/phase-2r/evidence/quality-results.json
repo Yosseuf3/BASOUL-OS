@@ -1,0 +1,65 @@
+[
+  {
+    "step": "clean-install",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "unit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "test"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "typecheck",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "build",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "build"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "audit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json"
+    ],
+    "exitCode": 0
+  },
+  {
+    "step": "production-audit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json",
+      "--omit=dev"
+    ],
+    "exitCode": 0
+  }
+]

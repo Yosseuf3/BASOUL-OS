@@ -1,0 +1,6 @@
+refs/heads/main c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1
+refs/remotes/origin/HEAD c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1
+refs/remotes/origin/architecture/private-package-distribution 460d97f50809a9a2d0280629fc0ea0a8e950e6a4
+refs/remotes/origin/ci/integration-readiness 3ee1ae82b4544fef29314b72953c82fcf2abcbe7
+refs/remotes/origin/main c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1
+refs/tags/v1.0.0 f02abb14391d6bedad5522d1f452702e05e061c3

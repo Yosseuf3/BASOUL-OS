@@ -1,0 +1,135 @@
+[
+  {
+    "repository": "BASOUL-OS",
+    "scope": "mobile",
+    "package": "minimatch",
+    "nodePaths": [
+      "node_modules/minimatch"
+    ],
+    "range": ">=7.0.0 <11.0.1",
+    "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+    "title": "minimatch has potential denial of service via globparts amplification",
+    "severity": "moderate",
+    "fixAvailable": {
+      "name": "expo",
+      "version": "52.0.49",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": true,
+    "evidence": "evidence/BASOUL-OS-mobile-followup-audit.log"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "scope": "mobile",
+    "package": "decode-uri-component",
+    "nodePaths": [
+      "node_modules/decode-uri-component"
+    ],
+    "range": "<=0.4.2",
+    "url": "https://github.com/advisories/GHSA-vcc3-ghjq-m6fr",
+    "title": "decode-uri-component: Denial of service via exponential decoding of malformed percent-encoded input",
+    "severity": "moderate",
+    "fixAvailable": {
+      "name": "expo-router",
+      "version": "58.0.32",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": true,
+    "evidence": "evidence/BASOUL-Accounting-mobile-followup-audit.log"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "scope": "mobile",
+    "package": "decode-uri-component",
+    "nodePaths": [
+      "node_modules/decode-uri-component"
+    ],
+    "range": "<=0.5.0",
+    "url": "https://github.com/advisories/GHSA-qr28-fpjm-wq7f",
+    "title": "decode-uri-component vulnerable to denial of service via quadratic replacement of percent-encoded runs",
+    "severity": "high",
+    "fixAvailable": {
+      "name": "expo-router",
+      "version": "58.0.32",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": true,
+    "evidence": "evidence/BASOUL-Accounting-mobile-followup-audit.log"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "scope": "mobile",
+    "package": "minimatch",
+    "nodePaths": [
+      "node_modules/minimatch"
+    ],
+    "range": ">=7.0.0 <11.0.1",
+    "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+    "title": "minimatch has potential denial of service via globparts amplification",
+    "severity": "moderate",
+    "fixAvailable": {
+      "name": "expo",
+      "version": "52.0.49",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": true,
+    "evidence": "evidence/BASOUL-Accounting-mobile-followup-audit.log"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "scope": "root",
+    "package": "image-size",
+    "nodePaths": [
+      "node_modules/image-size"
+    ],
+    "range": ">=1.2.0 <=2.0.2",
+    "url": "https://github.com/advisories/GHSA-5p2g-fcmc-qvqq",
+    "title": "image-size: JXL and HEIF parsers allow denial of service through infinite loops",
+    "severity": "high",
+    "fixAvailable": {
+      "name": "vinext",
+      "version": "1.4.6",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": false,
+    "evidence": "evidence/YOSSEUF-R2-Research-Lab-root-followup-audit.log"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "scope": "root",
+    "package": "image-size",
+    "nodePaths": [
+      "node_modules/image-size"
+    ],
+    "range": ">=0.6.3 <=2.0.2",
+    "url": "https://github.com/advisories/GHSA-w3rx-r6r6-pgpr",
+    "title": "image-size: ICNS parser allows denial of service through an infinite loop",
+    "severity": "high",
+    "fixAvailable": {
+      "name": "vinext",
+      "version": "1.4.6",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": false,
+    "evidence": "evidence/YOSSEUF-R2-Research-Lab-root-followup-audit.log"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "scope": "root",
+    "package": "satori",
+    "nodePaths": [
+      "node_modules/satori"
+    ],
+    "range": ">=0.0.27 <0.33.5",
+    "url": "https://github.com/advisories/GHSA-wx4j-mvgx-mqwp",
+    "title": "Satori-generated SVG has improper escaping",
+    "severity": "moderate",
+    "fixAvailable": {
+      "name": "vinext",
+      "version": "1.4.6",
+      "isSemVerMajor": true
+    },
+    "productionAuditReportsPackage": false,
+    "evidence": "evidence/YOSSEUF-R2-Research-Lab-root-followup-audit.log"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "image": "postgres@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+  "historical": [
+    {
+      "file": "schema.sql",
+      "sha256": "a984401bd9c290780e454958fa513585b12486fb26a93d98912178f84cf8e4cd"
+    },
+    {
+      "file": "platform-prelude.sql",
+      "sha256": "f1b6309a48a7a1cb1627441cc9406544033884af20dd3d09e7b24c37c4351fc0"
+    },
+    {
+      "file": "routine-acls.sql",
+      "sha256": "8861e0c7ef5f02d952b0fef437d4a95d4a9f64a815280c9af059f2a24cd6ce85"
+    }
+  ],
+  "migrations": [
+    {
+      "file": "20260828214000_account_hierarchy_v150.sql",
+      "sha256": "5cb0af78f7d65e45c77aaafe2cec07f0a612de019574ad87d634baf169c5a102"
+    },
+    {
+      "file": "20260828232500_security_performance_cleanup_v151.sql",
+      "sha256": "d895d17bf1e07d1c2fae11eb1bf6350cd7ad8a00d682c34b6633567a5607d497"
+    },
+    {
+      "file": "20260829014500_general_disbursement_v160.sql",
+      "sha256": "1c269b8ca1f935462b69104e1c635991cb09c5efdeb0d6aa74919af0f6bba122"
+    },
+    {
+      "file": "20260829203000_manual_journal_operations_v180.sql",
+      "sha256": "ba002bd1627b9e66857e416ccafabf3f7e7809e38c492da5a51a632f32dfc696"
+    },
+    {
+      "file": "20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+      "sha256": "ea5a67bf32a8a4393b17b83beb9d836c1ca59cf1176e46ac3914f06540ea562d"
+    },
+    {
+      "file": "20260831190000_canonical_invitation_boundary_v190.sql",
+      "sha256": "5f684182029b369753a7a99a8e65cee48eb033b44e1d3f0e69c9b65aaac90b1a"
+    },
+    {
+      "file": "20260904183500_fix_onboarding_canonical_membership_v191.sql",
+      "sha256": "7e2fc237db7f58d52761cda34a45c267380973078ee4614712b950a477638a3c"
+    },
+    {
+      "file": "20260926131618_mobile_transactional_capability_hardening_v200.sql",
+      "sha256": "a8c6c738f5730017a8a3695163f3ebcd03a03c927590eee670e6949b16440164"
+    },
+    {
+      "file": "20260926132513_mobile_sales_invoice_workspace_v201.sql",
+      "sha256": "c424f01e18904af754ae57306263fbf2733d77ea266b94919eb811258f90c15c"
+    },
+    {
+      "file": "20260926143900_mobile_purchases_receipts_payments_v202.sql",
+      "sha256": "9f7784bd5db5151f413945359d00ce0d6d490d42f5d69d29218933944feb3602"
+    },
+    {
+      "file": "20260927084006_android_020_physical_gate_reconciliation.sql",
+      "sha256": "06e6bacffaed42ae7f625e12697ee546cd224511bb8cd37c415513933370592e"
+    },
+    {
+      "file": "20260928134730_canonical_purchase_invoice_reversal.sql",
+      "sha256": "8d5562372631b35d56a77b92c57f0868b841b89b9a073ac7e57dc0928fed3b9e"
+    },
+    {
+      "file": "20261122113227_require_active_canonical_accounting_membership.sql",
+      "sha256": "c1131bfef65f53a2eb5d1328e9d5f76bb2ea2d70b6500aba98ac686e4307d809"
+    },
+    {
+      "file": "20261122113623_enforce_allocation_invoice_organization.sql",
+      "sha256": "7a862589c0e12584ab08a7252a89e1d260a921755fd33d16676de2d37cd1d94b"
+    }
+  ]
+}

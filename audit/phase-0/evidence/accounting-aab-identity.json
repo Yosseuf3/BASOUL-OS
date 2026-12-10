@@ -1,0 +1,14 @@
+{
+  "artifact": "E:/Codex/Artifacts/BASOUL-Accounting-Production.aab",
+  "sha256": "b895c16ca528c95fbd279a5711832d964375b37022eccb79799ba80aaeac926a",
+  "identity": {
+    "package": "net.basoul.accounting",
+    "versionCode": "1",
+    "versionName": "0.1.0",
+    "compileSdkVersion": "36",
+    "compileSdkVersionCodename": "16"
+  },
+  "signerEvidence": "accounting-aab-certificate.txt",
+  "certificateKind": "Artifact upload signer; not independently verified against Play App Signing console",
+  "lineage": "Version/package may correlate with EAS metadata; no remote EAS artifact hash equality or store track verified"
+}

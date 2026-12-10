@@ -1,0 +1,5 @@
+
+> @yosseuf/foundation@1.0.0 check
+> node scripts/check.mjs
+
+Foundation manifest valid: 8 packages and 6 required documents.

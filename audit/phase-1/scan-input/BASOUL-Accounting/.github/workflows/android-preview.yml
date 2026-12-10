@@ -1,0 +1,60 @@
+name: BASOUL Accounting Android Preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/android-preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: basoul-accounting-android-preview
+  cancel-in-progress: false
+
+jobs:
+  preview-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.13.1
+
+      - name: Install mobile dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+
+      - name: Launch quality gate
+        run: npm run launch:check
+
+      - name: Require Expo token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "EXPO_TOKEN repository secret is required for an EAS Android build."
+            exit 1
+          fi
+
+      - name: Verify Expo identity
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest whoami
+
+      - name: Build Android APK
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            npx eas-cli@latest build -p android --profile production-internal --non-interactive
+          else
+            npx eas-cli@latest build -p android --profile preview --non-interactive
+          fi

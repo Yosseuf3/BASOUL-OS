@@ -1,0 +1,12 @@
+{
+  "cleanWorktree": true,
+  "reversePatchCheck": "PASS",
+  "originalMigrationsUnchanged": 32,
+  "protectedAssetIdentityFilesUnchanged": 7,
+  "preservedUserWorktrees": 3,
+  "preservedTrackedFiles": 1057,
+  "snapshotFiles": 208,
+  "productionMutations": 0,
+  "existingUserSourceMutations": 0,
+  "paidBuilds": 0
+}

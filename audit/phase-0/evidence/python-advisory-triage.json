@@ -1,0 +1,186 @@
+[
+  {
+    "name": "python-multipart",
+    "version": "0.0.20",
+    "advisories": [
+      {
+        "id": "PYSEC-2026-1852",
+        "aliases": [
+          "GHSA-wp53-j4wj-2cfg",
+          "CVE-2026-24486"
+        ],
+        "fixVersions": [
+          "0.0.22"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Non-default filename/directory configuration not observed in committed FastAPI gateway",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-3038",
+        "aliases": [
+          "GHSA-mj87-hwqh-73pj",
+          "CVE-2026-40347"
+        ],
+        "fixVersions": [
+          "0.0.26"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-3037",
+        "aliases": [
+          "GHSA-6jv3-5f52-599m",
+          "CVE-2026-53538"
+        ],
+        "fixVersions": [
+          "0.0.30"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-3036",
+        "aliases": [
+          "CVE-2026-53539",
+          "GHSA-5rvq-cxj2-64vf"
+        ],
+        "fixVersions": [
+          "0.0.30"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-3040",
+        "aliases": [
+          "GHSA-v9pg-7xvm-68hf",
+          "CVE-2026-53540"
+        ],
+        "fixVersions": [
+          "0.0.31"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-3039",
+        "aliases": [
+          "CVE-2026-42561",
+          "GHSA-pp6c-gr5w-3c5g"
+        ],
+        "fixVersions": [
+          "0.0.27"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      }
+    ],
+    "liveVersionVerified": false
+  },
+  {
+    "name": "starlette",
+    "version": "0.46.2",
+    "advisories": [
+      {
+        "id": "PYSEC-2026-161",
+        "aliases": [
+          "GHSA-86qp-5c8j-p5mr",
+          "X41-2026-002",
+          "CVE-2026-48710"
+        ],
+        "fixVersions": [
+          "1.0.1"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-249",
+        "aliases": [
+          "GHSA-82w8-qh3p-5jfq",
+          "CVE-2026-54283"
+        ],
+        "fixVersions": [
+          "1.3.1"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-248",
+        "aliases": [
+          "GHSA-jp82-jpqv-5vv3",
+          "CVE-2026-54282"
+        ],
+        "fixVersions": [
+          "1.3.0"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-1942",
+        "aliases": [
+          "GHSA-7f5h-v6xp-fcq8",
+          "CVE-2025-62727"
+        ],
+        "fixVersions": [
+          "0.49.1"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Affected optional component/configuration not observed in committed two-route gateway; full deployment remains unknown",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-1941",
+        "aliases": [
+          "CVE-2025-54121",
+          "GHSA-2c2j-9gv5-cj73"
+        ],
+        "fixVersions": [
+          "0.47.2"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Potentially relevant to multipart serving; exploitability not tested",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-2281",
+        "aliases": [
+          "GHSA-wqp7-x3pw-xc5r",
+          "CVE-2026-48818"
+        ],
+        "fixVersions": [
+          "1.1.0"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Affected optional component/configuration not observed in committed two-route gateway; full deployment remains unknown",
+        "versionMatch": true
+      },
+      {
+        "id": "PYSEC-2026-2280",
+        "aliases": [
+          "CVE-2026-48817",
+          "GHSA-x746-7m8f-x49c"
+        ],
+        "fixVersions": [
+          "1.1.0"
+        ],
+        "severity": "NOT_PROVIDED_BY_THIS_TOOL",
+        "applicability": "Affected optional component/configuration not observed in committed two-route gateway; full deployment remains unknown",
+        "versionMatch": true
+      }
+    ],
+    "liveVersionVerified": false
+  }
+]

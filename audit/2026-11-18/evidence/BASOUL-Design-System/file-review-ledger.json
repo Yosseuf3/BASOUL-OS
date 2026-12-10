@@ -1,0 +1,573 @@
+[
+  {
+    "path": ".github/workflows/quality.yml",
+    "canonicalBlob": "4eb6f14aca1bbe65be5f6c78ae7d4b238d0d49e2",
+    "size": 513,
+    "manualReview": false,
+    "sha256": "e022582f828757620ca21f5b8a2e7dbf9ea5c009b81b176286f4571244d4adea",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 27
+  },
+  {
+    "path": ".gitignore",
+    "canonicalBlob": "06432fd43e70edd8b93e5bac372c991d7f0be623",
+    "size": 65,
+    "manualReview": false,
+    "sha256": "b9d324df71674e9e712700260884b8ae1fe7025d10e3594e1502ce193a1ed7d3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "BASOUL_VISUAL_BOUNDARY.md",
+    "canonicalBlob": "92cf0683326a5e1ed46d2ef71b651edfbb2006a9",
+    "size": 1251,
+    "manualReview": true,
+    "sha256": "440214386c1f11013e8aaa0a4c27d6b877d80db7906a28cdd4674d32673a76cd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 45,
+    "manualEvidence": "Targeted review; SECURITY_FINDINGS.csv"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "canonicalBlob": "f99bd69d3d46599908a29aef2cf1c9b87720d9af",
+    "size": 679,
+    "manualReview": false,
+    "sha256": "e244020e21a58a15b622db75cc918db9259926a3b0d613509ba88c1b426f10fd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "COPYRIGHT.md",
+    "canonicalBlob": "fc69256c78d897b07b402f3ac0f3176cc996df0f",
+    "size": 1296,
+    "manualReview": false,
+    "sha256": "dda96e07f853f8d3de00f03e3633a69344d74837086f5fa5a1d1ae67232f68c2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 24
+  },
+  {
+    "path": "LICENSE",
+    "canonicalBlob": "fb43565f2f723f2caf4843178838b44719f8c056",
+    "size": 245,
+    "manualReview": false,
+    "sha256": "52b259bec529f008d71026f3b6e7742a7bae043db7759df47bc245add113e350",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "README.md",
+    "canonicalBlob": "923127d00170e72841330335402ca0f2ded9929f",
+    "size": 2345,
+    "manualReview": false,
+    "sha256": "9813be7c7da410726d651cb2a5fda28020db58256ca080cf8e363f6c5249b67e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 49
+  },
+  {
+    "path": "apps/docs/index.html",
+    "canonicalBlob": "dc27e4aa602c5441ac1b1a2f9885d1aef9187912",
+    "size": 1536,
+    "manualReview": false,
+    "sha256": "78fa9858fdc4d4abf345a731cce5017a5759d1f90215d4e10259851b69bc9c94",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "apps/docs/package.json",
+    "canonicalBlob": "a297f4021b2e681a175bcb267e3972c74f2ba2a2",
+    "size": 85,
+    "manualReview": false,
+    "sha256": "f7d39494772afd7261b9bfa9c7586ea6f4b5598a7b27f6bdb8c111f295cfa5a4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/CONSUMER_INTEGRATION_CONTRACT.md",
+    "canonicalBlob": "bf2a1c8509b5911b53026207c3ac41a88066ae06",
+    "size": 2567,
+    "manualReview": false,
+    "sha256": "0a52753c6576a4dd99b528b4ca24dac23fb57b2d497269265fa1bb9bb42716f1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 49
+  },
+  {
+    "path": "docs/PACKAGE_DISTRIBUTION_CONTRACT.md",
+    "canonicalBlob": "df3bcaa5cb0811c361caba7e614de4d35a9c0444",
+    "size": 3446,
+    "manualReview": false,
+    "sha256": "e5b97f7565a6f8c31a7b59298796ede9617299c87db1cdf3928037c2d41296b6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 60
+  },
+  {
+    "path": "docs/RELEASE.md",
+    "canonicalBlob": "c469bb167ba8a08a0600b1e06e8e05ec3b61eea4",
+    "size": 467,
+    "manualReview": false,
+    "sha256": "b4d902486f9b4e6a9789d94c5a30c86483ad4dff644b224eeaa4fd9e4ad5a878",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/brand/principles.md",
+    "canonicalBlob": "61de6512cbb9a2a34061a26ded6136ff964fc33f",
+    "size": 404,
+    "manualReview": false,
+    "sha256": "b172e62a04e1acf496b19fed47bdb36ebed8a867e4ac42818a025b874f344f8b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/components/button.md",
+    "canonicalBlob": "a1c015950917d34d78f24775c7269198c224be18",
+    "size": 498,
+    "manualReview": false,
+    "sha256": "94516d6a9fad053235d77e67d44f0421b90cbe3230ff3bc48283e28a1e9b8a25",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/components/forms.md",
+    "canonicalBlob": "419d3bccf5ce10deba5544adbbc2003c9e688359",
+    "size": 449,
+    "manualReview": false,
+    "sha256": "2584c3121b3752f13727cdaa801c02db60e16e90a501d5a1170444e53d1136e0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/components/getting-started.md",
+    "canonicalBlob": "a2addd2f4bdf5087c8acae006dda1d79f9b48daa",
+    "size": 785,
+    "manualReview": false,
+    "sha256": "0e93eb84b8215a2f9e0e832476af2bf0a3dcc9431203c6cf390d24f587782222",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 20
+  },
+  {
+    "path": "docs/foundations/accessibility.md",
+    "canonicalBlob": "61feff9702ba1f3289351a2213f4dee4b34e25c4",
+    "size": 856,
+    "manualReview": false,
+    "sha256": "3496fa9daafca2eb1adf84cb3a3b47ce53b187efbb8ec690ca8ea78d888e7716",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "docs/foundations/color.md",
+    "canonicalBlob": "17094543652d9573b6052fc154da88898ee8d0c4",
+    "size": 811,
+    "manualReview": false,
+    "sha256": "535f497c7e0ce275a26dbeeb9c9f94b266ae008b2e9217810f3117182b858214",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 14
+  },
+  {
+    "path": "docs/foundations/iconography.md",
+    "canonicalBlob": "6ddae05c660c846b0bc8c6b0fec783fa152a4e4d",
+    "size": 626,
+    "manualReview": false,
+    "sha256": "f259b79df4499d8664e17d414f887f9da608ee6154aa33f05359ac919368af98",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/foundations/motion.md",
+    "canonicalBlob": "0d8d4ebe4b4702182be8abe7498cd7296468d87e",
+    "size": 486,
+    "manualReview": false,
+    "sha256": "674d287046f39493b23178349df822cbec41f38e047ccb0d9e37e22b42595775",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 11
+  },
+  {
+    "path": "docs/foundations/spacing-layout.md",
+    "canonicalBlob": "2e194dd77b7068337e2853a7d92d7fe8ae1b7e36",
+    "size": 650,
+    "manualReview": false,
+    "sha256": "9e0951c7febc78d3807e86631c5c2e6454851ffb89ed0d40d5c20fc554554cb2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/foundations/theming.md",
+    "canonicalBlob": "4af534a703e51b2dbce980cd6a486298571ad034",
+    "size": 644,
+    "manualReview": false,
+    "sha256": "660543fa7aa23a3388df379058272756124a01f16c044c28cd225f30aa9cf6df",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "docs/foundations/typography.md",
+    "canonicalBlob": "d54b7003bd8842d2087d099485130bb0ff5b6f76",
+    "size": 698,
+    "manualReview": false,
+    "sha256": "6e551481cd022d373d8ded4c8adf4f281173442316d24551f389f4b0505d23d2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 11
+  },
+  {
+    "path": "docs/migration/BASOUL_DESIGN_SYSTEM_RENAME_READINESS_2026-08-23.md",
+    "canonicalBlob": "5eb26d9cf0477bfba51c7a6f14bb625db487753b",
+    "size": 4070,
+    "manualReview": false,
+    "sha256": "db6793b88ccf978d3d736627cddab58b27780c0afc732e98227a7c994ed051f4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 107
+  },
+  {
+    "path": "docs/migration/from-yosseuf-os.md",
+    "canonicalBlob": "0a146ff0aafc17555de77aa68b79a5aabd07dac4",
+    "size": 1165,
+    "manualReview": false,
+    "sha256": "292ebb6cbb93967e5a9c355f977ac4283b24f4260146b895aac48ccb9f5cf69a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 21
+  },
+  {
+    "path": "package-lock.json",
+    "canonicalBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "size": 36467,
+    "manualReview": false,
+    "sha256": "27e7c3533d6c5c363c6896df543287701670a9c40684f7ebe140ad83950f0858",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 1060
+  },
+  {
+    "path": "package.json",
+    "canonicalBlob": "85ee2a6b4bb89ac98d17cb5de083e293f67dd721",
+    "size": 748,
+    "manualReview": false,
+    "sha256": "474de0466a70fdc1b4281f5c3a0200edbba3bb14652bc0fc77cbb28e59226114",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 25
+  },
+  {
+    "path": "packages/components/package.json",
+    "canonicalBlob": "8bf5acc93b519a69f56a46f2507317ff3ee74789",
+    "size": 327,
+    "manualReview": false,
+    "sha256": "04b8eedb4a08618b9cad3cd031b2d05a839b233e761062827fc038358a2509cf",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/components/src/badge.tsx",
+    "canonicalBlob": "2d09507434f8782268dbfa211d297fd14d029c65",
+    "size": 493,
+    "manualReview": false,
+    "sha256": "0b035e057dabea1028fe471c69db18907da732084e7167adaae81e2dd016e1cb",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/components/src/button.tsx",
+    "canonicalBlob": "9385992e6fbad7eed85b49bcc29aa6b004d0f871",
+    "size": 1077,
+    "manualReview": false,
+    "sha256": "5f0a8d7f961e157cb0000b68863810af937fa5107cd6faf14dfbf1636049db0c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 11
+  },
+  {
+    "path": "packages/components/src/card.tsx",
+    "canonicalBlob": "89b8cdd1f24aac520b3de60218ce25b9844580db",
+    "size": 883,
+    "manualReview": false,
+    "sha256": "6241b264345904a143920edb09adbb6a8a6aa74db54522c0ccefdc65d5138e7e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "packages/components/src/index.ts",
+    "canonicalBlob": "322b7b37a12ba193982510b67297cff741094add",
+    "size": 325,
+    "manualReview": false,
+    "sha256": "75d3338f786225d1dc620b6b1d754ae4fa7d5853714052364943523dde117687",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/components/src/input.tsx",
+    "canonicalBlob": "4f84aeaa37640924264ee323cdae859216fdb4a1",
+    "size": 1279,
+    "manualReview": false,
+    "sha256": "c38198f27fae55b544089ead958c870683aaff659724e29ea119712809d1ce07",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "packages/components/src/select.tsx",
+    "canonicalBlob": "bbcf85455e2bc49f371f5058ef10ba9f7c0f4a6a",
+    "size": 1362,
+    "manualReview": false,
+    "sha256": "41f302e08ec388c3b0fcb0de9ff3acff5dbd03295feed529df1c4d1759e3cf51",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "packages/components/src/styles.css",
+    "canonicalBlob": "d16966d71b43dca3a3c9f8a359f742c0af262b06",
+    "size": 5503,
+    "manualReview": false,
+    "sha256": "be5c0b06f821f2266949799d48ef4fe61fdd1c56c250abf7720c1c7cecabd01d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 44
+  },
+  {
+    "path": "packages/components/src/utils.ts",
+    "canonicalBlob": "9300c18eb34403e64829f39186fb2435331dd766",
+    "size": 125,
+    "manualReview": false,
+    "sha256": "5869d51db541103e2e6c20de8097136eb7b4eb2d8227d6b6fa6839ad7ce5b5e6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/components/tsconfig.json",
+    "canonicalBlob": "1431a59b92e6ec63cf7bd8dcac40e1dd4d2211dd",
+    "size": 221,
+    "manualReview": false,
+    "sha256": "e72908aba3e07891df921f842ea6abba79f3d47de66e72d4b033eee396c1f436",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/config/eslint.js",
+    "canonicalBlob": "225dde38bdcd8f9175699bf3b8d9ce0f376d39d9",
+    "size": 191,
+    "manualReview": false,
+    "sha256": "ad6dc9297dc51efefb79f2154619bf0b4976df2d6b9f5f56d1f25e03676bb224",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/config/package.json",
+    "canonicalBlob": "373213a40dc9fb6f326ed41c3ba8a22c4b879437",
+    "size": 256,
+    "manualReview": false,
+    "sha256": "dc73ae2c6788bd86d404657a5fa8f169c6d8e080320a47aa5f2adae5f1bdc2aa",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/config/typescript.json",
+    "canonicalBlob": "d776ea1eae01a85e9763641f0078f3ba8c418fea",
+    "size": 218,
+    "manualReview": false,
+    "sha256": "3a1e8675f3e50b9dbe615b8cc53e1679f7a42b88ae7ef62775f7b9e7a5633834",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/css/package.json",
+    "canonicalBlob": "432b304cafcfcab75a50b918f0d89bd56f74d72c",
+    "size": 215,
+    "manualReview": false,
+    "sha256": "559176a9514f857aa4fb6a4f28c0641e8ebdc3d6ad106c0a92e030f53cf4addf",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/css/src/foundation.css",
+    "canonicalBlob": "0d911610b39dd0a4acd66fafede95824bff4b9e8",
+    "size": 1734,
+    "manualReview": false,
+    "sha256": "210675b05d758af79eb4399d02dae889899c0a23fbccabdc167a3cd91b8458f0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "packages/icons/package.json",
+    "canonicalBlob": "8d2f02305973965de37a5ed13f04920525d1c32a",
+    "size": 200,
+    "manualReview": false,
+    "sha256": "070d0afb23b4940f23c4a18ad1e4e495069c3f3192068a4618b67d74ffd067c2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/icons/src/index.js",
+    "canonicalBlob": "c89f01ce517cde0b2c8d9554b921c33b88a88499",
+    "size": 297,
+    "manualReview": false,
+    "sha256": "df4e1352a121f852f4a406eeff534a632af86ba21011a26fc671c8172d82f0f8",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/motion/package.json",
+    "canonicalBlob": "ae16f2f49e7666468ecbd3f3b08d9a4d0cfa7a0a",
+    "size": 148,
+    "manualReview": false,
+    "sha256": "00c54e51cab4e34833bb80f62ffba746c117a162645790b89841bdcf69e6bf3d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/motion/src/index.js",
+    "canonicalBlob": "990693f583ec786296dde64dc25465d7c86f9432",
+    "size": 540,
+    "manualReview": false,
+    "sha256": "b56de843942ec1c367167a86f2923707082b44e29516f619055a7102f1015d49",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/tailwind/package.json",
+    "canonicalBlob": "f2d8524e9cddff976ae42707a40896707d3bfa3f",
+    "size": 150,
+    "manualReview": false,
+    "sha256": "70e5986ffe69a10e991b58b9ef9ed5026d98e58107f930773ae476c2437e5175",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/tailwind/src/index.js",
+    "canonicalBlob": "18c3733ae137144e88b7e71918ca25286544492d",
+    "size": 880,
+    "manualReview": false,
+    "sha256": "25eda32f2ce3146f6b25fa7a569e57abe4a5a663e391f9406237e1afbe90a58c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "packages/themes/package.json",
+    "canonicalBlob": "6605b68b052391b1892baa74860e33ec569efa5c",
+    "size": 210,
+    "manualReview": false,
+    "sha256": "b169c52f9b06173c41a4de582fcc6749574b8515fe02b31d36adef97e75e6937",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "packages/tokens/package.json",
+    "canonicalBlob": "9f9767c3273d9205ba665d31382bf9164ea52740",
+    "size": 199,
+    "manualReview": false,
+    "sha256": "557e0034735f91aff33925a4657be023b3cccbf0f3f784b36b2032a7d9e327a2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "packages/tokens/src/index.js",
+    "canonicalBlob": "2ce8c6d7a2db6826e60202283132baea7efab132",
+    "size": 299,
+    "manualReview": false,
+    "sha256": "9518615310c566c5444ee58a2295594efaf93620926617c696187861f0e9021f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "packages/tokens/src/themes.json",
+    "canonicalBlob": "da2fe19b4704216cdab1e35388a7f05a48dee343",
+    "size": 2326,
+    "manualReview": false,
+    "sha256": "6301c78ac508d117d5d5ed6994defeea09b6fa265e97e60e49f572f21b9c27de",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 30
+  },
+  {
+    "path": "packages/tokens/src/tokens.json",
+    "canonicalBlob": "16c396764f3b3b3da7061ae0386310f63386bf7d",
+    "size": 2569,
+    "manualReview": false,
+    "sha256": "736cbd66bb03821ca0c4e47a594ac1591a473bcfde5f9fcf67b6971270ebdbd2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 28
+  },
+  {
+    "path": "scripts/build.mjs",
+    "canonicalBlob": "741bace8f246ba0f1d41b2aa65e6ec64fe2cd0d2",
+    "size": 3104,
+    "manualReview": false,
+    "sha256": "4369348dfccce9a3a6c203d7b3b29fa9d55b0d937a0cfcd3e9050af7ccf6db7e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 47
+  },
+  {
+    "path": "scripts/check.mjs",
+    "canonicalBlob": "67756036f75bee352c387777add34fe90844ce50",
+    "size": 792,
+    "manualReview": false,
+    "sha256": "947efdba61afcfbc5604d2aa2d044533a33b60a43211bc57651be5a072add489",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 13
+  },
+  {
+    "path": "tests/component-contract.test.mjs",
+    "canonicalBlob": "75db43c9ad8b7b1a136b12850d455444c183dea8",
+    "size": 1164,
+    "manualReview": false,
+    "sha256": "c6d8156cd61b2e005836a71bdaa73e66af60cab4d2febba0db99dcc06772e745",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 31
+  },
+  {
+    "path": "tests/foundation.test.mjs",
+    "canonicalBlob": "f9c64360a73dc77346c7066889d8e6e1dad23f82",
+    "size": 2078,
+    "manualReview": false,
+    "sha256": "20116db2435df13b5d9cf57360c82b51b400d906c6368c7b7556cef0649dc640",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 43
+  }
+]

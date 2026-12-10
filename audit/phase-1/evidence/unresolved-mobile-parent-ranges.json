@@ -1,0 +1,42 @@
+{
+  "BASOUL-OS": [
+    {
+      "parent": "node_modules/@expo/fingerprint",
+      "parentVersion": "0.20.16",
+      "dependency": "minimatch",
+      "requestedRange": "^10.2.6"
+    },
+    {
+      "parent": "node_modules/glob",
+      "parentVersion": "14.0.6",
+      "dependency": "minimatch",
+      "requestedRange": "^11.0.5"
+    }
+  ],
+  "BASOUL-Accounting": [
+    {
+      "parent": "node_modules/@expo/fingerprint",
+      "parentVersion": "0.20.16",
+      "dependency": "minimatch",
+      "requestedRange": "^10.2.6"
+    },
+    {
+      "parent": "node_modules/expo-router",
+      "parentVersion": "57.0.31",
+      "dependency": "query-string",
+      "requestedRange": "^7.1.3"
+    },
+    {
+      "parent": "node_modules/glob",
+      "parentVersion": "14.0.6",
+      "dependency": "minimatch",
+      "requestedRange": "^11.0.5"
+    },
+    {
+      "parent": "node_modules/query-string",
+      "parentVersion": "7.1.3",
+      "dependency": "decode-uri-component",
+      "requestedRange": "^0.2.2"
+    }
+  ]
+}

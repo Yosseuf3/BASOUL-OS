@@ -1,0 +1,19 @@
+{
+  "requiredReports": 12,
+  "findings": 60,
+  "uniqueFindings": 60,
+  "allDispositionFieldsComplete": true,
+  "evidenceReferencesExist": true,
+  "cleanIsolatedRepositories": 6,
+  "reversePatchChecks": 6,
+  "lockedScopes": 7,
+  "protectedFiles": 102,
+  "automatedScannedFiles": 1173,
+  "snapshotFiles": 1315,
+  "filesNotListedBySemgrep": 142,
+  "automatedParserGaps": 12,
+  "manualGapReviews": 12,
+  "productionMutations": 0,
+  "existingUserSourceMutations": 0,
+  "paidBuilds": 0
+}

@@ -1,0 +1,12 @@
+{
+  "authority": "Historical 2026-08-24 source plus subsequent canonical migrations; not current-production attestation",
+  "container": "basoul-p2-test-1795346751838",
+  "image": "postgres@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+  "results": [
+    {
+      "name": "HARNESS_SETUP_OR_FATAL",
+      "status": "BLOCKED",
+      "error": "psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: FATAL:  the database system is shutting down"
+    }
+  ]
+}

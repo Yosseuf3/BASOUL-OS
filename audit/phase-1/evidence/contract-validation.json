@@ -1,0 +1,42 @@
+[
+  {
+    "repo": "BASOUL-OS",
+    "step": "check:release",
+    "exitCode": 0
+  },
+  {
+    "repo": "BASOUL-OS",
+    "step": "validate:yvl",
+    "exitCode": 0
+  },
+  {
+    "repo": "BASOUL-OS",
+    "step": "validate:yvl-product",
+    "exitCode": 0
+  },
+  {
+    "repo": "BASOUL-OS",
+    "step": "validate:foundation",
+    "exitCode": 0
+  },
+  {
+    "repo": "BASOUL-OS",
+    "step": "validate:a11y",
+    "exitCode": 0
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "step": "check",
+    "exitCode": 0
+  },
+  {
+    "repo": "yosseuf-hq",
+    "step": "validate",
+    "exitCode": 0
+  },
+  {
+    "repo": "YOSSEUF-R2-Research-Lab",
+    "step": "validate",
+    "exitCode": 0
+  }
+]

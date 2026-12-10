@@ -1,0 +1,20 @@
+npm notice run yosseuf-hq@1.0.0 validate
+npm notice run npm run validate:registry && npm run validate:phase0 && npm run validate:design-system && npm run validate:foundation && npm run validate:docs && npm run validate:governance
+npm notice run yosseuf-hq@1.0.0 validate:registry
+npm notice run node scripts/validate-registry.mjs
+Registry valid: 10 records; dependencies acyclic; unknowns explicit; evidence present.
+npm notice run yosseuf-hq@1.0.0 validate:phase0
+npm notice run node scripts/validate-phase0.mjs
+Phase 0 governance valid: ownership, metadata, CI baseline, examples and 10 proposed ADRs.
+npm notice run yosseuf-hq@1.0.0 validate:design-system
+npm notice run node scripts/validate-design-system.mjs
+Foundation v1.0.0 compliance verified: semantic visuals, RTL-safe layout, focus, reduced motion, forced colors, and responsive contracts.
+npm notice run yosseuf-hq@1.0.0 validate:foundation
+npm notice run node scripts/validate-foundation.mjs
+Foundation integration valid: signed semantic source, zero product token duplication, RTL and dark mode enabled.
+npm notice run yosseuf-hq@1.0.0 validate:docs
+npm notice run node scripts/validate-docs.mjs
+Documentation valid: ecosystem canon, architecture atlas, release center, 7 centers, 6 ADRs, legal copyright record, no duplicated root records.
+npm notice run yosseuf-hq@1.0.0 validate:governance
+npm notice run node scripts/validate-governance.mjs
+Governance valid: 8 authoritative records and protected ecosystem domains.

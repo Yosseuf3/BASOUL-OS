@@ -1,0 +1,182 @@
+{
+  "inventory": [
+    {
+      "repository": "Yosseuf3/BASOUL-OS",
+      "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 589,
+      "textFilesAutomatedReviewed": 555,
+      "codeConfigTextFiles": 378,
+      "binaryFilesInventoried": 34,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": []
+    },
+    {
+      "repository": "Yosseuf3/BASOUL-Accounting",
+      "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 197,
+      "textFilesAutomatedReviewed": 194,
+      "codeConfigTextFiles": 166,
+      "binaryFilesInventoried": 3,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": []
+    },
+    {
+      "repository": "Yosseuf3/BASOUL-AI",
+      "commit": "0566689695f1290803a618618ecb8f215479b90b",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 241,
+      "textFilesAutomatedReviewed": 241,
+      "codeConfigTextFiles": 136,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": []
+    },
+    {
+      "repository": "Yosseuf3/BASOUL-Design-System",
+      "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 57,
+      "textFilesAutomatedReviewed": 57,
+      "codeConfigTextFiles": 34,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": []
+    },
+    {
+      "repository": "Yosseuf3/yosseuf-hq",
+      "commit": "d3050901985784a87d181bb638d210dc566d7db7",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 130,
+      "textFilesAutomatedReviewed": 130,
+      "codeConfigTextFiles": 35,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": []
+    },
+    {
+      "repository": "Yosseuf3/YOSSEUF-R2-Research-Lab",
+      "commit": "57add42ee2f98247b40e4e36441533825d6b01a5",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 96,
+      "textFilesAutomatedReviewed": 96,
+      "codeConfigTextFiles": 40,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": []
+    }
+  ],
+  "secretCandidates": [],
+  "complexityTop": [
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "app/dashboard/page.tsx",
+      "line": 13,
+      "end": 82,
+      "name": "DashboardPage",
+      "complexity": 100
+    },
+    {
+      "repo": "BASOUL-OS",
+      "path": "app/page.tsx",
+      "line": 78,
+      "end": 396,
+      "name": "Home",
+      "complexity": 75
+    },
+    {
+      "repo": "BASOUL-OS",
+      "path": "supabase/functions/architectural-analyze/index.ts",
+      "line": 601,
+      "end": 858,
+      "name": "(anonymous)",
+      "complexity": 69
+    },
+    {
+      "repo": "BASOUL-OS",
+      "path": "packages/decision-engine/src/index.ts",
+      "line": 21,
+      "end": 128,
+      "name": "getExecutiveDecision",
+      "complexity": 59
+    },
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "components/item-form.tsx",
+      "line": 14,
+      "end": 18,
+      "name": "submit",
+      "complexity": 55
+    },
+    {
+      "repo": "BASOUL-OS",
+      "path": "supabase/functions/architectural-analyze/index.ts",
+      "line": 312,
+      "end": 557,
+      "name": "extractPdfPlanElements",
+      "complexity": 48
+    },
+    {
+      "repo": "BASOUL-OS",
+      "path": "supabase/functions/organization-admin/index.ts",
+      "line": 53,
+      "end": 166,
+      "name": "(anonymous)",
+      "complexity": 48
+    },
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "components/app-shell.tsx",
+      "line": 11,
+      "end": 57,
+      "name": "AppShell",
+      "complexity": 48
+    },
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "app/reports/cash-flow/page.tsx",
+      "line": 43,
+      "end": 147,
+      "name": "CashFlowPage",
+      "complexity": 46
+    },
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "components/manual-journal-form.tsx",
+      "line": 17,
+      "end": 92,
+      "name": "ManualJournalForm",
+      "complexity": 46
+    },
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "app/credit-notes/[id]/print/page.tsx",
+      "line": 2,
+      "end": 2,
+      "name": "NotePrintPage",
+      "complexity": 45
+    },
+    {
+      "repo": "BASOUL-Accounting",
+      "path": "app/sales/[id]/print/page.tsx",
+      "line": 12,
+      "end": 42,
+      "name": "SalesInvoicePrintPage",
+      "complexity": 45
+    }
+  ],
+  "sqlObjects": 585
+}

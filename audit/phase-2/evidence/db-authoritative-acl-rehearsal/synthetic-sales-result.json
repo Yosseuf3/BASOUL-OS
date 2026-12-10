@@ -1,0 +1,11 @@
+{
+  "status": "posted",
+  "subtotal": 1,
+  "issued_at": null,
+  "tax_total": 0.15,
+  "invoice_id": "a101bd9f-bf0a-4900-aeb0-17234aab983c",
+  "invoice_no": "INV-000000001",
+  "grand_total": 1.15,
+  "zatca_enabled": false,
+  "journal_entry_id": "6131d052-5b30-43ea-8618-5d9e98bc6373"
+}

@@ -1,0 +1,2 @@
+ERROR: Could not find a version that satisfies the requirement semgrep==1.143.0 (from versions: none)
+ERROR: No matching distribution found for semgrep==1.143.0

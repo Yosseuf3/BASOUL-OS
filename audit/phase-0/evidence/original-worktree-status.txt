@@ -1,0 +1,7 @@
+?? AGENTS.md
+?? CLAUDE.md
+?? audit/
+?? docs/operations/FINAL_PRODUCTION_READINESS_VERIFICATION.md
+?? docs/operations/POST_RELEASE_IMPROVEMENT_BACKLOG.md
+?? docs/operations/VERCEL_DEPLOYMENT_RECOVERY.md
+?? error.log

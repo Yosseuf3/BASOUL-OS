@@ -1,0 +1,21 @@
+{
+  "requiredReports": 10,
+  "phase2EvidenceFilesVerified": 372,
+  "phase2CommitCountVerified": 5,
+  "priorFindingsRetained": 7,
+  "requiredConcurrencyCategories": 8,
+  "historicalChecks": 41,
+  "historicalPass": 39,
+  "historicalFail": 2,
+  "currentSchemaChecks": "NOT_TESTED; AUTHORITATIVE_SCHEMA_BLOCKED",
+  "missingCurrentRoutinesResolved": 0,
+  "rootGatesPass": 6,
+  "currentCliProjectStatus": "INACTIVE",
+  "financialSqlChanges": 0,
+  "sourceDeltaFiles": 3,
+  "sourceCommit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+  "productionMutations": 0,
+  "activations": 0,
+  "customerFinancialRecordsRetrieved": 0,
+  "paidBuilds": 0
+}

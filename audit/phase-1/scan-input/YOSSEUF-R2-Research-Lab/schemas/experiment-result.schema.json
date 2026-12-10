@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research.yosseuf.local/schemas/experiment-result.schema.json",
+  "title": "YOSSEUF R2 Experiment Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["experimentId","runId","dryRun","startedAt","finishedAt","metrics","failures","artifacts"],
+  "properties": {
+    "experimentId": { "type": "string", "pattern": "^R2-[A-Z]+-[0-9]{3}$" },
+    "runId": { "type": "string", "minLength": 1 },
+    "dryRun": { "type": "boolean" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "metrics": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name","value","unit","direction"], "properties": { "name": { "type": "string" }, "value": { "type": "number" }, "unit": { "type": "string" }, "direction": { "enum": ["higher","lower"] } } } },
+    "failures": { "type": "array", "items": { "type": "string" } },
+    "artifacts": { "type": "array", "items": { "type": "string" } }
+  }
+}

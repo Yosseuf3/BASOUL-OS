@@ -1,0 +1,60 @@
+[
+  {
+    "name": "public.create_organization_with_owner",
+    "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+    "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+    "line": 537,
+    "authority": "Historical committed schema export/rehearsal; engineering validation required before promotion; not confirmed production SQL",
+    "candidateCommits": [
+      "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "ff535b24c34e3b5a53ede79a2e5a5eb5e4e0a9a3"
+    ]
+  },
+  {
+    "name": "public.create_organization_with_owner",
+    "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+    "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+    "line": 2031,
+    "authority": "Historical committed schema export/rehearsal; engineering validation required before promotion; not confirmed production SQL",
+    "candidateCommits": [
+      "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "ff535b24c34e3b5a53ede79a2e5a5eb5e4e0a9a3"
+    ]
+  },
+  {
+    "name": "public.can_admin_org",
+    "blob": "d639c09922a964bd2e3f58907aa3102efbe35f0a",
+    "path": "supabase/rehearsal/003_forward.sql",
+    "line": 12,
+    "authority": "Historical committed schema export/rehearsal; engineering validation required before promotion; not confirmed production SQL",
+    "candidateCommits": [
+      "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "ff535b24c34e3b5a53ede79a2e5a5eb5e4e0a9a3",
+      "0acaf0df348f9e5f820828041b9fbdb07833bc58"
+    ]
+  },
+  {
+    "name": "public.can_admin_org",
+    "blob": "d19ace00a6de7edd52de0d6a533223ce45c1bc4e",
+    "path": "supabase/rehearsal/001_baseline.sql",
+    "line": 40,
+    "authority": "Historical committed schema export/rehearsal; engineering validation required before promotion; not confirmed production SQL",
+    "candidateCommits": [
+      "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "ff535b24c34e3b5a53ede79a2e5a5eb5e4e0a9a3",
+      "0acaf0df348f9e5f820828041b9fbdb07833bc58"
+    ]
+  },
+  {
+    "name": "public.can_admin_org",
+    "blob": "2c57cca446d742c25911879de24de31061c9c624",
+    "path": "supabase/rehearsal/004_rollback.sql",
+    "line": 17,
+    "authority": "Historical committed schema export/rehearsal; engineering validation required before promotion; not confirmed production SQL",
+    "candidateCommits": [
+      "99eb34b838649bf136ffe3b90b3d31e7af802e88",
+      "ff535b24c34e3b5a53ede79a2e5a5eb5e4e0a9a3",
+      "0acaf0df348f9e5f820828041b9fbdb07833bc58"
+    ]
+  }
+]

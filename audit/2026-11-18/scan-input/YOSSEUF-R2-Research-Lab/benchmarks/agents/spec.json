@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","id":"BENCH-AGENTS-001","title":"Bounded engineering task orchestration","status":"specified","fixturePolicy":"synthetic-only","metrics":["correctness","task_completion","latency_ms","cost_usd","safety","user_control_compliance"],"minimumCases":20,"seed":4101,"limitations":["Specification only; labeled fixture review pending"]}

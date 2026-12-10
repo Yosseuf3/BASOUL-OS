@@ -1,0 +1,240 @@
+{
+  "originalMigrations": 32,
+  "protectedAssetIdentityFiles": 7,
+  "checks": [
+    {
+      "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+      "sha256": "b10a3cb52b15353fbe2e65717291f57defefd2be83790fa3f579577230176860",
+      "after": "b10a3cb52b15353fbe2e65717291f57defefd2be83790fa3f579577230176860",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816223641_zatca_phase1_readiness_gate.sql",
+      "sha256": "c89c4cf5c1a3675bf1445d7d113ec9af14f171bdad88208fcc7409eb1acd1964",
+      "after": "c89c4cf5c1a3675bf1445d7d113ec9af14f171bdad88208fcc7409eb1acd1964",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816224500_zatca_contact_vat_registration_cleanup.sql",
+      "sha256": "21b9a4fb2752a0868b2e52c9a0c0881c8ff74397a04b263c60156f2e39049629",
+      "after": "21b9a4fb2752a0868b2e52c9a0c0881c8ff74397a04b263c60156f2e39049629",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816224700_zatca_audit_schema_alignment.sql",
+      "sha256": "5db0412fc3d2f5ca79277af39b64bba6850a1b6e2f4018a00bec8a0626db316c",
+      "after": "5db0412fc3d2f5ca79277af39b64bba6850a1b6e2f4018a00bec8a0626db316c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+      "sha256": "01e0df474faca4d5b66f7267a81551bda483132f45bdd28f9e7e9e8f3c567b2b",
+      "after": "01e0df474faca4d5b66f7267a81551bda483132f45bdd28f9e7e9e8f3c567b2b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816233332_zatca_phase1_note_immutability_v122.sql",
+      "sha256": "626d4f10b8ba5c1b9571b79320f93707d274772c7aad8695402fcf4bc1c3fd7c",
+      "after": "626d4f10b8ba5c1b9571b79320f93707d274772c7aad8695402fcf4bc1c3fd7c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816233556_zatca_phase1_balance_view_security_v122.sql",
+      "sha256": "be51f009f1c8db554f35d0f8d896379a22d0f6b340c9aaf11d9141ba86be1fb5",
+      "after": "be51f009f1c8db554f35d0f8d896379a22d0f6b340c9aaf11d9141ba86be1fb5",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816233800_zatca_phase1_note_rpc_guard_v122.sql",
+      "sha256": "fdcbaf315ae1665b34fc9f030e77107f2d5acdeab10bdbffabc1d307f7ee6fca",
+      "after": "fdcbaf315ae1665b34fc9f030e77107f2d5acdeab10bdbffabc1d307f7ee6fca",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql",
+      "sha256": "ec1db758c622ef7a91e99740e824fe4e94e7f756376578be2c6e8b7397bf9b30",
+      "after": "ec1db758c622ef7a91e99740e824fe4e94e7f756376578be2c6e8b7397bf9b30",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+      "sha256": "a3ad8099d80b2a0371a9312df94b72bb0c28158767d38ebd5bd5f1b402585b4b",
+      "after": "a3ad8099d80b2a0371a9312df94b72bb0c28158767d38ebd5bd5f1b402585b4b",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260817003500_v1_3_legacy_invoice_returns_compatibility.sql",
+      "sha256": "8e8c43bda3bdf3ed8a9e3ec38fa346b24e5065aa350192741b78288fb5bdccf7",
+      "after": "8e8c43bda3bdf3ed8a9e3ec38fa346b24e5065aa350192741b78288fb5bdccf7",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+      "sha256": "25f23e332169a0d6bd089ca498c42ec72b6c1f911b6098498dbc464779af91dd",
+      "after": "25f23e332169a0d6bd089ca498c42ec72b6c1f911b6098498dbc464779af91dd",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql",
+      "sha256": "09b06fc4668937af1961840644075ddf290a12036f5ba8d57995c3974a6b2449",
+      "after": "09b06fc4668937af1961840644075ddf290a12036f5ba8d57995c3974a6b2449",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql",
+      "sha256": "039010f199142fccfdf0ba6e03a8d828acdac0edf591debcab65304d92d5198e",
+      "after": "039010f199142fccfdf0ba6e03a8d828acdac0edf591debcab65304d92d5198e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+      "sha256": "894a3cecd459c44ce2a5e848a58740419624501dc21e33547591ab2cfe4d22b8",
+      "after": "894a3cecd459c44ce2a5e848a58740419624501dc21e33547591ab2cfe4d22b8",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+      "sha256": "49e8359ed85dd7ee5a6033a888892a9ac6a3337b4786d9d12c7148d90a902c2f",
+      "after": "49e8359ed85dd7ee5a6033a888892a9ac6a3337b4786d9d12c7148d90a902c2f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+      "sha256": "43571f58954365baec2e8ddb03954192d3021a46ec8d02da6885256d8f40345a",
+      "after": "43571f58954365baec2e8ddb03954192d3021a46ec8d02da6885256d8f40345a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql",
+      "sha256": "842e05ba0a9f0000ab4916325ddc53cf960bee714cc36c6892053fbdec518c5d",
+      "after": "842e05ba0a9f0000ab4916325ddc53cf960bee714cc36c6892053fbdec518c5d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+      "sha256": "27324d0ce09cd3174a02bb91cfe70bdd471e38e5a5cc515e41944419e1c2b48f",
+      "after": "27324d0ce09cd3174a02bb91cfe70bdd471e38e5a5cc515e41944419e1c2b48f",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql",
+      "sha256": "37119d96c20e599c0a6a86e3e1704fc668250e4aeef906b2f0f4ec29cf397ba6",
+      "after": "37119d96c20e599c0a6a86e3e1704fc668250e4aeef906b2f0f4ec29cf397ba6",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260828214000_account_hierarchy_v150.sql",
+      "sha256": "5cb0af78f7d65e45c77aaafe2cec07f0a612de019574ad87d634baf169c5a102",
+      "after": "5cb0af78f7d65e45c77aaafe2cec07f0a612de019574ad87d634baf169c5a102",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+      "sha256": "d895d17bf1e07d1c2fae11eb1bf6350cd7ad8a00d682c34b6633567a5607d497",
+      "after": "d895d17bf1e07d1c2fae11eb1bf6350cd7ad8a00d682c34b6633567a5607d497",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+      "sha256": "1c269b8ca1f935462b69104e1c635991cb09c5efdeb0d6aa74919af0f6bba122",
+      "after": "1c269b8ca1f935462b69104e1c635991cb09c5efdeb0d6aa74919af0f6bba122",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+      "sha256": "ba002bd1627b9e66857e416ccafabf3f7e7809e38c492da5a51a632f32dfc696",
+      "after": "ba002bd1627b9e66857e416ccafabf3f7e7809e38c492da5a51a632f32dfc696",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+      "sha256": "ea5a67bf32a8a4393b17b83beb9d836c1ca59cf1176e46ac3914f06540ea562d",
+      "after": "ea5a67bf32a8a4393b17b83beb9d836c1ca59cf1176e46ac3914f06540ea562d",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+      "sha256": "5f684182029b369753a7a99a8e65cee48eb033b44e1d3f0e69c9b65aaac90b1a",
+      "after": "5f684182029b369753a7a99a8e65cee48eb033b44e1d3f0e69c9b65aaac90b1a",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260904183500_fix_onboarding_canonical_membership_v191.sql",
+      "sha256": "7e2fc237db7f58d52761cda34a45c267380973078ee4614712b950a477638a3c",
+      "after": "7e2fc237db7f58d52761cda34a45c267380973078ee4614712b950a477638a3c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+      "sha256": "a8c6c738f5730017a8a3695163f3ebcd03a03c927590eee670e6949b16440164",
+      "after": "a8c6c738f5730017a8a3695163f3ebcd03a03c927590eee670e6949b16440164",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+      "sha256": "c424f01e18904af754ae57306263fbf2733d77ea266b94919eb811258f90c15c",
+      "after": "c424f01e18904af754ae57306263fbf2733d77ea266b94919eb811258f90c15c",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql",
+      "sha256": "9f7784bd5db5151f413945359d00ce0d6d490d42f5d69d29218933944feb3602",
+      "after": "9f7784bd5db5151f413945359d00ce0d6d490d42f5d69d29218933944feb3602",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+      "sha256": "06e6bacffaed42ae7f625e12697ee546cd224511bb8cd37c415513933370592e",
+      "after": "06e6bacffaed42ae7f625e12697ee546cd224511bb8cd37c415513933370592e",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+      "sha256": "8d5562372631b35d56a77b92c57f0868b841b89b9a073ac7e57dc0928fed3b9e",
+      "after": "8d5562372631b35d56a77b92c57f0868b841b89b9a073ac7e57dc0928fed3b9e",
+      "unchanged": true
+    },
+    {
+      "path": "app/assets/page.tsx",
+      "sha256": "b6649c3aca67626bf6167bd641f37f24a116b77183fdfa0d77fd8bc8b2641870",
+      "after": "b6649c3aca67626bf6167bd641f37f24a116b77183fdfa0d77fd8bc8b2641870",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/app.json",
+      "sha256": "881dab2e11926d4df5755ba38d352ff3adf6b249b435570dd13e5feacd9eee1e",
+      "after": "881dab2e11926d4df5755ba38d352ff3adf6b249b435570dd13e5feacd9eee1e",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/assets/BASOUL_App_Icon_1024.png",
+      "sha256": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+      "after": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/eas.json",
+      "sha256": "2cc2549e2147ee75d2366d72a2bdcf9d423a113d82cdab2c3befd6df32d08524",
+      "after": "2cc2549e2147ee75d2366d72a2bdcf9d423a113d82cdab2c3befd6df32d08524",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v1-reference.png",
+      "sha256": "608d4bc9364bb1a3d9c5b54aa27d20ba5d2be81c4a43599ae64b8c1cba51dea3",
+      "after": "608d4bc9364bb1a3d9c5b54aa27d20ba5d2be81c4a43599ae64b8c1cba51dea3",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v2-candidate.png",
+      "sha256": "322c6f782f3eb63e7ff445c6a9915b44f650ded153c2474c4b74dc4c2cc2e02f",
+      "after": "322c6f782f3eb63e7ff445c6a9915b44f650ded153c2474c4b74dc4c2cc2e02f",
+      "unchanged": true
+    },
+    {
+      "path": "mobile/store-assets/README.md",
+      "sha256": "5d342ae25623b91895d5d05893acea1444ac791b2c8a7217917963cf8a1ef2ba",
+      "after": "5d342ae25623b91895d5d05893acea1444ac791b2c8a7217917963cf8a1ef2ba",
+      "unchanged": true
+    }
+  ]
+}

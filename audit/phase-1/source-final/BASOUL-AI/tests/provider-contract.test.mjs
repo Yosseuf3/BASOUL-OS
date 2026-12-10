@@ -1,0 +1,3 @@
+import assert from "node:assert/strict"; import { readFile } from "node:fs/promises"; import test from "node:test"; const root = new URL("../", import.meta.url);
+test("live OpenAI adapter implements every provider capability", async () => { const code = await readFile(new URL("packages/providers/openai.ts", root), "utf8"); for (const capability of ["chat", "stream", "embed", "health", "responses.create", "embeddings.create", "withRetry", "timeout"]) assert.match(code, new RegExp(capability.replace(".", "\\."))); });
+test("conversation never imports vendor adapter", async () => { const code = await readFile(new URL("packages/conversation/index.ts", root), "utf8"); assert.match(code, /LLMProvider/); assert.doesNotMatch(code, /openai|OpenAIProvider/); });

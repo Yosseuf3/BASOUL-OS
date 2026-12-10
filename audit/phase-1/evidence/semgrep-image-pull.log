@@ -1,0 +1,50 @@
+latest: Pulling from semgrep/semgrep
+5d17639ecd0d: Pulling fs layer
+064b572cae2e: Pulling fs layer
+16b4c1519c4d: Pulling fs layer
+8cba05314f78: Pulling fs layer
+5560669b4c6a: Pulling fs layer
+0ae0aea2906c: Pulling fs layer
+7f530ddd219f: Pulling fs layer
+ea07437044c8: Pulling fs layer
+9100a74911f1: Pulling fs layer
+c5baf01396a6: Pulling fs layer
+033e01edd299: Pulling fs layer
+b4902c325dc8: Pulling fs layer
+74c614fb2c68: Pulling fs layer
+bd9ddc54bea9: Pulling fs layer
+ebc62adf3c5e: Pulling fs layer
+bd9ddc54bea9: Already exists
+bb530dd2ded0: Download complete
+5d17639ecd0d: Download complete
+8cba05314f78: Download complete
+5560669b4c6a: Download complete
+7f530ddd219f: Download complete
+16b4c1519c4d: Download complete
+9100a74911f1: Download complete
+c5baf01396a6: Download complete
+74c614fb2c68: Download complete
+74c614fb2c68: Pull complete
+ea07437044c8: Download complete
+033e01edd299: Download complete
+033e01edd299: Pull complete
+b4902c325dc8: Download complete
+b4902c325dc8: Pull complete
+ebc62adf3c5e: Download complete
+ebc62adf3c5e: Pull complete
+bd9ddc54bea9: Pull complete
+c5baf01396a6: Pull complete
+064b572cae2e: Download complete
+064b572cae2e: Pull complete
+0ae0aea2906c: Download complete
+0ae0aea2906c: Pull complete
+ea07437044c8: Pull complete
+9100a74911f1: Pull complete
+16b4c1519c4d: Pull complete
+5560669b4c6a: Pull complete
+8cba05314f78: Pull complete
+7f530ddd219f: Pull complete
+5d17639ecd0d: Pull complete
+Digest: sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d
+Status: Downloaded newer image for semgrep/semgrep:latest
+docker.io/semgrep/semgrep:latest

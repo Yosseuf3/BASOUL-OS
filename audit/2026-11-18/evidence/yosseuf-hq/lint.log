@@ -1,0 +1,2 @@
+npm notice run yosseuf-hq@1.0.0 lint
+npm notice run eslint . --ignore-pattern dist --ignore-pattern .next

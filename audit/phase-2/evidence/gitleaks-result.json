@@ -1,0 +1,6 @@
+{
+  "exitCode": 1,
+  "candidates": 1,
+  "redacted": true,
+  "scope": "Immutable source snapshot including historical test fixtures and root/mobile locks; no history/production credential checks"
+}

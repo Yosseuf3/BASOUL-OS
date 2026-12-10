@@ -1,0 +1,5 @@
+{
+  "name": "@yosseuf/css", "version": "1.0.0", "sideEffects": true,
+  "exports": { ".": "./dist/index.css", "./tokens.css": "./dist/tokens.css", "./foundation.css": "./dist/foundation.css" },
+  "files": ["dist"]
+}

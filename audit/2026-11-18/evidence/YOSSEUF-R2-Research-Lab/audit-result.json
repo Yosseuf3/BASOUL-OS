@@ -1,0 +1,11 @@
+{
+  "repo": "YOSSEUF-R2-Research-Lab",
+  "step": "audit",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\source\\YOSSEUF-R2-Research-Lab",
+  "start": "2026-11-18T21:19:09.900Z",
+  "end": "2026-11-18T21:22:26.265Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 1,
+  "signal": null
+}

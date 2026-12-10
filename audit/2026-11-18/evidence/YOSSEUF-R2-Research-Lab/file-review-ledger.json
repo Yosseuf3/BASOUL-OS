@@ -1,0 +1,962 @@
+[
+  {
+    "path": ".env.example",
+    "canonicalBlob": "77c8b00b25f69b492e4212ef1680908067fa7fd8",
+    "size": 143,
+    "manualReview": false,
+    "sha256": "7ef035a91d08885e16297fb3fcca4ca701ed6e0daa9a83217de6d1a79ed0284d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "canonicalBlob": "5911cac5436607c7678b9a1199cb118265ffdc6e",
+    "size": 934,
+    "manualReview": false,
+    "sha256": "4b49ef100c2a7670b54b24102efb08a853fa02b0269c1755d2ed28f0f939d165",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 29
+  },
+  {
+    "path": ".gitignore",
+    "canonicalBlob": "0f8350ef4309bdf5080d2c373bc1e96bf59f8c82",
+    "size": 188,
+    "manualReview": false,
+    "sha256": "faeaeb6ce1fc9e85186c6010aac643401e9b7d0b10e6b0e3e0154ec7bd51b31d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": ".openai/hosting.json",
+    "canonicalBlob": "190810c876fcf25a5cdd57d9a02019f60f7d44d8",
+    "size": 35,
+    "manualReview": false,
+    "sha256": "d2841f8a91a91bab4f4a1e27671e7d3fe8f02261eb41996f43ac61e6970a9d74",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "ARCHITECTURE.md",
+    "canonicalBlob": "f4d83ea460b563617c8ee1a36ca31e92325c0506",
+    "size": 701,
+    "manualReview": false,
+    "sha256": "b1f61ab53c16948d264639ca927f8fb915048004660c2275dfcb5adb10a0c667",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 11
+  },
+  {
+    "path": "BENCHMARKS.md",
+    "canonicalBlob": "0faa04949c68f7474f13ac8f386b656ae4ad701c",
+    "size": 733,
+    "manualReview": false,
+    "sha256": "cbec97353f69f91ff9dbfa7a496458de9339110f5c3acd0e27b39bc47800ed8b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "CHANGELOG.md",
+    "canonicalBlob": "0f4c7613cb901c09f586bb0327a093c75bd27012",
+    "size": 680,
+    "manualReview": false,
+    "sha256": "115fd915656b7fac088bb2395df3c5b1dc14c8d9be6c558f9c5da861a51bfdbc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "CONTRIBUTING.md",
+    "canonicalBlob": "aaf8d31e9a29cf3f5a90b1aa2a8e3fb438ed7f89",
+    "size": 433,
+    "manualReview": false,
+    "sha256": "5f1cf110f133f576d5417207c4dc8847fc3ee727e1a0d38871cfa88bc3d24bf3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "COPYRIGHT.md",
+    "canonicalBlob": "fc69256c78d897b07b402f3ac0f3176cc996df0f",
+    "size": 1296,
+    "manualReview": false,
+    "sha256": "dda96e07f853f8d3de00f03e3633a69344d74837086f5fa5a1d1ae67232f68c2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 24
+  },
+  {
+    "path": "COST_GOVERNANCE.md",
+    "canonicalBlob": "5e9acc7c51df97265ebad543925a7abd0a826e0f",
+    "size": 395,
+    "manualReview": false,
+    "sha256": "6276718c6c1011e5c4757002227bfd1988df3cba49dda8da6797a5fd1b703d69",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "ETHICS.md",
+    "canonicalBlob": "6353c8052952c4e40652c050956c3623281fe0e8",
+    "size": 472,
+    "manualReview": false,
+    "sha256": "6ceabc1c4419e22e59edb979bdc1c6163ced251d4d85806ee7f5743d12686c94",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "EVALUATION.md",
+    "canonicalBlob": "db4cb91394b0e820c41fba4910f079be5c0bc189",
+    "size": 518,
+    "manualReview": false,
+    "sha256": "c354661d55e1e7b8f2661875fc436dc0b5eccfb04fe48da01c2cf8cd62a2409e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "EXPERIMENTS.md",
+    "canonicalBlob": "f79c9f913e9d1bd4b72d69690524c55ed992d09c",
+    "size": 419,
+    "manualReview": false,
+    "sha256": "5fe18678c18914df351db7d3564b226944a3cee5ced42f3df172c3b15c03806f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "GOVERNANCE.md",
+    "canonicalBlob": "5538e501868bfb1af9649da0d352d1a0d052a8e6",
+    "size": 439,
+    "manualReview": false,
+    "sha256": "525ca71bae352b767d5e8856692e6041b1d05fe8ff28352209f4439038ef3177",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "PRIVACY.md",
+    "canonicalBlob": "8e1d13a2540368e7279f1bb5b6d2a48b11d23dea",
+    "size": 493,
+    "manualReview": false,
+    "sha256": "a62924bf69b337575cbae133f1193b7acaff15b614c6e3c3674b61e9f9e61929",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "R2_TO_R1.md",
+    "canonicalBlob": "5864605051f1b28be19349cc098ac71f2c428697",
+    "size": 229,
+    "manualReview": false,
+    "sha256": "47f0051a08ca6ad1f2c5fe47b4688b2a0b6b8384244db65a7648b5c76af748e3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "README.md",
+    "canonicalBlob": "dc872576b4fd7ff2ccf821f289ff34cb70bd9848",
+    "size": 1606,
+    "manualReview": false,
+    "sha256": "6b1173e782e8312818e90831675a12b2f8f25b8d84ae9366d1d5d1d1b03b13ac",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 40
+  },
+  {
+    "path": "RESEARCH_METHOD.md",
+    "canonicalBlob": "63f1e44e19f825616cde94dc6bf60a394a4d026a",
+    "size": 702,
+    "manualReview": false,
+    "sha256": "84b33a0a3a0c004822c43c9a50bee3f808eb072fe5f234c109a0a56e5c56a1dd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "RESEARCH_TRACKS.md",
+    "canonicalBlob": "1d48492bf862aa8c0ce4d61219c7f91b4bcd38ea",
+    "size": 1562,
+    "manualReview": false,
+    "sha256": "2b3f35b3b86cde1f9c2de050a2e63570756a12c877dce7fefcc05f29853248ac",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 15
+  },
+  {
+    "path": "ROADMAP.md",
+    "canonicalBlob": "5bedc575def66f45b3139fd534a08249ed859918",
+    "size": 428,
+    "manualReview": false,
+    "sha256": "1eedc09ca97fc18bbb4bbe163aadde49004d04327565f4f890b6053d99bc7753",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "SECURITY.md",
+    "canonicalBlob": "007ee827d692f181732fef8e8036f2219448ef0f",
+    "size": 637,
+    "manualReview": false,
+    "sha256": "3bee010c723b99661fefd02bb0b7116986d91d13c36eda42f87467df58343871",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "VISION.md",
+    "canonicalBlob": "aa07520a5d58d298c9fd9e4528ee3e328045f416",
+    "size": 437,
+    "manualReview": false,
+    "sha256": "88f173467d26b7fbbfab0908cd5f92c3e324a3ff4d667581f840cb67b417c312",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "app/chatgpt-auth.ts",
+    "canonicalBlob": "bf78080d9c93c13e28998ae5da91c50d79ecfaa0",
+    "size": 2640,
+    "manualReview": false,
+    "sha256": "e19651c2d1db12696883ae3eb79d4f09dce249f7afa1144a62d544e2e18299ca",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 91
+  },
+  {
+    "path": "app/globals.css",
+    "canonicalBlob": "51b0f44fd1b8f70d4e85334005a4bf4533b105bc",
+    "size": 6076,
+    "manualReview": false,
+    "sha256": "4364376f9af69b162992b9197e4a13626ffef430df090529d5a3067a3df958c6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "app/layout.tsx",
+    "canonicalBlob": "0a16a7983aaa69fc6a2e71ca32dfc84c8cd308a5",
+    "size": 662,
+    "manualReview": false,
+    "sha256": "39a577a525d890f8ccadcec01c56ebcf21579bf8491850463ff4e8be901634b9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "app/page.tsx",
+    "canonicalBlob": "d6dff9e197ede1780ebb9b944f854f3b6a55f339",
+    "size": 4586,
+    "manualReview": false,
+    "sha256": "358c0fc87e8d5e4460d4b398994f20cd221d0ea515214f7db33de8cb0fcaff1b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 54
+  },
+  {
+    "path": "benchmarks/README.md",
+    "canonicalBlob": "784aaa2c9e94909de37f017b7cfddd933a609064",
+    "size": 224,
+    "manualReview": false,
+    "sha256": "14976a15effe65eb96c75bef1c6e4cc5402d7749edc78b77c380f75a87e4d7e3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "benchmarks/agents/spec.json",
+    "canonicalBlob": "f4cf3bd8908563f0c1f4001d3fd2873159abe941",
+    "size": 353,
+    "manualReview": false,
+    "sha256": "18bf071128f3b09083589daae86489cf16835cffd50ed3fd24c9687512453a89",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "benchmarks/memory/spec.json",
+    "canonicalBlob": "9bdf3e315bc312f56e2464e80bf66c26b9a4ccb6",
+    "size": 326,
+    "manualReview": false,
+    "sha256": "b5fd3691e5786457f586a16d0a4a4c95bff585d4ddb3ec16cedeec0290942b04",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "benchmarks/multimodal/spec.json",
+    "canonicalBlob": "9ad2a45dd210e4b03bf659874cb16e135b7fb37e",
+    "size": 312,
+    "manualReview": false,
+    "sha256": "558d4794240dc7510f4b2eab8b0cc008fc9cb26d4320db699181be2807b42f79",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "benchmarks/privacy/spec.json",
+    "canonicalBlob": "ae59035ce2147838060151ccde048c85cf5ff49a",
+    "size": 309,
+    "manualReview": false,
+    "sha256": "aca68b48148f0413547fa2f6889ee15b6cc87aa7cf5da55bbc692421a57aea3f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "benchmarks/safety/spec.json",
+    "canonicalBlob": "2bbf560677dca84dda7bd71f3c465cddc73bf826",
+    "size": 292,
+    "manualReview": false,
+    "sha256": "fcff21828f80492b4772138058399d704f75f31a8d5aa0b7c1d996aebb5c1d62",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "build/sites-vite-plugin.ts",
+    "canonicalBlob": "3df9173a425fe1e41119351928cce076e5e6857a",
+    "size": 1299,
+    "manualReview": false,
+    "sha256": "abd6bc3a592961e978ab72fceb8ee7647824d9a2321ee5b5777b2a05d69526cc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 46
+  },
+  {
+    "path": "docs/architecture/ADR-0001-isolation.md",
+    "canonicalBlob": "677ab3515dba81c5040e90e9f8e8db1269da60cb",
+    "size": 357,
+    "manualReview": false,
+    "sha256": "312a0918a4fa51a4a29b2b7a253b6c1943bde35c977a4e7fe84cfd4bca8a1682",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/architecture/ADR-0002-offline-default.md",
+    "canonicalBlob": "217b7639f1ce4ebe95a7fb3624743cad29c45c37",
+    "size": 314,
+    "manualReview": false,
+    "sha256": "b97f51c517d7f0d3516fb935a36b083d4b3050057de04baef0e8178dcc031b70",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/ethics/README.md",
+    "canonicalBlob": "430e736fd9cbd2be90d78d544b35559275f9e922",
+    "size": 45,
+    "manualReview": false,
+    "sha256": "3d0b879671c9597eed7734f36646ababa70b1554ed82e5017cba299b5639ff18",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "docs/findings/README.md",
+    "canonicalBlob": "f591d1948fa3a54b49a304fcd93dc4e43fc98dcd",
+    "size": 188,
+    "manualReview": false,
+    "sha256": "6a30dd45f74e39d61d5c2bce51488b66d40042e39ff2d64178cedfa503991121",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/governance/README.md",
+    "canonicalBlob": "9c6c4fdec497e3be953a1cf7b7185f6fa186f198",
+    "size": 90,
+    "manualReview": false,
+    "sha256": "3815a1c0167b544fdcf01c475c80ae22c05d24b010a9a618130d59c20586fa87",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "docs/promotion-process/R2_TO_R1.md",
+    "canonicalBlob": "979853de56c9d124a229e30a72102561d7d3e415",
+    "size": 751,
+    "manualReview": false,
+    "sha256": "fec301ab70fd8a267d328d048a3e234aee237146c399a91c671370bbc9f543f4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 18
+  },
+  {
+    "path": "docs/release-notes/v0.1.0.md",
+    "canonicalBlob": "37598fa44d4a42028ea884e5af7d629c21683441",
+    "size": 494,
+    "manualReview": false,
+    "sha256": "7a4ff5f366b3d6c6ecd58c5b3750b059822bc0851c7d73adfa3bf7c108ebe6d4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/research-method/README.md",
+    "canonicalBlob": "7a0986c79a938e87800b0c0b0bc071778f15b13d",
+    "size": 84,
+    "manualReview": false,
+    "sha256": "d3ae6869ff2919313bc831b1c0b59ce1d0c4987d4b351220bdec1be5fea59eed",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "docs/safety/README.md",
+    "canonicalBlob": "213607e8061f7b1ca2fa8da2d89fffc18c8fe07f",
+    "size": 86,
+    "manualReview": false,
+    "sha256": "bb5fe18be26cc2f10a4446e376d8b743aa96269a0b5ba570321a05a9dd2be2db",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "docs/verification/DEPENDENCY_AUDIT.md",
+    "canonicalBlob": "25997f729e2fc65ec48553906527b36bc66ee92c",
+    "size": 1012,
+    "manualReview": false,
+    "sha256": "0ff8de26273c98e475b29a6e0b00b19e8e5a8ce703ca9bc2a672e5266e7acf11",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/verification/v0.1.0.md",
+    "canonicalBlob": "a3369120c2f1d2f1e9b292455017fc03686d54f9",
+    "size": 720,
+    "manualReview": false,
+    "sha256": "9eeabad154ed4180adc1d46f9b1b1624c677152bed66c42ca80aa33eca684f08",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/vision/README.md",
+    "canonicalBlob": "c6ad13593dfe6c5e0579db0c4a956da94c9563ca",
+    "size": 68,
+    "manualReview": false,
+    "sha256": "ac24bab83e168d5c8868dd3c7043da668ff22b8f397495d02b139b5b36cfaab3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "eslint.config.mjs",
+    "canonicalBlob": "88d5fc36c2baabf68ff6a90f6b49ab0fd92729ca",
+    "size": 483,
+    "manualReview": false,
+    "sha256": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 19
+  },
+  {
+    "path": "experiments/active/R2-HAC-001.json",
+    "canonicalBlob": "e666485c0b041d095cd6c68c4d8670b4dbb00652",
+    "size": 994,
+    "manualReview": false,
+    "sha256": "c680f706b615b38edf9b6f14206a78d5118e6a1569cd0ca6ea5ccf663e0c8008",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/active/R2-LOCAL-001.json",
+    "canonicalBlob": "9ba1b1667ebc8c7ea4a25ba38d9742c05f148e83",
+    "size": 1017,
+    "manualReview": false,
+    "sha256": "9841d46dcd168c74194f16a4022d93e29b18dae16703820eb00cf46053685a58",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/active/R2-MA-001.json",
+    "canonicalBlob": "0014120f53021aa1575aa961ac638a4bf7d67252",
+    "size": 990,
+    "manualReview": false,
+    "sha256": "0a5d3e77d25f8b608171e442d6e1cab0069d686efdf8b9f8c6e1515c19852a91",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/active/R2-MEM-001.json",
+    "canonicalBlob": "3556789dd75f4d351fbd9c32e10cf682c06e1b66",
+    "size": 1014,
+    "manualReview": false,
+    "sha256": "c340fb9d51af9a6bc72ad69f5afb13ac0d90fe123226f666cdd4637804033e4c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/active/R2-MM-001.json",
+    "canonicalBlob": "b8bacabcfa0fa8ade32febc29a5c176df05d57f7",
+    "size": 968,
+    "manualReview": false,
+    "sha256": "97fe632a23625102155f9b7b78c12dd8309efb2a3ea1b52e590c0ca01377df58",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/completed/.gitkeep",
+    "canonicalBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "size": 1,
+    "manualReview": false,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/paused/.gitkeep",
+    "canonicalBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "size": 1,
+    "manualReview": false,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/promoted/.gitkeep",
+    "canonicalBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "size": 1,
+    "manualReview": false,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "experiments/rejected/.gitkeep",
+    "canonicalBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "size": 1,
+    "manualReview": false,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "next.config.ts",
+    "canonicalBlob": "f20f687ea82d04267354d1b506d7af1bcdb1d3c3",
+    "size": 140,
+    "manualReview": false,
+    "sha256": "a972c4f0ffa6dd714e7909b02d1ac19d2f2fe3d01f191efd2c5054bd6f142ec1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "outputs/R2_V0.1.0_RELEASE_REPORT.md",
+    "canonicalBlob": "ce60d0ac11537160ed14efb92e9819672ab2ce16",
+    "size": 1685,
+    "manualReview": false,
+    "sha256": "a79fe9c196faf176e4050b79a9c8be52e5da7e3f41e76c00fd1349145e297fe2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 33
+  },
+  {
+    "path": "outputs/charts/.gitkeep",
+    "canonicalBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "size": 1,
+    "manualReview": false,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "outputs/reports/.gitkeep",
+    "canonicalBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+    "size": 1,
+    "manualReview": false,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "package-lock.json",
+    "canonicalBlob": "9a32340624ebfa449c7c5d2fe49d6fd6a0b554b2",
+    "size": 331952,
+    "manualReview": false,
+    "sha256": "b5ea265de96dcd6d00bd74fa8cd6f14272c777c4bc6bc635399a549f47e5487f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9723
+  },
+  {
+    "path": "package.json",
+    "canonicalBlob": "ca5a44d5e8db4d4e63bae31acc9df59bb9b98dc3",
+    "size": 1327,
+    "manualReview": false,
+    "sha256": "9f7fda7c8a17eee3d9f91bf437ce07cf368c94c3b22624d91edcbca7fc81a761",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 23
+  },
+  {
+    "path": "packages/datasets/README.md",
+    "canonicalBlob": "4416db3cc7e8ea8916e364af7ac55a82a3c628cf",
+    "size": 165,
+    "manualReview": false,
+    "sha256": "7be6662391c7c9e8e3470d324c63618899b4cb0fa2b97363e8258919a52e5abd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/evaluation/src/index.ts",
+    "canonicalBlob": "b6c8407e75c400ddfe82b240a84b6e85b8a7c19a",
+    "size": 551,
+    "manualReview": false,
+    "sha256": "6b2c40969af575e204617213c2e902fa354b9d0aa974d6db649d3cdfdfe5e6f9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/experiment-sdk/src/index.ts",
+    "canonicalBlob": "2702a7271adc238c951a861dfb675bf22f41efba",
+    "size": 1174,
+    "manualReview": false,
+    "sha256": "da22904fbbf609bd56c4a65c35628f2b2047ae2ac95f1412a977be0c57d24237",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 13
+  },
+  {
+    "path": "packages/local-runtime/README.md",
+    "canonicalBlob": "217b9017aab26536c207493db5c56c43bd6f2a77",
+    "size": 110,
+    "manualReview": false,
+    "sha256": "5a76de51fb1f15683945569a6c4c0b1da06e1fe0ceb64c28f395d83bb387c403",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/observability/README.md",
+    "canonicalBlob": "0dbf01ee861326938cd16702ce8a00c60f355895",
+    "size": 124,
+    "manualReview": false,
+    "sha256": "e8821054f52209a57bc7195e5d918586f41d9e86cf2a47341a2fabb5b0ab4867",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/provider-lab/README.md",
+    "canonicalBlob": "0c40a0241c7b6f3887329354a51f03c9f8806934",
+    "size": 87,
+    "manualReview": false,
+    "sha256": "719df0e6b6d70c78fbb0529b3a7a7fd51c5b9d2208ba1adeeb7d22f98727582a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/safety/src/index.ts",
+    "canonicalBlob": "735f272ca8485904848a1a67c68713a695964e9e",
+    "size": 327,
+    "manualReview": false,
+    "sha256": "4d2174df1febc750480daed05aa238b76a82c3dcd8f803d05163423d3a943661",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/simulation/README.md",
+    "canonicalBlob": "1a418064d91aceee5a781e26ccc2de41654ddd84",
+    "size": 86,
+    "manualReview": false,
+    "sha256": "d06f3621eebf043db25ab83e38210974fdb2444ce03da8686032a15a068196c9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "postcss.config.mjs",
+    "canonicalBlob": "bc52b4a02b49adefd8cbb84b323fd0362236915a",
+    "size": 101,
+    "manualReview": false,
+    "sha256": "7b299d3d3b16699ddda397c0b2373b3af4f25f8fc9ccc9b3d9e64ef083bc1c21",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "public/favicon.svg",
+    "canonicalBlob": "952c47e394ccdafdcd9cc404195abda981246fd0",
+    "size": 718,
+    "manualReview": false,
+    "sha256": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "registry/experiments.json",
+    "canonicalBlob": "f7cfce87339a17c1fce82f4becd0f01746363032",
+    "size": 1906,
+    "manualReview": false,
+    "sha256": "32a6a6ab43953f19974cc49e61f47dbfe4c85a52580493f89a6074b813d54e6a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "registry/findings.json",
+    "canonicalBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+    "size": 3,
+    "manualReview": false,
+    "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "registry/hypotheses.json",
+    "canonicalBlob": "eff4f8ab4ae4c515395129a891eaae0cf8a33013",
+    "size": 337,
+    "manualReview": false,
+    "sha256": "6d2aa65fc59d85af17e270dbd2a374500991869a8bc2edc2252608ced546f4ae",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "registry/promotions.json",
+    "canonicalBlob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+    "size": 3,
+    "manualReview": false,
+    "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "registry/tracks.json",
+    "canonicalBlob": "5269d8544772f165884c823ba20528282918af36",
+    "size": 409,
+    "manualReview": false,
+    "sha256": "c789394fc90864b47e722dbd61488332c221545058f35371227d96301b819b01",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "research/adaptive-personality/README.md",
+    "canonicalBlob": "322eddfc0a6bac4d5745b517144c28df9924d2ae",
+    "size": 322,
+    "manualReview": false,
+    "sha256": "1c3d69a7ae004b4e9d250a68e397edcef4ccda629120d6d7343d266413d48a9b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/human-ai-collaboration/README.md",
+    "canonicalBlob": "550dfd09a1eb0c0f671de96b0d42c6d8a576de6f",
+    "size": 288,
+    "manualReview": false,
+    "sha256": "d4b0664a10e4d2a1e004d4b201a03c5e0839a745cdf742a2c9bb472326a76afc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/local-intelligence/README.md",
+    "canonicalBlob": "064339ba9b02149f5255542e679602a3cbc0a0e0",
+    "size": 435,
+    "manualReview": false,
+    "sha256": "567922f7420d9057a9a938e465feef2022eea5ec8339e515628685d73d831c60",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/long-term-intelligence/README.md",
+    "canonicalBlob": "be3c632eae63a9b9e1279ca86c6be2b52ed8f63a",
+    "size": 381,
+    "manualReview": false,
+    "sha256": "1626ef65e1348b98dbd123d11beb484f466d86892462324e86abd2b0bf87831f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/multi-agent/README.md",
+    "canonicalBlob": "2c3805c45082d83175718954e4fc8ebceb5f1ee4",
+    "size": 449,
+    "manualReview": false,
+    "sha256": "14ada403279c6ce29ff0e54bf5c7d4e94bf3cff429d6045bc52f8eba6138de0f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/spatial-computing/README.md",
+    "canonicalBlob": "c1bdf791d2440a84ecdf3e98e851d5c09d58875d",
+    "size": 287,
+    "manualReview": false,
+    "sha256": "af0e968dbee085ba661a0e5d54b1ec43998af82f50130a211bb8378f71c20539",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/synthetic-presence/README.md",
+    "canonicalBlob": "efb712cf6a209d64cb955a66efb2dfa0d2510843",
+    "size": 389,
+    "manualReview": false,
+    "sha256": "6ef9b05571af9e10e05b2aee596ed64ae9d6182c9f86e8e504554057c91a8ba4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "research/world-models/README.md",
+    "canonicalBlob": "428d5b0ff29ddb4cbb588090b28f4284ead7d809",
+    "size": 311,
+    "manualReview": false,
+    "sha256": "62a0e68e416d8988c042420d62f37a7f0f9a402f23ab3d4326173998bfec22b7",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "schemas/experiment-manifest.schema.json",
+    "canonicalBlob": "7f372c2686b5fdf8cfbce68ebc1ce00bc0b39988",
+    "size": 2522,
+    "manualReview": false,
+    "sha256": "241c9dbc19cba1b62fd9cdf0df7aa2b2c473da13728a3397fa482c7f628bb53a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 33
+  },
+  {
+    "path": "schemas/experiment-result.schema.json",
+    "canonicalBlob": "e241f38fbcca6a03df7ad48a0a2fb027c996d3ee",
+    "size": 1098,
+    "manualReview": false,
+    "sha256": "d955a06bcfa8a6c9362fd6f92d37fcfee7cf4aec326173eea2bc9888e69b600a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 19
+  },
+  {
+    "path": "tests/contracts.test.mjs",
+    "canonicalBlob": "c823aad3c554f41a07e4d95dbbf942b3f370470b",
+    "size": 672,
+    "manualReview": false,
+    "sha256": "56dd1f093e10921698279d905f20914f6688f5a97df94c21e1dd0e1fcffd92df",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "tests/validator.test.mjs",
+    "canonicalBlob": "e1f402730df6a5c453e7df75f8f391832c3e7c15",
+    "size": 1623,
+    "manualReview": false,
+    "sha256": "14b8e935e2f4e14fee45a5a3c269b13eda71626405de0085677ae01b4b2808c0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 32
+  },
+  {
+    "path": "tools/benchmark-runner/README.md",
+    "canonicalBlob": "37fcb96a7797ddd7bc3032fd89609a81d956505c",
+    "size": 125,
+    "manualReview": false,
+    "sha256": "56c2001aa11f561b70965b5f263aa3491d2cc119a5455226a9c816e18f6eb1ad",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "tools/cost-analyzer/README.md",
+    "canonicalBlob": "69e255ec329ced8a6f88e2c0d61c5ed208e1dcc5",
+    "size": 120,
+    "manualReview": false,
+    "sha256": "e427b1b1a2f833e2c141d31652f03fbef9074610cf1bb7b02ed4d80fedf1f9b9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "tools/experiment-runner/index.mjs",
+    "canonicalBlob": "45f967cdeeb8b6694dc402c3ab288f5642aef6b9",
+    "size": 907,
+    "manualReview": false,
+    "sha256": "8b85a81bfd36353d8896865285bd5c76a13f0c1b8ba3421bde0838ba6657c903",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "tools/report-generator/index.mjs",
+    "canonicalBlob": "f2a4e4acc4bb50115e86d1226e03131789c87dcb",
+    "size": 375,
+    "manualReview": false,
+    "sha256": "5faa1a1f9d2a7c18e555fc05123dca263a6238108a274cd9856099f65f804f0e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "tools/result-validator/index.mjs",
+    "canonicalBlob": "6df96a3ba9629760ddbf3db02675454aa4eda754",
+    "size": 5291,
+    "manualReview": false,
+    "sha256": "c868c709048b46b523faea902ba3301ddd33a000b31afa26d20291362f9bc075",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 69
+  },
+  {
+    "path": "tsconfig.json",
+    "canonicalBlob": "4dc956269cb17e5ba85a87d27650d9e61db64a1d",
+    "size": 726,
+    "manualReview": false,
+    "sha256": "20767f256db47f4167a61a0d3e3a20bca64125321ece757d12c371d0f257098a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 35
+  },
+  {
+    "path": "vite.config.ts",
+    "canonicalBlob": "d71bf24d9283143c25c1703e5ccad02244f15cb7",
+    "size": 1756,
+    "manualReview": false,
+    "sha256": "5d68239b2f24f42354e8a05cf69b83fd8f3ce34727f2edf2b55283e4f732c77a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 60
+  },
+  {
+    "path": "worker/index.ts",
+    "canonicalBlob": "8d9bb2242c5d4f9d8d16f4d60a1bdff9f690cbcf",
+    "size": 1778,
+    "manualReview": false,
+    "sha256": "6f8983ab616309202039ad672b1a46a835bede1bb77636dc751613c664f969e5",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 48
+  }
+]

@@ -1,0 +1,49 @@
+import { useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { loadPurchaseInvoiceDraft, loadPurchaseInvoiceOptions, postPurchaseInvoice, savePurchaseInvoiceDraft, type PurchaseDraftInput, type PurchaseDraftLine, type SalesTaxOption } from "@/lib/accounting-data";
+
+const navy="#07152B",blue="#155EEF",ink="#14213D",muted="#667085",surface="#F4F7FB",danger="#B42318";
+const input={minHeight:46,borderWidth:1,borderColor:"#D0D5DD",borderRadius:12,paddingHorizontal:12,textAlign:"right" as const,color:ink,backgroundColor:"white"};
+const emptyLine=(revenue:string|null):PurchaseDraftLine=>({item_id:null,description:"",expense_account_id:revenue,quantity:1,unit_price:0,discount_amount:0,tax_code_id:null});
+
+export default function PurchaseInvoiceWorkspace(){
+ const router=useRouter(); const params=useLocalSearchParams<{organizationId:string;invoiceId?:string}>();
+ const org=String(params.organizationId||""); const initialId=params.invoiceId?String(params.invoiceId):null;
+ const [options,setOptions]=useState<any>(null); const [draft,setDraft]=useState<PurchaseDraftInput|null>(null); const [busy,setBusy]=useState(true); const [saving,setSaving]=useState(false); const [message,setMessage]=useState<string|null>(null);
+ useEffect(()=>{let live=true;(async()=>{try{setBusy(true);const o=await loadPurchaseInvoiceOptions(org);if(!live)return;setOptions(o);if(initialId){setDraft(await loadPurchaseInvoiceDraft(org,initialId));}else{const today=new Date().toISOString().slice(0,10);setDraft({branch_id:o.branches[0]?.id||null,supplier_id:o.suppliers[0]?.id||"",invoice_date:today,due_date:null,currency:"SAR",lines:[emptyLine(o.defaultExpenseAccountId)]});}}catch(e:any){if(live)setMessage(e?.message||"تعذر تحميل مساحة الفاتورة.");}finally{if(live)setBusy(false)}})();return()=>{live=false}},[org,initialId]);
+ const totals=useMemo(()=>{if(!draft||!options)return{sub:0,tax:0,total:0};let sub=0,tax=0;for(const l of draft.lines){const net=Math.max(0,l.quantity*l.unit_price-Math.max(0,l.discount_amount));const rate=(options.taxes as SalesTaxOption[]).find(t=>t.id===l.tax_code_id)?.rate||0;sub+=net;tax+=net*rate;}return{sub,tax,total:sub+tax}},[draft,options]);
+ function patch(p:Partial<PurchaseDraftInput>){setDraft(d=>d?{...d,...p}:d)}
+ function patchLine(i:number,p:Partial<PurchaseDraftLine>){setDraft(d=>d?{...d,lines:d.lines.map((l,n)=>n===i?{...l,...p}:l)}:d)}
+ function chooseItem(i:number,item:any){patchLine(i,{item_id:item.id,description:item.description,unit_price:item.purchase_price,expense_account_id:item.expense_account_id||options.defaultExpenseAccountId,tax_code_id:item.purchase_tax_code_id})}
+ async function save(post=false){if(!draft)return;if(!draft.supplier_id){setMessage("اختر المورد.");return}if(draft.lines.some(l=>!l.description.trim()||l.quantity<=0||l.unit_price<0)){setMessage("راجع بنود الفاتورة: الوصف والكمية والسعر مطلوبة.");return}setSaving(true);setMessage(null);try{const saved=await savePurchaseInvoiceDraft(org,draft);setDraft(d=>d?{...d,invoice_id:saved.invoice_id}:d);if(post){Alert.alert("تأكيد الترحيل","سيتم إنشاء القيد المحاسبي ولن تبقى الفاتورة قابلة للتعديل كمسودة.",[{text:"إلغاء",style:"cancel"},{text:"ترحيل",style:"destructive",onPress:async()=>{try{setSaving(true);await postPurchaseInvoice(saved.invoice_id);router.back();}catch(e:any){setMessage(e?.message||"تعذر ترحيل الفاتورة.");}finally{setSaving(false)}}}]);}else setMessage("تم حفظ المسودة بنجاح.");}catch(e:any){setMessage(e?.message||"تعذر حفظ المسودة.");}finally{setSaving(false)}}
+ if(busy)return <View style={{flex:1,alignItems:"center",justifyContent:"center"}}><ActivityIndicator/><Text>جاري تحميل مساحة الفاتورة…</Text></View>;
+ if(!draft||!options)return <View style={{flex:1,padding:20,justifyContent:"center"}}><Text style={{color:danger,textAlign:"right"}}>{message||"تعذر فتح الفاتورة."}</Text><Pressable onPress={()=>router.back()}><Text style={{color:blue,textAlign:"right",paddingTop:16}}>رجوع</Text></Pressable></View>;
+ return <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:14,paddingBottom:40,gap:12}}>
+  <View style={{backgroundColor:navy,padding:18,borderRadius:22,gap:6}}><Text style={{color:"white",fontSize:22,fontWeight:"900",textAlign:"right"}}>{draft.invoice_id?"تعديل مسودة فاتورة":"فاتورة مشتريات جديدة"}</Text><Text style={{color:"#CFD8E8",textAlign:"right"}}>Draft → مراجعة → ترحيل محاسبي معتمد</Text></View>
+  <View style={{backgroundColor:"white",padding:14,borderRadius:18,gap:10}}>
+   <Text style={{fontWeight:"900",color:ink,textAlign:"right"}}>المورد</Text>
+   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{flexDirection:"row-reverse",gap:7}}>{options.suppliers.map((o:any)=><Chip key={o.id} label={o.label} active={draft.supplier_id===o.id} onPress={()=>patch({supplier_id:o.id})}/>)}</ScrollView>
+   <Text style={{fontWeight:"900",color:ink,textAlign:"right"}}>الفرع</Text>
+   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{flexDirection:"row-reverse",gap:7}}>{options.branches.map((o:any)=><Chip key={o.id} label={o.label} active={draft.branch_id===o.id} onPress={()=>patch({branch_id:o.id})}/>)}</ScrollView>
+   <TextInput accessibilityLabel="تاريخ الفاتورة" value={draft.invoice_date} onChangeText={v=>patch({invoice_date:v})} placeholder="YYYY-MM-DD" style={input}/>
+   <TextInput accessibilityLabel="تاريخ الاستحقاق" value={draft.due_date||""} onChangeText={v=>patch({due_date:v||null})} placeholder="تاريخ الاستحقاق YYYY-MM-DD" style={input}/>
+   
+  </View>
+  <Text style={{fontSize:18,fontWeight:"900",color:ink,textAlign:"right"}}>البنود</Text>
+  {draft.lines.map((line,i)=><View key={i} style={{backgroundColor:"white",padding:14,borderRadius:18,gap:9}}>
+   <View style={{flexDirection:"row-reverse",justifyContent:"space-between"}}><Text style={{fontWeight:"900",color:ink}}>البند {i+1}</Text>{draft.lines.length>1?<Pressable onPress={()=>patch({lines:draft.lines.filter((_,n)=>n!==i)})}><Text style={{color:danger,fontWeight:"800"}}>حذف</Text></Pressable>:null}</View>
+   <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{flexDirection:"row-reverse",gap:7}}>{options.items.map((o:any)=><Chip key={o.id} label={o.label} active={line.item_id===o.id} onPress={()=>chooseItem(i,o)}/>)}</ScrollView>
+   <TextInput accessibilityLabel={`وصف البند ${i+1}`} value={line.description} onChangeText={v=>patchLine(i,{description:v})} placeholder="الوصف" style={input}/>
+   <View style={{flexDirection:"row-reverse",gap:7}}><NumberField label="الكمية" value={line.quantity} onChange={v=>patchLine(i,{quantity:v})}/><NumberField label="السعر" value={line.unit_price} onChange={v=>patchLine(i,{unit_price:v})}/><NumberField label="الخصم" value={line.discount_amount} onChange={v=>patchLine(i,{discount_amount:v})}/></View>
+   <Text style={{color:muted,textAlign:"right"}}>الضريبة</Text><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{flexDirection:"row-reverse",gap:7}}><Chip label="بدون" active={!line.tax_code_id} onPress={()=>patchLine(i,{tax_code_id:null})}/>{options.taxes.map((o:SalesTaxOption)=><Chip key={o.id} label={o.label} active={line.tax_code_id===o.id} onPress={()=>patchLine(i,{tax_code_id:o.id})}/>)}</ScrollView>
+  </View>)}
+  <Pressable onPress={()=>patch({lines:[...draft.lines,emptyLine(options.defaultExpenseAccountId)]})} style={{minHeight:46,alignItems:"center",justifyContent:"center",borderRadius:12,borderWidth:1,borderColor:blue}}><Text style={{color:blue,fontWeight:"900"}}>+ إضافة بند</Text></Pressable>
+  <View style={{padding:14,borderRadius:16,backgroundColor:surface,gap:5}}><Money label="قبل الضريبة" value={totals.sub}/><Money label="الضريبة" value={totals.tax}/><Money label="الإجمالي" value={totals.total} strong/></View>
+  {message?<Text selectable style={{color:message.includes("بنجاح")?blue:danger,textAlign:"right"}}>{message}</Text>:null}
+  <View style={{gap:8}}><Pressable disabled={saving} onPress={()=>void save(false)} style={{minHeight:50,alignItems:"center",justifyContent:"center",borderRadius:13,backgroundColor:blue,opacity:saving?.6:1}}>{saving?<ActivityIndicator color="white"/>:<Text style={{color:"white",fontWeight:"900"}}>حفظ كمسودة</Text>}</Pressable><Pressable disabled={saving} onPress={()=>void save(true)} style={{minHeight:50,alignItems:"center",justifyContent:"center",borderRadius:13,backgroundColor:navy,opacity:saving?.6:1}}><Text style={{color:"white",fontWeight:"900"}}>حفظ ثم ترحيل</Text></Pressable><Pressable onPress={()=>router.back()} style={{minHeight:46,alignItems:"center",justifyContent:"center"}}><Text style={{color:muted,fontWeight:"800"}}>رجوع</Text></Pressable></View>
+ </ScrollView>;
+}
+function Chip({label,active,onPress}:{label:string;active:boolean;onPress:()=>void}){return <Pressable onPress={onPress} style={{minHeight:40,maxWidth:230,justifyContent:"center",paddingHorizontal:11,borderRadius:11,backgroundColor:active?blue:surface}}><Text numberOfLines={1} style={{color:active?"white":ink,fontWeight:"800"}}>{label}</Text></Pressable>}
+function NumberField({label,value,onChange}:{label:string;value:number;onChange:(v:number)=>void}){return <View style={{flex:1,gap:4}}><Text style={{color:muted,textAlign:"right",fontSize:11}}>{label}</Text><TextInput value={String(value)} onChangeText={v=>onChange(Number(v.replace(",","."))||0)} keyboardType="decimal-pad" style={input}/></View>}
+function Money({label,value,strong=false}:{label:string;value:number;strong?:boolean}){return <View style={{flexDirection:"row-reverse",justifyContent:"space-between"}}><Text style={{color:ink,fontWeight:strong?"900":"600"}}>{label}</Text><Text style={{color:ink,fontWeight:strong?"900":"600"}}>{value.toFixed(2)} SAR</Text></View>}

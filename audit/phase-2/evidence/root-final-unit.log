@@ -1,0 +1,37 @@
+
+> basoul-accounting@1.8.0-alpha.1 test
+> node --test tests/*.test.mjs
+
+✔ mobile membership exposes a display name and never falls back to the UUID (3.7468ms)
+✔ web and mobile callers use shared authenticated accounting wrappers (5.6786ms)
+✔ v203 keeps privileged posting private and denies anon execution (1.5101ms)
+✔ invitation acceptance resolves auth user to legacy app user before compatibility writes (1.4962ms)
+✔ accepted invitation writes canonical auth-user membership (0.4267ms)
+✔ public invitation RPC is not security definer (0.2613ms)
+✔ accountant invitations remain fail closed until canonical mapping is approved (0.6699ms)
+✔ invitation creation only permits canonical admin and viewer mappings (0.4369ms)
+✔ canonical membership requires explicit organization context (1.1514ms)
+✔ canonical membership never selects an implicit first organization (0.3279ms)
+✔ accounting write capability fails closed for member and viewer (0.3785ms)
+✔ every sales and purchase invoice card opens the shared detail route (1.3123ms)
+✔ detail exposes required invoice and settlement fields (0.4793ms)
+✔ purchase reversal is explicit, refreshed, and unavailable after canonical reversal (0.3246ms)
+✔ returning from detail refreshes the invoice list and balances (0.1922ms)
+✔ organization creation provisions the canonical owner membership atomically (1.1416ms)
+✔ organization creation fails closed without an authenticated user (0.396ms)
+✔ onboarding verifies the exact active membership before redirecting (0.4136ms)
+✔ onboarding does not select an implicit or cross-tenant membership (0.3476ms)
+✔ reversal boundary authenticates and authorizes purchase writers (1.8617ms)
+✔ only posted invoices with no settlement activity can be reversed (0.2687ms)
+✔ reversal preserves and links the original journal (2.3043ms)
+✔ authenticated reversal wrapper denies public and anon (0.3134ms)
+✔ reversal validates organization ownership for every accounting reference (0.2863ms)
+✔ mobile exposes a confirmed Arabic reversal action only for posted purchases (1.1945ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.1579

@@ -1,0 +1,24 @@
+CREATE FUNCTION
+CREATE FUNCTION
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+DROP POLICY
+CREATE POLICY
+REVOKE
+REVOKE
+GRANT
+GRANT
+NOTICE:  policy "manual_journal_rpc_insert_only" for relation "public.journal_entries" does not exist, skipping
+NOTICE:  policy "manual_journal_rpc_update_only" for relation "public.journal_entries" does not exist, skipping
+NOTICE:  policy "manual_journal_rpc_delete_only" for relation "public.journal_entries" does not exist, skipping
+NOTICE:  policy "manual_journal_line_rpc_insert_only" for relation "public.journal_lines" does not exist, skipping
+NOTICE:  policy "manual_journal_line_rpc_update_only" for relation "public.journal_lines" does not exist, skipping
+NOTICE:  policy "manual_journal_line_rpc_delete_only" for relation "public.journal_lines" does not exist, skipping

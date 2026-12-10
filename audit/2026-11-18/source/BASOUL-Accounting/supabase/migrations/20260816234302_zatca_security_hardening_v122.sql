@@ -1,0 +1,18 @@
+alter function public.zatca_tlv_field(integer,text) set search_path=public,pg_temp;
+alter function public.zatca_phase1_qr_payload(text,text,timestamptz,numeric,numeric) set search_path=public,pg_temp;
+alter function public.zatca_guard_sales_invoice() set search_path=public,pg_temp;
+alter function public.zatca_guard_sales_invoice_lines() set search_path=public,pg_temp;
+alter function public.zatca_guard_sales_credit_note() set search_path=public,pg_temp;
+alter function public.zatca_guard_credit_note_lines() set search_path=public,pg_temp;
+revoke execute on function public.zatca_next_document_number(uuid,text) from public,anon,authenticated;
+revoke execute on function public.zatca_prepare_sales_invoice(uuid,uuid) from public,anon,authenticated;
+revoke execute on function public.zatca_prepare_sales_credit_note(uuid,uuid) from public,anon,authenticated;
+revoke execute on function public.zatca_prepare_journal_source() from public,anon,authenticated;
+revoke execute on function public.zatca_validate_sales_invoice(uuid) from public,anon,authenticated;
+revoke execute on function public.zatca_assert_sales_invoice_ready(uuid) from public,anon,authenticated;
+revoke execute on function public.zatca_validate_sales_adjustment_note(uuid) from public,anon,authenticated;
+revoke execute on function public.zatca_assert_sales_adjustment_note_ready(uuid) from public,anon,authenticated;
+alter function public.zatca_phase1_readiness(uuid) security invoker;
+revoke execute on function public.zatca_phase1_readiness(uuid) from public,anon;
+grant execute on function public.zatca_phase1_readiness(uuid) to authenticated;
+revoke all on table public.zatca_document_sequences from public,anon,authenticated;

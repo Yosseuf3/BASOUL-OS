@@ -1,0 +1,4682 @@
+[
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/005_clients_foundation.sql",
+    "line": 57,
+    "kind": "CREATE OR REPLACE FUNCTION public.set_updated_at()\r\nRETURNS trigger\r\nLANGUAGE plpgsql\r\nAS $function$\r\nBEGIN\r\n    NEW.updated_at = now()",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/005_clients_foundation.sql",
+    "line": 75,
+    "kind": "ENABLE ROW LEVEL SECURITY",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/006_content_studio_foundation.sql",
+    "line": 46,
+    "kind": "ENABLE ROW LEVEL SECURITY",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/006_content_studio_foundation.sql",
+    "line": 48,
+    "kind": "CREATE POLICY \"Users manage own content\" ON public.content_items\r\nFOR ALL TO authenticated\r\nUSING (auth.uid() = user_id)\r\nWITH CHECK (auth.u",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/006_content_studio_foundation.sql",
+    "line": 53,
+    "kind": "CREATE OR REPLACE FUNCTION public.set_updated_at()\r\nRETURNS trigger\r\nLANGUAGE plpgsql\r\nAS $function$\r\nBEGIN\r\n  NEW.updated_at = now()",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/007_knowledge_foundation.sql",
+    "line": 32,
+    "kind": "ENABLE ROW LEVEL SECURITY",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/007_knowledge_foundation.sql",
+    "line": 34,
+    "kind": "CREATE POLICY \"Users manage own knowledge\" ON public.knowledge_items\r\nFOR ALL TO authenticated\r\nUSING (auth.uid() = user_id)\r\nWITH CHECK (au",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/007_knowledge_foundation.sql",
+    "line": 39,
+    "kind": "CREATE OR REPLACE FUNCTION public.set_updated_at()\r\nRETURNS trigger LANGUAGE plpgsql AS $function$\r\nBEGIN NEW.updated_at = now()",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/008_finance_foundation.sql",
+    "line": 31,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/008_finance_foundation.sql",
+    "line": 33,
+    "kind": "create policy \"Users manage own finance transactions\" on public.finance_transactions\r\nfor all to authenticated using (auth.uid() = user_id) ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/009_activity_feed_foundation.sql",
+    "line": 17,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/009_activity_feed_foundation.sql",
+    "line": 19,
+    "kind": "create policy \"Users manage own activity events\" on public.activity_events for all to authenticated using (auth.uid() = user_id) with check ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/010_notification_center.sql",
+    "line": 13,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/010_notification_center.sql",
+    "line": 15,
+    "kind": "create policy \"Users manage own notifications\" on public.notifications for all to authenticated using (auth.uid()=user_id) with check (auth.",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql",
+    "line": 49,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql",
+    "line": 50,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql",
+    "line": 51,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql",
+    "line": 53,
+    "kind": "create policy \"drawing_assets_owner\" on public.drawing_assets for all using (auth.uid() = user_id) with check (auth.uid() = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql",
+    "line": 54,
+    "kind": "create policy \"architectural_reviews_owner\" on public.architectural_reviews for all using (auth.uid() = user_id) with check (auth.uid() = us",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql",
+    "line": 55,
+    "kind": "create policy \"architectural_findings_owner\" on public.architectural_findings for all using (auth.uid() = user_id) with check (auth.uid() = ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.1.0.sql",
+    "line": 10,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.1.0.sql",
+    "line": 13,
+    "kind": "create policy \"Users manage own projects\"\r\non public.projects\r\nfor all\r\nto authenticated\r\nusing (auth.uid() = user_id)\r\nwith check (auth.uid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.1.0.sql",
+    "line": 20,
+    "kind": "create or replace function public.set_updated_at()\r\nreturns trigger\r\nlanguage plpgsql\r\nsecurity invoker\r\nset search_path = public\r\nas $$\r\nbe",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.3.0.sql",
+    "line": 41,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.3.0.sql",
+    "line": 44,
+    "kind": "create policy \"Users manage own tasks\"\r\non public.tasks\r\nfor all\r\nto authenticated\r\nusing (\r\n  auth.uid() = user_id\r\n  and exists (\r\n    sel",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.5.0.sql",
+    "line": 57,
+    "kind": "CREATE OR REPLACE FUNCTION public.set_updated_at()\r\nRETURNS trigger\r\nLANGUAGE plpgsql\r\nAS $function$\r\nBEGIN\r\n    NEW.updated_at = now()",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.5.0.sql",
+    "line": 75,
+    "kind": "ENABLE ROW LEVEL SECURITY",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.6.0.sql",
+    "line": 46,
+    "kind": "ENABLE ROW LEVEL SECURITY",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.6.0.sql",
+    "line": 48,
+    "kind": "CREATE POLICY \"Users manage own content\" ON public.content_items\r\nFOR ALL TO authenticated\r\nUSING (auth.uid() = user_id)\r\nWITH CHECK (auth.u",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.6.0.sql",
+    "line": 53,
+    "kind": "CREATE OR REPLACE FUNCTION public.set_updated_at()\r\nRETURNS trigger\r\nLANGUAGE plpgsql\r\nAS $function$\r\nBEGIN\r\n  NEW.updated_at = now()",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.7.0.sql",
+    "line": 32,
+    "kind": "ENABLE ROW LEVEL SECURITY",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.7.0.sql",
+    "line": 34,
+    "kind": "CREATE POLICY \"Users manage own knowledge\" ON public.knowledge_items\r\nFOR ALL TO authenticated\r\nUSING (auth.uid() = user_id)\r\nWITH CHECK (au",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.7.0.sql",
+    "line": 39,
+    "kind": "CREATE OR REPLACE FUNCTION public.set_updated_at()\r\nRETURNS trigger LANGUAGE plpgsql AS $function$\r\nBEGIN NEW.updated_at = now()",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.8.0.sql",
+    "line": 31,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.8.0.sql",
+    "line": 33,
+    "kind": "create policy \"Users manage own finance transactions\" on public.finance_transactions\r\nfor all to authenticated using (auth.uid() = user_id) ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.9.2.sql",
+    "line": 17,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.9.2.sql",
+    "line": 19,
+    "kind": "create policy \"Users manage own activity events\" on public.activity_events for all to authenticated using (auth.uid() = user_id) with check ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.9.3.sql",
+    "line": 13,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v0.9.3.sql",
+    "line": 15,
+    "kind": "create policy \"Users manage own notifications\" on public.notifications for all to authenticated using (auth.uid()=user_id) with check (auth.",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 6,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 7,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 8,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 9,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 10,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 11,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 12,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 13,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql",
+    "line": 24,
+    "kind": "create policy %I on public.%I for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id)', 'Users manage own ' ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 32,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 35,
+    "kind": "create policy \"architectural_plan_elements_select_own\" on public.architectural_plan_elements\r\n  for select to authenticated\r\n  using ((selec",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 40,
+    "kind": "create policy \"architectural_plan_elements_insert_own\" on public.architectural_plan_elements\r\n  for insert to authenticated\r\n  with check (\r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 57,
+    "kind": "create policy \"architectural_plan_elements_update_own\" on public.architectural_plan_elements\r\n  for update to authenticated\r\n  using ((selec",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 75,
+    "kind": "create policy \"architectural_plan_elements_delete_own\" on public.architectural_plan_elements\r\n  for delete to authenticated\r\n  using ((selec",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 79,
+    "kind": "grant select, insert, update, delete on public.architectural_plan_elements to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql",
+    "line": 80,
+    "kind": "revoke all on public.architectural_plan_elements from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.21.sql",
+    "line": 22,
+    "kind": "create policy \"architectural_findings_update_own\"\r\n  on public.architectural_review_findings\r\n  for update\r\n  to authenticated\r\n  using ((se",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.21.sql",
+    "line": 41,
+    "kind": "grant select, update\r\n  on public.architectural_review_findings\r\n  to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.21.sql",
+    "line": 45,
+    "kind": "revoke all\r\n  on public.architectural_review_findings\r\n  from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 31,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 34,
+    "kind": "create policy \"architectural_review_comments_select_own\"\r\n  on public.architectural_review_comments\r\n  for select to authenticated\r\n  using ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 40,
+    "kind": "create policy \"architectural_review_comments_insert_own\"\r\n  on public.architectural_review_comments\r\n  for insert to authenticated\r\n  with c",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 76,
+    "kind": "create policy \"architectural_review_comments_update_own\"\r\n  on public.architectural_review_comments\r\n  for update to authenticated\r\n  using ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 83,
+    "kind": "create policy \"architectural_review_comments_delete_own\"\r\n  on public.architectural_review_comments\r\n  for delete to authenticated\r\n  using ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 88,
+    "kind": "grant select, insert, update, delete on public.architectural_review_comments to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql",
+    "line": 89,
+    "kind": "revoke all on public.architectural_review_comments from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 23,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 26,
+    "kind": "create policy \"architectural_drawings_select_own\"\r\n  on public.architectural_drawings for select to authenticated\r\n  using ((select auth.uid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 31,
+    "kind": "create policy \"architectural_drawings_insert_own\"\r\n  on public.architectural_drawings for insert to authenticated\r\n  with check (\r\n    (sele",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 42,
+    "kind": "create policy \"architectural_drawings_update_own\"\r\n  on public.architectural_drawings for update to authenticated\r\n  using ((select auth.uid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 48,
+    "kind": "create policy \"architectural_drawings_delete_own\"\r\n  on public.architectural_drawings for delete to authenticated\r\n  using ((select auth.uid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 52,
+    "kind": "grant select, insert, update, delete on public.architectural_drawings to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 53,
+    "kind": "revoke all on public.architectural_drawings from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 69,
+    "kind": "create policy \"architectural_storage_select_own\"\r\n  on storage.objects for select to authenticated\r\n  using (\r\n    bucket_id = 'architectura",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 77,
+    "kind": "create policy \"architectural_storage_insert_own\"\r\n  on storage.objects for insert to authenticated\r\n  with check (\r\n    bucket_id = 'archite",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql",
+    "line": 85,
+    "kind": "create policy \"architectural_storage_delete_own\"\r\n  on storage.objects for delete to authenticated\r\n  using (\r\n    bucket_id = 'architectura",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 48,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 49,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 52,
+    "kind": "create policy \"architectural_reviews_select_own\" on public.architectural_reviews\r\n  for select to authenticated using ((select auth.uid()) =",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 55,
+    "kind": "create policy \"architectural_reviews_insert_own\" on public.architectural_reviews\r\n  for insert to authenticated with check (\r\n    (select au",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 62,
+    "kind": "create policy \"architectural_reviews_update_own\" on public.architectural_reviews\r\n  for update to authenticated using ((select auth.uid()) =",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 65,
+    "kind": "create policy \"architectural_reviews_delete_own\" on public.architectural_reviews\r\n  for delete to authenticated using ((select auth.uid()) =",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 69,
+    "kind": "create policy \"architectural_findings_select_own\" on public.architectural_review_findings\r\n  for select to authenticated using ((select auth",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 72,
+    "kind": "create policy \"architectural_findings_insert_own\" on public.architectural_review_findings\r\n  for insert to authenticated with check (\r\n    (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 79,
+    "kind": "create policy \"architectural_findings_update_own\" on public.architectural_review_findings\r\n  for update to authenticated using ((select auth",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 82,
+    "kind": "create policy \"architectural_findings_delete_own\" on public.architectural_review_findings\r\n  for delete to authenticated using ((select auth",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 85,
+    "kind": "grant select, insert, update, delete on public.architectural_reviews to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 86,
+    "kind": "grant select, insert, update, delete on public.architectural_review_findings to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 87,
+    "kind": "revoke all on public.architectural_reviews from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql",
+    "line": 88,
+    "kind": "revoke all on public.architectural_review_findings from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 41,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 44,
+    "kind": "create policy \"architectural_analysis_runs_select_own\" on public.architectural_analysis_runs\r\n  for select to authenticated using ((select a",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 48,
+    "kind": "create policy \"architectural_analysis_runs_insert_own\" on public.architectural_analysis_runs\r\n  for insert to authenticated with check (\r\n  ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 62,
+    "kind": "create policy \"architectural_analysis_runs_update_own\" on public.architectural_analysis_runs\r\n  for update to authenticated\r\n  using ((selec",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 68,
+    "kind": "create policy \"architectural_analysis_runs_delete_own\" on public.architectural_analysis_runs\r\n  for delete to authenticated using ((select a",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 71,
+    "kind": "grant select, insert, update, delete on public.architectural_analysis_runs to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql",
+    "line": 72,
+    "kind": "revoke all on public.architectural_analysis_runs from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 23,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 26,
+    "kind": "create policy \"project_files_select_own\"\r\n  on public.project_files for select to authenticated\r\n  using ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 31,
+    "kind": "create policy \"project_files_insert_own\"\r\n  on public.project_files for insert to authenticated\r\n  with check (\r\n    (select auth.uid()) = u",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 43,
+    "kind": "create policy \"project_files_update_own\"\r\n  on public.project_files for update to authenticated\r\n  using ((select auth.uid()) = user_id)\r\n  ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 49,
+    "kind": "create policy \"project_files_delete_own\"\r\n  on public.project_files for delete to authenticated\r\n  using ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 53,
+    "kind": "grant select, insert, update, delete on public.project_files to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 54,
+    "kind": "revoke all on public.project_files from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 63,
+    "kind": "create policy \"project_file_storage_select_own\"\r\n  on storage.objects for select to authenticated\r\n  using (\r\n    bucket_id = 'project-files",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 71,
+    "kind": "create policy \"project_file_storage_insert_own\"\r\n  on storage.objects for insert to authenticated\r\n  with check (\r\n    bucket_id = 'project-",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql",
+    "line": 79,
+    "kind": "create policy \"project_file_storage_delete_own\"\r\n  on storage.objects for delete to authenticated\r\n  using (\r\n    bucket_id = 'project-files",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 23,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 26,
+    "kind": "create policy \"project_notes_select_own\" on public.project_notes for select to authenticated\r\nusing ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 30,
+    "kind": "create policy \"project_notes_insert_own\" on public.project_notes for insert to authenticated\r\nwith check (\r\n  (select auth.uid()) = user_id\r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 44,
+    "kind": "create policy \"project_notes_update_own\" on public.project_notes for update to authenticated\r\nusing ((select auth.uid()) = user_id)\r\nwith ch",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 49,
+    "kind": "create policy \"project_notes_delete_own\" on public.project_notes for delete to authenticated\r\nusing ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 52,
+    "kind": "grant select, insert, update, delete on public.project_notes to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql",
+    "line": 53,
+    "kind": "revoke all on public.project_notes from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204800_clients_baseline_repair.sql",
+    "line": 20,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204800_clients_baseline_repair.sql",
+    "line": 22,
+    "kind": "create policy \"Users manage own clients\" on public.clients for all to authenticated\r\nusing ((select auth.uid())=user_id) with check ((select",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 5,
+    "kind": "revoke all on schema private from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 30,
+    "kind": "create or replace function private.role_rank(role_name text)\r\nreturns integer language sql immutable parallel safe\r\nset search_path = ''\r\nas",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 35,
+    "kind": "create or replace function private.member_role(target_organization uuid)\r\nreturns text language sql stable security definer\r\nset search_path",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 46,
+    "kind": "create or replace function private.has_permission(target_organization uuid, permission_name text)\r\nreturns boolean language sql stable secur",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 61,
+    "kind": "revoke all on function private.role_rank(text) from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 62,
+    "kind": "revoke all on function private.member_role(uuid) from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 63,
+    "kind": "revoke all on function private.has_permission(uuid, text) from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 64,
+    "kind": "grant usage on schema private to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 65,
+    "kind": "grant execute on function private.member_role(uuid), private.has_permission(uuid, text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 67,
+    "kind": "create or replace function private.protect_last_owner()\r\nreturns trigger language plpgsql security definer\r\nset search_path = ''\r\nas $$\r\nbeg",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 91,
+    "kind": "create or replace function public.create_organization(organization_name text, organization_slug text)\r\nreturns public.organizations language",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 106,
+    "kind": "create or replace function public.set_organization_membership(\r\n  target_organization uuid, target_user uuid, target_role text, target_statu",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 131,
+    "kind": "create or replace function public.remove_organization_membership(target_organization uuid, target_user uuid)\r\nreturns void language plpgsql ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 148,
+    "kind": "revoke all on function public.create_organization(text,text) from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 149,
+    "kind": "revoke all on function public.set_organization_membership(uuid,uuid,text,text) from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 150,
+    "kind": "revoke all on function public.remove_organization_membership(uuid,uuid) from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 151,
+    "kind": "grant execute on function public.create_organization(text,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 152,
+    "kind": "grant execute on function public.set_organization_membership(uuid,uuid,text,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 153,
+    "kind": "grant execute on function public.remove_organization_membership(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 155,
+    "kind": "create or replace function public.ensure_personal_organization()\r\nreturns uuid language plpgsql security definer\r\nset search_path = ''\r\nas $",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 173,
+    "kind": "revoke all on function public.ensure_personal_organization() from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 174,
+    "kind": "grant execute on function public.ensure_personal_organization() to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 176,
+    "kind": "create or replace function private.default_organization_id()\r\nreturns uuid language sql stable security definer\r\nset search_path = ''\r\nas $$",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql",
+    "line": 180,
+    "kind": "revoke all on function private.default_organization_id() from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 4,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 5,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 10,
+    "kind": "create policy organizations_select_member on public.organizations for select to authenticated\r\n  using (private.has_permission(id,'read'))",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 12,
+    "kind": "create policy organizations_update_admin on public.organizations for update to authenticated\r\n  using (private.has_permission(id,'manage_mem",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 14,
+    "kind": "create policy organizations_delete_owner on public.organizations for delete to authenticated\r\n  using (private.has_permission(id,'manage_org",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 18,
+    "kind": "create policy memberships_select_member on public.organization_memberships for select to authenticated\r\n  using (private.has_permission(orga",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 31,
+    "kind": "enable row level security', table_name)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 32,
+    "kind": "force row level security', table_name)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 36,
+    "kind": "create policy %I on public.%I for select to authenticated using (private.has_permission(organization_id,''read''))', table_name || '_org_sel",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 37,
+    "kind": "create policy %I on public.%I for insert to authenticated with check (private.has_permission(organization_id,''create'') and user_id=(select",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 38,
+    "kind": "create policy %I on public.%I for update to authenticated using (private.has_permission(organization_id,''update'')) with check (private.has",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 39,
+    "kind": "create policy %I on public.%I for delete to authenticated using (private.has_permission(organization_id,''delete''))', table_name || '_org_d",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 40,
+    "kind": "grant select,insert,update,delete on public.%I to authenticated', table_name)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 41,
+    "kind": "revoke all on public.%I from anon', table_name)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 46,
+    "kind": "grant select on public.organizations, public.organization_memberships to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 47,
+    "kind": "revoke all on public.organizations, public.organization_memberships from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 51,
+    "kind": "create policy architectural_storage_update_own on storage.objects for update to authenticated\r\nusing (bucket_id='architectural-drawings' and",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql",
+    "line": 55,
+    "kind": "create policy project_file_storage_update_own on storage.objects for update to authenticated\r\nusing (bucket_id='project-files' and (storage.",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 20,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 21,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 27,
+    "kind": "create policy organization_workspaces_select on public.organization_workspaces for select to authenticated\r\n  using (private.has_permission(",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 29,
+    "kind": "create policy organization_workspaces_insert on public.organization_workspaces for insert to authenticated\r\n  with check (private.has_permis",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 31,
+    "kind": "create policy organization_workspaces_update on public.organization_workspaces for update to authenticated\r\n  using (private.has_permission(",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 34,
+    "kind": "create policy organization_workspaces_delete on public.organization_workspaces for delete to authenticated\r\n  using (private.has_permission(",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 37,
+    "kind": "grant select,insert,update,delete on public.organization_workspaces to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql",
+    "line": 38,
+    "kind": "revoke all on public.organization_workspaces from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 26,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 27,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 28,
+    "kind": "revoke all on public.organization_invitations from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 29,
+    "kind": "grant all on public.organization_invitations to service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 31,
+    "kind": "create or replace function public.create_organization_invitation(\r\n  target_organization uuid, target_email text, target_role text\r\n) return",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 69,
+    "kind": "create or replace function public.attach_organization_invitation(\r\n  target_invitation uuid, target_user uuid\r\n) returns public.organization",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 102,
+    "kind": "create or replace function public.accept_organization_invitations()\r\nreturns integer language plpgsql security definer\r\nset search_path = ''",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 126,
+    "kind": "create or replace function public.change_organization_member_role(\r\n  target_organization uuid, target_user uuid, target_role text\r\n) return",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 152,
+    "kind": "create or replace function public.deactivate_organization_member(target_organization uuid,target_user uuid)\r\nreturns public.organization_mem",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 171,
+    "kind": "create or replace function public.revoke_organization_invitation(target_invitation uuid)\r\nreturns public.organization_invitations language p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 193,
+    "kind": "revoke all on function public.create_organization_invitation(uuid,text,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 194,
+    "kind": "revoke all on function public.attach_organization_invitation(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 195,
+    "kind": "revoke all on function public.accept_organization_invitations() from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 196,
+    "kind": "revoke all on function public.change_organization_member_role(uuid,uuid,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 197,
+    "kind": "revoke all on function public.deactivate_organization_member(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 198,
+    "kind": "revoke all on function public.revoke_organization_invitation(uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 199,
+    "kind": "grant execute on function public.create_organization_invitation(uuid,text,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 200,
+    "kind": "grant execute on function public.attach_organization_invitation(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 201,
+    "kind": "grant execute on function public.accept_organization_invitations() to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 202,
+    "kind": "grant execute on function public.change_organization_member_role(uuid,uuid,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 203,
+    "kind": "grant execute on function public.deactivate_organization_member(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql",
+    "line": 204,
+    "kind": "grant execute on function public.revoke_organization_invitation(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 4,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 5,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 9,
+    "kind": "create policy organizations_update_owner on public.organizations for update to authenticated\r\n  using (private.has_permission(id, 'manage_or",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 13,
+    "kind": "create or replace function private.record_administration_event(\r\n  target_organization uuid, event_action text, target_user uuid, event_meta",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 25,
+    "kind": "revoke all on function private.record_administration_event(uuid,text,uuid,jsonb) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 27,
+    "kind": "create or replace function public.set_organization_membership(\r\n  target_organization uuid, target_user uuid, target_role text, target_statu",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 59,
+    "kind": "create or replace function public.remove_organization_membership(target_organization uuid, target_user uuid)\r\nreturns void language plpgsql ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 79,
+    "kind": "revoke all on function public.set_organization_membership(uuid,uuid,text,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 80,
+    "kind": "revoke all on function public.remove_organization_membership(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 81,
+    "kind": "grant execute on function public.set_organization_membership(uuid,uuid,text,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql",
+    "line": 82,
+    "kind": "grant execute on function public.remove_organization_membership(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 20,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 21,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 22,
+    "kind": "revoke all on public.organization_profiles from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 23,
+    "kind": "grant select, insert, update on public.organization_profiles to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 28,
+    "kind": "create policy organization_profiles_select on public.organization_profiles for select to authenticated\r\n  using (private.has_permission(orga",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 30,
+    "kind": "create policy organization_profiles_insert_owner on public.organization_profiles for insert to authenticated\r\n  with check (private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 32,
+    "kind": "create policy organization_profiles_update_owner on public.organization_profiles for update to authenticated\r\n  using (private.member_role(o",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 36,
+    "kind": "create or replace function public.create_owned_organization(\r\n  organization_name text,\r\n  organization_slug text,\r\n  profile_legal_name tex",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 86,
+    "kind": "revoke all on function public.create_owned_organization(text,text,text,text,text,text,text,text,text,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 87,
+    "kind": "grant execute on function public.create_owned_organization(text,text,text,text,text,text,text,text,text,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 90,
+    "kind": "revoke invitations.\r\ncreate or replace function public.create_organization_invitation(\r\n  target_organization uuid, target_email text, targe",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 123,
+    "kind": "create or replace function public.revoke_organization_invitation(target_invitation uuid)\r\nreturns public.organization_invitations language p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql",
+    "line": 132,
+    "kind": "revoke invitations' using errcode='42501'",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 15,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 16,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 18,
+    "kind": "create policy architecture_scenes_org_select\r\non public.architecture_scenes for select to authenticated\r\nusing (\r\n  private.has_permission(o",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 30,
+    "kind": "create policy architecture_scenes_org_insert\r\non public.architecture_scenes for insert to authenticated\r\nwith check (\r\n  private.has_permiss",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 43,
+    "kind": "create policy architecture_scenes_org_update\r\non public.architecture_scenes for update to authenticated\r\nusing (\r\n  private.has_permission(o",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 65,
+    "kind": "create policy architecture_scenes_org_delete\r\non public.architecture_scenes for delete to authenticated\r\nusing (\r\n  private.has_permission(o",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 77,
+    "kind": "revoke all on public.architecture_scenes from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 78,
+    "kind": "revoke all on public.architecture_scenes from authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql",
+    "line": 79,
+    "kind": "grant select, insert, update, delete on public.architecture_scenes to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828002500_architecture_scenes_privilege_hardening.sql",
+    "line": 3,
+    "kind": "revoke all on public.architecture_scenes from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828002500_architecture_scenes_privilege_hardening.sql",
+    "line": 4,
+    "kind": "revoke all on public.architecture_scenes from authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828002500_architecture_scenes_privilege_hardening.sql",
+    "line": 5,
+    "kind": "grant select, insert, update, delete on public.architecture_scenes to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 32,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 33,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 43,
+    "kind": "create policy project_files_org_select on public.project_files\r\nfor select to authenticated\r\nusing (\r\n  private.has_permission(organization_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 54,
+    "kind": "create policy project_files_org_insert on public.project_files\r\nfor insert to authenticated\r\nwith check (\r\n  user_id = (select auth.uid())\r\n",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 66,
+    "kind": "create policy project_files_org_update on public.project_files\r\nfor update to authenticated\r\nusing (\r\n  private.has_permission(organization_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 86,
+    "kind": "create policy project_files_org_delete on public.project_files\r\nfor delete to authenticated\r\nusing (\r\n  private.has_permission(organization_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 97,
+    "kind": "revoke all on table public.project_files from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 98,
+    "kind": "revoke all on table public.project_files from authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 99,
+    "kind": "grant select, insert, update, delete on table public.project_files to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 113,
+    "kind": "create policy project_file_storage_select_own on storage.objects\r\nfor select to authenticated\r\nusing (\r\n  bucket_id='project-files'\r\n  and (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 125,
+    "kind": "create policy project_file_storage_insert_own on storage.objects\r\nfor insert to authenticated\r\nwith check (\r\n  bucket_id='project-files'\r\n  ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 137,
+    "kind": "create policy project_file_storage_update_own on storage.objects\r\nfor update to authenticated\r\nusing (\r\n  bucket_id='project-files'\r\n  and (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql",
+    "line": 158,
+    "kind": "create policy project_file_storage_delete_own on storage.objects\r\nfor delete to authenticated\r\nusing (\r\n  bucket_id='project-files'\r\n  and (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828042500_project_files_storage_policy_name_collision_fix.sql",
+    "line": 9,
+    "kind": "create policy project_file_storage_select_own on storage.objects\r\nfor select to authenticated\r\nusing (\r\n  bucket_id='project-files'\r\n  and (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828042500_project_files_storage_policy_name_collision_fix.sql",
+    "line": 21,
+    "kind": "create policy project_file_storage_insert_own on storage.objects\r\nfor insert to authenticated\r\nwith check (\r\n  bucket_id='project-files'\r\n  ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828042500_project_files_storage_policy_name_collision_fix.sql",
+    "line": 33,
+    "kind": "create policy project_file_storage_update_own on storage.objects\r\nfor update to authenticated\r\nusing (\r\n  bucket_id='project-files'\r\n  and (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828042500_project_files_storage_policy_name_collision_fix.sql",
+    "line": 54,
+    "kind": "create policy project_file_storage_delete_own on storage.objects\r\nfor delete to authenticated\r\nusing (\r\n  bucket_id='project-files'\r\n  and (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 6,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 7,
+    "kind": "force row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 14,
+    "kind": "create policy architectural_drawings_org_select on public.architectural_drawings\r\nfor select to authenticated\r\nusing (\r\n  private.has_permis",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 25,
+    "kind": "create policy architectural_drawings_org_insert on public.architectural_drawings\r\nfor insert to authenticated\r\nwith check (\r\n  user_id = (se",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 37,
+    "kind": "create policy architectural_drawings_org_update on public.architectural_drawings\r\nfor update to authenticated\r\nusing (\r\n  private.has_permis",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 57,
+    "kind": "create policy architectural_drawings_org_delete on public.architectural_drawings\r\nfor delete to authenticated\r\nusing (\r\n  private.has_permis",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 68,
+    "kind": "revoke all on table public.architectural_drawings from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 69,
+    "kind": "revoke all on table public.architectural_drawings from authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 70,
+    "kind": "grant select, insert, update, delete on table public.architectural_drawings to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 77,
+    "kind": "create policy architectural_storage_select_own on storage.objects\r\nfor select to authenticated\r\nusing (\r\n  bucket_id='architectural-drawings",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 89,
+    "kind": "create policy architectural_storage_insert_own on storage.objects\r\nfor insert to authenticated\r\nwith check (\r\n  bucket_id='architectural-dra",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 101,
+    "kind": "create policy architectural_storage_update_own on storage.objects\r\nfor update to authenticated\r\nusing (\r\n  bucket_id='architectural-drawings",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql",
+    "line": 122,
+    "kind": "create policy architectural_storage_delete_own on storage.objects\r\nfor delete to authenticated\r\nusing (\r\n  bucket_id='architectural-drawings",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828051000_architectural_analysis_tenant_context_repair.sql",
+    "line": 6,
+    "kind": "create or replace function private.set_architectural_tenant_context()\r\nreturns trigger\r\nlanguage plpgsql\r\nsecurity definer\r\nset search_path ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20260828051000_architectural_analysis_tenant_context_repair.sql",
+    "line": 51,
+    "kind": "revoke all on function private.set_architectural_tenant_context() from public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql",
+    "line": 2,
+    "kind": "grant change, RLS disable, or owner/role policy expansion.\r\nbegin",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql",
+    "line": 5,
+    "kind": "alter policy project_files_org_select on public.project_files using (\r\n  private.has_permission(project_files.organization_id,'read') and ex",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql",
+    "line": 11,
+    "kind": "alter policy project_files_org_insert on public.project_files with check (\r\n  project_files.user_id=(select auth.uid())\r\n  and private.has_p",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql",
+    "line": 18,
+    "kind": "alter policy project_files_org_update on public.project_files using (\r\n  private.has_permission(project_files.organization_id,'update') and ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql",
+    "line": 30,
+    "kind": "alter policy project_files_org_delete on public.project_files using (\r\n  private.has_permission(project_files.organization_id,'delete') and ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043328_invitation_owner_null_guard.sql",
+    "line": 11,
+    "kind": "CREATE OR REPLACE FUNCTION public.create_organization_invitation(target_organization uuid, target_email text, target_role text)\r\n RETURNS pu",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043328_invitation_owner_null_guard.sql",
+    "line": 44,
+    "kind": "CREATE OR REPLACE FUNCTION public.revoke_organization_invitation(target_invitation uuid)\r\n RETURNS public.organization_invitations\r\n LANGUAG",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043328_invitation_owner_null_guard.sql",
+    "line": 55,
+    "kind": "revoke invitations' using errcode='42501'",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/schema.sql",
+    "line": 31,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/schema.sql",
+    "line": 34,
+    "kind": "create policy \"Users manage own projects\"\r\non public.projects\r\nfor all\r\nto authenticated\r\nusing (auth.uid() = user_id)\r\nwith check (auth.uid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/schema.sql",
+    "line": 45,
+    "kind": "create or replace function public.set_updated_at()\r\nreturns trigger\r\nlanguage plpgsql\r\nsecurity invoker\r\nset search_path = public\r\nas $$\r\nbe",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/schema.sql",
+    "line": 77,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "supabase/schema.sql",
+    "line": 79,
+    "kind": "create policy \"Users manage own tasks\" on public.tasks for all to authenticated\r\nusing (auth.uid() = user_id and exists (select 1 from publi",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-seed.sql",
+    "line": 1,
+    "kind": "create policy project_read on public.projects for select to authenticated using(private.has_permission(organization_id,'read'))",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-seed.sql",
+    "line": 20,
+    "kind": "revoke all on public.organization_invitations from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-seed.sql",
+    "line": 21,
+    "kind": "revoke all on function public.create_organization_invitation(uuid,text,text),public.revoke_organization_invitation(uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-seed.sql",
+    "line": 22,
+    "kind": "grant execute on function public.create_organization_invitation(uuid,text,text),public.revoke_organization_invitation(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "line": 9,
+    "kind": "create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "line": 23,
+    "kind": "create function storage.foldername(text) returns text[] language sql immutable as $$ select (string_to_array($1,'/'))[1:array_length(string_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "line": 24,
+    "kind": "grant usage on schema public,auth,private,storage to authenticated,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "line": 25,
+    "kind": "grant select,insert,update,delete on public.projects,storage.objects to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "line": 26,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "line": 27,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+    "line": 7,
+    "kind": "create or replace function private.is_org_member(p_org uuid)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_path to 'p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+    "line": 26,
+    "kind": "create or replace function private.has_org_role(p_organization_id uuid, p_role_code text)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity d",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+    "line": 47,
+    "kind": "create or replace function private.can_admin_org(p_org uuid)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_path to 'p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+    "line": 58,
+    "kind": "create or replace function private.can_account_org(p_org uuid)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_path to ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql",
+    "line": 69,
+    "kind": "revoke select on public.organization_memberships from authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 3,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 12,
+    "kind": "create or replace function public.zatca_next_document_number(p_organization_id uuid,p_prefix text)returns text language plpgsql security def",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 13,
+    "kind": "create or replace function public.zatca_tlv_field(p_tag integer,p_value text)returns bytea language plpgsql immutable as $$declare v bytea",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 14,
+    "kind": "create or replace function public.zatca_phase1_qr_payload(p_seller_name text,p_vat_number text,p_timestamp timestamptz,p_total numeric,p_vat",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 15,
+    "kind": "create or replace function public.zatca_prepare_sales_invoice(p_invoice_id uuid,p_actor_user_id uuid default null)returns void language plpg",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 16,
+    "kind": "create or replace function public.zatca_prepare_sales_credit_note(p_credit_note_id uuid,p_actor_user_id uuid default null)returns void langu",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 17,
+    "kind": "create or replace function public.zatca_prepare_journal_source()returns trigger language plpgsql security definer set search_path=public,pg_",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 19,
+    "kind": "create or replace function public.zatca_guard_sales_invoice()returns trigger language plpgsql as $$begin if tg_op='DELETE' then if old.issue",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 21,
+    "kind": "create or replace function public.zatca_guard_sales_invoice_lines()returns trigger language plpgsql as $$declare v_invoice_id uuid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 23,
+    "kind": "create or replace function public.zatca_guard_sales_credit_note()returns trigger language plpgsql as $$begin if tg_op='DELETE' then if old.i",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql",
+    "line": 25,
+    "kind": "create or replace function public.zatca_guard_credit_note_lines()returns trigger language plpgsql as $$declare v_note_id uuid",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223641_zatca_phase1_readiness_gate.sql",
+    "line": 3,
+    "kind": "create or replace function public.zatca_prepare_journal_source()returns trigger language plpgsql security definer set search_path=public,pg_",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223641_zatca_phase1_readiness_gate.sql",
+    "line": 4,
+    "kind": "create or replace function public.zatca_phase1_readiness(p_organization_id uuid)returns jsonb language sql stable security definer set searc",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816224700_zatca_audit_schema_alignment.sql",
+    "line": 2,
+    "kind": "create or replace function public.zatca_prepare_sales_invoice(p_invoice_id uuid,p_actor_user_id uuid default null)returns void language plpg",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816224700_zatca_audit_schema_alignment.sql",
+    "line": 3,
+    "kind": "create or replace function public.zatca_prepare_sales_credit_note(p_credit_note_id uuid,p_actor_user_id uuid default null)returns void langu",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 6,
+    "kind": "create or replace function public.zatca_validate_sales_adjustment_note(p_note_id uuid)\r\nreturns jsonb language plpgsql stable security defin",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 38,
+    "kind": "create or replace function public.zatca_assert_sales_adjustment_note_ready(p_note_id uuid)\r\nreturns void language plpgsql stable security de",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 41,
+    "kind": "create or replace function public.zatca_prepare_sales_credit_note(p_credit_note_id uuid,p_actor_user_id uuid default null)returns void langu",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 43,
+    "kind": "create or replace function public.post_sales_debit_note(p_note_id uuid,p_user_id uuid default null)\r\nreturns uuid language plpgsql set searc",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 66,
+    "kind": "create or replace function public.zatca_prepare_journal_source()returns trigger language plpgsql security definer set search_path=public,pg_",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 68,
+    "kind": "create or replace view public.sales_invoice_balance_v as\r\nselect si.id invoice_id,si.organization_id,si.invoice_no,si.customer_id,si.invoice",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql",
+    "line": 76,
+    "kind": "create or replace function public.zatca_phase1_readiness(p_organization_id uuid)returns jsonb language sql stable security definer set searc",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233332_zatca_phase1_note_immutability_v122.sql",
+    "line": 1,
+    "kind": "create or replace function public.zatca_guard_sales_credit_note()returns trigger language plpgsql as $$begin if tg_op='DELETE' then if old.i",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233800_zatca_phase1_note_rpc_guard_v122.sql",
+    "line": 2,
+    "kind": "create or replace function public.post_credit_note(p_credit_note_id uuid,p_user_id uuid default null)\r\nreturns uuid language plpgsql set sea",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql",
+    "line": 1,
+    "kind": "revoke execute on function public.post_sales_debit_note(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql",
+    "line": 2,
+    "kind": "revoke execute on function public.post_credit_note(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql",
+    "line": 3,
+    "kind": "grant execute on function public.post_sales_debit_note(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql",
+    "line": 4,
+    "kind": "grant execute on function public.post_credit_note(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 7,
+    "kind": "revoke execute on function public.zatca_next_document_number(uuid,text) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 8,
+    "kind": "revoke execute on function public.zatca_prepare_sales_invoice(uuid,uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 9,
+    "kind": "revoke execute on function public.zatca_prepare_sales_credit_note(uuid,uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 10,
+    "kind": "revoke execute on function public.zatca_prepare_journal_source() from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 11,
+    "kind": "revoke execute on function public.zatca_validate_sales_invoice(uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 12,
+    "kind": "revoke execute on function public.zatca_assert_sales_invoice_ready(uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 13,
+    "kind": "revoke execute on function public.zatca_validate_sales_adjustment_note(uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 14,
+    "kind": "revoke execute on function public.zatca_assert_sales_adjustment_note_ready(uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 16,
+    "kind": "revoke execute on function public.zatca_phase1_readiness(uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 17,
+    "kind": "grant execute on function public.zatca_phase1_readiness(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql",
+    "line": 18,
+    "kind": "revoke all on table public.zatca_document_sequences from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817003500_v1_3_legacy_invoice_returns_compatibility.sql",
+    "line": 1,
+    "kind": "create or replace function public.zatca_validate_sales_adjustment_note(p_note_id uuid)\r\nreturns jsonb\r\nlanguage plpgsql\r\nstable security def",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+    "line": 1,
+    "kind": "create or replace function public.zatca_validate_sales_invoice(p_invoice_id uuid)\r\nreturns jsonb language plpgsql stable security definer se",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+    "line": 28,
+    "kind": "create or replace function public.zatca_assert_sales_invoice_ready(p_invoice_id uuid)\r\nreturns void language plpgsql stable security definer",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+    "line": 30,
+    "kind": "create or replace function public.zatca_prepare_journal_source()returns trigger language plpgsql security definer set search_path=public,pg_",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql",
+    "line": 31,
+    "kind": "create or replace function public.zatca_phase1_readiness(p_organization_id uuid)returns jsonb language sql stable security definer set searc",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql",
+    "line": 13,
+    "kind": "create or replace view public.inventory_availability_v\r\nwith (security_invoker=true) as\r\nwith on_hand as (\r\n  select i.organization_id,i.id ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql",
+    "line": 42,
+    "kind": "create or replace view public.vat_transactions_v\r\nwith (security_invoker=true) as\r\nselect si.organization_id,si.invoice_date tax_date,'sales",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql",
+    "line": 64,
+    "kind": "grant select on public.inventory_availability_v, public.vat_transactions_v to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql",
+    "line": 1,
+    "kind": "create or replace function public.create_and_post_sales_receipt(\r\n  p_organization_id uuid,\r\n  p_branch_id uuid,\r\n  p_invoice_id uuid,\r\n  p_",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql",
+    "line": 50,
+    "kind": "revoke all on function public.create_and_post_sales_receipt(uuid,uuid,uuid,text,date,uuid,numeric,text,uuid) from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql",
+    "line": 51,
+    "kind": "grant execute on function public.create_and_post_sales_receipt(uuid,uuid,uuid,text,date,uuid,numeric,text,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+    "line": 1,
+    "kind": "create or replace function public.create_and_post_sales_invoice(\r\n  p_organization_id uuid,\r\n  p_branch_id uuid,\r\n  p_customer_id uuid,\r\n  p",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+    "line": 142,
+    "kind": "revoke all on function public.create_and_post_sales_invoice(uuid,uuid,uuid,date,date,text,text,jsonb,uuid) from public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql",
+    "line": 143,
+    "kind": "grant execute on function public.create_and_post_sales_invoice(uuid,uuid,uuid,date,date,text,text,jsonb,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 3,
+    "kind": "create or replace function public.assert_sales_credit_note_within_source(p_note_id uuid)\r\nreturns void language plpgsql set search_path to '",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 27,
+    "kind": "create or replace function public.zatca_prepare_journal_source()\r\nreturns trigger language plpgsql security definer set search_path to 'publ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 44,
+    "kind": "create or replace function public.process_purchase_credit_note_inventory()\r\nreturns trigger language plpgsql set search_path to 'public','pg",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 68,
+    "kind": "revoke all on function public.create_and_post_sales_invoice(uuid,uuid,uuid,date,date,text,text,jsonb,uuid) from public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 69,
+    "kind": "revoke all on function public.create_and_post_sales_invoice(uuid,uuid,uuid,date,date,text,text,jsonb,uuid) from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 70,
+    "kind": "grant execute on function public.create_and_post_sales_invoice(uuid,uuid,uuid,date,date,text,text,jsonb,uuid) to authenticated,service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 71,
+    "kind": "revoke all on function public.create_and_post_sales_receipt(uuid,uuid,uuid,text,date,uuid,numeric,text,uuid) from public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 72,
+    "kind": "revoke all on function public.create_and_post_sales_receipt(uuid,uuid,uuid,text,date,uuid,numeric,text,uuid) from anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql",
+    "line": 73,
+    "kind": "grant execute on function public.create_and_post_sales_receipt(uuid,uuid,uuid,text,date,uuid,numeric,text,uuid) to authenticated,service_rol",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+    "line": 2,
+    "kind": "revoke all on table public.zatca_document_sequences from anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+    "line": 4,
+    "kind": "create policy zatca_document_sequences_service_only\r\non public.zatca_document_sequences\r\nfor all\r\nto service_role\r\nusing (true)\r\nwith check ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+    "line": 40,
+    "kind": "create policy %I on public.%I for select to authenticated using (%s)',\r\n                   r.select_name, r.tablename, r.select_qual)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+    "line": 42,
+    "kind": "create policy %I on public.%I for insert to authenticated with check (%s)',\r\n                   r.write_name || '_insert', r.tablename, coal",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+    "line": 44,
+    "kind": "create policy %I on public.%I for update to authenticated using (%s) with check (%s)',\r\n                   r.write_name || '_update', r.tabl",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql",
+    "line": 46,
+    "kind": "create policy %I on public.%I for delete to authenticated using (%s)',\r\n                   r.write_name || '_delete', r.tablename, r.write_q",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql",
+    "line": 31,
+    "kind": "create policy %I on public.%I for insert to authenticated with check (%s)',\r\n                   r.write_name || '_insert', r.tablename, coal",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql",
+    "line": 33,
+    "kind": "create policy %I on public.%I for update to authenticated using (%s) with check (%s)',\r\n                   r.write_name || '_update', r.tabl",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql",
+    "line": 35,
+    "kind": "create policy %I on public.%I for delete to authenticated using (%s)',\r\n                   r.write_name || '_delete', r.tablename, r.write_q",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+    "line": 16,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+    "line": 18,
+    "kind": "create policy \"team admins can read invitations\" on public.organization_invitations for select to authenticated using (\r\n exists(select 1 fr",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+    "line": 21,
+    "kind": "create policy \"team admins can create invitations\" on public.organization_invitations for insert to authenticated with check (\r\n invited_by=",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822011500_team_access_v140.sql",
+    "line": 25,
+    "kind": "create policy \"team admins can update invitations\" on public.organization_invitations for update to authenticated using (\r\n exists(select 1 ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql",
+    "line": 1,
+    "kind": "create or replace function public.accept_organization_invitation(p_token text)\r\nreturns uuid\r\nlanguage plpgsql\r\nsecurity definer\r\nset search",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql",
+    "line": 31,
+    "kind": "revoke all on function public.accept_organization_invitation(text) from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql",
+    "line": 32,
+    "kind": "grant execute on function public.accept_organization_invitation(text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828214000_account_hierarchy_v150.sql",
+    "line": 65,
+    "kind": "create or replace function public.validate_account_hierarchy()\r\nreturns trigger\r\nlanguage plpgsql\r\nset search_path = public, pg_temp\r\nas $$\r",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828214000_account_hierarchy_v150.sql",
+    "line": 131,
+    "kind": "create or replace function public.reject_manual_posting_to_control_account()\r\nreturns trigger\r\nlanguage plpgsql\r\nset search_path = public, p",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 5,
+    "kind": "revoke all on schema private from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 6,
+    "kind": "grant usage on schema private to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 15,
+    "kind": "create policy \"team admins can read invitations\"\r\non public.organization_invitations\r\nfor select to authenticated\r\nusing (\r\n  exists (\r\n    ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 30,
+    "kind": "create policy \"team admins can create invitations\"\r\non public.organization_invitations\r\nfor insert to authenticated\r\nwith check (\r\n  invited",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 53,
+    "kind": "create policy \"team admins can update invitations\"\r\non public.organization_invitations\r\nfor update to authenticated\r\nusing (\r\n  exists (\r\n  ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 79,
+    "kind": "create or replace function private.accept_organization_invitation_secure(p_token text)\r\nreturns uuid\r\nlanguage plpgsql\r\nsecurity definer\r\nse",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 163,
+    "kind": "revoke all on function private.accept_organization_invitation_secure(text) from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 164,
+    "kind": "grant execute on function private.accept_organization_invitation_secure(text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 166,
+    "kind": "create or replace function public.accept_organization_invitation(p_token text)\r\nreturns uuid\r\nlanguage sql\r\nsecurity invoker\r\nset search_pat",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 175,
+    "kind": "revoke all on function public.accept_organization_invitation(text) from public, anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql",
+    "line": 176,
+    "kind": "grant execute on function public.accept_organization_invitation(text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 34,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 37,
+    "kind": "create policy payment_lines_select_member on public.payment_lines for select to authenticated\r\nusing (exists (\r\n  select 1 from public.payme",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 46,
+    "kind": "revoke all on public.payment_lines from anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 47,
+    "kind": "grant select on public.payment_lines to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 49,
+    "kind": "create or replace function public.create_and_post_general_disbursement(\r\n  p_organization_id uuid,\r\n  p_branch_id uuid,\r\n  p_payment_no text",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 181,
+    "kind": "revoke all on function public.create_and_post_general_disbursement(uuid,uuid,text,date,uuid,text,text,text,jsonb,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql",
+    "line": 182,
+    "kind": "grant execute on function public.create_and_post_general_disbursement(uuid,uuid,text,date,uuid,text,text,text,jsonb,uuid) to authenticated,s",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 5,
+    "kind": "create or replace function public.save_manual_journal_draft(\r\n  p_entry_id uuid,\r\n  p_organization_id uuid,\r\n  p_branch_id uuid,\r\n  p_entry_",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 167,
+    "kind": "create or replace function public.post_manual_journal(\r\n  p_entry_id uuid,\r\n  p_user_id uuid\r\n) returns uuid\r\nlanguage plpgsql\r\nsecurity def",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 262,
+    "kind": "create policy manual_journal_rpc_insert_only\r\non public.journal_entries as restrictive for insert to authenticated\r\nwith check (source_type ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 267,
+    "kind": "create policy manual_journal_rpc_update_only\r\non public.journal_entries as restrictive for update to authenticated\r\nusing (source_type is di",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 273,
+    "kind": "create policy manual_journal_rpc_delete_only\r\non public.journal_entries as restrictive for delete to authenticated\r\nusing (source_type is di",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 278,
+    "kind": "create policy manual_journal_line_rpc_insert_only\r\non public.journal_lines as restrictive for insert to authenticated\r\nwith check (not exist",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 286,
+    "kind": "create policy manual_journal_line_rpc_update_only\r\non public.journal_lines as restrictive for update to authenticated\r\nusing (not exists (\r\n",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 298,
+    "kind": "create policy manual_journal_line_rpc_delete_only\r\non public.journal_lines as restrictive for delete to authenticated\r\nusing (not exists (\r\n",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 305,
+    "kind": "revoke all on function public.save_manual_journal_draft(uuid,uuid,uuid,date,text,text,jsonb,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 306,
+    "kind": "revoke all on function public.post_manual_journal(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 307,
+    "kind": "grant execute on function public.save_manual_journal_draft(uuid,uuid,uuid,date,text,text,jsonb,uuid) to authenticated,service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql",
+    "line": 308,
+    "kind": "grant execute on function public.post_manual_journal(uuid,uuid) to authenticated,service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 16,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 19,
+    "kind": "create policy organization_memberships_select_own\r\n  on public.organization_memberships\r\n  for select\r\n  to authenticated\r\n  using ((select ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 25,
+    "kind": "grant select on public.organization_memberships to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 56,
+    "kind": "create or replace function private.canonical_membership_role(p_org uuid)\r\nreturns text\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 72,
+    "kind": "revoke all on function private.canonical_membership_role(uuid) from public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 73,
+    "kind": "grant execute on function private.canonical_membership_role(uuid) to authenticated, service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 75,
+    "kind": "create or replace function private.is_org_member(p_org uuid)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_path to 'p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 92,
+    "kind": "create or replace function private.has_org_role(p_organization_id uuid, p_role_code text)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity d",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 103,
+    "kind": "create or replace function private.can_admin_org(p_org uuid)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_path to 'p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "line": 114,
+    "kind": "create or replace function private.can_account_org(p_org uuid)\r\nreturns boolean\r\nlanguage sql\r\nstable\r\nsecurity definer\r\nset search_path to ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 23,
+    "kind": "create policy \"team admins can create invitations\"\r\non public.organization_invitations\r\nfor insert to authenticated\r\nwith check (\r\n  invited",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 38,
+    "kind": "create policy \"team admins can read invitations\"\r\non public.organization_invitations\r\nfor select to authenticated\r\nusing (private.can_admin_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 43,
+    "kind": "create policy \"team admins can update invitations\"\r\non public.organization_invitations\r\nfor update to authenticated\r\nusing (private.can_admi",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 52,
+    "kind": "create or replace function private.accept_organization_invitation_secure(p_token text)\r\nreturns uuid\r\nlanguage plpgsql\r\nsecurity definer\r\nse",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 167,
+    "kind": "revoke all on function private.accept_organization_invitation_secure(text) from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 168,
+    "kind": "grant execute on function private.accept_organization_invitation_secure(text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 172,
+    "kind": "create or replace function public.accept_organization_invitation(p_token text)\r\nreturns uuid\r\nlanguage sql\r\nsecurity invoker\r\nset search_pat",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 181,
+    "kind": "revoke all on function public.accept_organization_invitation(text) from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql",
+    "line": 182,
+    "kind": "grant execute on function public.accept_organization_invitation(text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260904183500_fix_onboarding_canonical_membership_v191.sql",
+    "line": 1,
+    "kind": "create or replace function private.create_organization_with_owner(\r\n  p_legal_name text,\r\n  p_display_name text,\r\n  p_base_currency characte",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 4,
+    "kind": "create or replace function private.has_accounting_capability(p_org uuid, p_capability text)\r\nreturns boolean language sql stable security de",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 18,
+    "kind": "revoke execute on function private.has_accounting_capability(uuid,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 19,
+    "kind": "grant execute on function private.has_accounting_capability(uuid,text) to authenticated,service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 24,
+    "kind": "create policy contacts_org_write_insert on public.contacts for insert to authenticated with check ((type in ('customer','both') and private.",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 25,
+    "kind": "create policy contacts_org_write_update on public.contacts for update to authenticated using (private.has_accounting_capability(organization",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 26,
+    "kind": "create policy contacts_org_write_delete on public.contacts for delete to authenticated using (private.has_accounting_capability(organization",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 31,
+    "kind": "create policy sales_invoices_org_write_insert on public.sales_invoices for insert to authenticated with check (private.has_accounting_capabi",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 32,
+    "kind": "create policy sales_invoices_org_write_update on public.sales_invoices for update to authenticated using (private.has_accounting_capability(",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 33,
+    "kind": "create policy sales_invoices_org_write_delete on public.sales_invoices for delete to authenticated using (private.has_accounting_capability(",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 35,
+    "kind": "create policy sales_invoice_lines_org_write on public.sales_invoice_lines for all to authenticated using (exists(select 1 from public.sales_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 40,
+    "kind": "create policy purchase_invoices_org_write_insert on public.purchase_invoices for insert to authenticated with check (private.has_accounting_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 41,
+    "kind": "create policy purchase_invoices_org_write_update on public.purchase_invoices for update to authenticated using (private.has_accounting_capab",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 42,
+    "kind": "create policy purchase_invoices_org_write_delete on public.purchase_invoices for delete to authenticated using (private.has_accounting_capab",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 44,
+    "kind": "create policy purchase_invoice_lines_org_write on public.purchase_invoice_lines for all to authenticated using (exists(select 1 from public.",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 49,
+    "kind": "create policy payments_org_write_insert on public.payments for insert to authenticated with check (private.has_accounting_capability(organiz",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 50,
+    "kind": "create policy payments_org_write_update on public.payments for update to authenticated using (private.has_accounting_capability(organization",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 51,
+    "kind": "create policy payments_org_write_delete on public.payments for delete to authenticated using (private.has_accounting_capability(organization",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 53,
+    "kind": "create policy payment_allocations_org_write on public.payment_allocations for all to authenticated using (exists(select 1 from public.paymen",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 55,
+    "kind": "revoke execute on function public.post_sales_invoice(uuid,uuid), public.post_purchase_invoice(uuid,uuid), public.post_payment(uuid,uuid), pu",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "line": 56,
+    "kind": "grant execute on function public.post_sales_invoice(uuid,uuid), public.post_purchase_invoice(uuid,uuid), public.post_payment(uuid,uuid), pub",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 5,
+    "kind": "create policy sales_invoice_lines_org_select on public.sales_invoice_lines for select to authenticated using (exists(select 1 from public.sa",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 7,
+    "kind": "create policy purchase_invoice_lines_org_select on public.purchase_invoice_lines for select to authenticated using (exists(select 1 from pub",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 9,
+    "kind": "create policy payment_allocations_org_select on public.payment_allocations for select to authenticated using (exists(select 1 from public.pa",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 11,
+    "kind": "create or replace function public.save_sales_invoice_draft(p_invoice_id uuid,p_organization_id uuid,p_branch_id uuid,p_customer_id uuid,p_in",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 46,
+    "kind": "revoke execute on function public.save_sales_invoice_draft(uuid,uuid,uuid,uuid,date,date,text,text,jsonb) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 47,
+    "kind": "grant execute on function public.save_sales_invoice_draft(uuid,uuid,uuid,uuid,date,date,text,text,jsonb) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 49,
+    "kind": "create or replace function private.mobile_post_sales_invoice(p_invoice_id uuid) returns uuid language plpgsql security definer set search_pa",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 60,
+    "kind": "revoke execute on function private.mobile_post_sales_invoice(uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 61,
+    "kind": "grant execute on function private.mobile_post_sales_invoice(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 62,
+    "kind": "create or replace function public.mobile_post_sales_invoice(p_invoice_id uuid) returns uuid language sql security invoker set search_path=''",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 63,
+    "kind": "revoke execute on function public.mobile_post_sales_invoice(uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 64,
+    "kind": "grant execute on function public.mobile_post_sales_invoice(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 65,
+    "kind": "revoke execute on function public.post_sales_invoice(uuid,uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "line": 66,
+    "kind": "grant execute on function public.post_sales_invoice(uuid,uuid) to service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql",
+    "line": 4,
+    "kind": "revoke execute on function public.create_and_post_general_disbursement(uuid,uuid,text,date,uuid,text,text,text,jsonb,uuid) from public,anon,",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql",
+    "line": 5,
+    "kind": "grant execute on function public.create_and_post_general_disbursement(uuid,uuid,text,date,uuid,text,text,text,jsonb,uuid) to service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 6,
+    "kind": "create or replace function private.post_sales_invoice_authenticated_impl(p_invoice_id uuid)\r\nreturns uuid language plpgsql security definer ",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 20,
+    "kind": "create or replace function private.post_purchase_invoice_authenticated_impl(p_invoice_id uuid)\r\nreturns uuid language plpgsql security defin",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 34,
+    "kind": "create or replace function private.post_payment_authenticated_impl(p_payment_id uuid)\r\nreturns uuid language plpgsql security definer set se",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 48,
+    "kind": "create or replace function private.create_sales_receipt_authenticated_impl(\r\n  p_organization_id uuid,p_branch_id uuid,p_invoice_id uuid,p_p",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 65,
+    "kind": "create or replace function private.create_supplier_payment_authenticated_impl(\r\n  p_organization_id uuid,p_branch_id uuid,p_invoice_id uuid,",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 99,
+    "kind": "create or replace function private.create_sales_invoice_authenticated_impl(\r\n  p_organization_id uuid,p_branch_id uuid,p_customer_id uuid,p_",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 116,
+    "kind": "create or replace function private.create_general_disbursement_authenticated_impl(\r\n  p_organization_id uuid,p_branch_id uuid,p_payment_no t",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 133,
+    "kind": "create or replace function public.post_sales_invoice_authenticated(p_invoice_id uuid)\r\nreturns uuid language sql security invoker set search",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 137,
+    "kind": "create or replace function public.post_purchase_invoice_authenticated(p_invoice_id uuid)\r\nreturns uuid language sql security invoker set sea",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 141,
+    "kind": "create or replace function public.post_payment_authenticated(p_payment_id uuid)\r\nreturns uuid language sql security invoker set search_path=",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 145,
+    "kind": "create or replace function public.create_sales_receipt_authenticated(\r\n  p_organization_id uuid,p_branch_id uuid,p_invoice_id uuid,p_payment",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 151,
+    "kind": "create or replace function public.create_supplier_payment_authenticated(\r\n  p_organization_id uuid,p_branch_id uuid,p_invoice_id uuid,p_paym",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 157,
+    "kind": "create or replace function public.create_sales_invoice_authenticated(\r\n  p_organization_id uuid,p_branch_id uuid,p_customer_id uuid,p_invoic",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 163,
+    "kind": "create or replace function public.create_general_disbursement_authenticated(\r\n  p_organization_id uuid,p_branch_id uuid,p_payment_no text,p_",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 171,
+    "kind": "create or replace function public.mobile_post_sales_invoice(p_invoice_id uuid)\r\nreturns uuid language sql security invoker set search_path='",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 175,
+    "kind": "create or replace function public.mobile_post_purchase_invoice(p_invoice_id uuid)\r\nreturns uuid language sql security invoker set search_pat",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 179,
+    "kind": "create or replace function public.mobile_create_sales_receipt(\r\n  p_organization_id uuid,p_branch_id uuid,p_invoice_id uuid,p_payment_no tex",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 185,
+    "kind": "create or replace function public.mobile_create_supplier_payment(\r\n  p_organization_id uuid,p_branch_id uuid,p_invoice_id uuid,p_payment_no ",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 192,
+    "kind": "revoke execute on function public.post_sales_invoice(uuid,uuid),public.post_purchase_invoice(uuid,uuid),public.post_payment(uuid,uuid),publi",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 193,
+    "kind": "grant execute on function public.post_sales_invoice(uuid,uuid),public.post_purchase_invoice(uuid,uuid),public.post_payment(uuid,uuid),public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 195,
+    "kind": "grant usage on schema private to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 196,
+    "kind": "revoke execute on function private.post_sales_invoice_authenticated_impl(uuid),private.post_purchase_invoice_authenticated_impl(uuid),privat",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 197,
+    "kind": "grant execute on function private.post_sales_invoice_authenticated_impl(uuid),private.post_purchase_invoice_authenticated_impl(uuid),private",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 199,
+    "kind": "revoke execute on function public.post_sales_invoice_authenticated(uuid),public.post_purchase_invoice_authenticated(uuid),public.post_paymen",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql",
+    "line": 200,
+    "kind": "grant execute on function public.post_sales_invoice_authenticated(uuid),public.post_purchase_invoice_authenticated(uuid),public.post_payment",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 13,
+    "kind": "create or replace function public.prevent_posted_document_mutation()\r\nreturns trigger language plpgsql set search_path='public','pg_temp' as",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 35,
+    "kind": "create or replace function private.reverse_purchase_invoice_authenticated_impl(p_invoice_id uuid,p_reversal_date date,p_reason text)\r\nreturn",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 89,
+    "kind": "create or replace function public.reverse_purchase_invoice_authenticated(p_invoice_id uuid,p_reversal_date date default current_date,p_reaso",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 92,
+    "kind": "create or replace function private.post_credit_note_authenticated_impl(p_credit_note_id uuid)\r\nreturns uuid language plpgsql security define",
+    "securityDefiner": true,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 106,
+    "kind": "create or replace function public.post_credit_note(p_credit_note_id uuid,p_user_id uuid default null)\r\nreturns uuid language sql security in",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 109,
+    "kind": "grant usage on schema private to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 110,
+    "kind": "revoke execute on function public.post_credit_note_core(uuid,uuid) from public,anon,authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 111,
+    "kind": "grant execute on function public.post_credit_note_core(uuid,uuid) to service_role",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 112,
+    "kind": "revoke execute on function private.post_credit_note_authenticated_impl(uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 113,
+    "kind": "grant execute on function private.post_credit_note_authenticated_impl(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 114,
+    "kind": "revoke execute on function public.post_credit_note(uuid,uuid) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 115,
+    "kind": "grant execute on function public.post_credit_note(uuid,uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 116,
+    "kind": "revoke execute on function private.reverse_purchase_invoice_authenticated_impl(uuid,date,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 117,
+    "kind": "grant execute on function private.reverse_purchase_invoice_authenticated_impl(uuid,date,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 118,
+    "kind": "revoke execute on function public.reverse_purchase_invoice_authenticated(uuid,date,text) from public,anon",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql",
+    "line": 119,
+    "kind": "grant execute on function public.reverse_purchase_invoice_authenticated(uuid,date,text) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 22,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 23,
+    "kind": "grant select, insert, update, delete on public.r1_memories to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 24,
+    "kind": "create policy \"r1 memory owners select\" on public.r1_memories for select to authenticated using ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 25,
+    "kind": "create policy \"r1 memory owners insert\" on public.r1_memories for insert to authenticated with check ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 26,
+    "kind": "create policy \"r1 memory owners update\" on public.r1_memories for update to authenticated using ((select auth.uid()) = user_id) with check (",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 27,
+    "kind": "create policy \"r1 memory owners delete\" on public.r1_memories for delete to authenticated using ((select auth.uid()) = user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 29,
+    "kind": "create function public.r1_touch_memory_updated_at() returns trigger language plpgsql security invoker set search_path = '' as $$ begin new.u",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 31,
+    "kind": "revoke execute on function public.r1_touch_memory_updated_at() from public, anon, authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 33,
+    "kind": "create function public.r1_expire_memories(cutoff timestamptz) returns integer language plpgsql security invoker set search_path = '' as $$ d",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 34,
+    "kind": "grant execute on function public.r1_expire_memories(timestamptz) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 36,
+    "kind": "create function public.r1_consolidate_memories(target_user_id uuid) returns integer language plpgsql security invoker set search_path = '' a",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "line": 37,
+    "kind": "grant execute on function public.r1_consolidate_memories(uuid) to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 45,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 46,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 47,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 48,
+    "kind": "grant select,insert,update,delete on public.r1_memory_preferences,public.r1_personality_profiles to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 49,
+    "kind": "grant select,insert on public.r1_memory_audit to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 50,
+    "kind": "create policy \"memory preference owners select\" on public.r1_memory_preferences for select to authenticated using ((select auth.uid())=user_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 51,
+    "kind": "create policy \"memory preference owners insert\" on public.r1_memory_preferences for insert to authenticated with check ((select auth.uid())=",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 52,
+    "kind": "create policy \"memory preference owners update\" on public.r1_memory_preferences for update to authenticated using ((select auth.uid())=user_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 53,
+    "kind": "create policy \"memory preference owners delete\" on public.r1_memory_preferences for delete to authenticated using ((select auth.uid())=user_",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 54,
+    "kind": "create policy \"personality owners select\" on public.r1_personality_profiles for select to authenticated using ((select auth.uid())=user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 55,
+    "kind": "create policy \"personality owners insert\" on public.r1_personality_profiles for insert to authenticated with check ((select auth.uid())=user",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 56,
+    "kind": "create policy \"personality owners update\" on public.r1_personality_profiles for update to authenticated using ((select auth.uid())=user_id) ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 57,
+    "kind": "create policy \"personality owners delete\" on public.r1_personality_profiles for delete to authenticated using ((select auth.uid())=user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 58,
+    "kind": "create policy \"memory audit owners select\" on public.r1_memory_audit for select to authenticated using ((select auth.uid())=user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 59,
+    "kind": "create policy \"memory audit owners insert\" on public.r1_memory_audit for insert to authenticated with check ((select auth.uid())=user_id)",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 61,
+    "kind": "create or replace function public.r1_get_memory(memory_id uuid) returns setof public.r1_memories language plpgsql security invoker set searc",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 62,
+    "kind": "create or replace function public.r1_search_memories(search_query text,requested_domains text[] default null,result_limit integer default 10",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 63,
+    "kind": "create or replace function public.r1_match_memories(query_embedding extensions.vector(1536),match_threshold real default .72,match_count int",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 64,
+    "kind": "create or replace function public.r1_memory_summary(requested_domain text default null) returns text language sql security invoker set searc",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 65,
+    "kind": "create or replace function public.r1_soft_delete_memories(requested_domain text default null) returns integer language plpgsql security invo",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 66,
+    "kind": "create or replace function public.r1_hard_delete_my_memories(confirmation text) returns integer language plpgsql security invoker set search",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 67,
+    "kind": "grant execute on function public.r1_get_memory(uuid),public.r1_search_memories(text,text[],integer),public.r1_match_memories(extensions.vect",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "line": 68,
+    "kind": "revoke all on function public.r1_get_memory(uuid),public.r1_search_memories(text,text[],integer),public.r1_match_memories(extensions.vector,",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 22,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 23,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 24,
+    "kind": "create policy \"r1 members view organizations\" on public.r1_organizations for select to authenticated using (\r\n  (select auth.uid()) is not n",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 27,
+    "kind": "create policy \"r1 users view own memberships\" on public.r1_organization_memberships for select to authenticated using ((select auth.uid()) i",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 29,
+    "kind": "create function public.r1_current_organization_id() returns uuid language sql stable security invoker set search_path='' as $$\r\n  select org",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 80,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 81,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 82,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 83,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 85,
+    "kind": "create function public.r1_has_organization_access(target_organization_id uuid,target_user_id uuid) returns boolean language sql stable secur",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 89,
+    "kind": "create policy \"r1 memory tenant select\" on public.r1_memories for select to authenticated using(public.r1_has_organization_access(organizati",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 90,
+    "kind": "create policy \"r1 memory tenant insert\" on public.r1_memories for insert to authenticated with check(public.r1_has_organization_access(organ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 91,
+    "kind": "create policy \"r1 memory tenant update\" on public.r1_memories for update to authenticated using(public.r1_has_organization_access(organizati",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 92,
+    "kind": "create policy \"r1 memory tenant delete\" on public.r1_memories for delete to authenticated using(public.r1_has_organization_access(organizati",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 93,
+    "kind": "create policy \"r1 preferences tenant all\" on public.r1_memory_preferences for all to authenticated using(public.r1_has_organization_access(o",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 94,
+    "kind": "create policy \"r1 personality tenant all\" on public.r1_personality_profiles for all to authenticated using(public.r1_has_organization_access",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 95,
+    "kind": "create policy \"r1 audit tenant select\" on public.r1_memory_audit for select to authenticated using(public.r1_has_organization_access(organiz",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 96,
+    "kind": "create policy \"r1 audit tenant insert\" on public.r1_memory_audit for insert to authenticated with check(public.r1_has_organization_access(or",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 98,
+    "kind": "create function public.r1_touch_memory_updated_at() returns trigger language plpgsql security invoker set search_path='' as $$begin new.upda",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 100,
+    "kind": "create function public.r1_get_memory(memory_id uuid) returns setof public.r1_memories language plpgsql security invoker set search_path='' a",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 101,
+    "kind": "create function public.r1_search_memories(search_query text,requested_domains text[] default null,result_limit integer default 10) returns s",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 102,
+    "kind": "create function public.r1_match_memories(query_embedding extensions.vector(1536),match_threshold real default .72,match_count integer defaul",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 103,
+    "kind": "create function public.r1_memory_summary(requested_domain text default null) returns text language sql security invoker set search_path='' a",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 104,
+    "kind": "create function public.r1_soft_delete_memories(requested_domain text default null) returns integer language plpgsql security invoker set sea",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 105,
+    "kind": "create function public.r1_hard_delete_my_memories(confirmation text) returns integer language plpgsql security invoker set search_path='' as",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 106,
+    "kind": "create function public.r1_expire_memories(cutoff timestamptz) returns integer language plpgsql security invoker set search_path='' as $$decl",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 107,
+    "kind": "create function public.r1_consolidate_memories(target_user_id uuid) returns integer language plpgsql security invoker set search_path='' as ",
+    "securityDefiner": false,
+    "searchPath": true
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 109,
+    "kind": "revoke all on public.r1_organizations,public.r1_organization_memberships,public.r1_memories,public.r1_memory_preferences,public.r1_personali",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 110,
+    "kind": "grant select on public.r1_organizations,public.r1_organization_memberships to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 111,
+    "kind": "grant select,insert,update,delete on public.r1_memories,public.r1_memory_preferences,public.r1_personality_profiles to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 112,
+    "kind": "grant select,insert on public.r1_memory_audit to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 113,
+    "kind": "grant all on public.r1_organizations,public.r1_organization_memberships,public.r1_memories,public.r1_memory_preferences,public.r1_personalit",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 114,
+    "kind": "revoke all on function public.r1_touch_memory_updated_at(),public.r1_current_organization_id(),public.r1_has_organization_access(uuid,uuid) ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 115,
+    "kind": "grant execute on function public.r1_current_organization_id(),public.r1_has_organization_access(uuid,uuid),public.r1_get_memory(uuid),public",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "line": 116,
+    "kind": "revoke all on function public.r1_get_memory(uuid),public.r1_search_memories(text,text[],integer),public.r1_match_memories(extensions.vector,",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040002_r1_unified_platform_grants.sql",
+    "line": 2,
+    "kind": "revoke all on public.r1_organizations,public.r1_organization_memberships,public.r1_memories,public.r1_memory_preferences,public.r1_personali",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040002_r1_unified_platform_grants.sql",
+    "line": 3,
+    "kind": "grant select on public.r1_organizations,public.r1_organization_memberships to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040002_r1_unified_platform_grants.sql",
+    "line": 4,
+    "kind": "grant select,insert,update,delete on public.r1_memories,public.r1_memory_preferences,public.r1_personality_profiles to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608040002_r1_unified_platform_grants.sql",
+    "line": 5,
+    "kind": "grant select,insert on public.r1_memory_audit to authenticated",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 37,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 37,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 38,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 38,
+    "kind": "enable row level security",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 39,
+    "kind": "grant select,insert,update,delete on public.ai_sessions,public.ai_messages,public.ai_memories,public.ai_personality_profiles to authenticate",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 41,
+    "kind": "create policy \"ai_sessions_select\" on public.ai_sessions for select to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 42,
+    "kind": "create policy \"ai_sessions_insert\" on public.ai_sessions for insert to authenticated with check (user_id=(select auth.uid()) and private.mem",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 43,
+    "kind": "create policy \"ai_sessions_update\" on public.ai_sessions for update to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 44,
+    "kind": "create policy \"ai_sessions_delete\" on public.ai_sessions for delete to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 46,
+    "kind": "create policy \"ai_messages_select\" on public.ai_messages for select to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 47,
+    "kind": "create policy \"ai_messages_insert\" on public.ai_messages for insert to authenticated with check (user_id=(select auth.uid()) and private.mem",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 48,
+    "kind": "create policy \"ai_messages_delete\" on public.ai_messages for delete to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 50,
+    "kind": "create policy \"ai_memories_select\" on public.ai_memories for select to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 51,
+    "kind": "create policy \"ai_memories_insert\" on public.ai_memories for insert to authenticated with check (user_id=(select auth.uid()) and private.mem",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 52,
+    "kind": "create policy \"ai_memories_update\" on public.ai_memories for update to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 53,
+    "kind": "create policy \"ai_memories_delete\" on public.ai_memories for delete to authenticated using (user_id=(select auth.uid()) and private.member_r",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 55,
+    "kind": "create policy \"ai_personality_select\" on public.ai_personality_profiles for select to authenticated using (user_id=(select auth.uid()) and p",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 56,
+    "kind": "create policy \"ai_personality_insert\" on public.ai_personality_profiles for insert to authenticated with check (user_id=(select auth.uid()) ",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 57,
+    "kind": "create policy \"ai_personality_update\" on public.ai_personality_profiles for update to authenticated using (user_id=(select auth.uid()) and p",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 58,
+    "kind": "create policy \"ai_personality_delete\" on public.ai_personality_profiles for delete to authenticated using (user_id=(select auth.uid()) and p",
+    "securityDefiner": false,
+    "searchPath": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "line": 61,
+    "kind": "create function private.enforce_ai_immutable_scope() returns trigger language plpgsql set search_path='' as $$\r\nbegin\r\n  if new.organization",
+    "securityDefiner": false,
+    "searchPath": true
+  }
+]

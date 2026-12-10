@@ -1,0 +1,11 @@
+{
+  "repo": "BASOUL-OS",
+  "step": "build",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\source\\BASOUL-OS",
+  "start": "2026-11-18T21:21:15.754Z",
+  "end": "2026-11-18T21:23:18.719Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 1,
+  "signal": null
+}

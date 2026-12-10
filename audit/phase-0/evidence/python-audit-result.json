@@ -1,0 +1,68 @@
+{
+  "status": "COMPLETED",
+  "steps": [
+    {
+      "command": [
+        "/usr/local/bin/python",
+        "-m",
+        "venv",
+        "/tmp/auditor"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/tmp/auditor/bin/pip",
+        "install",
+        "--disable-pip-version-check",
+        "pip-audit==2.9.0"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/tmp/auditor/bin/pip-audit",
+        "--version"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/tmp/auditor/bin/pip",
+        "freeze",
+        "--all"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/tmp/auditor/bin/pip",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--report",
+        "/out/python-resolution.json",
+        "-r",
+        "/source/tools/cad-ingestion/requirements.txt"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/tmp/auditor/bin/pip-audit",
+        "--requirement",
+        "/out/python-resolved-lock.txt",
+        "--no-deps",
+        "--disable-pip",
+        "--format",
+        "json",
+        "--progress-spinner",
+        "off"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "durationSeconds": 395.23,
+  "scope": "All resolved direct/transitive requirements for pinned source requirements; resolved lock and download hashes retained",
+  "productionAccess": false
+}

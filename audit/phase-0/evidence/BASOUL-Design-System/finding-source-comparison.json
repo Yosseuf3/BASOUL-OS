@@ -1,0 +1,72 @@
+[
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT-BRACE-EXPANSION",
+    "path": "package-lock.json",
+    "auditedCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "currentCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "auditedBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "currentBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "pathUnchanged": true,
+    "currentVerification": "SOURCE_UNCHANGED",
+    "auditedLineStart": 330,
+    "auditedLineEnd": 342,
+    "currentLineStart": 330,
+    "currentLineEnd": 342
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT--ESLINT-CONFIG-ARRAY",
+    "path": "package-lock.json",
+    "auditedCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "currentCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "auditedBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "currentBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "pathUnchanged": true,
+    "currentVerification": "SOURCE_UNCHANGED",
+    "auditedLineStart": 72,
+    "auditedLineEnd": 86,
+    "currentLineStart": 72,
+    "currentLineEnd": 86
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT-ESLINT",
+    "path": "package-lock.json",
+    "auditedCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "currentCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "auditedBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "currentBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "pathUnchanged": true,
+    "currentVerification": "SOURCE_UNCHANGED",
+    "auditedLineStart": 403,
+    "auditedLineEnd": 461,
+    "currentLineStart": 403,
+    "currentLineEnd": 461
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT-MINIMATCH",
+    "path": "package-lock.json",
+    "auditedCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "currentCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "auditedBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "currentBlob": "dccd7dde1a11b3eff5b6bf5f36d032e6d9bb5195",
+    "pathUnchanged": true,
+    "currentVerification": "SOURCE_UNCHANGED",
+    "auditedLineStart": 764,
+    "auditedLineEnd": 779,
+    "currentLineStart": 764,
+    "currentLineEnd": 779
+  },
+  {
+    "originalId": "DESIGN-AUTHORITY-001",
+    "path": "BASOUL_VISUAL_BOUNDARY.md",
+    "auditedCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "currentCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "auditedBlob": "92cf0683326a5e1ed46d2ef71b651edfbb2006a9",
+    "currentBlob": "92cf0683326a5e1ed46d2ef71b651edfbb2006a9",
+    "pathUnchanged": true,
+    "currentVerification": "SOURCE_UNCHANGED",
+    "auditedLineStart": 40,
+    "auditedLineEnd": 40,
+    "currentLineStart": 40,
+    "currentLineEnd": 40
+  }
+]

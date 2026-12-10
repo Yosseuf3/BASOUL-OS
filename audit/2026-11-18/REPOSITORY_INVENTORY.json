@@ -1,0 +1,240 @@
+{
+  "status": "PARTIAL",
+  "scope": "canonical main snapshots",
+  "repositories": [
+    {
+      "repository": "Yosseuf3/BASOUL-OS",
+      "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 589,
+      "textFilesAutomatedReviewed": 555,
+      "codeConfigTextFiles": 378,
+      "binaryFilesInventoried": 34,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": [],
+      "mainProtected": true,
+      "branchesCaptured": 72,
+      "tagsCaptured": 15,
+      "releasesCaptured": 14,
+      "canonicalCi": [
+        {
+          "id": 40765014270,
+          "name": "Quality Gate",
+          "conclusion": "success",
+          "sha": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+          "url": "https://github.com/Yosseuf3/BASOUL-OS/actions/runs/40765014270"
+        }
+      ],
+      "localTests": {
+        "tests": "277",
+        "pass": "277",
+        "fail": "0",
+        "coverage": "85.62 |    79.29 |   82.91 |"
+      }
+    },
+    {
+      "repository": "Yosseuf3/BASOUL-Accounting",
+      "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 197,
+      "textFilesAutomatedReviewed": 194,
+      "codeConfigTextFiles": 166,
+      "binaryFilesInventoried": 3,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": [],
+      "mainProtected": false,
+      "branchesCaptured": 30,
+      "tagsCaptured": 2,
+      "releasesCaptured": 2,
+      "canonicalCi": [
+        {
+          "id": 36720279906,
+          "name": "Accounting Mobile Quality",
+          "conclusion": "success",
+          "sha": "28820e1703613783f918b64dc4ce9015637ab7e8",
+          "url": "https://github.com/Yosseuf3/BASOUL-Accounting/actions/runs/36720279906"
+        },
+        {
+          "id": 36720279718,
+          "name": "Accounting Quality",
+          "conclusion": "success",
+          "sha": "28820e1703613783f918b64dc4ce9015637ab7e8",
+          "url": "https://github.com/Yosseuf3/BASOUL-Accounting/actions/runs/36720279718"
+        }
+      ],
+      "localTests": {
+        "tests": "25",
+        "pass": "25",
+        "fail": "0",
+        "coverage": "100.00 |   100.00 |  100.00 |"
+      }
+    },
+    {
+      "repository": "Yosseuf3/BASOUL-AI",
+      "commit": "0566689695f1290803a618618ecb8f215479b90b",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 241,
+      "textFilesAutomatedReviewed": 241,
+      "codeConfigTextFiles": 136,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": [],
+      "mainProtected": false,
+      "branchesCaptured": 22,
+      "tagsCaptured": 14,
+      "releasesCaptured": 14,
+      "canonicalCi": [
+        {
+          "id": 32673094816,
+          "name": "CI",
+          "conclusion": "success",
+          "sha": "0566689695f1290803a618618ecb8f215479b90b",
+          "url": "https://github.com/Yosseuf3/BASOUL-AI/actions/runs/32673094816"
+        }
+      ],
+      "localTests": {
+        "tests": "103",
+        "pass": "103",
+        "fail": "0",
+        "coverage": "100.00 |   100.00 |  100.00 |"
+      }
+    },
+    {
+      "repository": "Yosseuf3/BASOUL-Design-System",
+      "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 57,
+      "textFilesAutomatedReviewed": 57,
+      "codeConfigTextFiles": 34,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": [],
+      "mainProtected": false,
+      "branchesCaptured": 3,
+      "tagsCaptured": 1,
+      "releasesCaptured": 1,
+      "canonicalCi": [
+        {
+          "id": 33429472751,
+          "name": "Design System Quality",
+          "conclusion": "success",
+          "sha": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+          "url": "https://github.com/Yosseuf3/BASOUL-Design-System/actions/runs/33429472751"
+        }
+      ],
+      "localTests": {
+        "tests": "7",
+        "pass": "7",
+        "fail": "0",
+        "coverage": "100.00 |   100.00 |  100.00 |"
+      }
+    },
+    {
+      "repository": "Yosseuf3/yosseuf-hq",
+      "commit": "d3050901985784a87d181bb638d210dc566d7db7",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 130,
+      "textFilesAutomatedReviewed": 130,
+      "codeConfigTextFiles": 35,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": [],
+      "mainProtected": false,
+      "branchesCaptured": 13,
+      "tagsCaptured": 3,
+      "releasesCaptured": 3,
+      "canonicalCi": [
+        {
+          "id": 33320013299,
+          "name": "HQ Quality Gate",
+          "conclusion": "success",
+          "sha": "d3050901985784a87d181bb638d210dc566d7db7",
+          "url": "https://github.com/Yosseuf3/yosseuf-hq/actions/runs/33320013299"
+        }
+      ],
+      "localTests": {
+        "tests": "7",
+        "pass": "7",
+        "fail": "0",
+        "coverage": "100.00 |   100.00 |  100.00 |"
+      }
+    },
+    {
+      "repository": "Yosseuf3/YOSSEUF-R2-Research-Lab",
+      "commit": "57add42ee2f98247b40e4e36441533825d6b01a5",
+      "branch": "main",
+      "treeTruncated": false,
+      "trackedFiles": 96,
+      "textFilesAutomatedReviewed": 96,
+      "codeConfigTextFiles": 40,
+      "binaryFilesInventoried": 0,
+      "missing": 0,
+      "manualReview": "targeted files only; see SOURCE_CODE_AUDIT.md",
+      "canonicalContentMismatches": [],
+      "mainProtected": false,
+      "branchesCaptured": 4,
+      "tagsCaptured": 1,
+      "releasesCaptured": 1,
+      "canonicalCi": [
+        {
+          "id": 31347663284,
+          "name": "R2 validation",
+          "conclusion": "success",
+          "sha": "57add42ee2f98247b40e4e36441533825d6b01a5",
+          "url": "https://github.com/Yosseuf3/YOSSEUF-R2-Research-Lab/actions/runs/31347663284"
+        }
+      ],
+      "localTests": {
+        "tests": "5",
+        "pass": "5",
+        "fail": "0",
+        "coverage": "100.00 |   100.00 |  100.00 |"
+      }
+    }
+  ],
+  "coverage": {
+    "files": 1310,
+    "text": 1273,
+    "binary": 37,
+    "missing": 0
+  },
+  "findings": {
+    "CONFIRMED": 111,
+    "POTENTIAL": 3,
+    "BLOCKED": 1,
+    "FIXED": 2,
+    "NOT TESTED": 1
+  },
+  "limitations": [
+    "Manual review targeted, not every line",
+    "Canonical main only; branches/tags metadata snapshot",
+    "Live catalogs/migration drift blocked by hibernation",
+    "Accounting root lock and core schema absent",
+    "Authenticated store status not tested",
+    "Full Git-history secrets not tested"
+  ],
+  "completedLocalUnitTests": 424,
+  "apiRouteFilesInventoried": 21,
+  "dependencyManifestsInventoried": 30,
+  "workflowsInventoried": 22,
+  "secretScan": {
+    "tool": "Gitleaks 8.24.3",
+    "scope": "current canonical text snapshots",
+    "candidates": 1,
+    "verifiedSecrets": 0,
+    "history": "NOT TESTED"
+  },
+  "sast": "BLOCKED",
+  "pythonAdvisories": "BLOCKED",
+  "finalizedUtc": "2026-11-18T22:51:50.734Z"
+}

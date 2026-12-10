@@ -1,0 +1,5 @@
+
+> basoul-platform@4.0.0 validate:yvl
+> node scripts/validate-yvl-tokens.mjs --check-generated
+
+YVL schema validation passed for 6 canonical token files; generated artifacts are current.

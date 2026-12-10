@@ -1,0 +1,78 @@
+
+> basoul-platform@4.0.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 27ms
+
+  Creating an optimized production build ...
+⚠ Compiled with warnings in 28.1s
+
+./node_modules/@pascal-app/core/dist/registry/registry.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@pascal-app/core/dist/registry/registry.js
+./node_modules/@pascal-app/core/dist/registry/index.js
+./node_modules/@pascal-app/core/dist/index.js
+./features/architecture/pascal-runtime-viewer.tsx
+./app/architecture/page.tsx
+
+⚠ Compiled with warnings in 20.7s
+
+./node_modules/@pascal-app/core/dist/registry/registry.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@pascal-app/core/dist/registry/registry.js
+./node_modules/@pascal-app/core/dist/registry/index.js
+./node_modules/@pascal-app/core/dist/index.js
+./features/architecture/pascal-runtime-viewer.tsx
+./app/architecture/page.tsx
+
+✓ Compiled successfully in 50s
+  Running TypeScript ...
+  Finished TypeScript in 12.8s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/23) ...
+  Generating static pages using 15 workers (5/23) 
+  Generating static pages using 15 workers (11/23) 
+  Generating static pages using 15 workers (17/23) 
+✓ Generating static pages using 15 workers (23/23) in 10.3s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /administration
+├ ƒ /api/architecture/cad/health
+├ ƒ /api/architecture/cad/ingest
+├ ƒ /api/architecture/scene
+├ ƒ /api/geography
+├ ƒ /api/integrations/ai/conversation
+├ ƒ /api/platform/gateways/[gateway]
+├ ƒ /api/platform/modules/[module]
+├ ƒ /api/platform/organizations
+├ ƒ /api/platform/workspaces
+├ ƒ /api/workspace/[resource]
+├ ○ /architecture
+├ ○ /architecture/pdf-image
+├ ○ /basoul-review
+├ ○ /forgot-password
+├ ○ /login
+├ ○ /manifest.webmanifest
+├ ○ /onboarding
+├ ○ /reset-password
+├ ○ /set-password
+├ ○ /settings/organization
+├ ○ /settings/profile
+├ ○ /signup
+└ ○ /yvl-review
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

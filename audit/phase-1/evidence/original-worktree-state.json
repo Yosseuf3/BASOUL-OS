@@ -1,0 +1,9 @@
+{
+  "path": "E:\\Codex\\Repos\\BASOUL-OS",
+  "head": "912b1b30ceb6ddc6b4ad0164285d0dd467f8e36a",
+  "trackedDiff": "",
+  "status": "?? AGENTS.md\n?? CLAUDE.md\n?? audit/\n?? docs/operations/FINAL_PRODUCTION_READINESS_VERIFICATION.md\n?? docs/operations/POST_RELEASE_IMPROVEMENT_BACKLOG.md\n?? docs/operations/VERCEL_DEPLOYMENT_RECOVERY.md\n?? error.log",
+  "productionMutations": 0,
+  "existingWorktreeSourceMutations": 0,
+  "paidBuilds": 0
+}

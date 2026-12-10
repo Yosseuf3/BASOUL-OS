@@ -1,0 +1,56 @@
+
+> yosseuf-hq@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: repository consolidation release identity is explicit
+ok 1 - repository consolidation release identity is explicit
+  ---
+  duration_ms: 9.041
+  type: 'test'
+  ...
+# Subtest: legacy Platform is archived and its deployment is retired
+ok 2 - legacy Platform is archived and its deployment is retired
+  ---
+  duration_ms: 2.2598
+  type: 'test'
+  ...
+# Subtest: dashboard renders every command-center domain
+ok 3 - dashboard renders every command-center domain
+  ---
+  duration_ms: 3.0315
+  type: 'test'
+  ...
+# Subtest: registry contains ten unique verified historical records with six current repositories
+ok 4 - registry contains ten unique verified historical records with six current repositories
+  ---
+  duration_ms: 1.5009
+  type: 'test'
+  ...
+# Subtest: PMO authority is internal to HQ and the former PMO repository is archived
+ok 5 - PMO authority is internal to HQ and the former PMO repository is archived
+  ---
+  duration_ms: 3.094
+  type: 'test'
+  ...
+# Subtest: historical repositories remain archived and non-authoritative
+ok 6 - historical repositories remain archived and non-authoritative
+  ---
+  duration_ms: 1.5495
+  type: 'test'
+  ...
+# Subtest: all Platform 2.0 ADRs remain proposed
+ok 7 - all Platform 2.0 ADRs remain proposed
+  ---
+  duration_ms: 8.8904
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.7965

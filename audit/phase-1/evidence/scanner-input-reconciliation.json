@@ -1,0 +1,11 @@
+{
+  "differences": [
+    {
+      "repository": "BASOUL-OS",
+      "path": ".gitignore",
+      "sha256": "68b49836312ca16be970a96164756c8ea5d26492c264abf8e6967380f06cc7ba",
+      "actual": "80ade3433700b7224ee0d6b37993fc198c61fd6e7f999cdf6ec381cb1cc40b64"
+    }
+  ],
+  "conclusion": "Only line-ending normalization in OS .gitignore occurred after immutable scanner snapshot; all scanned code and dependency locks match resulting commits. Scanner snapshot retained unchanged."
+}

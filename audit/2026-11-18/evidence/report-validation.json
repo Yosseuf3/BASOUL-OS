@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "requiredDeliverables": 10,
+  "findingRows": 118,
+  "uniqueIds": 118,
+  "sourceRangesChecked": 118,
+  "errors": [],
+  "meaning": "Artifact schema/source-range validation only, not security or release PASS"
+}

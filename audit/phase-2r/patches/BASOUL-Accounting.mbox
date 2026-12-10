@@ -1,0 +1,133 @@
+From ca9c7f8f86a73347224c3e6009d28834e464b439 Mon Sep 17 00:00:00 2001
+From: Yosseuf <148823738+Yosseuf3@users.noreply.github.com>
+Date: Sun, 22 Nov 2026 15:10:20 +0300
+Subject: [PATCH] test: define period close contract and complete concurrency
+ diagnostics
+
+---
+ .../PHASE_2R_PERIOD_CLOSE_CONTRACT.md         | 43 +++++++++++++++++++
+ tests/accounting-db/README.md                 | 12 ++++--
+ tests/accounting-db/runner.mjs                | 10 +++--
+ 3 files changed, 58 insertions(+), 7 deletions(-)
+ create mode 100644 docs/operations/PHASE_2R_PERIOD_CLOSE_CONTRACT.md
+
+diff --git a/docs/operations/PHASE_2R_PERIOD_CLOSE_CONTRACT.md b/docs/operations/PHASE_2R_PERIOD_CLOSE_CONTRACT.md
+new file mode 100644
+index 0000000..f52e86d
+--- /dev/null
++++ b/docs/operations/PHASE_2R_PERIOD_CLOSE_CONTRACT.md
+@@ -0,0 +1,43 @@
++# Phase 2R period-close contract
++
++The approved Phase 2R requirement is:
++
++> No transaction may commit a new posting into a period after its closure has committed.
++
++The decision point is database COMMIT, not request arrival, transaction start,
++the first period check, or a client response. The contract applies to every
++posting entry point and direct writable path. Journal, VAT, inventory, document
++status and audit effects must commit atomically or roll back together.
++
++For a period that has closed and has not subsequently been explicitly reopened:
++
++- Posting that wins the synchronization boundary must commit before closure can
++  commit. Closure must drain or otherwise exclude such in-flight postings.
++- Closure that wins must prevent a later posting commit. That posting must wait
++  and revalidate, then reject or roll back once committed closure is visible.
++- An uncommitted close may overlap a posting that commits first. This ordering
++  alone is not a contract violation. A test must record actual commit ordering.
++- A posting that started before closure is not grandfathered into a later commit.
++- No provisional journal, VAT, allocation or audit side effects may survive a
++  rejected posting. Authorization remains mandatory at database boundaries.
++
++An implementation could use a shared period lock held by posting transactions
++and an incompatible close lock held through closure COMMIT, with final status
++validation after lock acquisition. This is a design constraint, not an approved
++replacement SQL definition. Lock order across periods, invoices, payments and
++journals must be reviewed against every current function and direct-write path.
++
++Phase 2R cannot verify current production definitions with available access.
++It therefore adds no financial function, trigger, policy or migration correction.
++The historical model is diagnostic evidence only. A current-schema clone must
++pass both commit-order schedules and all financial/authorization regressions
++before a correction can be accepted.
++
++If current approved semantics permit pre-close transactions to commit after
++closure, that behavior conflicts with this contract. Stop that correction and
++obtain an engineering decision on draining versus cancellation/retry, lock wait
++and timeout behavior, and any reconciliation required for existing workflows.
++Do not silently weaken this contract or retrofit unknown financial definitions.
++
++Reopening, backdated postings, adjustments, and service-role exceptions require
++their existing approved definitions to be inspected; no new exception is implied.
+diff --git a/tests/accounting-db/README.md b/tests/accounting-db/README.md
+index b075fe9..be3d5d7 100644
+--- a/tests/accounting-db/README.md
++++ b/tests/accounting-db/README.md
+@@ -30,13 +30,17 @@ Same-tenant direct insert and update boundaries are tested.
+ The runner records SQL, exits, assertions and concurrent-session observations.
+ The default output is `.accounting-test-evidence/`; optionally use
+ `--output <local-directory>`. Tests deliberately exit nonzero for unresolved
+-historical-model failures. At Phase 2 review, 37 of 39 checks pass; direct
+-allocation/reversal concurrency and period closure serialization fail. The
++historical-model failures. At Phase 2R review, 39 of 41 checks pass; direct
++allocation/reversal concurrency and the posting-before-closure commit contract fail. The
+ inactive-membership and cross-tenant allocation failures reproduce before the
+ guards and pass afterward. These results do not establish production exposure.
+ 
+-Five competing posting/payment/reversal schedules serialize as expected; the
+-direct-allocation schedule does not. Barriers observe PostgreSQL `PgSleep` and
++Six competing posting/payment/reversal schedules serialize as expected; the
++reversal-before-direct-allocation schedule does not. Both period-close directions
++are tested against the explicit commit-order contract in
++`docs/operations/PHASE_2R_PERIOD_CLOSE_CONTRACT.md`. A posting that commits before
++an overlapping closure is allowed; a posting that commits after closure is not.
++Barriers observe PostgreSQL `PgSleep` and
+ `Lock` waits rather than assuming request timing. PostgreSQL roles used for
+ authorization checks are neither superusers nor BYPASSRLS roles. Administrative
+ connections only initialize synthetic fixtures and inspect results.
+diff --git a/tests/accounting-db/runner.mjs b/tests/accounting-db/runner.mjs
+index ae82c49..29b86fe 100644
+--- a/tests/accounting-db/runner.mjs
++++ b/tests/accounting-db/runner.mjs
+@@ -11,7 +11,7 @@ const outputIndex=process.argv.indexOf('--output');
+ const output=outputIndex<0?path.join(root,'.accounting-test-evidence'):path.resolve(process.argv[outputIndex+1]);
+ fs.mkdirSync(output,{recursive:true});
+ const image='postgres@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe';
+-const container='basoul-p2-test-'+Date.now(), results=[], transcripts=[], observations=[];
++const container='basoul-p2r-test-'+Date.now(), results=[], transcripts=[], observations=[];
+ let created=false;
+ const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0'), q=n=>`'${id(n)}'`;
+ async function docker(args,input=''){
+@@ -42,7 +42,7 @@ async function race(name,first,second,verify){
+ 
+ try{
+  for(const [name,original] of [['schema.sql','docs/baselines/production/accounting-production-schema-2026-08-24.sql'],['platform-prelude.sql','supabase/rehearsal/000_production_baseline_prelude.sql'],['routine-acls.sql','DERIVED:routine-acls.sql']]){const expected=JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'historical/PROVENANCE.json'))).find(x=>x.path===original).sha256;assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(import.meta.dirname,'historical',name))).digest('hex'),expected,'Historical source hash mismatch');}
+- const start=await docker(['run','-d','--name',container,'--label','basoul.audit=phase2-historical-only','--network','none','--memory','1g','--cpus','2','--pids-limit','256','-e','POSTGRES_HOST_AUTH_METHOD=trust',image]);if(start.code)throw Error(start.err);created=true;
++ const start=await docker(['run','-d','--name',container,'--label','basoul.audit=phase2r-historical-only','--network','none','--memory','1g','--cpus','2','--pids-limit','256','-e','POSTGRES_HOST_AUTH_METHOD=trust',image]);if(start.code)throw Error(start.err);created=true;
+  let ready=false;for(let i=0;i<150;i++){const logs=await docker(['logs',container]);if((logs.out+logs.err).includes('PostgreSQL init process complete; ready for start up.')&&(await docker(['exec',container,'pg_isready','-U','postgres'])).code===0){ready=true;break;}await new Promise(r=>setTimeout(r,100));}assert.ok(ready,'Local PostgreSQL startup failed');
+  for(const file of ['platform-prelude.sql','schema.sql','routine-acls.sql'])await run(fs.readFileSync(path.join(import.meta.dirname,'historical',file),'utf8'));
+  const migrations=fs.readdirSync(path.join(root,'supabase/migrations')).filter(f=>f.endsWith('.sql')&&f.slice(0,8)>'20260824').sort();for(const f of migrations)await run(fs.readFileSync(path.join(root,'supabase/migrations',f),'utf8'));
+@@ -97,6 +97,9 @@ try{
+  const direct=auth(101,`insert into payments(id,organization_id,payment_no,payment_date,direction,contact_id,bank_or_cash_account_id,currency,amount)values(${q(3002)},${q(1)},'SYN-RACE-DIRECT','2026-11-15','outflow',${q(51)},${q(401)},'SAR',115);insert into payment_allocations(payment_id,purchase_invoice_id,allocated_amount)values(${q(3002)},${q(1011)},115);select public.post_payment_authenticated(${q(3002)})`);
+  await race('reversal-before-direct-allocation',reverse(1011),direct,async()=>value(balance(1011),'0/115.0000/0.0000'));
+  observations.push({name:'direct-allocation-final-balance',balance:await run(balance(1011))});
++ await run(post(1016));
++ const allocationFirst=auth(101,`insert into payments(id,organization_id,payment_no,payment_date,direction,contact_id,bank_or_cash_account_id,currency,amount)values(${q(3005)},${q(1)},'SYN-DIRECT-BEFORE-REVERSAL','2026-11-15','outflow',${q(51)},${q(401)},'SAR',115);insert into payment_allocations(payment_id,purchase_invoice_id,allocated_amount)values(${q(3005)},${q(1016)},115);select public.post_payment_authenticated(${q(3005)})`);
++ await race('direct-allocation-before-reversal',allocationFirst,reverse(1016),async()=>{await value(balance(1016),'115.0000/0/0.0000');await value(`select reversal_credit_note_id is null from purchase_invoices where id=${q(1016)}`,'t');});
+  await test('cross-tenant-allocation-rejected',async()=>{await run(auth(102,`select public.post_purchase_invoice_authenticated(${q(1101)})`));await deny(auth(101,`insert into payments(id,organization_id,payment_no,payment_date,direction,contact_id,bank_or_cash_account_id,currency,amount)values(${q(3003)},${q(1)},'SYN-CROSS-ALLOCATION','2026-11-15','outflow',${q(51)},${q(401)},'SAR',115);insert into payment_allocations(payment_id,purchase_invoice_id,allocated_amount)values(${q(3003)},${q(1101)},115);select public.post_payment_authenticated(${q(3003)})`),/organization|permission denied|row-level security|allocation/);await value(balance(1101),'0/0/115.0000');});
+  observations.push({name:'cross-tenant-allocation-final-balance',balance:await run(balance(1101))});
+  await test('same-tenant-direct-allocation-still-valid',async()=>{await run(post(1015));await run(auth(101,`insert into payments(id,organization_id,payment_no,payment_date,direction,contact_id,bank_or_cash_account_id,currency,amount)values(${q(3004)},${q(1)},'SYN-DIRECT-VALID','2026-11-15','outflow',${q(51)},${q(401)},'SAR',115);insert into payment_allocations(payment_id,purchase_invoice_id,allocated_amount)values(${q(3004)},${q(1015)},115);select public.post_payment_authenticated(${q(3004)})`));await value(balance(1015),'115.0000/0/0.0000');});
+@@ -108,7 +111,8 @@ try{
+  await test('audit-logs-cannot-be-mutated-by-authenticated',async()=>{const r=await raw(auth(101,`with changed as(update audit_logs set action='synthetic-tamper' where organization_id=${q(1)} returning id)select count(*) from changed`));if(r.code!==0)assert.match(r.err,/permission denied|row-level security|immutable/);else assert.equal(r.out,'0');await value(`select count(*) from audit_logs where action='synthetic-tamper'`,0);});
+  await test('audit-actor-recorded',()=>value(`select count(*)>0 from audit_logs where organization_id=${q(1)} and actor_user_id=${q(201)}`,'t'));
+  await test('all-posted-journals-balanced',()=>value(`select count(*) from (select je.id from journal_entries je left join journal_lines jl on jl.journal_entry_id=je.id where je.status='posted' group by je.id having count(jl.id)<2 or sum(jl.debit)<>sum(jl.credit) or sum(jl.debit_base)<>sum(jl.credit_base)) x`,0));
+- await test('period-close-serializes-with-inflight-posting',async()=>{const a=raw(post(1013).replace('begin;',`begin;set local application_name='period-post-A';`).replace(';commit;',`;select pg_sleep(2);commit;`));let ready=false;for(let i=0;i<60;i++){if(await run(`select count(*) from pg_stat_activity where application_name='period-post-A' and wait_event='PgSleep'`)==='1'){ready=true;break;}await new Promise(r=>setTimeout(r,30));}assert.ok(ready);const close=await raw(auth(101,`update fiscal_periods set status='closed' where id=${q(31)}`));const committedWhilePostHeld=await run(`select count(*) from pg_stat_activity where application_name='period-post-A' and wait_event='PgSleep'`);const postResult=await a;observations.push({name:'period-close-serialization',close,postResult,committedWhilePostHeld});await run(`update fiscal_periods set status='open' where id=${q(31)}`);assert.equal(close.code,0,close.err);assert.notEqual(committedWhilePostHeld,'1','Period close committed while a previously validated posting remained uncommitted');});
++ await test('posting-before-period-close-obeys-commit-contract',async()=>{const a=raw(post(1013).replace('begin;',`begin;set local application_name='period-post-A';`).replace(';commit;',`;select pg_sleep(2);commit;`));let ready=false;for(let i=0;i<60;i++){if(await run(`select count(*) from pg_stat_activity where application_name='period-post-A' and wait_event='PgSleep'`)==='1'){ready=true;break;}await new Promise(r=>setTimeout(r,30));}assert.ok(ready);const close=await raw(auth(101,`update fiscal_periods set status='closed' where id=${q(31)}`));const committedWhilePostHeld=await run(`select count(*) from pg_stat_activity where application_name='period-post-A' and wait_event='PgSleep'`);const postResult=await a;observations.push({name:'posting-before-period-close-commit-order',close,postResult,committedWhilePostHeld});await run(`update fiscal_periods set status='open' where id=${q(31)}`);assert.equal(close.code,0,close.err);assert.equal(postResult.code,0,postResult.err);assert.notEqual(committedWhilePostHeld,'1','Posting committed after period closure had already committed');});
++ await test('period-close-before-posting-obeys-commit-contract',async()=>{const closeTx=raw(auth(101,`set local application_name='period-close-A';update fiscal_periods set status='closed' where id=${q(31)};select pg_sleep(2)`));let held=false;for(let i=0;i<60;i++){if(await run(`select count(*) from pg_stat_activity where application_name='period-close-A' and wait_event='PgSleep'`)==='1'){held=true;break;}await new Promise(r=>setTimeout(r,30));}assert.ok(held,'Closure did not reach held transaction barrier');const posting=await raw(post(1017));const closingStillHeld=await run(`select count(*) from pg_stat_activity where application_name='period-close-A' and wait_event='PgSleep'`);const closed=await closeTx;observations.push({name:'period-close-before-posting-commit-order',posting,closed,closingStillHeld});assert.equal(closed.code,0,closed.err);if(posting.code===0)assert.equal(closingStillHeld,'1','Posting committed without evidence it preceded closure commit');else assert.match(posting.err,/No open fiscal period|closed fiscal period/);await deny(post(1018),/No open fiscal period|closed fiscal period/);await run(`update fiscal_periods set status='open' where id=${q(31)}`);});
+ }catch(e){results.push({name:'HARNESS_SETUP_OR_FATAL',status:'BLOCKED',error:e.message});console.error(e.message);}
+ finally{persist();if(created){const stop=await docker(['stop',container]);fs.writeFileSync(path.join(output,'container-stop.json'),JSON.stringify(stop,null,2));}console.log(JSON.stringify({container,passed:results.filter(x=>x.status==='PASS_HISTORICAL_MODEL').length,failed:results.filter(x=>x.status==='FAIL_HISTORICAL_MODEL').length,blocked:results.filter(x=>x.status==='BLOCKED').length}));}
+ process.exitCode=results.some(x=>x.status!=='PASS_HISTORICAL_MODEL')?1:0;
+-- 
+2.55.0.windows.3
+

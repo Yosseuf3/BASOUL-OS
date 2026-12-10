@@ -1,0 +1,9 @@
+[
+  {
+    "rule": "generic-api-key",
+    "path": "/source/mobile/BETA2_FINAL_RUNTIME_GATE.md",
+    "start": 20,
+    "end": 20,
+    "description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations."
+  }
+]

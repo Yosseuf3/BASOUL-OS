@@ -1,0 +1,70 @@
+{
+  "repository": "Yosseuf3/BASOUL-Accounting",
+  "canonicalBaseline": "28820e1703613783f918b64dc4ce9015637ab7e8",
+  "parent": "a5cb200be93d791cbd3414802ede5f77d7998745",
+  "branch": "codex/basoul-remediation-p2",
+  "worktree": "E:/Codex/Worktrees/basoul-p2/BASOUL-Accounting",
+  "commits": [
+    "a9a5d4c9c9f7e7198fdba6084b025283a716fe32",
+    "1df68fc7e1235550b08f44161ca22cb5ef432398",
+    "104dfe049e26961633ae67dc96c3e28dae479eed",
+    "7fe8e61cd13d7ee46486b98209f365208681b1e3",
+    "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48"
+  ],
+  "result": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+  "changedFiles": [
+    {
+      "path": ".gitattributes",
+      "sha256": "71a98987b31da1cf34aafb4ec67877b1e8549ec04f7ea10485b07198ba2d641a"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "943da0ccc5220a2cc11d43074bb53bc5b7609f48304da739a14f91513e60f190"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "90b80deb9888636ec8e2dd49740cc8bc6dbcf2588832fc501370e9bd3a4e2c28"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1fb8339d5ee1299378d9cc1008c7e4e71863860cd8a589cd8d25909949852051"
+    },
+    {
+      "path": "supabase/migrations/20261122113227_require_active_canonical_accounting_membership.sql",
+      "sha256": "769c72bc92b7297c2e437f9c0190561a129d4c7ee9704455c88d707b3900d9f6"
+    },
+    {
+      "path": "supabase/migrations/20261122113623_enforce_allocation_invoice_organization.sql",
+      "sha256": "1a2c9f5c2bc552bc3564e14fb743fd5a51d404d7eaea7faadbfceb7efde46f91"
+    },
+    {
+      "path": "tests/accounting-db/README.md",
+      "sha256": "c3e622d84708ec56398d3852c0d1a0adf38bf090dd55acb779c768ceeb56a7ef"
+    },
+    {
+      "path": "tests/accounting-db/historical/ORIGINAL_README.md",
+      "sha256": "ab513d8bb207c1bf81d5843f1d5d849c65a314f3d712a7246720dba490889e2a"
+    },
+    {
+      "path": "tests/accounting-db/historical/PROVENANCE.json",
+      "sha256": "30b25ad6de43101de384726c07169f3343628190bc80947c99c2f19c292c8864"
+    },
+    {
+      "path": "tests/accounting-db/historical/platform-prelude.sql",
+      "sha256": "f1b6309a48a7a1cb1627441cc9406544033884af20dd3d09e7b24c37c4351fc0"
+    },
+    {
+      "path": "tests/accounting-db/historical/routine-acls.sql",
+      "sha256": "8861e0c7ef5f02d952b0fef437d4a95d4a9f64a815280c9af059f2a24cd6ce85"
+    },
+    {
+      "path": "tests/accounting-db/historical/schema.sql",
+      "sha256": "a984401bd9c290780e454958fa513585b12486fb26a93d98912178f84cf8e4cd"
+    },
+    {
+      "path": "tests/accounting-db/runner.mjs",
+      "sha256": "55f1cf1e6b36e6e4fc446f2e7a60c27e17e93d0e5aa04fe3db03808d14047f35"
+    }
+  ],
+  "clean": true
+}

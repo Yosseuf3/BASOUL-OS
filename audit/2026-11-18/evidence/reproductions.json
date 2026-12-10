@@ -1,0 +1,239 @@
+[
+  {
+    "id": "OS-CAD-001",
+    "status": "CONFIRMED",
+    "evidence": {
+      "calls": [
+        "parse-body",
+        "authenticate"
+      ],
+      "status": 401
+    }
+  },
+  {
+    "id": "OS-CAD-002",
+    "status": "CONFIRMED",
+    "evidence": {
+      "bodyAlreadyMaterialized": true,
+      "bytes": 26214401,
+      "status": 413,
+      "authCalls": 0
+    }
+  },
+  {
+    "id": "OS-CAD-003",
+    "status": "CONFIRMED",
+    "evidence": {
+      "status": 200,
+      "accepted": {
+        "data": {
+          "schema": "basoul.cad.v1",
+          "layers": [
+            null
+          ],
+          "blocks": [
+            123
+          ],
+          "entities": [
+            {
+              "malformed": true
+            }
+          ]
+        }
+      },
+      "fileContent": "not a CAD file",
+      "gatewayMocked": true
+    }
+  },
+  {
+    "id": "OS-CAD-004",
+    "status": "CONFIRMED",
+    "evidence": {
+      "status": 502,
+      "payload": {
+        "error": "architecture.cad.gateway_failed",
+        "detail": "internal path /srv/private/converter synthetic-marker"
+      }
+    }
+  },
+  {
+    "id": "OS-SCENE-001",
+    "status": "CONFIRMED",
+    "evidence": {
+      "status": 200,
+      "persisted": {
+        "table": "architecture_scenes",
+        "value": {
+          "organization_id": "org",
+          "project_id": "00000000-0000-0000-0000-000000000001",
+          "user_id": "actor",
+          "name": "Architecture scene",
+          "scene": {
+            "nodes": {
+              "x": {
+                "id": "wrong",
+                "parentId": "x",
+                "children": [
+                  "x"
+                ]
+              }
+            },
+            "rootNodeIds": [
+              "nonexistent"
+            ]
+          },
+          "updated_at": "2026-11-18T21:42:33.641Z"
+        },
+        "options": {
+          "onConflict": "organization_id,project_id"
+        }
+      }
+    }
+  },
+  {
+    "id": "OS-SCENE-002",
+    "status": "CONFIRMED",
+    "evidence": {
+      "statuses": [
+        200,
+        200
+      ],
+      "writes": [
+        {
+          "table": "architecture_scenes",
+          "value": {
+            "organization_id": "org",
+            "project_id": "00000000-0000-0000-0000-000000000001",
+            "user_id": "actor",
+            "name": "A",
+            "scene": {
+              "nodes": {},
+              "rootNodeIds": []
+            },
+            "updated_at": "2026-11-18T21:42:33.654Z"
+          },
+          "options": {
+            "onConflict": "organization_id,project_id"
+          }
+        },
+        {
+          "table": "architecture_scenes",
+          "value": {
+            "organization_id": "org",
+            "project_id": "00000000-0000-0000-0000-000000000001",
+            "user_id": "actor",
+            "name": "B",
+            "scene": {
+              "nodes": {},
+              "rootNodeIds": []
+            },
+            "updated_at": "2026-11-18T21:42:33.654Z"
+          },
+          "options": {
+            "onConflict": "organization_id,project_id"
+          }
+        }
+      ],
+      "limitation": "Mock persistence proves blind writes; real PostgreSQL concurrent schedule NOT TESTED"
+    }
+  },
+  {
+    "id": "OS-SCENE-003",
+    "status": "CONFIRMED",
+    "evidence": {
+      "nullBodyUnhandled": true
+    }
+  },
+  {
+    "id": "AI-ENV-001",
+    "status": "CONFIRMED",
+    "evidence": {
+      "calls": [
+        {
+          "url": "https://legacy.invalid",
+          "key": "synthetic-public-key",
+          "options": {
+            "global": {
+              "headers": {
+                "Authorization": "Bearer synthetic"
+              }
+            },
+            "auth": {
+              "persistSession": false,
+              "autoRefreshToken": false
+            }
+          }
+        },
+        {
+          "url": "https://canonical.invalid",
+          "key": "synthetic-legacy-key",
+          "options": {
+            "global": {
+              "headers": {
+                "Authorization": "Bearer synthetic"
+              }
+            },
+            "auth": {
+              "persistSession": false,
+              "autoRefreshToken": false
+            }
+          }
+        }
+      ],
+      "networkCalls": 0,
+      "impact": "Fallback and mixed canonical/legacy configuration reproduced; production environment values not read"
+    }
+  },
+  {
+    "id": "CONTRACT-AI-001",
+    "status": "CONFIRMED",
+    "evidence": {
+      "status": 400,
+      "forwardedHeaders": [
+        "accept",
+        "authorization",
+        "content-type"
+      ],
+      "upstreamMocked": true
+    }
+  },
+  {
+    "id": "TENANT-NEGATIVE-001",
+    "status": "CONFIRMED",
+    "evidence": {
+      "denied": [
+        {
+          "name": "cross-tenant-no-membership",
+          "code": "active_membership_required",
+          "status": 403
+        },
+        {
+          "name": "inactive-membership",
+          "code": "active_membership_required",
+          "status": 403
+        },
+        {
+          "name": "forged-user-header",
+          "code": "user_context_mismatch",
+          "status": 403
+        },
+        {
+          "name": "mismatched-membership-tenant",
+          "code": "organization_context_mismatch",
+          "status": 403
+        }
+      ],
+      "limitation": "Mock authority boundary only; PostgreSQL RLS not executed"
+    }
+  },
+  {
+    "id": "AI-ENV-002",
+    "status": "CONFIRMED",
+    "evidence": {
+      "canonicalOnlyConfigured": true,
+      "durable": false,
+      "provider": "MockMemoryProvider",
+      "networkCalls": 0
+    }
+  }
+]

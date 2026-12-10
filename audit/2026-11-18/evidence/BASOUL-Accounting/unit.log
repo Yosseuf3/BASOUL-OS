@@ -1,0 +1,41 @@
+✔ mobile membership exposes a display name and never falls back to the UUID (80.2188ms)
+✔ web and mobile callers use shared authenticated accounting wrappers (28.4846ms)
+✔ v203 keeps privileged posting private and denies anon execution (5.3957ms)
+✔ invitation acceptance resolves auth user to legacy app user before compatibility writes (3.3765ms)
+✔ accepted invitation writes canonical auth-user membership (0.5326ms)
+✔ public invitation RPC is not security definer (0.6174ms)
+✔ accountant invitations remain fail closed until canonical mapping is approved (0.5299ms)
+✔ invitation creation only permits canonical admin and viewer mappings (0.6923ms)
+✔ canonical membership requires explicit organization context (3.1136ms)
+✔ canonical membership never selects an implicit first organization (0.5747ms)
+✔ accounting write capability fails closed for member and viewer (0.5287ms)
+✔ every sales and purchase invoice card opens the shared detail route (5.9708ms)
+✔ detail exposes required invoice and settlement fields (1.8606ms)
+✔ purchase reversal is explicit, refreshed, and unavailable after canonical reversal (0.7953ms)
+✔ returning from detail refreshes the invoice list and balances (0.4716ms)
+✔ organization creation provisions the canonical owner membership atomically (3.2088ms)
+✔ organization creation fails closed without an authenticated user (0.5612ms)
+✔ onboarding verifies the exact active membership before redirecting (0.7932ms)
+✔ onboarding does not select an implicit or cross-tenant membership (0.5033ms)
+✔ reversal boundary authenticates and authorizes purchase writers (9.3525ms)
+✔ only posted invoices with no settlement activity can be reversed (1.3993ms)
+✔ reversal preserves and links the original journal (1.0106ms)
+✔ authenticated reversal wrapper denies public and anon (0.4333ms)
+✔ reversal validates organization ownership for every accounting reference (1.0431ms)
+✔ mobile exposes a confirmed Arabic reversal action only for posted purchases (87.6609ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 777.3833
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

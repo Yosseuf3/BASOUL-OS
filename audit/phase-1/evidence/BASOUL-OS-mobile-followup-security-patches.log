@@ -1,0 +1,86 @@
+
+> yosseuf-platform-mobile@4.0.0 test:security-patches
+> node scripts/test-security-patches.mjs
+
+TAP version 13
+# Subtest: official forge is semver-compatible with both Expo parents; no local crypto patch
+ok 1 - official forge is semver-compatible with both Expo parents; no local crypto patch
+  ---
+  duration_ms: 6.8099
+  type: 'test'
+  ...
+# Subtest: valid RSA signature verifies and altered message is rejected
+ok 2 - valid RSA signature verifies and altered message is rejected
+  ---
+  duration_ms: 109.637
+  type: 'test'
+  ...
+# Subtest: canonical DigestInfo works with and without NULL parameters
+ok 3 - canonical DigestInfo works with and without NULL parameters
+  ---
+  duration_ms: 1.5855
+  type: 'test'
+  ...
+# Subtest: rejects extra nested DigestAlgorithm element
+ok 4 - rejects extra nested DigestAlgorithm element
+  ---
+  duration_ms: 2.6699
+  type: 'test'
+  ...
+# Subtest: rejects NULL parameters containing bytes
+ok 5 - rejects NULL parameters containing bytes
+  ---
+  duration_ms: 1.0587
+  type: 'test'
+  ...
+# Subtest: rejects non-minimal DigestInfo length
+ok 6 - rejects non-minimal DigestInfo length
+  ---
+  duration_ms: 0.8961
+  type: 'test'
+  ...
+# Subtest: rejects non-minimal nested algorithm length
+ok 7 - rejects non-minimal nested algorithm length
+  ---
+  duration_ms: 1.2252
+  type: 'test'
+  ...
+# Subtest: rejects non-canonical OID
+ok 8 - rejects non-canonical OID
+  ---
+  duration_ms: 1.0221
+  type: 'test'
+  ...
+# Subtest: rejects indefinite DigestInfo length
+ok 9 - rejects indefinite DigestInfo length
+  ---
+  duration_ms: 0.9716
+  type: 'test'
+  ...
+# Subtest: certificate chain accepts trusted issuer and rejects invalid signature
+ok 10 - certificate chain accepts trusted issuer and rejects invalid signature
+  ---
+  duration_ms: 156.1422
+  type: 'test'
+  ...
+# Subtest: Expo certificate tooling loads and PEM Buffer handling works
+ok 11 - Expo certificate tooling loads and PEM Buffer handling works
+  ---
+  duration_ms: 2.5142
+  type: 'test'
+  ...
+# Subtest: Expo synthetic signing credentials round-trip and reject mismatched private key
+ok 12 - Expo synthetic signing credentials round-trip and reject mismatched private key
+  ---
+  duration_ms: 203.106
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 527.7544

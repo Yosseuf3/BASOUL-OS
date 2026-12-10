@@ -1,0 +1,24 @@
+{
+  "status": "PARTIAL",
+  "authoritativeCurrentSchema": "BLOCKED",
+  "accountingProject": "qwvipqxjrfgdpaoumkns",
+  "accountingCliStatus": "INACTIVE",
+  "connectorStatus": "PERMISSION_DENIED",
+  "missingCurrentRoutines": 12,
+  "currentRoutinesResolved": 0,
+  "currentSchemaCloneTests": "NOT_TESTED",
+  "historicalChecks": 41,
+  "historicalPassed": 39,
+  "historicalFailed": 2,
+  "unitPassed": 25,
+  "unitFailed": 0,
+  "requestedConcurrencyCategories": 8,
+  "financialCorrections": 0,
+  "sourceCommit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+  "sourceCommits": [
+    "ca9c7f8f86a73347224c3e6009d28834e464b439"
+  ],
+  "productionMutationCount": 0,
+  "existingUserSourceMutationCount": 0,
+  "paidBuildCount": 0
+}

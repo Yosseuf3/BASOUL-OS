@@ -1,0 +1,44 @@
+[
+  {
+    "name": "BASOUL-OS",
+    "baseline": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "remote": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "branches": "",
+    "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-OS"
+  },
+  {
+    "name": "BASOUL-Accounting",
+    "baseline": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "remote": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "branches": "",
+    "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-Accounting"
+  },
+  {
+    "name": "BASOUL-AI",
+    "baseline": "0566689695f1290803a618618ecb8f215479b90b",
+    "remote": "0566689695f1290803a618618ecb8f215479b90b",
+    "branches": "",
+    "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-AI"
+  },
+  {
+    "name": "BASOUL-Design-System",
+    "baseline": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "remote": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "branches": "",
+    "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-Design-System"
+  },
+  {
+    "name": "yosseuf-hq",
+    "baseline": "d3050901985784a87d181bb638d210dc566d7db7",
+    "remote": "d3050901985784a87d181bb638d210dc566d7db7",
+    "branches": "",
+    "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\yosseuf-hq"
+  },
+  {
+    "name": "YOSSEUF-R2-Research-Lab",
+    "baseline": "57add42ee2f98247b40e4e36441533825d6b01a5",
+    "remote": "57add42ee2f98247b40e4e36441533825d6b01a5",
+    "branches": "",
+    "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\YOSSEUF-R2-Research-Lab"
+  }
+]

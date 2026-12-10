@@ -1,0 +1,28 @@
+{
+  "repository": "Yosseuf3/BASOUL-Accounting",
+  "parent": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+  "branch": "codex/basoul-remediation-p2r",
+  "worktree": "E:/Codex/Worktrees/basoul-p2r/BASOUL-Accounting",
+  "result": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+  "commits": [
+    "ca9c7f8f86a73347224c3e6009d28834e464b439"
+  ],
+  "changedFiles": [
+    {
+      "path": "docs/operations/PHASE_2R_PERIOD_CLOSE_CONTRACT.md",
+      "sha256": "b3ba5a5bb878fc0e3de53b897cb4bca05c0689d751cf91ca7a9968c92a18c1a6"
+    },
+    {
+      "path": "tests/accounting-db/README.md",
+      "sha256": "9f3401098fefe55a75b3f3921adad783cdbbce821fec16d759cab23ac2730287"
+    },
+    {
+      "path": "tests/accounting-db/runner.mjs",
+      "sha256": "dfcb25a966a26d505992914d79c32b718843df4a2766606c1c9d4fa90c58b47e"
+    }
+  ],
+  "financialSqlChanges": 0,
+  "newMigrations": 0,
+  "currentSchemaVerified": false,
+  "productionMutations": 0
+}

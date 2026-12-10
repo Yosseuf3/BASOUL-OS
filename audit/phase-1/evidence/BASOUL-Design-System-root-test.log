@@ -1,0 +1,56 @@
+
+> @yosseuf/foundation@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: button defaults to a safe form type and exposes busy state
+ok 1 - button defaults to a safe form type and exposes busy state
+  ---
+  duration_ms: 10.603
+  type: 'test'
+  ...
+# Subtest: form fields preserve label and error associations
+ok 2 - form fields preserve label and error associations
+  ---
+  duration_ms: 4.8632
+  type: 'test'
+  ...
+# Subtest: component CSS uses logical properties and Foundation variables
+ok 3 - component CSS uses logical properties and Foundation variables
+  ---
+  duration_ms: 2.1883
+  type: 'test'
+  ...
+# Subtest: all themes expose the same semantic contract
+ok 4 - all themes expose the same semantic contract
+  ---
+  duration_ms: 5.0124
+  type: 'test'
+  ...
+# Subtest: primary and secondary text meet AA in every theme
+ok 5 - primary and secondary text meet AA in every theme
+  ---
+  duration_ms: 2.8274
+  type: 'test'
+  ...
+# Subtest: token scales have required platform anchors
+ok 6 - token scales have required platform anchors
+  ---
+  duration_ms: 0.5582
+  type: 'test'
+  ...
+# Subtest: foundation CSS is RTL-safe and supports reduced motion
+ok 7 - foundation CSS is RTL-safe and supports reduced motion
+  ---
+  duration_ms: 8.7589
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242.7154

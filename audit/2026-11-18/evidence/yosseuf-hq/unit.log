@@ -1,0 +1,23 @@
+✔ repository consolidation release identity is explicit (51.0947ms)
+✔ legacy Platform is archived and its deployment is retired (6.9881ms)
+✔ dashboard renders every command-center domain (28.0073ms)
+✔ registry contains ten unique verified historical records with six current repositories (3.9725ms)
+✔ PMO authority is internal to HQ and the former PMO repository is archived (5.2175ms)
+✔ historical repositories remain archived and non-authoritative (3.3849ms)
+✔ all Platform 2.0 ADRs remain proposed (235.6026ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 716.9059
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

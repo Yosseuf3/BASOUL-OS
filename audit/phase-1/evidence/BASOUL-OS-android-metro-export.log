@@ -1,0 +1,19 @@
+Starting Metro Bundler
+
+| (node:20428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:20428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundled 33083ms node_modules\expo\AppEntry.js (685 modules)
+
+› Assets (2):
+..\brand\basoul\assets\primary-logo\BASOUL_Primary_Logo_Master.png (70KB)
+..\brand\basoul\assets\product-lockups\BASOUL_OS_Lockup.png (32KB)
+
+› android bundles (1):
+_expo/static/js/android/AppEntry-f712e87b3a898b2f9f22237735f96ad2.hbc (2.4MB)
+
+› Files (1):
+metadata.json (280B)
+
+Exported: E:\Codex\Repos\BASOUL-OS\audit\phase-1\local-bundles\BASOUL-OS-android

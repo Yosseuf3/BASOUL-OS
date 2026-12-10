@@ -1,0 +1,44 @@
+[
+  {
+    "repository": "BASOUL-OS",
+    "commit": "20a573cebc61a842654d72de0edbf0962bc2244b",
+    "clean": true,
+    "reversePatchCheck": "PASS",
+    "changedFiles": 20
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "commit": "a5cb200be93d791cbd3414802ede5f77d7998745",
+    "clean": true,
+    "reversePatchCheck": "PASS",
+    "changedFiles": 2
+  },
+  {
+    "repository": "BASOUL-AI",
+    "commit": "acd43d5214b420a20e7fa674dbc98497ad7fc7fd",
+    "clean": true,
+    "reversePatchCheck": "PASS",
+    "changedFiles": 2
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "commit": "ebd78230e762bf5b05b0a85f95a85c39c71085be",
+    "clean": true,
+    "reversePatchCheck": "PASS",
+    "changedFiles": 1
+  },
+  {
+    "repository": "yosseuf-hq",
+    "commit": "5209d481baec1622cd466bc1a48a599091f16418",
+    "clean": true,
+    "reversePatchCheck": "PASS",
+    "changedFiles": 2
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "commit": "f9561804d005a208a34818eb5dcb05832bffaaaa",
+    "clean": true,
+    "reversePatchCheck": "PASS",
+    "changedFiles": 2
+  }
+]

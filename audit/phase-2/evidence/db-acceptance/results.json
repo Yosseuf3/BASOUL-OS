@@ -1,0 +1,272 @@
+{
+  "authority": "Historical 2026-08-24 source plus subsequent canonical migrations; not current-production attestation",
+  "container": "basoul-p2-test-1795347074938",
+  "image": "postgres@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+  "results": [
+    {
+      "name": "authenticated-role-has-no-bypassrls",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "purchase-posting-balanced-and-VAT-15",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "duplicate-purchase-post-rejected-no-extra-journal",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "partial-supplier-payment-and-overpayment",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "paid-invoice-reversal-rejected",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "full-supplier-payment",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "unpaid-purchase-reversal-credit-note-and-VAT",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "duplicate-reversal-rejected",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "closed-period-post-rejected-and-atomic",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "cross-tenant-actor-post-rejected",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "viewer-post-rejected",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "anonymous-post-rejected",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "cross-tenant-account-rejected-and-atomic",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "RLS-organization-visibility",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "inactive-canonical-membership-cannot-post",
+      "status": "FAIL_HISTORICAL_MODEL",
+      "error": "Expected database rejection"
+    },
+    {
+      "name": "posted-lines-immutable",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "posted-document-immutable",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "journal-balance-trigger-rejects-unbalanced",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "sales-posting-and-VAT-rounding",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "sales-receipt-and-overpayment",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "sales-credit-note-posts-and-reverses-tax",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "purchase-stock-reversal-restores-inventory",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "double-payment",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "double-reversal",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "payment-before-reversal",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "reversal-before-payment",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "double-purchase-post",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "reversal-before-direct-allocation",
+      "status": "FAIL_HISTORICAL_MODEL",
+      "error": "Competing operation should reject after first commit"
+    },
+    {
+      "name": "cross-tenant-allocation-rejected",
+      "status": "FAIL_HISTORICAL_MODEL",
+      "error": "Expected database rejection"
+    },
+    {
+      "name": "direct-allocation-cannot-target-reversed-invoice",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "audit-logs-cannot-be-mutated-by-authenticated",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "audit-actor-recorded",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "all-posted-journals-balanced",
+      "status": "PASS_HISTORICAL_MODEL"
+    },
+    {
+      "name": "period-close-serializes-with-inflight-posting",
+      "status": "FAIL_HISTORICAL_MODEL",
+      "error": "Period close committed while a previously validated posting remained uncommitted"
+    }
+  ],
+  "observations": [
+    {
+      "name": "purchase-stock-reversal-final-quantity",
+      "expected": "0.000000",
+      "actual": "0.000000"
+    },
+    {
+      "name": "double-payment",
+      "lockWaitObserved": true,
+      "outcomes": [
+        {
+          "code": 0,
+          "out": "c989272f-0745-43cf-9632-e3259ec3a5f0",
+          "err": ""
+        },
+        {
+          "code": 3,
+          "out": "",
+          "err": "ERROR:  P0001: Purchase invoice is not payable\nCONTEXT:  PL/pgSQL function private.create_supplier_payment_authenticated_impl(uuid,uuid,uuid,text,date,uuid,numeric,text) line 12 at RAISE\nSQL function \"create_supplier_payment_authenticated\" statement 1\nLOCATION:  exec_stmt_raise, pl_exec.c:3897"
+        }
+      ]
+    },
+    {
+      "name": "double-reversal",
+      "lockWaitObserved": true,
+      "outcomes": [
+        {
+          "code": 0,
+          "out": "{\"status\": \"reversed\", \"invoice_id\": \"00000000-0000-4000-8000-000000001007\", \"credit_note_id\": \"8e8c1576-482e-4ee6-9556-7911b4e93b16\", \"source_journal_id\": \"b57880fa-c645-4907-8f7f-c828d38edf37\", \"reversal_journal_id\": \"a3e8a063-a888-4bbc-99c0-283e2a31dfd2\"}",
+          "err": ""
+        },
+        {
+          "code": 3,
+          "out": "",
+          "err": "ERROR:  P0001: Purchase invoice is already reversed\nCONTEXT:  PL/pgSQL function private.reverse_purchase_invoice_authenticated_impl(uuid,date,text) line 13 at RAISE\nSQL function \"reverse_purchase_invoice_authenticated\" statement 1\nLOCATION:  exec_stmt_raise, pl_exec.c:3897"
+        }
+      ]
+    },
+    {
+      "name": "payment-before-reversal",
+      "lockWaitObserved": true,
+      "outcomes": [
+        {
+          "code": 0,
+          "out": "7d135bfd-57ce-4c2b-a8a8-a00993e61f34",
+          "err": ""
+        },
+        {
+          "code": 3,
+          "out": "",
+          "err": "ERROR:  P0001: Only posted, unpaid purchase invoices can be reversed\nCONTEXT:  PL/pgSQL function private.reverse_purchase_invoice_authenticated_impl(uuid,date,text) line 14 at RAISE\nSQL function \"reverse_purchase_invoice_authenticated\" statement 1\nLOCATION:  exec_stmt_raise, pl_exec.c:3897"
+        }
+      ]
+    },
+    {
+      "name": "reversal-before-payment",
+      "lockWaitObserved": true,
+      "outcomes": [
+        {
+          "code": 0,
+          "out": "{\"status\": \"reversed\", \"invoice_id\": \"00000000-0000-4000-8000-000000001009\", \"credit_note_id\": \"07c9db5c-c7c0-4b4a-94df-4ea9d6df2ce6\", \"source_journal_id\": \"77dfb46a-e266-4ebe-87cf-99270a1ac459\", \"reversal_journal_id\": \"5542e6cc-305a-4124-bad3-03cdd94cc887\"}",
+          "err": ""
+        },
+        {
+          "code": 3,
+          "out": "",
+          "err": "ERROR:  P0001: Payment exceeds outstanding balance\nCONTEXT:  PL/pgSQL function private.create_supplier_payment_authenticated_impl(uuid,uuid,uuid,text,date,uuid,numeric,text) line 15 at RAISE\nSQL function \"create_supplier_payment_authenticated\" statement 1\nLOCATION:  exec_stmt_raise, pl_exec.c:3897"
+        }
+      ]
+    },
+    {
+      "name": "double-purchase-post",
+      "lockWaitObserved": true,
+      "outcomes": [
+        {
+          "code": 0,
+          "out": "d01a8986-eae4-4afb-b8f7-8c2a7deb3390",
+          "err": ""
+        },
+        {
+          "code": 3,
+          "out": "",
+          "err": "ERROR:  P0001: Purchase invoice cannot be posted from status posted\nCONTEXT:  PL/pgSQL function post_purchase_invoice(uuid,uuid) line 5 at RAISE\nPL/pgSQL function private.post_purchase_invoice_authenticated_impl(uuid) line 11 at RETURN\nSQL function \"post_purchase_invoice_authenticated\" statement 1\nLOCATION:  exec_stmt_raise, pl_exec.c:3897"
+        }
+      ]
+    },
+    {
+      "name": "reversal-before-direct-allocation",
+      "lockWaitObserved": true,
+      "outcomes": [
+        {
+          "code": 0,
+          "out": "{\"status\": \"reversed\", \"invoice_id\": \"00000000-0000-4000-8000-000000001011\", \"credit_note_id\": \"8db7cdc6-9dfd-4081-9f81-9eac9365d5ff\", \"source_journal_id\": \"448dadd4-4d38-49e3-8b0d-135433738753\", \"reversal_journal_id\": \"6a16826a-9bf2-45d3-a782-b7b5df236012\"}",
+          "err": ""
+        },
+        {
+          "code": 0,
+          "out": "a7a93ff0-b505-4737-9de9-c089f3d9d705",
+          "err": ""
+        }
+      ]
+    },
+    {
+      "name": "direct-allocation-final-balance",
+      "balance": "115.0000/115.0000/-115.0000"
+    },
+    {
+      "name": "cross-tenant-allocation-final-balance",
+      "balance": "115.0000/0/0.0000"
+    },
+    {
+      "name": "period-close-serialization",
+      "close": {
+        "code": 0,
+        "out": "",
+        "err": ""
+      },
+      "postResult": {
+        "code": 0,
+        "out": "7e5cbeee-8ac1-4648-b612-baa59ddd93a7",
+        "err": ""
+      },
+      "committedWhilePostHeld": "1"
+    }
+  ]
+}

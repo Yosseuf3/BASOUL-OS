@@ -1,0 +1,3 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFile } from "node:fs/promises";
+test("all registry experiments are explicitly not promotion-ready",async()=>{const x=JSON.parse(await readFile(new URL("../registry/experiments.json",import.meta.url))); assert.ok(x.length>=5); assert.ok(x.every(e=>e.promotionReadiness==="not-ready"&&e.relatedR1Version===null));});
+test("environment defaults prohibit network and writes",async()=>{const x=await readFile(new URL("../.env.example",import.meta.url),"utf8"); assert.match(x,/R2_ALLOW_NETWORK=false/); assert.match(x,/R2_ALLOW_EXTERNAL_WRITES=false/); assert.match(x,/R2_MAX_COST_USD=0/);});

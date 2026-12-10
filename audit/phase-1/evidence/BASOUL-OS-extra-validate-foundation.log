@@ -1,0 +1,5 @@
+
+> basoul-platform@4.0.0 validate:foundation
+> node scripts/validate-foundation.mjs
+
+Foundation contract valid: 37 unique semantic tokens, no aliases or raw component colors.

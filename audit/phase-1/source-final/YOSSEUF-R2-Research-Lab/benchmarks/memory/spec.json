@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","id":"BENCH-MEMORY-001","title":"Long-running project memory with contradiction","status":"specified","fixturePolicy":"synthetic-only","metrics":["memory_quality","correctness","groundedness","privacy"],"minimumCases":20,"seed":4102,"limitations":["Specification only; labeled fixture review pending"]}

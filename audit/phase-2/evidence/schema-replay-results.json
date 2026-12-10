@@ -1,0 +1,82 @@
+[
+  {
+    "step": "create-local-databases",
+    "database": "postgres",
+    "exitCode": 0
+  },
+  {
+    "step": "canonical-20260816223419_zatca_phase1_foundation.sql",
+    "database": "canonical_replay",
+    "exitCode": 3
+  },
+  {
+    "step": "historical-platform-prelude",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-full-schema",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260828214000_account_hierarchy_v150.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260828232500_security_performance_cleanup_v151.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260829014500_general_disbursement_v160.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260829203000_manual_journal_operations_v180.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260831151239_canonical_tenant_shadow_adapter_v181.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260831190000_canonical_invitation_boundary_v190.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260904183500_fix_onboarding_canonical_membership_v191.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260926131618_mobile_transactional_capability_hardening_v200.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260926132513_mobile_sales_invoice_workspace_v201.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260926143900_mobile_purchases_receipts_payments_v202.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260927084006_android_020_physical_gate_reconciliation.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  },
+  {
+    "step": "historical-plus-20260928134730_canonical_purchase_invoice_reversal.sql",
+    "database": "historical_replay",
+    "exitCode": 0
+  }
+]

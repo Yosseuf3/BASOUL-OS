@@ -1,0 +1,290 @@
+{
+  "currentResolved": 0,
+  "currentMissing": 12,
+  "routines": [
+    {
+      "name": "public.has_org_role",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.has_org_role",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 601,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.has_org_role",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2095,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.has_org_role",
+          "blob": "d639c09922a964bd2e3f58907aa3102efbe35f0a",
+          "path": "supabase/rehearsal/003_forward.sql",
+          "line": 9,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.can_admin_org",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.can_admin_org",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 386,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 1880,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "d19ace00a6de7edd52de0d6a533223ce45c1bc4e",
+          "path": "supabase/rehearsal/001_baseline.sql",
+          "line": 40,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "d639c09922a964bd2e3f58907aa3102efbe35f0a",
+          "path": "supabase/rehearsal/003_forward.sql",
+          "line": 12,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.can_admin_org",
+          "blob": "2c57cca446d742c25911879de24de31061c9c624",
+          "path": "supabase/rehearsal/004_rollback.sql",
+          "line": 17,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.assert_same_organization_account",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.assert_same_organization_account",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 373,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.assert_same_organization_account",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 1867,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.assert_open_period",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.assert_open_period",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 305,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.assert_open_period",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 1799,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.next_journal_number",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.next_journal_number",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 615,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.next_journal_number",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2109,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.post_credit_note_core",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.post_credit_note_core",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 627,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_credit_note_core",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2121,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.post_sales_invoice",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.post_sales_invoice",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 725,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_sales_invoice",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2219,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.ensure_default_inventory_location",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.ensure_default_inventory_location",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 582,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.ensure_default_inventory_location",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2076,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.post_purchase_invoice",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.post_purchase_invoice",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 676,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_purchase_invoice",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2170,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.post_payment",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.post_payment",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 1680,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.post_payment",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 3174,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.create_organization_with_owner",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [
+        {
+          "name": "public.create_organization_with_owner",
+          "blob": "4dc4310730560fd55855c3b85d6583e0f519a2b2",
+          "path": "docs/baselines/production/accounting-production-authorization-2026-08-24.sql",
+          "line": 537,
+          "authority": "Historical source candidate only; not verified production definition"
+        },
+        {
+          "name": "public.create_organization_with_owner",
+          "blob": "98d9057aff602c1a5b0b46c63ee10fd0599d08ea",
+          "path": "docs/baselines/production/accounting-production-schema-2026-08-24.sql",
+          "line": 2031,
+          "authority": "Historical source candidate only; not verified production definition"
+        }
+      ],
+      "historicalModelAvailable": true
+    },
+    {
+      "name": "public.save_purchase_invoice_draft",
+      "currentAuthority": "BLOCKED",
+      "resolvedIn2R": false,
+      "historicalCandidates": [],
+      "historicalModelAvailable": false
+    }
+  ],
+  "savePurchaseDraftSearch": {
+    "scope": "All SQL blobs reachable from available local refs, including archived candidates and Phase 2 test fixtures",
+    "sqlBlobsScanned": 64,
+    "matchingDefinitions": []
+  },
+  "currentRemoteMain": "28820e1703613783f918b64dc4ce9015637ab7e8",
+  "qualification": "Local-ref availability is not proof of effective production state or inaccessible remote refs."
+}

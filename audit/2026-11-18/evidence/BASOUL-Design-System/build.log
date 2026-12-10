@@ -1,0 +1,3 @@
+npm notice run @yosseuf/foundation@1.0.0 build
+npm notice run node scripts/build.mjs
+Built tokens, CSS, and native theme artifacts.

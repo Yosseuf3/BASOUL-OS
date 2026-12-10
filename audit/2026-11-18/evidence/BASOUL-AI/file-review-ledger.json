@@ -1,0 +1,2414 @@
+[
+  {
+    "path": ".env.example",
+    "canonicalBlob": "93f93572965649d1bf366b35d36389e18a5440a4",
+    "size": 1170,
+    "manualReview": false,
+    "sha256": "47f4aa468e84fce1aaed3db80f16b7339394a8869ef815ab7e80d9f2289156ea",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 43
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "canonicalBlob": "71086b8e555dde632d37481b4928180534874b97",
+    "size": 996,
+    "manualReview": false,
+    "sha256": "ecd4959042d4f9d3e07e87cd1e913270a8a56c3eff97e7c4441f752984af83e2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 38
+  },
+  {
+    "path": ".gitignore",
+    "canonicalBlob": "47608ef273fcfa33ff7115a4862d51fbc2a08a0e",
+    "size": 572,
+    "manualReview": false,
+    "sha256": "1ee96d4590e308baa00899d27efe6fa00add6cf7cb951d15b938f09cda5527c1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 46
+  },
+  {
+    "path": "CHANGELOG.md",
+    "canonicalBlob": "17fa86fd2e923e8ba7c6d8e1161d0b061c79a18b",
+    "size": 5379,
+    "manualReview": false,
+    "sha256": "d4f23d9ee532cc942a51b4fd8963bfe728d16dda86b1b665e56318d14f74ad67",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 79
+  },
+  {
+    "path": "COPYRIGHT.md",
+    "canonicalBlob": "fc69256c78d897b07b402f3ac0f3176cc996df0f",
+    "size": 1296,
+    "manualReview": false,
+    "sha256": "dda96e07f853f8d3de00f03e3633a69344d74837086f5fa5a1d1ae67232f68c2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 24
+  },
+  {
+    "path": "MIGRATION_NOTES_v1.0.0.md",
+    "canonicalBlob": "a7171a8d4eae37eea2b4417abb3cfc3479975694",
+    "size": 791,
+    "manualReview": false,
+    "sha256": "9254a2d93dce536585ef55843ef9058e2070bb5474a86d85957c64feeb0af642",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "PRODUCTION_CERTIFICATE_v1.0.0.md",
+    "canonicalBlob": "bacd179c1d48a53b2de7b1cb95a08a909f3635bb",
+    "size": 1656,
+    "manualReview": false,
+    "sha256": "76e6056642d19c628802438330c082ed87249fdbaee7e60b78d470f3570ceabd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 14
+  },
+  {
+    "path": "PRODUCTION_READY.md",
+    "canonicalBlob": "7a80c1896bd85447b275a61529e2708e47f8e106",
+    "size": 1534,
+    "manualReview": false,
+    "sha256": "4e855f4203dbb46b05a22e9348ed1491446196efa353cb4826f3d4e7f99f9f4e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 27
+  },
+  {
+    "path": "README.md",
+    "canonicalBlob": "2a0d58d69d0ae3324ece8cb80c5efcb7e1c59477",
+    "size": 1991,
+    "manualReview": false,
+    "sha256": "090f6f163649914c6b96a448a4dc09219283b50b6007df7a5de57063d7a90853",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 37
+  },
+  {
+    "path": "RELEASE_NOTES_v0.1.0-alpha.md",
+    "canonicalBlob": "ea850c5242382b6cee09f4599f50bdb27472ed58",
+    "size": 903,
+    "manualReview": false,
+    "sha256": "96d2a6183c6eaab684dac4c57550d76054973d2e03d9f5c6f07738f65c0b7eab",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "RELEASE_NOTES_v0.1.1-alpha.md",
+    "canonicalBlob": "5019fc67cd59193ff05c2c3be2a58acd09c8a371",
+    "size": 621,
+    "manualReview": false,
+    "sha256": "47787a0c3f8917b6c361e6142ab1b0f51fe9452c6c2b906253db6ae0ed92e583",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "RELEASE_NOTES_v0.2.0-alpha.md",
+    "canonicalBlob": "0e61a5dc9d9250174ebbd648a2e588935e648641",
+    "size": 621,
+    "manualReview": false,
+    "sha256": "02869a934446ae3c69b051488d4bb9bda726ffef42b0a776f484776defb68374",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "RELEASE_NOTES_v0.3.0-alpha.md",
+    "canonicalBlob": "f73a9d36724e5eaee62f69f9c94e888fd6e4d5b1",
+    "size": 1081,
+    "manualReview": false,
+    "sha256": "e08023a8e37f2d8f0e8a5bc49031a7cd14b47b3296bd530366739cbfdd93fced",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "RELEASE_NOTES_v0.3.1.md",
+    "canonicalBlob": "99fe0792412f22a27d04186c7765299595b4703d",
+    "size": 880,
+    "manualReview": false,
+    "sha256": "b4397f10de3353c908aa9f09d6fcc96e66459266334c9539dc702562113b2648",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "RELEASE_NOTES_v0.4.0-alpha.md",
+    "canonicalBlob": "36fb61d119c62a6dcb4890f8894b334f20f3406e",
+    "size": 850,
+    "manualReview": false,
+    "sha256": "187fd2f878db44441b32f51cc09c9609bf36a167a35af0be330e2f0713913326",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 15
+  },
+  {
+    "path": "RELEASE_NOTES_v0.5.0-alpha.md",
+    "canonicalBlob": "e1bcc0d3bef8dd0a48fcb9eae659b45af79c8c23",
+    "size": 865,
+    "manualReview": false,
+    "sha256": "ff0023e97df553769b62381210c7a5e7b70f7f43a7065c3ab7492b63f6df6fda",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "RELEASE_NOTES_v0.6.0-alpha.md",
+    "canonicalBlob": "134ca012bb05501d8aa0efcb49c2f3b188e8c36e",
+    "size": 969,
+    "manualReview": false,
+    "sha256": "4adab43d91dd21981f46a26d6db618c2e3339bbd55e31af70a95c592f5f1e1ba",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "RELEASE_NOTES_v0.7.0-beta.md",
+    "canonicalBlob": "be9339e2a76dba42b890b2feb248394b9bc7ded7",
+    "size": 698,
+    "manualReview": false,
+    "sha256": "4ce64220a976af4fa9fbf38a3ed9f6590b53f3e688b145c61f9524ffde66a262",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "RELEASE_NOTES_v0.7.5-beta.md",
+    "canonicalBlob": "0fdedd46f7b98702875bb46755df7a2d5e536d30",
+    "size": 476,
+    "manualReview": false,
+    "sha256": "6a882e9f5bcb0d8c1081a3b8d378d57181b2e33d152358bf741cfdc336652f4f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "RELEASE_NOTES_v0.8.0-beta.md",
+    "canonicalBlob": "fdc78cc0b99e718de1c588a4618542ce53ab6e9c",
+    "size": 454,
+    "manualReview": false,
+    "sha256": "7dd228ff69fdbd16501fac1a633a110378897b77cd74a26ed51fb06ef7fda767",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "RELEASE_NOTES_v0.9.0-rc.1.md",
+    "canonicalBlob": "a5baef5df5850d17d773e59ffd63ae33ee0cb559",
+    "size": 958,
+    "manualReview": false,
+    "sha256": "1060768cd79f08ce92b8b78ea073a5375e623782bee32cd3e079cbaeb0ca3ab6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "RELEASE_NOTES_v1.0.0.md",
+    "canonicalBlob": "5f3037045b83eb4d44badc79ff6672b3950dc356",
+    "size": 754,
+    "manualReview": false,
+    "sha256": "05844606c9dc53812222daa3174474d648958f355323f55495b501760e238e9c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "VERIFICATION_v0.5.0-alpha.md",
+    "canonicalBlob": "5360eadc2ec0bc06d3c92a26d1ebc2e3cd88c974",
+    "size": 739,
+    "manualReview": false,
+    "sha256": "dc34ebb1a96bbee5b4f4e281e433a891c26f86dcd0b29693c1f9f1841bc7ee88",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 15
+  },
+  {
+    "path": "VERIFICATION_v0.6.0-alpha.md",
+    "canonicalBlob": "ecd6a9f0e323a397fce27342e03a204ee5a41234",
+    "size": 562,
+    "manualReview": false,
+    "sha256": "a261e658bbb0890f7b49fc71e6f01976767c6dfd23cc6c71a4f1342da20c525e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "VERIFICATION_v0.7.0-beta.md",
+    "canonicalBlob": "c39510d96d02e42a6f54e0c03640a3ac2fdffed5",
+    "size": 476,
+    "manualReview": false,
+    "sha256": "87886159ea7405ee2531118bd1e0729352bb97a0afa04fdc77c5ed65f573e5f9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "VERIFICATION_v0.7.5-beta.md",
+    "canonicalBlob": "c02277cf1a04f4d3eafc68605e15a29833755dc6",
+    "size": 387,
+    "manualReview": false,
+    "sha256": "24db8e49681d317373634403d5cff604924cc8242793dd6591f8eb07d0bfda7c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "VERIFICATION_v0.8.0-beta.md",
+    "canonicalBlob": "47d16674638dd62c939f259ed69ff72d0e7baeeb",
+    "size": 415,
+    "manualReview": false,
+    "sha256": "a44b1ac9549a0d826f4ed517769bfc277c48efe21b3779266aaa8a358260c2e6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "VERIFICATION_v0.9.0-rc.1.md",
+    "canonicalBlob": "1c9007ba774521e5e5f63c2b2b383a0629adecbb",
+    "size": 1429,
+    "manualReview": false,
+    "sha256": "ff7c0aba7d8dbdaf699c93259e289187fb978644dfffa6889514c4f90baa2add",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 35
+  },
+  {
+    "path": "VERIFICATION_v1.0.0.md",
+    "canonicalBlob": "400b797c86b197d85a44dc84b1e33145baf29f0d",
+    "size": 2085,
+    "manualReview": false,
+    "sha256": "88f5baa8a3dd72e3d4be3e588371d6f27209c6ba08c235e8665dbd88331fd7c8",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 32
+  },
+  {
+    "path": "app/agency-center.tsx",
+    "canonicalBlob": "c6d0fef845827bb05272f6dfa0ef7291ba3a00b8",
+    "size": 3613,
+    "manualReview": false,
+    "sha256": "76f80e9ca79b51edbd03edc988c721b7b688bfd32cfb857e2228c412cbbaae2f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "app/api/agency/route.ts",
+    "canonicalBlob": "2b021bc74ba7e29c8976266ea9e62ca6db3dc940",
+    "size": 2650,
+    "manualReview": false,
+    "sha256": "eb82625cce859adfa01842124b4e8da729e0f2c16ecd92fd7c7cea05db7bc733",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "app/api/companion/route.ts",
+    "canonicalBlob": "b9d3ee710b9208de37ed800758bc806fe01ed768",
+    "size": 1896,
+    "manualReview": false,
+    "sha256": "3083edecfe38721356c3e6dc61c0d7101bdc520b069d0c0bf254a1fee9ff9eb2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "app/api/conversation/route.ts",
+    "canonicalBlob": "e83f03bb6442f6cba9558394813afe2a8d8e9052",
+    "size": 5503,
+    "manualReview": false,
+    "sha256": "a963f9a591e1c086c924220054cdfbe6e9e60ea2aefc57d05425f1b2e4070339",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 27
+  },
+  {
+    "path": "app/api/health/route.ts",
+    "canonicalBlob": "add0a2a29b1468c1f8c19bbb7d1c13b97d85e5e5",
+    "size": 1690,
+    "manualReview": false,
+    "sha256": "75395112dc6a8567475e5e3a33eaaa9bd41c047828a2318366f42f53f8425657",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 45
+  },
+  {
+    "path": "app/api/memory/route.ts",
+    "canonicalBlob": "581efeddd5b1692db9a8709b27f086830b79ee5f",
+    "size": 3531,
+    "manualReview": false,
+    "sha256": "5e05efe5964a70e7721ee7eeb8bbc590b12701d12659c8616bf88a11046215d8",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "app/api/multimodal/route.ts",
+    "canonicalBlob": "eeea1219ad927194e0a4ae1591a3fb66a66d624f",
+    "size": 2076,
+    "manualReview": false,
+    "sha256": "2a7086ebef37dc2d13ded889bf5633b5fc7e019af3a92a394e9309849eb71032",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 19
+  },
+  {
+    "path": "app/api/operations/route.ts",
+    "canonicalBlob": "4bf672fe1dcc2aac7090547c67a9295c61ad67f6",
+    "size": 2264,
+    "manualReview": false,
+    "sha256": "a6682f496ebf1ec0fc3cfa615a8ac4046a26b133e95ba688e4dfd0126f460027",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "app/api/personality/route.ts",
+    "canonicalBlob": "f0e1156340ae6940e06ebf87bd75cf02b3a41e93",
+    "size": 1887,
+    "manualReview": false,
+    "sha256": "ee828f65645edb860657b393f1a470b950b7dbd81f01a22d5184a7e05725b519",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 28
+  },
+  {
+    "path": "app/api/sessions/route.ts",
+    "canonicalBlob": "bb9ac76b069d921f72d234ef518d374880fda7da",
+    "size": 3033,
+    "manualReview": false,
+    "sha256": "910b00d38fffb4b7ee2e071fbd9b60599f667ef135de64e65234657a9a763b0f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 47
+  },
+  {
+    "path": "app/api/vision/route.ts",
+    "canonicalBlob": "e0f1e1bc86d54fa3941906c546a586406aa73a09",
+    "size": 2361,
+    "manualReview": false,
+    "sha256": "3695df6455e0bd58b894c9b1abefaa3d39bbe35e7af2a2a4b419290364c0a5e1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 44
+  },
+  {
+    "path": "app/basoul-ai-workspace.tsx",
+    "canonicalBlob": "bf8235020d21021dc012f392f0b8185a7b1d8788",
+    "size": 33540,
+    "manualReview": false,
+    "sha256": "bc72ec8967d3c934e5df6ab3a5ac9507d099972989ffae0551f95ce7310b231a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 134
+  },
+  {
+    "path": "app/basoul-auth.ts",
+    "canonicalBlob": "65c104a794e3f36800f686106318a4f0709bb1ac",
+    "size": 2171,
+    "manualReview": false,
+    "sha256": "18890741f0dd9386183c2d5e25931bde21dacccb79deb83d2f33d33a2414f066",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 48
+  },
+  {
+    "path": "app/basoul-brand.css",
+    "canonicalBlob": "fd8459019c162641b01760196b63e3093d753e82",
+    "size": 4320,
+    "manualReview": false,
+    "sha256": "7dd5ee11e393fc09e1e492d14f177bbd57f59f398c4331e631fabc12fa436815",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 46
+  },
+  {
+    "path": "app/basoul-product.css",
+    "canonicalBlob": "a6271f8bbc107b5170eb38a0e213f9911147e186",
+    "size": 15599,
+    "manualReview": false,
+    "sha256": "5a2c2315e5edf9eadc5285dc587b10056764fe26d20a582901444a4d8fc292c3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 14
+  },
+  {
+    "path": "app/basoul-storage.css",
+    "canonicalBlob": "29780595fd8d9697528d0167e57725287dc56131",
+    "size": 467,
+    "manualReview": false,
+    "sha256": "cdf3d53c822fc5fde3fea661aff0c237e28c50aa7035dbfdacffa3450c62c877",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "app/chatgpt-auth.ts",
+    "canonicalBlob": "bf78080d9c93c13e28998ae5da91c50d79ecfaa0",
+    "size": 2640,
+    "manualReview": false,
+    "sha256": "e19651c2d1db12696883ae3eb79d4f09dce249f7afa1144a62d544e2e18299ca",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 91
+  },
+  {
+    "path": "app/companion-center.tsx",
+    "canonicalBlob": "7ee6bc75c6817d1a61e602beb91271dd59e8afac",
+    "size": 6142,
+    "manualReview": false,
+    "sha256": "3722406b72480dc87f524cfe8887a915c47e9ab8efd73c19b8c7cfe3e2f31a71",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "app/companion.css",
+    "canonicalBlob": "a74b4641605db29e6920c638853e86318007b8c0",
+    "size": 2623,
+    "manualReview": false,
+    "sha256": "f32193f62bb9653d44b681f2e39d8cdf8a16e3eb13f0fb7cc9607ce6ca14833d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "app/embodied-controls.tsx",
+    "canonicalBlob": "a00411de3da69ffdf94b1345170210e69345d7e8",
+    "size": 9262,
+    "manualReview": false,
+    "sha256": "26f13a185ac0483796a504b103f3dd653f3fff392df51d6799d9a57cf2a29f50",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 24
+  },
+  {
+    "path": "app/error.tsx",
+    "canonicalBlob": "6bfff69ca35bcdac8a95988d08d4e503f4b261d5",
+    "size": 682,
+    "manualReview": false,
+    "sha256": "fc0b07c23c685d98a305897a856b762a321212549d30703855f28e0026e1227c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "app/global-error.tsx",
+    "canonicalBlob": "61e4d74fac35ee77ed20be1ddec080df894d6a48",
+    "size": 510,
+    "manualReview": false,
+    "sha256": "a2509d071a81605189b92ec7e09237ab5a0f2f66adb417013542da3a45dfeee2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "app/globals.css",
+    "canonicalBlob": "bcd9cb7c133b218936207461425980e3212d3a1b",
+    "size": 28580,
+    "manualReview": false,
+    "sha256": "752d1843406ad98a08df98d55e627e35c1af0874eff47c7f4ba847f21dbaed8d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 24
+  },
+  {
+    "path": "app/layout.tsx",
+    "canonicalBlob": "5522b4914bb5a8819baeaf28c8d2714fc5c0643d",
+    "size": 601,
+    "manualReview": false,
+    "sha256": "b22ed43fcf6a655c6782152918423dac74dee2b3b8e58a0ed135fc29e9452cf6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 18
+  },
+  {
+    "path": "app/loading.tsx",
+    "canonicalBlob": "839c1df36952dba00b9da4248627bd592c48b185",
+    "size": 285,
+    "manualReview": false,
+    "sha256": "376493b99965ffbf9ab7df7e45efde1374e3d38ddbbf6692c01f293587acb9de",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "app/memory-personality-center.tsx",
+    "canonicalBlob": "a614b547e180fd49a818f55ab774c79731675a87",
+    "size": 7974,
+    "manualReview": false,
+    "sha256": "f8071c14aa7e666721e1baef16db45e38302299fe897b2b5530744761b2fbafb",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "app/multimodal-workspace.tsx",
+    "canonicalBlob": "9061119b3ac67e13b45e349475a1830d856311cb",
+    "size": 5952,
+    "manualReview": false,
+    "sha256": "27dae959a3d51ac4a20e6ddb7b71df2fddc0a14e6f27b05100d9fa16020b7c0c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 22
+  },
+  {
+    "path": "app/operations-center.tsx",
+    "canonicalBlob": "ca33adddb9f02796f6e65ab8ad7a5a909218cf3a",
+    "size": 5685,
+    "manualReview": false,
+    "sha256": "1f875404c06c38908d5aa8035e34ae083be3be2b3daf93c8db576174001ba5cc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "app/page.tsx",
+    "canonicalBlob": "2100ddac5302758cfd96464ff4f003be4d3b89ac",
+    "size": 530,
+    "manualReview": false,
+    "sha256": "3ff9a8f0e71502cdad9a6bbee478482ce484e5669bbe796a8895f91cb0e31e6d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 15
+  },
+  {
+    "path": "app/r1-workspace.tsx",
+    "canonicalBlob": "fda622aa18a47e0d68456c05f4e173cfb09a2cbf",
+    "size": 14163,
+    "manualReview": false,
+    "sha256": "db3313d01f01e0b8f266769f2e11fbd2ec3ab63fe471dac8e9f6e6285b31f544",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 40
+  },
+  {
+    "path": "app/vision-center.tsx",
+    "canonicalBlob": "77551686565de711e3b2696cc2d31678f5392259",
+    "size": 8489,
+    "manualReview": false,
+    "sha256": "d9e83ddefdaf2fdcad4207292bcfb38b1343cf5f4f29476ac6adb766d08493b6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 93
+  },
+  {
+    "path": "apps/r1/src/agency/approval/index.ts",
+    "canonicalBlob": "8ce62296b7d410e33062ab2a30f91461b0789cbe",
+    "size": 1632,
+    "manualReview": false,
+    "sha256": "341e7f26ec9e11741de8a6c887ac0220694f534d553a71345ff1103dca3fd395",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "apps/r1/src/agency/audit/index.ts",
+    "canonicalBlob": "71693c7007ec05135edf50971264ae084beaae1d",
+    "size": 1632,
+    "manualReview": false,
+    "sha256": "9597cde239f80e51835b1ac881e147b88bb87618d7055ad592066b487d9ca227",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "apps/r1/src/agency/execution/index.ts",
+    "canonicalBlob": "2cc56d159712bf4c55586efcda05cec59d4e72e5",
+    "size": 4276,
+    "manualReview": false,
+    "sha256": "9484bf84364f1582934778bab4811b273e88e04012051d8481b70bd5b7357772",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 48
+  },
+  {
+    "path": "apps/r1/src/agency/index.ts",
+    "canonicalBlob": "e04b0058dbc4205ee3e161da2aec84d670990099",
+    "size": 302,
+    "manualReview": false,
+    "sha256": "e72457e3cf596da4590e15764d60e29604a9f5de496c3d572bc9207e2c465392",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "apps/r1/src/agency/permissions/index.ts",
+    "canonicalBlob": "108a427e356a75129468a1807ebcb1396512dc5a",
+    "size": 1050,
+    "manualReview": false,
+    "sha256": "f6f9b17ac2d3bf3cd21c1d51ccb2df615c12fac24ecfcd867bdc6f511236c788",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "apps/r1/src/agency/planner/index.ts",
+    "canonicalBlob": "d5248821eab5d53f728df958ee9d4111d6497f1f",
+    "size": 3091,
+    "manualReview": false,
+    "sha256": "1b5098dc557999082f5f0185607107c892af9c7b14ffbda2e858b4040d29c2d6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "apps/r1/src/agency/reports/index.ts",
+    "canonicalBlob": "dd64e5aa31acb91b8e5ac986b1fb04f5b5be720b",
+    "size": 1137,
+    "manualReview": false,
+    "sha256": "afdde389cfac48c8bfc0aceadc280570779947f8ae2838d8684f366b3e1c3375",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "apps/r1/src/agency/risk/index.ts",
+    "canonicalBlob": "cc3a4c3de32033e5ea8b09c4d24a5179d0143f36",
+    "size": 1483,
+    "manualReview": false,
+    "sha256": "6a3db7ace365daa9d89d3b761df6847123169a5de4f0a88c213db4246d5044e4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "apps/r1/src/agency/scheduler/index.ts",
+    "canonicalBlob": "85a38bb42104d7f4601e17b3aedef13bad72134b",
+    "size": 761,
+    "manualReview": false,
+    "sha256": "91634221b7d75c328833f9b54b347a7959ebec061271fcc0f6d67c2bc4431088",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "apps/r1/src/agency/state-machine/index.ts",
+    "canonicalBlob": "e4a4af4ce7c00c7b9cc1df4268ec0ffbe7a41e98",
+    "size": 1119,
+    "manualReview": false,
+    "sha256": "80e8b9ce76cd9fcf63faafbd89697efdd723a7a32ab08a35f0e1ea503da1fdae",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "apps/r1/src/agency/types.ts",
+    "canonicalBlob": "d2e826879f6f38438a9580cd11168dbeff58bdd1",
+    "size": 1695,
+    "manualReview": false,
+    "sha256": "f0ed5aaee954b338ee395682b01220f9c91dd30f3031f9a2ac866697eba3f004",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "apps/r1/src/agency/undo/index.ts",
+    "canonicalBlob": "accd32813bd0f9b3ac16438a0c7b73b3b131e6b7",
+    "size": 895,
+    "manualReview": false,
+    "sha256": "7e9746d92f20a754e704e92553a2bc35fff7ef329725b9c54d79d2f027bf6e2b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/ACCESSIBILITY.md",
+    "canonicalBlob": "91a92e7ebb2a6882c7bb1ad4c316e52e5a73d68f",
+    "size": 503,
+    "manualReview": false,
+    "sha256": "68b0caabe64587e10b995f548121b976cfac7795cda33c33d1dc26cd6b44f2fe",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/ADMINISTRATOR_GUIDE.md",
+    "canonicalBlob": "6eac085beff32062244ce64f11d9d878d94099ca",
+    "size": 1001,
+    "manualReview": false,
+    "sha256": "495b277cd048324e0cd2ca6ab39f1b59655949bd8a84dda57e338a13a1b307d0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/ADR.md",
+    "canonicalBlob": "862c71b270bd5134445f447bc6036321b2d7aebe",
+    "size": 4681,
+    "manualReview": false,
+    "sha256": "08836356cf2f710c90367292206bfb796f5407d601e3e84aaec73b364f497ec0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 66
+  },
+  {
+    "path": "docs/AGENCY.md",
+    "canonicalBlob": "3615534ad49787365884fc4574fefe289fcec972",
+    "size": 870,
+    "manualReview": false,
+    "sha256": "74ab02feac8e48ce5d4528041f0ebbbfd45617c2e31c81d3a19a61aff24995bd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/API.md",
+    "canonicalBlob": "6ec806087ceccac1884a5b456228e611609cced3",
+    "size": 4302,
+    "manualReview": false,
+    "sha256": "961bd85563329b8893d429e68cefc2ab0e3276ccead6467b4a076730cf240019",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 53
+  },
+  {
+    "path": "docs/API_FREEZE.md",
+    "canonicalBlob": "ef6ab96c49949d65dcea41d675fd3ffdd2832cd0",
+    "size": 1031,
+    "manualReview": false,
+    "sha256": "e3f72c40c2ff29486b89ab48607b421477220078fd56a38a764e2cb00efc2399",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/APPROVALS.md",
+    "canonicalBlob": "aedccfad7494dbc0e9e0b58f761aa601fcb54a2a",
+    "size": 682,
+    "manualReview": false,
+    "sha256": "4ca12a238752180657244851b5a0aa1883447cf277ad248fd0522383385f37f8",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/ARCHITECTURAL_ANALYSIS.md",
+    "canonicalBlob": "41b7e1d4c12a6c5295eed71796d681fb92c55ae4",
+    "size": 692,
+    "manualReview": false,
+    "sha256": "48fc3dfccae08bc291d7fdaf055a61fdc4c0ef7ace1b8c8ac207be406c870a05",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "canonicalBlob": "3dabcc63c1e441289042323fd90a623010ea98c3",
+    "size": 4857,
+    "manualReview": false,
+    "sha256": "3261ff79510089bc0b57791c0a75aa9eda53bd3ad1ba44c8be1c0d5bfa571fdc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 54
+  },
+  {
+    "path": "docs/ARCHITECTURE_BOOK.md",
+    "canonicalBlob": "053c76bb43a63851438e4584f8b680294fd716ac",
+    "size": 1173,
+    "manualReview": false,
+    "sha256": "805f2adbd5209f841cbdc79d44e3acd83f04879aafc18deaa0634c5d8ec1675c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/AUDIT_REPORTS.md",
+    "canonicalBlob": "7243f9471ab7c0b2978b23d2f22fd18cc93a4a3d",
+    "size": 510,
+    "manualReview": false,
+    "sha256": "9950d8bd31d874a9b9f7a88fb874fea4462075c90721dd596f244bd532ff2b5f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/BACKUP_GUIDE.md",
+    "canonicalBlob": "a22cc04232599a1afb80d0e5f4201d9fe956cca1",
+    "size": 914,
+    "manualReview": false,
+    "sha256": "0be98391e41fdf2e0a5a6d3f99e54e3b58a66313a0851ea0dfa3f6d3067b4bbe",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/BASOUL_AI_FOUNDATION_AUDIT_2026-08-23.md",
+    "canonicalBlob": "f6085b7e125343af63025ba21cdd0fa2174ab06f",
+    "size": 5953,
+    "manualReview": false,
+    "sha256": "0d6a1d52182b0d79fd8638f53a287fea17323b1db1ab75245bd8992fa97eb9b2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 175
+  },
+  {
+    "path": "docs/BASOUL_AI_PRODUCTIZATION_PHASE_1.md",
+    "canonicalBlob": "1ef6257df7fe74b1a651e07830686f030ba37ed0",
+    "size": 5404,
+    "manualReview": false,
+    "sha256": "af3e0cc880ef3e37642bd55dc5b1a4fc3de37c0c44cb812e2303633ad35926ab",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 171
+  },
+  {
+    "path": "docs/BASOUL_AI_PRODUCT_SURFACE_ACCEPTANCE.md",
+    "canonicalBlob": "dfdc2efc6304f3f46ef0770d1f122c77084b1373",
+    "size": 1617,
+    "manualReview": false,
+    "sha256": "e143a9d6d51df1d387b8f6aaa59dda4c7505b6038874f77d8d8e223cf4d11799",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 57
+  },
+  {
+    "path": "docs/BASOUL_ECOSYSTEM_AUDIT_2026-08-24.md",
+    "canonicalBlob": "b7d0ab2b5270cbbd64c77a66aafaa59700328674",
+    "size": 6785,
+    "manualReview": false,
+    "sha256": "42528e80b9632e07ac58e7c6e3aef57fd3204dbb52814d611e726f51bc23ec1f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 97
+  },
+  {
+    "path": "docs/BASOUL_FIRST_REAL_PRODUCT.md",
+    "canonicalBlob": "93d77cbf127b88469fafcd978c5a0e240e46a5be",
+    "size": 2734,
+    "manualReview": false,
+    "sha256": "8a88f7a31597fb2bb1f037e1f8c7c6abc603a0c8de24b25be9e605bf046dc14b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 49
+  },
+  {
+    "path": "docs/CANONICAL_TENANT_CONTEXT.md",
+    "canonicalBlob": "66294fe2faead2d102dc5ed650931861af2e5617",
+    "size": 1426,
+    "manualReview": false,
+    "sha256": "24efa3a8bee4412378987e7b34a0fb6d9bd4a7b20b5466a2fb6572d2591eba39",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "docs/COMPANION.md",
+    "canonicalBlob": "c4f96cf075dde612be31b4cf0670e760e077ed80",
+    "size": 571,
+    "manualReview": false,
+    "sha256": "09f3081be37663c7cccdef42099808bfc4f71dce8b8bb06281fb1204e8e97b06",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/CONNECTED_INTELLIGENCE.md",
+    "canonicalBlob": "1424654064fde0408d75d55195cfb4db27042c38",
+    "size": 628,
+    "manualReview": false,
+    "sha256": "f1717a7148511dcdb43f18554554adfe97bffdc83358ad4d1d0d77d2b099aad9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/CONTEXT_FUSION.md",
+    "canonicalBlob": "6c678e47222047b6863127cc506765837e799a09",
+    "size": 429,
+    "manualReview": false,
+    "sha256": "8543e59dce95306887385e87a0fe9f2f2f75b47627bdbce849a979aca04f25ba",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/DAILY_BRIEF.md",
+    "canonicalBlob": "88442188e5af49baa56dd79f7cbbc1d3c00f1318",
+    "size": 311,
+    "manualReview": false,
+    "sha256": "0b824b211bcf4b9e92e6267f13c04e73112c459cd966e85ac97c67f6a28535ac",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/DEPLOYMENT.md",
+    "canonicalBlob": "e7632bc7db1378b89e8db592ff3949112bb175f2",
+    "size": 3032,
+    "manualReview": false,
+    "sha256": "6de7440f3f98c2bf90221f08e1a20e2800c216557f368a3fb5163776d4d52ee6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 37
+  },
+  {
+    "path": "docs/DEVELOPMENT.md",
+    "canonicalBlob": "59e1c075a15a8174958b2bbca84cc49eab8a4e1e",
+    "size": 3188,
+    "manualReview": false,
+    "sha256": "c660f1b6650861537e9e215d7e468914c1168a3770d1bd3b78cb22e1f53ccb68",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 33
+  },
+  {
+    "path": "docs/DIGITAL_FACE.md",
+    "canonicalBlob": "b72448d3bd527fd803342db77e5ddc6691f259ae",
+    "size": 516,
+    "manualReview": false,
+    "sha256": "ca3940aa1e51b627af49bf88a4c2d5735da6d16e017205e390cf224bd180ee0c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/DOCUMENT_VISION.md",
+    "canonicalBlob": "23283865baec1e6d9d722890d3ad6110e5ba580c",
+    "size": 695,
+    "manualReview": false,
+    "sha256": "f4845a479f2be5867be5dee798b4c61a1671314e36f6306f031a795205018a16",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/DOGFOODING.md",
+    "canonicalBlob": "7b04d20c7ae0d0e493172ef69696ac650f00282b",
+    "size": 441,
+    "manualReview": false,
+    "sha256": "e88beb4816228a42c1b487296ae2abd2e510935f04317eabf9099a0b2e3f64c7",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/ECOSYSTEM_REGISTRY.md",
+    "canonicalBlob": "a1c55d284562d74df13b59ccfdef445a1b57d2f4",
+    "size": 372,
+    "manualReview": false,
+    "sha256": "b71397d8641205da0c9800a05bd327737d18a32ff4232e172012ff8eb8fa10e0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/EMBODIED_INTERACTION.md",
+    "canonicalBlob": "10702808ab4d4568b01eab949478e738dd1ca4cc",
+    "size": 789,
+    "manualReview": false,
+    "sha256": "6f5cc46120a577f02383b33764e3c3569126beea20fc590d53759bc0f7ca06a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/EMOTION.md",
+    "canonicalBlob": "10eb5e52b58ba672b639cc0528b0bbfc8a961110",
+    "size": 521,
+    "manualReview": false,
+    "sha256": "93b0ea1e9c850db19374db50213440efa522ec0196a7f99296a73afead16b585",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/ENGINEERING_MEMORY.md",
+    "canonicalBlob": "4a50871ccfaa60fd58d27624d84524310b644a1b",
+    "size": 361,
+    "manualReview": false,
+    "sha256": "d4d0ea022cbf507fbd8ba817b947b39664c792fdd07037ee137a31c2d7ffbc13",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/EXECUTION.md",
+    "canonicalBlob": "241d9ece81550ad0ece176120bfdd984ea0ec52c",
+    "size": 572,
+    "manualReview": false,
+    "sha256": "0de6055b44e218d38e8eb0961a4effc2fb9a750a52bf2b081f067437bf7d2c19",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/EXPRESSION_POLICY.md",
+    "canonicalBlob": "7aedcdb939f473022613ee9725f697c09b5cf2e4",
+    "size": 385,
+    "manualReview": false,
+    "sha256": "a92d27a99a923f9e9115ae4743c47b14e91ee167786c275ba843828fa6ec60f9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/LIP_SYNC.md",
+    "canonicalBlob": "eea64cee1fb7720e3e8f442e3f9ba0da93dd88b9",
+    "size": 458,
+    "manualReview": false,
+    "sha256": "8f7f37adfc44576f598f2c1b01f9b61cf60ef8094a43cb62543ab7eee13aba5c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/MEETING_MODE.md",
+    "canonicalBlob": "2bb5cdeede180a86ac44ded05b6e2b9372b0289f",
+    "size": 402,
+    "manualReview": false,
+    "sha256": "3cd9ac2eb88448bc51653dd80215a294c10c20b9b9214ab5e0bec9b5e2471886",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/MEMORY.md",
+    "canonicalBlob": "7e0eac107be366e914714115a3efd880a4248c0e",
+    "size": 1087,
+    "manualReview": false,
+    "sha256": "2a08bf8d0ef6ce9144006def631d9d2270a6d83f9db24cee3078bc672477c7ad",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/MEMORY_POLICY.md",
+    "canonicalBlob": "c946e24f408aec4d655ca960a888ed6d67d361aa",
+    "size": 1041,
+    "manualReview": false,
+    "sha256": "204b931096b1e8ee6c014134b64b6afe0aa065e249c48bbc172395e32c8c5a91",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 13
+  },
+  {
+    "path": "docs/MODULES.md",
+    "canonicalBlob": "4e57641f0e5aa29231fb18767b568e148c0eb87b",
+    "size": 1208,
+    "manualReview": false,
+    "sha256": "0e172894660af9688915177803fdfdde9f94185f3539f95cd33cf6a7f88e956b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 23
+  },
+  {
+    "path": "docs/MULTIMODAL.md",
+    "canonicalBlob": "540f8487f999b9153bd84f744aac893a8a3ad22d",
+    "size": 614,
+    "manualReview": false,
+    "sha256": "d7670981720fdfdc1ee9c64a3849325b72a1879898cbab0a45cf9e2d9112d827",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/OBSERVABILITY.md",
+    "canonicalBlob": "858ee37f2d45be0c88417f7ebdec55953c743a66",
+    "size": 243,
+    "manualReview": false,
+    "sha256": "000305daaa8ebf37dba01ec5f1ac35a7c423f0c1e0b2e404ba595594dc18b3cd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/OPERATIONS_CENTER.md",
+    "canonicalBlob": "f4960d7b8265b09c61fa42883eff895a80c51598",
+    "size": 301,
+    "manualReview": false,
+    "sha256": "9154ed1f24004557b2a55a04440a93f44bc51fbe515118b306dbef55ac923ca0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/OPERATIONS_RUNBOOK.md",
+    "canonicalBlob": "4dba0e67438baf8aa7556de04cdca4ba77e291ae",
+    "size": 1235,
+    "manualReview": false,
+    "sha256": "2457bb5ea067fac57ad4c2c4a9d1bf152eba63a7c5e61f4b3b68e77f40888ce8",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "docs/PERFORMANCE.md",
+    "canonicalBlob": "f04172376ff8fca67f935320825e52721b6c0f01",
+    "size": 797,
+    "manualReview": false,
+    "sha256": "583382692e3fe927fb72e946fb5df3366a90840a64093c4a584089d4682743ca",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/PERSONALITY.md",
+    "canonicalBlob": "77671b8c9414e8c0fb65a8a632f0f38ec43a4b95",
+    "size": 777,
+    "manualReview": false,
+    "sha256": "555536727423daf1f77d9facd741362524f7ecbf84484bccb679f19e5749d644",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/PERSONALITY_MODES.md",
+    "canonicalBlob": "22c75157a8f46511ed6d1e53d3a8b4b117d2656b",
+    "size": 553,
+    "manualReview": false,
+    "sha256": "88815d6b71ba63f6f1a93b1159f85338cb41646f36d63e21e45018dbc6a41ff3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 11
+  },
+  {
+    "path": "docs/PRESENTATION_MODE.md",
+    "canonicalBlob": "b34593462c4066c5cbeb7cbd8dd6a3e37ed7cdd9",
+    "size": 293,
+    "manualReview": false,
+    "sha256": "6b0720baffd9039b1ed08754ba995fc38f2475565540c778d1c38820809bb885",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/PRIVACY.md",
+    "canonicalBlob": "c835ca43d441494154015a5827e8a95775d10651",
+    "size": 3000,
+    "manualReview": false,
+    "sha256": "2858c927f77b44a9c84ed2d915a0c7239bd9513bb1c3f8f08bf918b74e06f73c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 27
+  },
+  {
+    "path": "docs/PRIVACY_GUIDE.md",
+    "canonicalBlob": "ef2356b69141f2bced34c76eb03094260a4fb10d",
+    "size": 1143,
+    "manualReview": false,
+    "sha256": "79a2c4cd4de7161c4364728431ffc43702171437f60394087a8503fdc06d1791",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/PRODUCTION_CERTIFICATION.md",
+    "canonicalBlob": "526ab6abb021f40714bc08ff7a4d0efb50a401f1",
+    "size": 1159,
+    "manualReview": false,
+    "sha256": "e58839ffac1c3ea107e53cae82bcfdff3e636cefcc0ee548a86b83a461a3f94f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/PROJECT_INTELLIGENCE.md",
+    "canonicalBlob": "a15f5a026f39dab286b587a225db6d5c436d41f9",
+    "size": 336,
+    "manualReview": false,
+    "sha256": "eb4d28d592da23eeb328063b9939f7b6de700342894f7883723d05d237195f7a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/PROVIDERS.md",
+    "canonicalBlob": "907a3bde3e3a828ad1d5455b51726a62f8954bf4",
+    "size": 773,
+    "manualReview": false,
+    "sha256": "ce590f1030ef7d9f9806ac14e002eafe2542b20c8f1b835549bb18a2960186ca",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/REALTIME_INTERACTION.md",
+    "canonicalBlob": "27a9f3435234ef587a372b7351e70d20afe95f97",
+    "size": 433,
+    "manualReview": false,
+    "sha256": "7882caf727ba3bcb11d3ac25090e9dd2d16f33b19a49f20e584fbccb40f88fa1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/RECOVERY_GUIDE.md",
+    "canonicalBlob": "97920435a0d64642003decefc181b1dd04d8a8e9",
+    "size": 1130,
+    "manualReview": false,
+    "sha256": "efd69b6677133d38d249c72f05fecaacd946d69a47d96c8c284e51adc88f4bd9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/RELEASE_ASSISTANT.md",
+    "canonicalBlob": "87c7f09b041e9788900afb6de83d07155be7994e",
+    "size": 400,
+    "manualReview": false,
+    "sha256": "6523cb5cc951d9121ec86aea3559bb8300e032c206410b63b9c88e2f1dbe1e83",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/RELIABILITY.md",
+    "canonicalBlob": "a030627bf736fe98fb7144ec79281baee52c0127",
+    "size": 686,
+    "manualReview": false,
+    "sha256": "0d8a22d5bf9f550ecb1dc18f9e4f48623af200947f573af0122ad653882d853d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/RETRIEVAL.md",
+    "canonicalBlob": "303cbfccccc9fe8197a86aea2c39125febd8e39a",
+    "size": 636,
+    "manualReview": false,
+    "sha256": "58e68976d58aace9fdabf8f827c4094fd69fd008c6bf9a8ee156a008c7649d03",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/ROADMAP.md",
+    "canonicalBlob": "7e9f63cd5b7187240caee7a97cec7f82a0c71742",
+    "size": 2488,
+    "manualReview": false,
+    "sha256": "b78ec8ee076072ccba82d3415618d9a9d2795ad2236434c01c3c2e61b461c5a9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 40
+  },
+  {
+    "path": "docs/SECURITY.md",
+    "canonicalBlob": "f52f43f8ca082d37905722c6e1f8fc712ee601e9",
+    "size": 2778,
+    "manualReview": false,
+    "sha256": "715388b0f31423bc30fb0ee185acbfa60ddb037557cea25845adf9b8888682cf",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 20
+  },
+  {
+    "path": "docs/SECURITY_GUIDE.md",
+    "canonicalBlob": "77799df1c8fbd80cc7e359ec016749c1d32ecc6b",
+    "size": 1128,
+    "manualReview": false,
+    "sha256": "b51a5f7d66fbba82f387337207e55e1f10d64f37728bd7c5ba1c736ab8539283",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/SUPABASE_CONSOLIDATION.md",
+    "canonicalBlob": "cadc19d5b8e66c94e587c51b9eb3626ad583e24d",
+    "size": 4209,
+    "manualReview": false,
+    "sha256": "9fe206ab13fd25f8464f955efb15c43b453a6a748204fa5a48dc5980433c4885",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 43
+  },
+  {
+    "path": "docs/THREAT_MODEL.md",
+    "canonicalBlob": "0bca8644431f848c8a1846243e65f9f8237f74f8",
+    "size": 2270,
+    "manualReview": false,
+    "sha256": "00e00d401c1df280ff8a5ad7e383675e2035042d0382fe77e0110d6db9bac444",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 27
+  },
+  {
+    "path": "docs/TOOLS.md",
+    "canonicalBlob": "fa3bdc9cb998c3e18d69238063c14385b2e78ad6",
+    "size": 599,
+    "manualReview": false,
+    "sha256": "b4c8d9ea31d0d011c2777241b424f29f5f60e618bbee2ad802e3a1ac88fabc19",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "docs/TURN_TAKING.md",
+    "canonicalBlob": "64b14eae83aa3e63600955d00aabbc65199419cb",
+    "size": 354,
+    "manualReview": false,
+    "sha256": "a8b51b277d8dce7a5cce841947eb61a060816bd3e3dc71801879b4eaf692e6a1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/USER_GUIDE.md",
+    "canonicalBlob": "6ced1e2efa840524d7565400958822370b167d19",
+    "size": 951,
+    "manualReview": false,
+    "sha256": "fbb1d4d99d4fb29c6a8b0149c6fa0b9f7e147ea5be005fb22d266f0995afcee6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "docs/VISION.md",
+    "canonicalBlob": "1c8f53fc45def97cc7a3eaaeafc60faae87ca20b",
+    "size": 888,
+    "manualReview": false,
+    "sha256": "8c64dd58f67567052b12598ac2bec04f66ee96892ee7184832fb7bf103522b1b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/VISUAL_EVIDENCE.md",
+    "canonicalBlob": "5c7648ecfd0f3bc17e113d75debe25251c85d392",
+    "size": 626,
+    "manualReview": false,
+    "sha256": "d646497b3b5f7fe378d88864e90b40d019c0828808daadbf35179f1dc8f6477a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/VOICE.md",
+    "canonicalBlob": "e157303ae4b4a53ec1f7c07aa582bc87944bcecc",
+    "size": 716,
+    "manualReview": false,
+    "sha256": "58ed553c8c261edb95cb0ed379517f3e84ae090a75293ac0dce4fdb7a45dfd1d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/VOICE_STREAMING.md",
+    "canonicalBlob": "51e1506e7878b424789243de57490fbf7d706bf7",
+    "size": 412,
+    "manualReview": false,
+    "sha256": "dcc46bd85cf004f84c5a2ad7c1a49f9bee28900bec21b14ed8ec4ec19e8a5c18",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "docs/WHITEPAPER.md",
+    "canonicalBlob": "d9da84713ffbfcb88f5754eea3c14298c05ee5a7",
+    "size": 1236,
+    "manualReview": false,
+    "sha256": "9388199a3556db0376a923a76567ed07cd56e8dfb637f5b84d466f5275b65d10",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/WHITEPAPER_DRAFT.md",
+    "canonicalBlob": "f4ea3f1a3853b716910069b1d40ae73aed1b8077",
+    "size": 1353,
+    "manualReview": false,
+    "sha256": "afdcf20840c39b0a70e910440b6163f808f4a81f2e6dde3196100ed30a1af3f3",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/WORKSPACE_AWARENESS.md",
+    "canonicalBlob": "ada34c04f6aeac93093db50c2fcba147955b82b5",
+    "size": 756,
+    "manualReview": false,
+    "sha256": "95fb8ba8957a8f3a22ddff90bcb4c81aec62eece62b39b71a95ac81e5cb9de9e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "docs/reference/CHATGPT_HOSTED_IDENTITY_PATTERN.md",
+    "canonicalBlob": "772a023f7e51aa5198350c0759c72dfaed9a6609",
+    "size": 2293,
+    "manualReview": false,
+    "sha256": "715ae0a242baa4c39de98bd0a235d5abb7dcb5dc639df2eda02b0f0bcab93dd9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 60
+  },
+  {
+    "path": "eslint.config.mjs",
+    "canonicalBlob": "88d5fc36c2baabf68ff6a90f6b49ab0fd92729ca",
+    "size": 483,
+    "manualReview": false,
+    "sha256": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 19
+  },
+  {
+    "path": "next.config.ts",
+    "canonicalBlob": "a766b1c8efe8f67f0aa28048bc9aa5361ec59d75",
+    "size": 622,
+    "manualReview": false,
+    "sha256": "da6aff11fd26e383a6461a04137203e1d4061dec1d9dab6aee83210d42e9a72e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 18
+  },
+  {
+    "path": "package-lock.json",
+    "canonicalBlob": "da4ae81acf72883bd522e4452155835a08eb45c4",
+    "size": 225270,
+    "manualReview": false,
+    "sha256": "9bcd69bca6dd446a2197bb24a2193ce003aaec078e63e8e33ad595005b58dddb",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6332
+  },
+  {
+    "path": "package.json",
+    "canonicalBlob": "cd8098169c3d8509b88edf4748700d083554b2c0",
+    "size": 1122,
+    "manualReview": false,
+    "sha256": "1b606b2fcbdad0d61ac76621632a463e6dbd2a5daa604c700004f1cd4cea3a3e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 39
+  },
+  {
+    "path": "packages/ai-storage/server.ts",
+    "canonicalBlob": "cddfb8d4654745bbcd8f82d4646276613c043ec0",
+    "size": 653,
+    "manualReview": false,
+    "sha256": "1da5a30bb064c7f3fceef221bd3fb6eb9d7ac169899a9646694b9a7bcd19e352",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "packages/animation/index.ts",
+    "canonicalBlob": "21e12140ef94ce9685299bbf8bcd129e0217dc73",
+    "size": 2712,
+    "manualReview": false,
+    "sha256": "a43951431dfe37e5c40911091145d89f1b06eb2fe518b1d0e349630dce55196d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "packages/companion/engine.ts",
+    "canonicalBlob": "e7d64733b37ce54a3fa54b175f72da7eed03325f",
+    "size": 3193,
+    "manualReview": false,
+    "sha256": "c2c36f43df8dcf1bd0844fb774eb07884342fd88b5f70d27639c433270c92acb",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "packages/companion/index.ts",
+    "canonicalBlob": "368140ed3d4e821d0df6fdf42ba38d4624d6ea6a",
+    "size": 70,
+    "manualReview": false,
+    "sha256": "76e56628906aae3a7fcc424efdcf40b710be74be5e9b188b9a0b76e41bc0a70c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/companion/mock.ts",
+    "canonicalBlob": "0cc0e0628d6873d68cf87422c2be4110b4b60c0f",
+    "size": 1551,
+    "manualReview": false,
+    "sha256": "e779b01d797194c9ce9ebd11eb65987fec2b47ec335b5bec4a0e74a1cb75ed9b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/companion/types.ts",
+    "canonicalBlob": "1c23f079bec8008dbbda6ea3612bff98e6e0dfc9",
+    "size": 1502,
+    "manualReview": false,
+    "sha256": "4630c8cf46be5dd79a6864a73a3c06ef132193682c433b4e8c8b1dcc2e012f3a",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "packages/conversation/index.ts",
+    "canonicalBlob": "3613e1f8a4d098ee825227b8753c703436fd081f",
+    "size": 1185,
+    "manualReview": false,
+    "sha256": "08b86b2ee3ece1d29da854f67d6cee54e7a60c1a8ba25c9d5e12f1dcec1d63a8",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "packages/emotion/index.ts",
+    "canonicalBlob": "754afc8a6077923ec9d286458728e18081f15539",
+    "size": 1964,
+    "manualReview": false,
+    "sha256": "24b5434b2fb543d29ea12143230fcc92880166e655a806fe9afa37fda3dffd58",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "packages/integrations/index.ts",
+    "canonicalBlob": "f8c79c2230f4d9ae9d024ea646f25d3e5c29acb6",
+    "size": 2187,
+    "manualReview": false,
+    "sha256": "8ece16d67fb420c3b0827c8ea61f5fac6be5faa7199bb5e3a04a73ee22152a55",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "packages/interaction-state/index.ts",
+    "canonicalBlob": "77cfee3d5be71bca4daf4ba57bbfaf11592d5fa1",
+    "size": 2109,
+    "manualReview": false,
+    "sha256": "2b6735af794c296f18493161b274f03ce9e8881ce65520a40363b4ccbbfda1b1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "packages/knowledge/index.ts",
+    "canonicalBlob": "f2b9776ef3fff6b016474bc6e349a87da7b40437",
+    "size": 5523,
+    "manualReview": false,
+    "sha256": "4ddcaa9a774175e25f0eb19e4bfdbbce006b66072058ab89ccbb6332f746678c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 20
+  },
+  {
+    "path": "packages/memory/index.ts",
+    "canonicalBlob": "6fc64550e51bae4d5a06fab2dc108fdbed756d22",
+    "size": 11492,
+    "manualReview": false,
+    "sha256": "fa12c74771409cce8aa4c807bcf0abe2101dbe2862db666be3bcd285222fbdfc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 49
+  },
+  {
+    "path": "packages/memory/policy.ts",
+    "canonicalBlob": "27d5c5467fe0b650976fa3529027dad9153231c5",
+    "size": 1898,
+    "manualReview": false,
+    "sha256": "0f2f6c6c90cf3b949bf22908c80e83ee5aec008e32be8f28a3902992679d27a1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "packages/memory/server.ts",
+    "canonicalBlob": "ac514ea033e965660d9649344dd28a81de11b36b",
+    "size": 1082,
+    "manualReview": true,
+    "sha256": "f5dce724840a1256da7e6563aeee28a14d06309df24bf7e6019c804fc834de19",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5,
+    "manualEvidence": "Targeted review; SECURITY_FINDINGS.csv"
+  },
+  {
+    "path": "packages/multimodal/fusion.ts",
+    "canonicalBlob": "6d7df42fea8782ac780603847c66322ff0f0beb2",
+    "size": 1294,
+    "manualReview": false,
+    "sha256": "d5e345a5fc72d651c37c6867f4e2d2038bcf1593bae5518ac8a6149b808299d2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "packages/multimodal/index.ts",
+    "canonicalBlob": "7144afcd72d4d282048d396f7000e63bbe58de4f",
+    "size": 167,
+    "manualReview": false,
+    "sha256": "b48f5d9fbfbe77af8e1195409f9080d2a452bdcc6b1862b47edc9e3bda07ca07",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "packages/multimodal/modes.ts",
+    "canonicalBlob": "6a3bb2c0a1dd93729fc092eacc27dd1204a2b1d5",
+    "size": 1176,
+    "manualReview": false,
+    "sha256": "36ab994e8e456bd8c06ac0027b72d13aefa7c3fcc53f2a51d393a72098c5edc4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/multimodal/performance.ts",
+    "canonicalBlob": "4b38a461e5c8dc415eaaf7cf825a1bb4f0aaa62c",
+    "size": 586,
+    "manualReview": false,
+    "sha256": "36546a843cdd6c5ad99325b90d44d4bd15f541d03dd0f1a1664973a20bc7e73f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "packages/multimodal/session.ts",
+    "canonicalBlob": "b58707c6e165876e51220c1968c4e7868625c195",
+    "size": 1925,
+    "manualReview": false,
+    "sha256": "dac8a0325ea30d7a889ced856d0eebd59e8e767e014734d8d81a5eebd69023a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "packages/multimodal/state-machine.ts",
+    "canonicalBlob": "456d342fde4daa38133a05e5f5b263739d9544a1",
+    "size": 3177,
+    "manualReview": false,
+    "sha256": "4feb6cfed39bb0a14113f264a5b951f26c9089297c9340cd685c45e8f9e3b7b6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "packages/multimodal/types.ts",
+    "canonicalBlob": "0d956afd2430e3bcd15b29b81edc4a8faf574b39",
+    "size": 1442,
+    "manualReview": false,
+    "sha256": "6b320c9560ba07ad6d64ca40b2c87f75dd6a576f3f45e6febab770c1efca13a6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "packages/operations/index.ts",
+    "canonicalBlob": "6aa8155a565474b716510f61e29cc7dcbb9d9a6e",
+    "size": 143,
+    "manualReview": false,
+    "sha256": "4fa73c1975d175beef1b3dc81343a8b309339c66fb069c4113248f94283d28bd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/operations/intelligence.ts",
+    "canonicalBlob": "c535ef45b6f2cb1d4e41b1cc17c606bdc190161c",
+    "size": 2701,
+    "manualReview": false,
+    "sha256": "ff0b1380e880aa9af39ac5dcc8d8c84e4d4f03f0e71fc2c87aff3f1db9489e5e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "packages/operations/registry.ts",
+    "canonicalBlob": "75f57cbe45adbc128dc7936d4cff4cd33c28e86f",
+    "size": 1689,
+    "manualReview": false,
+    "sha256": "4f3f32a20e1799c5b31d90edac042ce54cb28ee8cb0dad652637f14b7ed75e07",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/operations/release.ts",
+    "canonicalBlob": "943c083f62262ed6644e43a7417382c99ffe27fd",
+    "size": 1043,
+    "manualReview": false,
+    "sha256": "472a2c95c32e930f9a4a1f8be8aa4b878e63cc36bde88d14098f59a5305e3225",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "packages/operations/reliability.ts",
+    "canonicalBlob": "7d9d7d3d3471b0ff72333693414e7d97eb01946e",
+    "size": 1630,
+    "manualReview": false,
+    "sha256": "66091b37a3263bf807ca2b71e2db23e41ac8d80b699c99f0e97ae206e200ae9e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "packages/operations/types.ts",
+    "canonicalBlob": "e0b967d0345cd8b265eab0baf0a058ef3692c6a2",
+    "size": 1250,
+    "manualReview": false,
+    "sha256": "80cfa6eae1dfc7781f54e513517795e7606eb65f22d041add090b01ff31fcf77",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "packages/orchestration/index.ts",
+    "canonicalBlob": "e33f4e4fba45a0785dc8be3a6baf6160a2080e2d",
+    "size": 3259,
+    "manualReview": false,
+    "sha256": "6b90fa9c73b816b6acbdc1f71bc41e378b0c8bd9a9ca7044ef4e5064287e80bc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "packages/personality/index.ts",
+    "canonicalBlob": "9963e11204a6260469888a5ab86201357f43c561",
+    "size": 3881,
+    "manualReview": false,
+    "sha256": "3feb98ccb6960f0ad63dd3afe5f99f6a7613398d67e7b2c0b70a594aff2d28f9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 18
+  },
+  {
+    "path": "packages/production/budgets.ts",
+    "canonicalBlob": "87cb7cdddc918be9e8bf95c645f19237c651a3c1",
+    "size": 1752,
+    "manualReview": false,
+    "sha256": "11ef377f4156116bbc5ebda81a654fc11901c576890af7abb0095423c1bab2ec",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 27
+  },
+  {
+    "path": "packages/production/certification.ts",
+    "canonicalBlob": "feb413fa37188cbb9ae0d457d4b63c8caa3ac4fc",
+    "size": 1304,
+    "manualReview": false,
+    "sha256": "b3eefb21cc85fbbf162cfaf1884297255b1515913c469a692a6cdd3f33ce273d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 12
+  },
+  {
+    "path": "packages/production/index.ts",
+    "canonicalBlob": "48e3a76e819055960fece48be7c060e0e5a598a7",
+    "size": 119,
+    "manualReview": false,
+    "sha256": "cb3127bef5e90dabfc092b496bbba17a5d0a6c94a1ae17fb35af3dd33bf990a4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "packages/production/reliability.ts",
+    "canonicalBlob": "a35ee65e042fe2729cce18c295e12ded214f3bb1",
+    "size": 1386,
+    "manualReview": false,
+    "sha256": "19bf698074064512c08b20efbf610a94bfc92acc28d8155535ce541d668f9200",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 18
+  },
+  {
+    "path": "packages/production/security.ts",
+    "canonicalBlob": "abccaecf2e1d1aa198452c744d95d168a93007aa",
+    "size": 588,
+    "manualReview": false,
+    "sha256": "c97e7d88bf9b5592ef137e202e6c27761c8f7af885c06e6740b81585ba4ee777",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "packages/providers/adapters.ts",
+    "canonicalBlob": "777ed947c61c80aab72ec6ce1ca2384a86ba92a1",
+    "size": 1368,
+    "manualReview": false,
+    "sha256": "aed486eddd77aa88dbafb7d5be3d9eb0b0c3bf7a1f90336eb324a3adba8699ce",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "packages/providers/base.ts",
+    "canonicalBlob": "6df6194689bd5a7f7dfb4bfe651c516d01768fa1",
+    "size": 2214,
+    "manualReview": false,
+    "sha256": "220e6d499a3a979f48913e34ad04c3dd6a7e285a0d74b57dc1f3342787f60365",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "packages/providers/config.ts",
+    "canonicalBlob": "128b2943eb4661504c62208ead072812262c6b03",
+    "size": 866,
+    "manualReview": false,
+    "sha256": "3e70945c9c7006afe416a2fb38d27056ea57e9a53b5fde4030a8c8932cf7ac8f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "packages/providers/index.ts",
+    "canonicalBlob": "2bd97cb81c613e2742d8aafebe1e5b76b8c4d98e",
+    "size": 181,
+    "manualReview": false,
+    "sha256": "8f1d62a1f002be4c8f140b320d32d711a7dee06d0688732c45920b3762de7921",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/providers/mock.ts",
+    "canonicalBlob": "478f3bab239fc4f8fa074b07f7fee5664375c1b2",
+    "size": 1909,
+    "manualReview": false,
+    "sha256": "25dfcac7b54be68d02b064f1b62f2f5aa215ffa5303dd6cd760a1334d402299c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "packages/providers/openai.ts",
+    "canonicalBlob": "c599a18af0bf592e9cac3a877cdbaa4c5aae5045",
+    "size": 6870,
+    "manualReview": false,
+    "sha256": "649f2bf69f4dd1d8c07a9c852dbb9bf06b94bfe8281dbe9a484cfff759e6352d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 93
+  },
+  {
+    "path": "packages/providers/registry.ts",
+    "canonicalBlob": "4d24a3c8d7528ad188f0c2182f3035f7d92d10c2",
+    "size": 2268,
+    "manualReview": false,
+    "sha256": "c1c777754013b0c9d8f85346a9ed79a344e3d91218da9009b22b0db05e249217",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 17
+  },
+  {
+    "path": "packages/providers/types.ts",
+    "canonicalBlob": "c6c38c907c5d4a6d737d3e55f461fdccce665e77",
+    "size": 2806,
+    "manualReview": false,
+    "sha256": "99dba734ec65d06b73e4dff28fd448d65c458b1b73505cd57a3a1b60fc998823",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 30
+  },
+  {
+    "path": "packages/sdk/index.ts",
+    "canonicalBlob": "ef91757dcdab2054011b0caf237a42952d9b1365",
+    "size": 439,
+    "manualReview": false,
+    "sha256": "3dab29b98800dec49b18bfa7746beb9b7a3d99bbed9a12543ce897f9f6d69a94",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "packages/security/index.ts",
+    "canonicalBlob": "21d56c219bcc0bc904915ac06a9445242ec1eea6",
+    "size": 1393,
+    "manualReview": false,
+    "sha256": "6310eadd6dbd131ee158c8a8d39925d643471e3f692e5b36945e0401f62b55b2",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 14
+  },
+  {
+    "path": "packages/tenant-context/index.ts",
+    "canonicalBlob": "37684a82bdce6f2bd11eee0f82050ca4400afd19",
+    "size": 2666,
+    "manualReview": false,
+    "sha256": "eb7de2da19e6e8e0e0a6d3f0f7bf9b37b46f8beab2c8d6c1722571f352d40229",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 56
+  },
+  {
+    "path": "packages/tenant-context/server.ts",
+    "canonicalBlob": "ae6ffdfc1a4d64ae2913b405104fb1644828b7b8",
+    "size": 3456,
+    "manualReview": true,
+    "sha256": "e018b178cd7dbd3788bb82a9c3ac96f5e68b92de0a9cdff5647937088011d928",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 70,
+    "manualEvidence": "Targeted review; SECURITY_FINDINGS.csv"
+  },
+  {
+    "path": "packages/ui/index.ts",
+    "canonicalBlob": "e3cd26b201ba146257ad1db1413dff3d563275a6",
+    "size": 155,
+    "manualReview": false,
+    "sha256": "4d6f393b10eda84bcb62065e91b8401f4a31ff6d5389d541262bb2142b853798",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "packages/vision/adapters.ts",
+    "canonicalBlob": "1abc0687d5d4517749f56a26c1441f647a641755",
+    "size": 806,
+    "manualReview": false,
+    "sha256": "bc188e38fe0849c286edb00bb064e71d49c6eb8027130c91ffdc192bf084de51",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 13
+  },
+  {
+    "path": "packages/vision/agency.ts",
+    "canonicalBlob": "50e83e59a7fbf6a59e2b70a3a58cdd0302c2e11d",
+    "size": 607,
+    "manualReview": false,
+    "sha256": "6a5d7eb79209ab80463c7fbdf34bd60c1acf198d26453336b78973015d122823",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 15
+  },
+  {
+    "path": "packages/vision/engine.ts",
+    "canonicalBlob": "5dd19872cd716374dd450ffe48901b41bdaea76d",
+    "size": 1068,
+    "manualReview": false,
+    "sha256": "88a05de17c2ea953ec9a529802cab8df181c82a8136ed9f3918e6a6ea30cf6b1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "packages/vision/index.ts",
+    "canonicalBlob": "c9a8f02adc4737076b99594b11e51caaa5cdaeeb",
+    "size": 184,
+    "manualReview": false,
+    "sha256": "0c3f24cef45986dfd27c63ab75e940c6b9079b783858fe5e18f3f30b80c08984",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 8
+  },
+  {
+    "path": "packages/vision/mock.ts",
+    "canonicalBlob": "2521f85eddf933fd45965a4f2b03b3f8b60df1b3",
+    "size": 3662,
+    "manualReview": false,
+    "sha256": "9a8f8ad0363f5d29cecd98e1b9c864eb272237930e9f3f51382e731d21496e5c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 50
+  },
+  {
+    "path": "packages/vision/privacy.ts",
+    "canonicalBlob": "c82b34015681d49842abd84a3430d5ab4f4cdf1d",
+    "size": 1774,
+    "manualReview": false,
+    "sha256": "7057a5aa8d01eba8b29fbefbbb762b6fb078f1af95d4c00b65ef55a7829f709d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 34
+  },
+  {
+    "path": "packages/vision/registry.ts",
+    "canonicalBlob": "73a8a1c9a8683c6112a671d658ac1ca7e81045c3",
+    "size": 613,
+    "manualReview": false,
+    "sha256": "158bbae5453525cb0ab540b8e5ed5262bad2d1423a3268908b3c54cd3fbad725",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "packages/vision/types.ts",
+    "canonicalBlob": "98050b7c9c6dea6b523f7b09582bfe32d50343ae",
+    "size": 2030,
+    "manualReview": false,
+    "sha256": "4033c8eb74565efad4407742eca4e4a8e08ef83892494b5f529dec71c75893a4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 85
+  },
+  {
+    "path": "packages/voice/index.ts",
+    "canonicalBlob": "7295adffb3fea1f2664e3280bb9bf9681148d49c",
+    "size": 5216,
+    "manualReview": false,
+    "sha256": "f567b9fd052289fe293a5b279086b9ba9c51e3f1ecc833bfd563cd6c50568c86",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 24
+  },
+  {
+    "path": "proxy.ts",
+    "canonicalBlob": "891295b21d205264d6132b40068b1be8b736482c",
+    "size": 443,
+    "manualReview": false,
+    "sha256": "526151bcd46c59495338dee27d94de9179ee6486b230cf456577d7a75132554e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 14
+  },
+  {
+    "path": "public/favicon.svg",
+    "canonicalBlob": "952c47e394ccdafdcd9cc404195abda981246fd0",
+    "size": 718,
+    "manualReview": false,
+    "sha256": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "public/file.svg",
+    "canonicalBlob": "004145cddf3f9db91b57b9cb596683c8eb420862",
+    "size": 391,
+    "manualReview": false,
+    "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 1
+  },
+  {
+    "path": "public/globe.svg",
+    "canonicalBlob": "567f17b0d7c7fb662c16d4357dd74830caf2dccb",
+    "size": 1035,
+    "manualReview": false,
+    "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 1
+  },
+  {
+    "path": "public/window.svg",
+    "canonicalBlob": "b2b2a44f6ebc70c450043c05a002e7a93ba5d651",
+    "size": 385,
+    "manualReview": false,
+    "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 1
+  },
+  {
+    "path": "scripts/live-provider.mjs",
+    "canonicalBlob": "3ebff740b08febc13f105b7d145cb3d8baa6d405",
+    "size": 857,
+    "manualReview": false,
+    "sha256": "89b63a925a0233d40c4fc6c4d4db95a06f8afab918e5a959d1cd028bcd5caf8e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 14
+  },
+  {
+    "path": "supabase/ROLLBACK.md",
+    "canonicalBlob": "fcc97eaebfd309f6069682187e2690bc487ca9fb",
+    "size": 877,
+    "manualReview": false,
+    "sha256": "04e73c8125d5f9dcf4394936f9f8299b9bb3efe58e65857d2847e29dfeed04c6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql",
+    "canonicalBlob": "eabef573bfe8433f86437f7aa17450a301c89fb7",
+    "size": 3557,
+    "manualReview": false,
+    "sha256": "65dc7a0fa6020ae82973fbb2b3a72e7d24e6881e331084754b4eb46a3b71e518",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 38
+  },
+  {
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql",
+    "canonicalBlob": "ce3dfc1692b40869406c4f77432a55e232dd3224",
+    "size": 8332,
+    "manualReview": false,
+    "sha256": "3cda0eaa26c19b64392c32e0a2c3318230aec7b36cb951f619c14b3ad6c10c54",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 69
+  },
+  {
+    "path": "supabase/migrations/202608010003_r1_memory_audit_index.sql",
+    "canonicalBlob": "0449d3748c1437cc6622796c37dc6e30a51ef37c",
+    "size": 81,
+    "manualReview": false,
+    "sha256": "ab2835cbb7cd4b3965fc0cfe84f6e6dc6aad4adee19a3323e761d511a7501edf",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 2
+  },
+  {
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql",
+    "canonicalBlob": "f61c87d7f058a57ecc5f962e61d7894fdc425b7a",
+    "size": 14969,
+    "manualReview": false,
+    "sha256": "c4d26a35398bb0d21c3bd0ddb99810b25aed2fab1b48eca0a30b5e24a44e0485",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 117
+  },
+  {
+    "path": "supabase/migrations/202608040002_r1_unified_platform_grants.sql",
+    "canonicalBlob": "551b36190a0827a02ad076d63c7eacb017671b60",
+    "size": 582,
+    "manualReview": false,
+    "sha256": "83b74d9a796b614a59a2cd68cbd46310f1b329c8fbe36caaed64e0d14412bf46",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "supabase/migrations/202608040003_r1_unified_platform_indexes.sql",
+    "canonicalBlob": "3f1727ccf76fddb05527e3c4f0ef3a7d72d68ece",
+    "size": 407,
+    "manualReview": false,
+    "sha256": "17cc0bd3133b4718497a561429347a7507b53b9b856f68d9754800827ac03e2f",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 6
+  },
+  {
+    "path": "supabase/migrations/202608040004_r1_seed_platform_memberships.sql",
+    "canonicalBlob": "baee97ab5b0bd88fc7fb9830edd4f2c40f463b87",
+    "size": 635,
+    "manualReview": false,
+    "sha256": "d57e9b5b217341516eefb5f46b377d0ee6b773eb818287ebc1628eb0cb424be6",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 13
+  },
+  {
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql",
+    "canonicalBlob": "597e9fbdc23d28ca040fd7d24eec6748ce5aad58",
+    "size": 7421,
+    "manualReview": false,
+    "sha256": "2678ba8a5d7f6bd153cddf619c555cfba5c6df49f388a6e3afa2dd48510493d9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 71
+  },
+  {
+    "path": "supabase/migrations/202608230002_basoul_ai_foreign_key_indexes.sql",
+    "canonicalBlob": "ba56f443fe977f1b2a1ab8b53b7636cbe0bea3a7",
+    "size": 473,
+    "manualReview": false,
+    "sha256": "cc917d332976523774893fbdf1099bed7cebfc1876804b578190495b7fd4171b",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  },
+  {
+    "path": "tests/agency-v05.test.mjs",
+    "canonicalBlob": "d8461e83cadc48abf443f521c2cb63711dd66d41",
+    "size": 4131,
+    "manualReview": false,
+    "sha256": "73be73424219f68cec695a8ec0b1ba14e896585eaa78110007437d6b4a4d69cf",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 16
+  },
+  {
+    "path": "tests/ai-domain-storage.test.mjs",
+    "canonicalBlob": "6cb4ea8f21a579362e34bf749b0b7886b4d0b973",
+    "size": 2566,
+    "manualReview": false,
+    "sha256": "29722161c2f7a56860a27edded3f52af0c5173a183495ac6f0bf9489ec9e432c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 43
+  },
+  {
+    "path": "tests/architecture.test.mjs",
+    "canonicalBlob": "014ec77c7059579e19229b0737ce1f1b0f67fb3d",
+    "size": 1863,
+    "manualReview": false,
+    "sha256": "b73f7bbc9ec96477468fcdedb1266ae08dce1464130aad540d508d8d3b1e1c68",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 32
+  },
+  {
+    "path": "tests/canonical-tenant-context.test.mjs",
+    "canonicalBlob": "2f21c370b6c0daf6afe16aec50d727b741e21ff4",
+    "size": 5562,
+    "manualReview": false,
+    "sha256": "be42038b5fcc437adc6beb465ee3a23613ce6038fe45fcf06909ea563b887c1d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 82
+  },
+  {
+    "path": "tests/companion-v08.test.mjs",
+    "canonicalBlob": "1304a79fd0f071bfc57941cf62f35da730c2592d",
+    "size": 3192,
+    "manualReview": false,
+    "sha256": "274716b77644fe5e790f7d1cd7cccfe42d3c5bb716ac79b3c3fd8d55e8763040",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 10
+  },
+  {
+    "path": "tests/embodied-interaction.test.mjs",
+    "canonicalBlob": "23585284f40ec55ce89dca9992ca235b242f1b71",
+    "size": 2267,
+    "manualReview": false,
+    "sha256": "df37e85b5a38aaac13a9b5835e0ae97b48452433417aa5d2450d91feb26562ce",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 38
+  },
+  {
+    "path": "tests/memory-personality-v04.test.mjs",
+    "canonicalBlob": "c3167248ba8a8baca5254c1e270cc6266a3fe2e0",
+    "size": 3234,
+    "manualReview": false,
+    "sha256": "bfe4f1fd2311b54a5398edf389c8c6cc02f9fb9aa1c045e53a70ce590502c337",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 11
+  },
+  {
+    "path": "tests/memory.test.mjs",
+    "canonicalBlob": "3309ef7d5fee9f6bb11420fe5d53e6a5cac2734d",
+    "size": 996,
+    "manualReview": false,
+    "sha256": "8ee89c4bf14204933dc55b58ddb0e26a96219b8fb634d485606d08a5c94e3ae1",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "tests/multimodal-v07.test.mjs",
+    "canonicalBlob": "ec00d0f5d4ed478f2af7933653970054d7af4f37",
+    "size": 4441,
+    "manualReview": false,
+    "sha256": "89cf9d56741fa9d75b7fd478f434c8cd69a53e65d470879abafde17e1116c3b9",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 15
+  },
+  {
+    "path": "tests/operations-v075.test.mjs",
+    "canonicalBlob": "e0df4db5e340629075070f3f1648bfed4a397a1e",
+    "size": 3541,
+    "manualReview": false,
+    "sha256": "a98459684fb698d4590b27ea28a0af33613083c202b4a5606acd64fc516ea8ac",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 9
+  },
+  {
+    "path": "tests/product-surface.test.mjs",
+    "canonicalBlob": "6d3cb4a246d88967317982962b66b1a3d0f45d62",
+    "size": 2770,
+    "manualReview": false,
+    "sha256": "4b90399b8c3896b40058b2a8b76fb28de7ab0a17a2a454b7f58a8d48a82fb6e0",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 56
+  },
+  {
+    "path": "tests/production-candidate-v09.test.mjs",
+    "canonicalBlob": "54b448c519afe76fe25e612b01be1c05702346e5",
+    "size": 3796,
+    "manualReview": false,
+    "sha256": "38f3b8229fe1f9c761a52150e825d136beb6b98a6d4814f27258148c7a303c30",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 61
+  },
+  {
+    "path": "tests/production-readiness.test.mjs",
+    "canonicalBlob": "4ffcbe732cef1ef79680597e349e3ae5aef8a91a",
+    "size": 1591,
+    "manualReview": false,
+    "sha256": "f074b7293bf2f3abb312dfbd478082d3655bf797e2af2070c1ca1577cd5569df",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 35
+  },
+  {
+    "path": "tests/provider-contract.test.mjs",
+    "canonicalBlob": "3401badf70837bedf68c30e57a0630d94ab278b7",
+    "size": 763,
+    "manualReview": false,
+    "sha256": "88e277ab0c236076cf88700f5516a0e7064470e110ff6f6f4a06644b99b3b707",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 4
+  },
+  {
+    "path": "tests/retrieval.test.mjs",
+    "canonicalBlob": "56f5d4843789adfc8938f0e107ec685671ad953f",
+    "size": 543,
+    "manualReview": false,
+    "sha256": "9ebdab0f4052cbe1775ddb0a2f4aaf7674597dbb8ff6262f170a4cc354ae48fc",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "tests/security-accessibility.test.mjs",
+    "canonicalBlob": "74e71a8c55efabb7d3b3cdf3a97d16bbff6a2b7a",
+    "size": 1538,
+    "manualReview": false,
+    "sha256": "7efac7caeaae0955a30e2b5e1ed046922e808ba9052c1c863b1374766da52afd",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 5
+  },
+  {
+    "path": "tests/supabase-consolidation.test.mjs",
+    "canonicalBlob": "c9aa28789775028ea98cff8e8717e5aa4c2cc145",
+    "size": 1662,
+    "manualReview": false,
+    "sha256": "157538d6d326da2d508fd70786daf885e09dc8f5ebc0a9feaec926d5ab41461e",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 23
+  },
+  {
+    "path": "tests/tool-permissions.test.mjs",
+    "canonicalBlob": "3b2a482be4119951827f3cd1c7df9673dfc60e40",
+    "size": 595,
+    "manualReview": false,
+    "sha256": "90ef618f82e176b7f304fb8a07807eec2bbfdf7159fce5a8005308b15cf1bf9c",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 3
+  },
+  {
+    "path": "tests/vision-v06.test.mjs",
+    "canonicalBlob": "1022a0f097b640efd42b203b53bc3be5437fc7a6",
+    "size": 3367,
+    "manualReview": false,
+    "sha256": "1c7d1a2e9b349cd5fa9e048936e861560e2c0c40335c74c1242b540ccd4d8743",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 71
+  },
+  {
+    "path": "tsconfig.json",
+    "canonicalBlob": "45cc6ebdd68bda685265d9c2ef9c58ec5d9e771d",
+    "size": 700,
+    "manualReview": false,
+    "sha256": "50a53ec4a582bd0412678588a1d117f209edbbd50562f1b16b3ffa66be6bab7d",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 42
+  },
+  {
+    "path": "vercel.json",
+    "canonicalBlob": "91f438c45de58bea97e6a815408551b6f3e76fca",
+    "size": 153,
+    "manualReview": false,
+    "sha256": "a22e5df8bc09695d4cf59e5b7c0806f5ed8be3c3002332d4460aceb8036eeb71",
+    "matchesCanonicalLf": true,
+    "status": "AUTOMATED_TEXT_REVIEW",
+    "lines": 7
+  }
+]

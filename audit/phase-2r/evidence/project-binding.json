@@ -1,0 +1,12 @@
+{
+  "commit": "e88a4e05f3137d6babdc8ea8998a8179b4bd8e48",
+  "source": "lib/supabase/config.ts",
+  "sourceSha256": "51cc98992f732a462cc9c581193113ba3e7e94725077e51e6e4351e4053d4209",
+  "defaultProjectRefs": [
+    "qwvipqxjrfgdpaoumkns"
+  ],
+  "urlOverrideName": "NEXT_PUBLIC_SUPABASE_URL",
+  "keyValuesCollected": false,
+  "productionEnvironmentValuesCollected": false,
+  "qualification": "Source default and historical project identity; current deployed override not verified."
+}

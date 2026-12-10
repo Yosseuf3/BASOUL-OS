@@ -1,0 +1,7 @@
+{
+  "path": "supabase/migrations/20261122113227_require_active_canonical_accounting_membership.sql",
+  "source": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+  "expectedOriginalBodyMd5": "30d9ed1df8f324e49c76eeed0d8ac86c",
+  "change": "Require private.is_org_member(p_org) before evaluating unchanged legacy capability role matrix",
+  "productionApplied": false
+}

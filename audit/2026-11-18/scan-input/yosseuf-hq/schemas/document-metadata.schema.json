@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yosseuf.dev/schemas/document-metadata.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "owner", "product", "lifecycle", "version", "language", "authority", "status", "lastReviewed", "source", "repository", "release", "security", "privacy", "operations", "supersedes", "relationships"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 }, "title": { "type": "string", "minLength": 1 }, "owner": { "type": "string", "minLength": 1 }, "product": { "type": "string", "minLength": 1 }, "lifecycle": { "enum": ["draft", "active", "superseded", "deprecated", "archived", "experimental", "unknown"] }, "version": { "type": "string", "minLength": 1 }, "language": { "type": "string", "minLength": 2 }, "authority": { "type": "string", "minLength": 1 }, "status": { "type": "string", "minLength": 1 }, "lastReviewed": { "type": "string", "format": "date" }, "source": { "type": "string", "minLength": 1 }, "repository": { "type": "string", "minLength": 1 }, "release": { "type": "string", "minLength": 1 }, "security": { "type": "string", "minLength": 1 }, "privacy": { "type": "string", "minLength": 1 }, "operations": { "type": "string", "minLength": 1 }, "supersedes": { "type": "array", "items": { "type": "string" } }, "relationships": { "type": "array", "items": { "type": "string" } }
+  }
+}

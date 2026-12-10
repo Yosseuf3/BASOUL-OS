@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yosseuf.dev/schemas/data-ownership.schema.json",
+  "type": "object",
+  "required": ["version", "lastReviewed", "domains"],
+  "properties": {
+    "version": { "type": "string" },
+    "lastReviewed": { "type": "string", "format": "date" },
+    "domains": { "type": "array", "minItems": 14, "items": { "$ref": "#/$defs/domain" } }
+  },
+  "$defs": { "domain": { "type": "object", "additionalProperties": false, "required": ["domain", "authority", "writeBoundary", "readBoundary", "replicas", "caches", "retention", "conflictResolution", "securityOwner", "operationalOwner"], "properties": { "domain": { "type": "string", "minLength": 1 }, "authority": { "type": "string", "minLength": 1 }, "writeBoundary": { "type": "string", "minLength": 1 }, "readBoundary": { "type": "string", "minLength": 1 }, "replicas": { "type": "array", "items": { "type": "string" } }, "caches": { "type": "array", "items": { "type": "string" } }, "retention": { "type": "string", "minLength": 1 }, "conflictResolution": { "type": "string", "minLength": 1 }, "securityOwner": { "type": "string", "minLength": 1 }, "operationalOwner": { "type": "string", "minLength": 1 } } } }
+}

@@ -1,0 +1,275 @@
+{
+  "provenance": "Captured initial runner completion snapshot; raw per-step logs retained. Aggregate was superseded by followup runner; no inferred duration.",
+  "results": [
+    {
+      "label": "BASOUL-OS-root",
+      "step": "clean-install",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-root-clean-install.log"
+    },
+    {
+      "label": "BASOUL-OS-root",
+      "step": "typecheck",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-root-typecheck.log"
+    },
+    {
+      "label": "BASOUL-OS-root",
+      "step": "lint",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-root-lint.log"
+    },
+    {
+      "label": "BASOUL-OS-root",
+      "step": "test",
+      "exitCode": 1,
+      "evidence": "BASOUL-OS-root-test.log"
+    },
+    {
+      "label": "BASOUL-OS-root",
+      "step": "build",
+      "exitCode": 1,
+      "evidence": "BASOUL-OS-root-build.log"
+    },
+    {
+      "label": "BASOUL-OS-root",
+      "step": "audit",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-root-audit.log"
+    },
+    {
+      "label": "BASOUL-OS-root",
+      "step": "audit-production",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-root-audit-production.log"
+    },
+    {
+      "label": "BASOUL-OS-mobile",
+      "step": "clean-install",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-mobile-clean-install.log"
+    },
+    {
+      "label": "BASOUL-OS-mobile",
+      "step": "typecheck",
+      "exitCode": 0,
+      "evidence": "BASOUL-OS-mobile-typecheck.log"
+    },
+    {
+      "label": "BASOUL-OS-mobile",
+      "step": "security-patches",
+      "exitCode": 1,
+      "evidence": "BASOUL-OS-mobile-security-patches.log"
+    },
+    {
+      "label": "BASOUL-OS-mobile",
+      "step": "audit",
+      "exitCode": 1,
+      "evidence": "BASOUL-OS-mobile-audit.log"
+    },
+    {
+      "label": "BASOUL-OS-mobile",
+      "step": "audit-production",
+      "exitCode": 1,
+      "evidence": "BASOUL-OS-mobile-audit-production.log"
+    },
+    {
+      "label": "BASOUL-Accounting-mobile",
+      "step": "clean-install",
+      "exitCode": 1,
+      "evidence": "BASOUL-Accounting-mobile-clean-install.log"
+    },
+    {
+      "label": "BASOUL-Accounting-mobile",
+      "step": "audit",
+      "exitCode": 1,
+      "evidence": "BASOUL-Accounting-mobile-audit.log"
+    },
+    {
+      "label": "BASOUL-Accounting-mobile",
+      "step": "audit-production",
+      "exitCode": 1,
+      "evidence": "BASOUL-Accounting-mobile-audit-production.log"
+    },
+    {
+      "label": "BASOUL-Accounting-root",
+      "step": "clean-install",
+      "exitCode": 1,
+      "evidence": "BASOUL-Accounting-root-clean-install.log"
+    },
+    {
+      "label": "BASOUL-Accounting-root",
+      "step": "audit",
+      "exitCode": 1,
+      "evidence": "BASOUL-Accounting-root-audit.log"
+    },
+    {
+      "label": "BASOUL-Accounting-root",
+      "step": "audit-production",
+      "exitCode": 1,
+      "evidence": "BASOUL-Accounting-root-audit-production.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "clean-install",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-clean-install.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "typecheck",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-typecheck.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "lint",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-lint.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "test",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-test.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "build",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-build.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "audit",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-audit.log"
+    },
+    {
+      "label": "BASOUL-AI-root",
+      "step": "audit-production",
+      "exitCode": 0,
+      "evidence": "BASOUL-AI-root-audit-production.log"
+    },
+    {
+      "label": "BASOUL-Design-System-root",
+      "step": "clean-install",
+      "exitCode": 0,
+      "evidence": "BASOUL-Design-System-root-clean-install.log"
+    },
+    {
+      "label": "BASOUL-Design-System-root",
+      "step": "typecheck",
+      "exitCode": 0,
+      "evidence": "BASOUL-Design-System-root-typecheck.log"
+    },
+    {
+      "label": "BASOUL-Design-System-root",
+      "step": "test",
+      "exitCode": 0,
+      "evidence": "BASOUL-Design-System-root-test.log"
+    },
+    {
+      "label": "BASOUL-Design-System-root",
+      "step": "build",
+      "exitCode": 0,
+      "evidence": "BASOUL-Design-System-root-build.log"
+    },
+    {
+      "label": "BASOUL-Design-System-root",
+      "step": "audit",
+      "exitCode": 0,
+      "evidence": "BASOUL-Design-System-root-audit.log"
+    },
+    {
+      "label": "BASOUL-Design-System-root",
+      "step": "audit-production",
+      "exitCode": 0,
+      "evidence": "BASOUL-Design-System-root-audit-production.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "clean-install",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-clean-install.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "typecheck",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-typecheck.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "lint",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-lint.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "test",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-test.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "build",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-build.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "audit",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-audit.log"
+    },
+    {
+      "label": "yosseuf-hq-root",
+      "step": "audit-production",
+      "exitCode": 0,
+      "evidence": "yosseuf-hq-root-audit-production.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "clean-install",
+      "exitCode": 0,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-clean-install.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "typecheck",
+      "exitCode": 0,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-typecheck.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "lint",
+      "exitCode": 0,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-lint.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "test-unit",
+      "exitCode": 0,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-test-unit.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "build",
+      "exitCode": 0,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-build.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "audit",
+      "exitCode": 1,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-audit.log"
+    },
+    {
+      "label": "YOSSEUF-R2-Research-Lab-root",
+      "step": "audit-production",
+      "exitCode": 0,
+      "evidence": "YOSSEUF-R2-Research-Lab-root-audit-production.log"
+    }
+  ]
+}

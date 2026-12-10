@@ -1,0 +1,56 @@
+{
+  "repo": "BASOUL-OS",
+  "platform": "ios",
+  "command": "eas build:list (read only)",
+  "code": 0,
+  "data": [
+    {
+      "id": "7f4fdbfc-e7d4-4d8e-a8c4-c667a335ba9b",
+      "status": "ERRORED",
+      "platform": "IOS",
+      "distribution": "STORE",
+      "gitCommitHash": "289093b851957ae06d29e9d075f896de8e8b03ff",
+      "buildProfile": "production",
+      "createdAt": "2026-08-27T23:42:39.028Z",
+      "completedAt": "2026-08-27T23:43:37.993Z",
+      "artifactAvailable": false
+    },
+    {
+      "id": "ebfb7811-7634-45c4-8811-3ae855226064",
+      "status": "FINISHED",
+      "platform": "IOS",
+      "distribution": "STORE",
+      "gitCommitHash": "cfbe0e5763c2619bb0070eb307978e2fd624a92a",
+      "appVersion": "4.0.0-rc.1",
+      "appBuildVersion": "32",
+      "buildProfile": "development-simulator",
+      "createdAt": "2026-08-09T12:20:58.309Z",
+      "completedAt": "2026-08-09T12:27:27.220Z",
+      "artifactAvailable": true
+    },
+    {
+      "id": "69e1e149-a293-453c-956b-1d012c6e2010",
+      "status": "FINISHED",
+      "platform": "IOS",
+      "distribution": "STORE",
+      "gitCommitHash": "8b807d7942f7f0a9d432f483a69eda4d5886d70a",
+      "appVersion": "4.0.0-rc.1",
+      "appBuildVersion": "32",
+      "buildProfile": "development-simulator",
+      "createdAt": "2026-08-09T12:19:29.497Z",
+      "completedAt": "2026-08-09T12:23:32.942Z",
+      "artifactAvailable": true
+    },
+    {
+      "id": "e92261ee-e822-4d66-9a78-ad50f3e69c39",
+      "status": "ERRORED",
+      "platform": "IOS",
+      "distribution": "INTERNAL",
+      "gitCommitHash": "85c8a69bd86eeb08f13a6530da9e531769dc6e2f",
+      "buildProfile": "development",
+      "createdAt": "2026-07-26T21:16:46.848Z",
+      "completedAt": "2026-07-26T21:18:04.402Z",
+      "artifactAvailable": false
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+npm error code EALLOWREMOTE
+npm error Fetching packages of type "remote" have been disabled
+npm error Refusing to fetch "https://registry.npmjs.org/@tailwindcss/oxide-wasm32-wasi/-/oxide-wasm32-wasi-4.2.1.tgz"
+npm error A complete log of this run can be found in: E:\Development\Caches\npm\_logs\2026-11-19T19_55_04_411Z-debug-0.log

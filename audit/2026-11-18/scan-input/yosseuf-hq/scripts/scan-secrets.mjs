@@ -1,0 +1,4 @@
+import { readdir, readFile } from "node:fs/promises";
+const root = new URL("../", import.meta.url); const findings = [];
+async function walk(url, relative = "") { for (const entry of await readdir(url, { withFileTypes: true })) { if (["node_modules", ".git", ".next"].includes(entry.name)) continue; const path = `${relative}${entry.name}`; const child = new URL(`${entry.name}${entry.isDirectory() ? "/" : ""}`, url); if (entry.isDirectory()) await walk(child, `${path}/`); else if (!/\.(png|svg|ico|lock)$/.test(entry.name)) { const text = await readFile(child, "utf8").catch(() => ""); if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{32,}/.test(text)) findings.push(path); } } }
+await walk(root); if (findings.length) { console.error(`Potential secrets: ${findings.join(", ")}`); process.exit(1); } console.log("Repository secret pattern scan passed.");

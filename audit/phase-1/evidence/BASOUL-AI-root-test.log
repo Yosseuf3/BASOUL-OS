@@ -1,0 +1,632 @@
+
+> yosseuf-r1@1.0.1 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: all operational agency module boundaries exist
+ok 1 - all operational agency module boundaries exist
+  ---
+  duration_ms: 31.5944
+  type: 'test'
+  ...
+# Subtest: planner emits complete DAG plans and rejects cycles
+ok 2 - planner emits complete DAG plans and rejects cycles
+  ---
+  duration_ms: 5.999
+  type: 'test'
+  ...
+# Subtest: approval supports approve reject modify timeout and history
+ok 3 - approval supports approve reject modify timeout and history
+  ---
+  duration_ms: 18.3106
+  type: 'test'
+  ...
+# Subtest: risk classifies every action and blocks prohibited destruction
+ok 4 - risk classifies every action and blocks prohibited destruction
+  ---
+  duration_ms: 12.5776
+  type: 'test'
+  ...
+# Subtest: permission grants are plan scoped and expiring
+ok 5 - permission grants are plan scoped and expiring
+  ---
+  duration_ms: 3.2507
+  type: 'test'
+  ...
+# Subtest: execution supports plugins parallel waves conditions retries and safe failure
+ok 6 - execution supports plugins parallel waves conditions retries and safe failure
+  ---
+  duration_ms: 7.9773
+  type: 'test'
+  ...
+# Subtest: undo requires execute undo verify and records rollback
+ok 7 - undo requires execute undo verify and records rollback
+  ---
+  duration_ms: 5.2678
+  type: 'test'
+  ...
+# Subtest: audit records required immutable execution fields
+ok 8 - audit records required immutable execution fields
+  ---
+  duration_ms: 27.1781
+  type: 'test'
+  ...
+# Subtest: state machine enforces the operational lifecycle
+ok 9 - state machine enforces the operational lifecycle
+  ---
+  duration_ms: 9.3825
+  type: 'test'
+  ...
+# Subtest: report includes actions warnings duration artifacts and rollback ids
+ok 10 - report includes actions warnings duration artifacts and rollback ids
+  ---
+  duration_ms: 4.9262
+  type: 'test'
+  ...
+# Subtest: production agency endpoint is preview-only
+ok 11 - production agency endpoint is preview-only
+  ---
+  duration_ms: 5.9789
+  type: 'test'
+  ...
+# Subtest: AI domain storage is additive and canonical-membership scoped
+ok 12 - AI domain storage is additive and canonical-membership scoped
+  ---
+  duration_ms: 3.4205
+  type: 'test'
+  ...
+# Subtest: AI domain foreign keys have covering indexes
+ok 13 - AI domain foreign keys have covering indexes
+  ---
+  duration_ms: 1.3114
+  type: 'test'
+  ...
+# Subtest: legacy R1 tables cannot store new runtime memory
+ok 14 - legacy R1 tables cannot store new runtime memory
+  ---
+  duration_ms: 0.5818
+  type: 'test'
+  ...
+# Subtest: sessions and messages require exact canonical tenant context
+ok 15 - sessions and messages require exact canonical tenant context
+  ---
+  duration_ms: 0.5855
+  type: 'test'
+  ...
+# Subtest: all Alpha module boundaries exist
+ok 16 - all Alpha module boundaries exist
+  ---
+  duration_ms: 41.5522
+  type: 'test'
+  ...
+# Subtest: conversation depends on the shared provider contract
+ok 17 - conversation depends on the shared provider contract
+  ---
+  duration_ms: 6.4728
+  type: 'test'
+  ...
+# Subtest: provider runtime is mock-first and supports fallbacks
+ok 18 - provider runtime is mock-first and supports fallbacks
+  ---
+  duration_ms: 27.1915
+  type: 'test'
+  ...
+# Subtest: the product uses corporate foundation tokens
+ok 19 - the product uses corporate foundation tokens
+  ---
+  duration_ms: 18.3594
+  type: 'test'
+  ...
+# Subtest: the Alpha exposes the required product sections
+ok 20 - the Alpha exposes the required product sections
+  ---
+  duration_ms: 7.5269
+  type: 'test'
+  ...
+# Subtest: canonical organization context is explicit and required
+ok 21 - canonical organization context is explicit and required
+  ---
+  duration_ms: 2.0671
+  type: 'test'
+  ...
+# Subtest: unauthenticated requests are denied
+ok 22 - unauthenticated requests are denied
+  ---
+  duration_ms: 0.7488
+  type: 'test'
+  ...
+# Subtest: inactive membership is denied
+ok 23 - inactive membership is denied
+  ---
+  duration_ms: 0.8193
+  type: 'test'
+  ...
+# Subtest: membership in a different organization is denied
+ok 24 - membership in a different organization is denied
+  ---
+  duration_ms: 0.875
+  type: 'test'
+  ...
+# Subtest: authenticated user assertion cannot mismatch
+ok 25 - authenticated user assertion cannot mismatch
+  ---
+  duration_ms: 0.5972
+  type: 'test'
+  ...
+# Subtest: active exact membership is allowed and supplies its role
+ok 26 - active exact membership is allowed and supplies its role
+  ---
+  duration_ms: 2.8717
+  type: 'test'
+  ...
+# Subtest: memory reads and writes are scoped by organization and user
+ok 27 - memory reads and writes are scoped by organization and user
+  ---
+  duration_ms: 9.8664
+  type: 'test'
+  ...
+# Subtest: legacy R1 organization tables cannot act as runtime authority
+ok 28 - legacy R1 organization tables cannot act as runtime authority
+  ---
+  duration_ms: 3.8226
+  type: 'test'
+  ...
+# Subtest: tenant authority contract exposes no organization or membership mutation
+ok 29 - tenant authority contract exposes no organization or membership mutation
+  ---
+  duration_ms: 2.028
+  type: 'test'
+  ...
+# Subtest: runtime has no implicit first-membership selection
+ok 30 - runtime has no implicit first-membership selection
+  ---
+  duration_ms: 2.3073
+  type: 'test'
+  ...
+# Subtest: companion model unifies calendar tasks projects knowledge files and goals
+ok 31 - companion model unifies calendar tasks projects knowledge files and goals
+  ---
+  duration_ms: 44.3427
+  type: 'test'
+  ...
+# Subtest: today brief contains every required planning signal
+ok 32 - today brief contains every required planning signal
+  ---
+  duration_ms: 6.5986
+  type: 'test'
+  ...
+# Subtest: calendar detects conflicts free time and travel buffer suggestions
+ok 33 - calendar detects conflicts free time and travel buffer suggestions
+  ---
+  duration_ms: 3.8059
+  type: 'test'
+  ...
+# Subtest: task sequencing respects priority due date and dependencies remain visible
+ok 34 - task sequencing respects priority due date and dependencies remain visible
+  ---
+  duration_ms: 6.6203
+  type: 'test'
+  ...
+# Subtest: review and automation remain user controlled
+ok 35 - review and automation remain user controlled
+  ---
+  duration_ms: 11.4833
+  type: 'test'
+  ...
+# Subtest: performance budgets cover dashboard search retrieval and brief
+ok 36 - performance budgets cover dashboard search retrieval and brief
+  ---
+  duration_ms: 3.865
+  type: 'test'
+  ...
+# Subtest: companion API is validated rate limited cache aware and write disabled
+ok 37 - companion API is validated rate limited cache aware and write disabled
+  ---
+  duration_ms: 7.9628
+  type: 'test'
+  ...
+# Subtest: Companion Center exposes all modules and accessibility boundaries
+ok 38 - Companion Center exposes all modules and accessibility boundaries
+  ---
+  duration_ms: 15.6844
+  type: 'test'
+  ...
+# Subtest: voice contracts are provider neutral and mocks are deterministic
+ok 39 - voice contracts are provider neutral and mocks are deterministic
+  ---
+  duration_ms: 74.3754
+  type: 'test'
+  ...
+# Subtest: face and lip sync are renderer neutral
+ok 40 - face and lip sync are renderer neutral
+  ---
+  duration_ms: 17.1268
+  type: 'test'
+  ...
+# Subtest: expression policy is bounded and rejects sensitive inference
+ok 41 - expression policy is bounded and rejects sensitive inference
+  ---
+  duration_ms: 23.64
+  type: 'test'
+  ...
+# Subtest: interaction machine models the full embodied lifecycle
+ok 42 - interaction machine models the full embodied lifecycle
+  ---
+  duration_ms: 10.654
+  type: 'test'
+  ...
+# Subtest: browser controls require user action and state privacy exclusions
+ok 43 - browser controls require user action and state privacy exclusions
+  ---
+  duration_ms: 4.1036
+  type: 'test'
+  ...
+# Subtest: memory contract covers all eight domains and lifecycle operations
+ok 44 - memory contract covers all eight domains and lifecycle operations
+  ---
+  duration_ms: 48.7288
+  type: 'test'
+  ...
+# Subtest: memory policy prohibits sensitive silent storage
+ok 45 - memory policy prohibits sensitive silent storage
+  ---
+  duration_ms: 4.3457
+  type: 'test'
+  ...
+# Subtest: v0.4 migration is user scoped and RLS complete
+ok 46 - v0.4 migration is user scoped and RLS complete
+  ---
+  duration_ms: 6.2051
+  type: 'test'
+  ...
+# Subtest: personality modes preserve immutable identity and safety
+ok 47 - personality modes preserve immutable identity and safety
+  ---
+  duration_ms: 4.955
+  type: 'test'
+  ...
+# Subtest: conversation orders memory before knowledge and discloses influence
+ok 48 - conversation orders memory before knowledge and discloses influence
+  ---
+  duration_ms: 2.8955
+  type: 'test'
+  ...
+# Subtest: memory and personality centers expose reversible controls
+ok 49 - memory and personality centers expose reversible controls
+  ---
+  duration_ms: 15.2619
+  type: 'test'
+  ...
+# Subtest: memory supports six domains and user controls
+ok 50 - memory supports six domains and user controls
+  ---
+  duration_ms: 37.7685
+  type: 'test'
+  ...
+# Subtest: migration enables scoped RLS and soft deletion
+ok 51 - migration enables scoped RLS and soft deletion
+  ---
+  duration_ms: 21.578
+  type: 'test'
+  ...
+# Subtest: multimodal session carries all modalities with lifecycle controls
+ok 52 - multimodal session carries all modalities with lifecycle controls
+  ---
+  duration_ms: 73.4887
+  type: 'test'
+  ...
+# Subtest: realtime state machine prevents conflicts and approval bypass
+ok 53 - realtime state machine prevents conflicts and approval bypass
+  ---
+  duration_ms: 8.8279
+  type: 'test'
+  ...
+# Subtest: streaming voice contracts support partials chunks and user control
+ok 54 - streaming voice contracts support partials chunks and user control
+  ---
+  duration_ms: 29.7525
+  type: 'test'
+  ...
+# Subtest: lip sync stays provider neutral and corrects bounded drift
+ok 55 - lip sync stays provider neutral and corrects bounded drift
+  ---
+  duration_ms: 13.6086
+  type: 'test'
+  ...
+# Subtest: expression policy is bounded and content free
+ok 56 - expression policy is bounded and content free
+  ---
+  duration_ms: 6.6141
+  type: 'test'
+  ...
+# Subtest: context fusion isolates prompt injection and separates evidence
+ok 57 - context fusion isolates prompt injection and separates evidence
+  ---
+  duration_ms: 16.9463
+  type: 'test'
+  ...
+# Subtest: meeting and presentation modes remain bounded
+ok 58 - meeting and presentation modes remain bounded
+  ---
+  duration_ms: 8.2952
+  type: 'test'
+  ...
+# Subtest: workspace exposes visible consent stop export delete and accessibility
+ok 59 - workspace exposes visible consent stop export delete and accessibility
+  ---
+  duration_ms: 10.1335
+  type: 'test'
+  ...
+# Subtest: multimodal API rate limits validates and never stores source data
+ok 60 - multimodal API rate limits validates and never stores source data
+  ---
+  duration_ms: 5.3126
+  type: 'test'
+  ...
+# Subtest: performance budgets include interruption face drift and memory
+ok 61 - performance budgets include interruption face drift and memory
+  ---
+  duration_ms: 9.038
+  type: 'test'
+  ...
+# Subtest: registry contract is canonical read only fresh and partial safe
+ok 62 - registry contract is canonical read only fresh and partial safe
+  ---
+  duration_ms: 42.1416
+  type: 'test'
+  ...
+# Subtest: daily brief and intelligence separate facts inferences recommendations
+ok 63 - daily brief and intelligence separate facts inferences recommendations
+  ---
+  duration_ms: 4.7686
+  type: 'test'
+  ...
+# Subtest: all ten dogfooding workflows are evidence grounded and audited
+ok 64 - all ten dogfooding workflows are evidence grounded and audited
+  ---
+  duration_ms: 6.7273
+  type: 'test'
+  ...
+# Subtest: release assistant is complete preview only and cannot write
+ok 65 - release assistant is complete preview only and cannot write
+  ---
+  duration_ms: 11.2524
+  type: 'test'
+  ...
+# Subtest: reliability adds timeout retry circuit breaker cancellation and budgets
+ok 66 - reliability adds timeout retry circuit breaker cancellation and budgets
+  ---
+  duration_ms: 3.7276
+  type: 'test'
+  ...
+# Subtest: operations API is bounded cached cancellable and read only
+ok 67 - operations API is bounded cached cancellable and read only
+  ---
+  duration_ms: 2.8668
+  type: 'test'
+  ...
+# Subtest: operations center exposes required accessible responsive views
+ok 68 - operations center exposes required accessible responsive views
+  ---
+  duration_ms: 5.9304
+  type: 'test'
+  ...
+# Subtest: BASOUL AI is the customer-facing product identity
+ok 69 - BASOUL AI is the customer-facing product identity
+  ---
+  duration_ms: 4.2755
+  type: 'test'
+  ...
+# Subtest: product requires authentication and explicit organization selection
+ok 70 - product requires authentication and explicit organization selection
+  ---
+  duration_ms: 1.3612
+  type: 'test'
+  ...
+# Subtest: every connected AI request carries canonical tenant credentials
+ok 71 - every connected AI request carries canonical tenant credentials
+  ---
+  duration_ms: 1.2417
+  type: 'test'
+  ...
+# Subtest: deployed compatibility variables point to the same canonical authority
+ok 72 - deployed compatibility variables point to the same canonical authority
+  ---
+  duration_ms: 0.7919
+  type: 'test'
+  ...
+# Subtest: Arabic, RTL, responsive and accessibility mechanics are product contracts
+ok 73 - Arabic, RTL, responsive and accessibility mechanics are product contracts
+  ---
+  duration_ms: 1.1788
+  type: 'test'
+  ...
+# Subtest: locale changes preserve the explicit active tenant context
+ok 74 - locale changes preserve the explicit active tenant context
+  ---
+  duration_ms: 0.6389
+  type: 'test'
+  ...
+# Subtest: release candidate freezes all existing subsystems and APIs
+ok 75 - release candidate freezes all existing subsystems and APIs
+  ---
+  duration_ms: 35.5997
+  type: 'test'
+  ...
+# Subtest: performance budgets cover every production metric
+ok 76 - performance budgets cover every production metric
+  ---
+  duration_ms: 15.8979
+  type: 'test'
+  ...
+# Subtest: reliability certification covers failure and recovery
+ok 77 - reliability certification covers failure and recovery
+  ---
+  duration_ms: 12.7701
+  type: 'test'
+  ...
+# Subtest: security certification covers the production threat boundary
+ok 78 - security certification covers the production threat boundary
+  ---
+  duration_ms: 9.9475
+  type: 'test'
+  ...
+# Subtest: health exposes a no-store feature-freeze contract
+ok 79 - health exposes a no-store feature-freeze contract
+  ---
+  duration_ms: 21.7542
+  type: 'test'
+  ...
+# Subtest: production health reports every required subsystem
+ok 80 - production health reports every required subsystem
+  ---
+  duration_ms: 5.2044
+  type: 'test'
+  ...
+# Subtest: accessible loading and recovery boundaries are present
+ok 81 - accessible loading and recovery boundaries are present
+  ---
+  duration_ms: 16.6539
+  type: 'test'
+  ...
+# Subtest: production response headers reduce browser attack surface
+ok 82 - production response headers reduce browser attack surface
+  ---
+  duration_ms: 11.9168
+  type: 'test'
+  ...
+# Subtest: frozen documentation set is complete
+ok 83 - frozen documentation set is complete
+  ---
+  duration_ms: 54.8434
+  type: 'test'
+  ...
+# Subtest: production uses only the native Next.js runtime
+ok 84 - production uses only the native Next.js runtime
+  ---
+  duration_ms: 23.9688
+  type: 'test'
+  ...
+# Subtest: Vercel runs the audited Next.js production build
+ok 85 - Vercel runs the audited Next.js production build
+  ---
+  duration_ms: 4.2062
+  type: 'test'
+  ...
+# Subtest: health route is dynamic, Node.js, versioned, and configuration-safe
+ok 86 - health route is dynamic, Node.js, versioned, and configuration-safe
+  ---
+  duration_ms: 4.0697
+  type: 'test'
+  ...
+# Subtest: live OpenAI adapter implements every provider capability
+ok 87 - live OpenAI adapter implements every provider capability
+  ---
+  duration_ms: 38.6299
+  type: 'test'
+  ...
+# Subtest: conversation never imports vendor adapter
+ok 88 - conversation never imports vendor adapter
+  ---
+  duration_ms: 5.053
+  type: 'test'
+  ...
+# Subtest: retrieval validates sources, duplicates, freshness, and citations
+ok 89 - retrieval validates sources, duplicates, freshness, and citations
+  ---
+  duration_ms: 21.9556
+  type: 'test'
+  ...
+# Subtest: security rejects secrets and constrains requests
+ok 90 - security rejects secrets and constrains requests
+  ---
+  duration_ms: 22.6622
+  type: 'test'
+  ...
+# Subtest: conversation validation explicitly permits only bounded product options
+ok 91 - conversation validation explicitly permits only bounded product options
+  ---
+  duration_ms: 5.5566
+  type: 'test'
+  ...
+# Subtest: connected UI retains accessibility contracts
+ok 92 - connected UI retains accessibility contracts
+  ---
+  duration_ms: 9.5752
+  type: 'test'
+  ...
+# Subtest: unified backend migration is additive and tenant isolated
+ok 93 - unified backend migration is additive and tenant isolated
+  ---
+  duration_ms: 18.0479
+  type: 'test'
+  ...
+# Subtest: platform membership seed is generated and idempotent
+ok 94 - platform membership seed is generated and idempotent
+  ---
+  duration_ms: 7.1966
+  type: 'test'
+  ...
+# Subtest: tools audit reads and block unconfirmed writes
+ok 95 - tools audit reads and block unconfirmed writes
+  ---
+  duration_ms: 17.2343
+  type: 'test'
+  ...
+# Subtest: vision provider contract remains vendor neutral
+ok 96 - vision provider contract remains vendor neutral
+  ---
+  duration_ms: 32.1263
+  type: 'test'
+  ...
+# Subtest: image and document analysis preserve observations, inference, confidence, and citations
+ok 97 - image and document analysis preserve observations, inference, confidence, and citations
+  ---
+  duration_ms: 3.7125
+  type: 'test'
+  ...
+# Subtest: architectural analysis exposes bounded machine-readable structure
+ok 98 - architectural analysis exposes bounded machine-readable structure
+  ---
+  duration_ms: 8.6818
+  type: 'test'
+  ...
+# Subtest: workspace capture is explicit, visible, stoppable, and deletable
+ok 99 - workspace capture is explicit, visible, stoppable, and deletable
+  ---
+  duration_ms: 3.4782
+  type: 'test'
+  ...
+# Subtest: visual privacy rejects malicious inputs and biometric behavior
+ok 100 - visual privacy rejects malicious inputs and biometric behavior
+  ---
+  duration_ms: 3.3925
+  type: 'test'
+  ...
+# Subtest: visual evidence enters agency as untrusted, preview-only evidence
+ok 101 - visual evidence enters agency as untrusted, preview-only evidence
+  ---
+  duration_ms: 3.1527
+  type: 'test'
+  ...
+# Subtest: vision API is bounded and does not persist source content
+ok 102 - vision API is bounded and does not persist source content
+  ---
+  duration_ms: 4.1145
+  type: 'test'
+  ...
+# Subtest: Vision Center supports accessible, responsive evidence workflows
+ok 103 - Vision Center supports accessible, responsive evidence workflows
+  ---
+  duration_ms: 3.2509
+  type: 'test'
+  ...
+1..103
+# tests 103
+# suites 0
+# pass 103
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1574.9212

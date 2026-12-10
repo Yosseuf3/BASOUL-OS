@@ -1,0 +1,91 @@
+[
+  {
+    "repo": "YOSSEUF-Platform",
+    "archived": true,
+    "commit": "489ac64efc75eb0f6fb34b7b48da78d1135c1cb3",
+    "dependencies": {
+      "drizzle-orm": "0.45.2",
+      "next": "16.2.12",
+      "react": "19.2.6",
+      "react-dom": "19.2.6"
+    },
+    "devDependencies": {
+      "@cloudflare/vite-plugin": "1.37.1",
+      "@tailwindcss/postcss": "4.2.1",
+      "@types/node": "22.19.19",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "@vitejs/plugin-react": "6.0.2",
+      "@vitejs/plugin-rsc": "0.5.26",
+      "drizzle-kit": "0.31.10",
+      "eslint": "9.39.4",
+      "eslint-config-next": "16.2.6",
+      "react-server-dom-webpack": "19.2.6",
+      "tailwindcss": "4.2.1",
+      "typescript": "5.9.3",
+      "vinext": "0.0.50",
+      "vite": "8.0.13",
+      "wrangler": "4.92.0"
+    },
+    "manifestStatus": "read"
+  },
+  {
+    "repo": "YOSSEUF-Program-Management",
+    "archived": true,
+    "commit": "894d79391dc9f2b9fbcb02cf27734bae9e09ae5c",
+    "dependencies": null,
+    "devDependencies": null,
+    "manifestStatus": "package.json endpoint returned 404; dependency absence not established"
+  },
+  {
+    "repo": "YOSSEUF-OS-V1",
+    "archived": true,
+    "commit": "f4c998deb844c6a3d2e682362e7c8fffd72aeeef",
+    "dependencies": {
+      "@supabase/supabase-js": "2.49.4",
+      "lucide-react": "0.468.0",
+      "next": "14.2.25",
+      "react": "18.3.1",
+      "react-dom": "18.3.1"
+    },
+    "devDependencies": {
+      "@types/node": "22.10.2",
+      "@types/react": "18.3.18",
+      "@types/react-dom": "18.3.5",
+      "eslint": "8.57.1",
+      "eslint-config-next": "14.2.25",
+      "typescript": "5.7.2"
+    },
+    "manifestStatus": "read"
+  },
+  {
+    "repo": "yosseuf-ai-core",
+    "archived": true,
+    "commit": "979d913b6e4524f94d378f453b4b51c97d0ce8f3",
+    "dependencies": {
+      "drizzle-orm": "0.45.2",
+      "next": "16.2.6",
+      "react": "19.2.6",
+      "react-dom": "19.2.6"
+    },
+    "devDependencies": {
+      "@cloudflare/vite-plugin": "1.37.1",
+      "@tailwindcss/postcss": "4.2.1",
+      "@types/node": "22.19.19",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "@vitejs/plugin-react": "6.0.2",
+      "@vitejs/plugin-rsc": "0.5.26",
+      "drizzle-kit": "0.31.10",
+      "eslint": "9.39.4",
+      "eslint-config-next": "16.2.6",
+      "react-server-dom-webpack": "19.2.6",
+      "tailwindcss": "4.2.1",
+      "typescript": "5.9.3",
+      "vinext": "0.0.50",
+      "vite": "8.0.13",
+      "wrangler": "4.92.0"
+    },
+    "manifestStatus": "read"
+  }
+]

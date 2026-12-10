@@ -1,0 +1,5234 @@
+[
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/SECURITY.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/process_budget.py"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/requirements.lock"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/resource_runner.py"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/test_security.py"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".easignore"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".env.example"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".gitattributes"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/ISSUE_TEMPLATE/bug_report.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/ISSUE_TEMPLATE/feature_request.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/android-preview-trigger-20261027.txt"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/pull_request_template.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/android-security-release.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/basoul-android-preview-build.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/basoul-android-preview-status.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/basoul-ios-development-build.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/basoul-ios-simulator-build.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/basoul-ios-simulator-status.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/basoul-phase-6-mobile-runtime.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/cad-gateway.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/experiment-zod4-compat.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/publish-basoul-beta1-release.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/publish-basoul-beta2-release.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/publish-basoul-rc2-release.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/publish-basoul-v4-release.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".github/workflows/quality.yml"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": ".gitignore"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "CHANGELOG.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "CONTRIBUTING.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "COPYRIGHT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "DEPLOYMENT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "IAM_VERIFICATION_REPORT_v3.1.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "INSTALL.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "LICENSE"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "MIGRATION_GUIDE_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "README_AR.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_CHECKLIST.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v3.0.2.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v3.0.3.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v3.1.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v4.0.0-beta.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v4.0.0-beta.2.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v4.0.0-rc.2.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RELEASE_NOTES_v4.0.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "RLS_REPORT_v3.1.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "SECURITY.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "TEST_REPORT_v3.1.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "YVL_IMPLEMENTATION_REPORT_v1.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/administration/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/architecture/cad/health/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/architecture/cad/ingest/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/architecture/scene/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/geography/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/integrations/ai/conversation/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/platform/gateways/[gateway]/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/platform/modules/[module]/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/platform/organizations/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/platform/workspaces/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/api/workspace/[resource]/route.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/architecture/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/architecture/pdf-image/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-approved-assets.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-i18n.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-polish.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-product-surfaces.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-review/brand-lockup.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-review/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-review/review.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-visual-truth.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/error.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/forgot-password/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/foundation-architecture.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/globals.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/layout.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/login/login.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/login/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/manifest.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/onboarding/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/reset-password/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/set-password/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/set-password/set-password.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/settings/organization/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/settings/profile/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/signup/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/template.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/yvl-review/page.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/BRAND_STATUS.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/MIGRATION_BOUNDARY.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/PHASE_2_VISUAL_BRANDING_PLAN.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_1024.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_128.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_180.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_192.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_256.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_32.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_512.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_64.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_Approved_Crop.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_AI_Lockup.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_AI_Lockup_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_LABS_Lockup.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_LABS_Lockup_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_ONE_Lockup.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_ONE_Lockup_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/symbol/BASOUL_Symbol_Master.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/symbol/BASOUL_Symbol_Master_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/wordmark/BASOUL_Wordmark_Master.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/wordmark/BASOUL_Wordmark_Master_4x.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/foundation/SUPPLIED_README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/APPROVAL_CHECKLIST.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/BRAND_TRANSITION_RULES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/DEPENDENCY_MAP.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/MIGRATION_ARCHITECTURE_v1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/MIGRATION_INVENTORY.csv"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/MIGRATION_PHASES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_1_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_2_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_2_INVENTORY_ADDENDUM.csv"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_3B_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_3C_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_3_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_4_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_4_READINESS_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_5_EXECUTION_REPORT.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/PHASE_6_MOBILE_RUNTIME_VALIDATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/REDIRECT_MATRIX.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/RENAME_POLICY.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/migration/ROLLBACK_PLAN.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/preview/index.html"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/reference/BASOUL_Product_Family_Approved_Reference.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/specs/SHA256_MANIFEST.csv"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/specs/manifest.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/commands/quick-create.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/i18n/language-provider.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/i18n/language-toggle.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/shell/platform-navigation.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/shell/workspace-switcher.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/ui/yvl-primitives.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "components/ui/yvl-primitives.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "core/intelligence/alert-engine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "core/intelligence/decision-engine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "core/intelligence/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "core/intelligence/priority-engine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "core/intelligence/summary-engine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "core/intelligence/types.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/005_clients_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/006_content_studio_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/007_knowledge_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/008_finance_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/009_activity_feed_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/010_notification_center.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "database/migrations/011_architectural_intelligence_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/CHANGELOG.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/GOVERNANCE.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/PRINCIPLES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/VERSIONING.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/YVL_APPROVAL_CHECKLIST_v1.0.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/assets/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/branding/clear-space.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/branding/logo-system.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/branding/logo-usage.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/badges.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/corners.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/dividers.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/frames.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/glow-effects.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/hud/progress.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/iconography/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/iconography/icon-rules.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/illustration/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/illustration/cityscape.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/illustration/global-earth.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/illustration/light-trails.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/illustration/network.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/illustration/tech-schematics.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/motion/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/motion/micro-interactions.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/motion/transitions.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/patterns/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/patterns/circuit-lines.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/patterns/dot-matrix.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/patterns/gradient-streaks.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/patterns/hex-grid.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/patterns/radial-rings.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/colors.schema.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/motion.schema.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/radii.schema.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/shadows.schema.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/spacing.schema.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/schemas/typography.schema.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/showcase/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/showcase/index.html"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/showcase/showcase.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/social/linkedin.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/social/shared-rules.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/social/x.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/tokens/colors.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/tokens/motion.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/tokens/radii.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/tokens/shadows.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/tokens/spacing.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/tokens/typography.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/ui/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/ui/components.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "design-system/yvl/ui/states.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/AI_ROADMAP.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/API_REPORT_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/ARCHITECTURAL_INTELLIGENCE_ROADMAP.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/BREAKING_CHANGES_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/BUILD_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/CAD_INGESTION_V1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/DATABASE_REPORT_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/FOUNDING_PRINCIPLES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/HEALTH_CHECK.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/MIGRATION_REPORT_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/MOBILE_IOS_ROADMAP.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/ORGANIZATION_FOUNDATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/PLATFORM_ARCHITECTURE_REPORT_v4.0.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/PLATFORM_ARCHITECTURE_v1.4.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/PLATFORM_MANIFEST.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/PRODUCT_PRINCIPLES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/ROADMAP.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/SYSTEM_ARCHITECTURE_SPECIFICATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/UNIFIED_BUSINESS_MODULES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/V1_READINESS_ARCHITECTURE.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/VISION_2030.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/WORKSPACE_ARCHITECTURE.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/ADR-003-foundation-semantic-contract.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_AI_CORE_RETIREMENT_EXTRACTION_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_ECOSYSTEM_PASS_B_DEPENDENCY_OVERLAP_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_ECOSYSTEM_PASS_C_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_ECOSYSTEM_PASS_C_CAPABILITY_AUDIT_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_ECOSYSTEM_PASS_D_EVIDENCE_AND_DECISION_DOSSIER_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_ECOSYSTEM_PASS_E_INFRASTRUCTURE_VERIFICATION_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/BASOUL_ECOSYSTEM_REPOSITORY_STUDY_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/architecture/LEGACY_OS_V1_ARCHIVE_READINESS_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/android-4.0.0-build32-login.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/executive-dashboard-v1.0.0.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/yvl-product-desktop.jpg"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/yvl-product-mobile.jpg"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/audits/REPOSITORY_AND_PLAY_LAUNCH_2026-10-28.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/design-system/BASOUL_EXECUTIVE_VISUAL_QA.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/design-system/BASOUL_VISUAL_SOURCE_OF_TRUTH.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/design-system/BASOUL_YVL_PRODUCT_INTEGRATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/design-system/MOBILE_BRAND_REMEDIATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/design-system/yvl-style-inventory.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/legacy/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/mobile/IOS_DEVICE_SIGNING_BOOTSTRAP.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/mobile/ORGANIZATION_CONTEXT_REMEDIATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/mobile/TASK_MUTATION_SAFETY.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/BASOUL_ECOSYSTEM_INTEGRATION_AUDIT_2026-08-30.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/BASOUL_ECOSYSTEM_READINESS_2026-08-31.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/BASOUL_RUNTIME_REGISTRY_2026-08-28.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/P0_PROJECT_FILES_RLS_REMEDIATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/PR_177_MOBILE_ZOD_REMEDIATION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/PR_177_SECURITY_DEPENDENCY_DECISION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/RELEASE_RECOVERY_2026_10_25.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/operations/REPOSITORY_RELEASE_CLEANUP_BUILD32.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/qa/MOBILE_MODAL_SCROLL_REGRESSION_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/ANDROID_SECURITY_CLOSURE_BUILD33_2026-10-28.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/ANDROID_V4_0_0_BUILD32_2026-10-27.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/BASOUL_BETA_1_RELEASE_CHANNEL.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/BASOUL_BETA_1_VERIFICATION_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/BASOUL_BETA_PRODUCTION_TRIGGER_2026-08-10.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/BASOUL_v4.0.0-beta.2.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/BASOUL_v4.0.0-beta.2_RELEASE_GATE.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/BASOUL_v4.0.0-rc.1_RELEASE_GATE.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/google-play/FIRST_LAUNCH.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/google-play/assets/app-icon-512.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/google-play/assets/feature-graphic-1024x500.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "eslint.config.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/activity/activity-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/administration/administration-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/architecture-editor-panel.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/architecture-persistence-client.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/architecture-review-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/cad-door-swing.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/cad-opening-topology.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/cad-review-panel.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/cad-wall-thickness.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pascal-bootstrap.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pascal-cad-scene.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pascal-cad-semantic-scene.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pascal-reconciled-scene.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pascal-runtime-viewer.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pascal-scene-editing.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pdf-image-review-view-source.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/pdf-image-review-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/architecture/plan-overlay-viewer.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/dashboard/dashboard-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/dashboard/dashboard-visual-truth.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/finance/finance-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/global-search.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "features/notifications/notifications-view.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/architecture/drawing-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/architecture/plan-understanding-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/architecture/review-comment-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/architecture/review-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/auth/authorized-workspace.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/auth/user-identity.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/config/app-info.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/data/authorized-workspace-client.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/data/os-repository.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/data/workspace-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/events/activity-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/notifications/notification-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/organizations/administration.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/organizations/context.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/organizations/onboarding.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/organizations/policy.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/organizations/rbac.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/organizations/settings.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/platform/gateway-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/platform/module-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/projects/project-file-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/projects/project-note-service.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/supabase.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "lib/types.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/.easignore"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/.env.example"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/App.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/app.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/assets/icon.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/eas.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/metro.config.js"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/scripts/test-security-patches.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/components/Screen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/components/yvl-primitives.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/config/supabase.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/decision/executive.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/executive/decisionEngine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/executive/executiveKernel.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/executive/healthEngine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/executive/predictiveEngine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/executive/types.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/account/AccountScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/administration/AdministrationScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/architecture/architecture-review-screen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/auth/LoginScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/auth/mobileAuth.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/command-center/CommandCenterScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/create/CreateTaskScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/dashboard/DashboardScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/notifications/NotificationsScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/projects/ProjectsScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/search/GlobalSearchScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/tasks/TasksScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/features/timeline/TimelineScreen.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/organizations/OrganizationBar.tsx"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/organizations/context.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/organizations/operation.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/permissions/organization.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/services/organizations.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/services/workspace.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/src/types/domain.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/tsconfig.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "next.config.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architectural-intelligence/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architectural-intelligence/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architectural-intelligence/src/review-session.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architectural-intelligence/src/types.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architecture-engine/src/ifc.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architecture-engine/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architecture-engine/src/persistence.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architecture-engine/src/reconciliation.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/architecture-engine/src/tools.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/basoul-yvl-adapter/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/basoul-yvl-adapter/src/identity.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/basoul-yvl-adapter/src/identity.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/basoul-yvl-adapter/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/basoul-yvl-adapter/src/native.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/basoul-yvl-adapter/src/web.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cad-ingestion/src/floor-graph.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cad-ingestion/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cad-ingestion/src/semantic-rooms.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cognitive-core/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cognitive-core/src/confidence-engine.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cognitive-core/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cognitive-core/src/pipeline.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/cognitive-core/src/types.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/core/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/core/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/core/src/workspaces.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/decision-engine/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/decision-engine/src/executive-insight.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/decision-engine/src/executive-timeline.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/decision-engine/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/decision-engine/src/types.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/event-bus/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/event-bus/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/intelligence/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/intelligence/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/intelligence/src/workspace-health.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/config.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/contracts.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/loader.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/manifest.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/navigation.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/platform/src/registry.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/services/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/services/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/shared-types/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/shared-types/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/types/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/ui-tokens/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/ui-tokens/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/ui-tokens/src/native.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/generated/manifest.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/generated/react-native.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/generated/tokens.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/generated/yvl.css"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/package.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/src/colors.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/src/motion.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/src/radii.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/src/spacing.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "packages/yvl-tokens/src/typography.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "proxy.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "public/icons/basoul-192.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "public/icons/basoul-512.png"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "public/icons/yosseuf-os-192.svg"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "public/icons/yosseuf-os-512.svg"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/README.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/data/existing-candidate-ranking.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/data/filter-funnel.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/data/reference-data.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/data/rejected-candidates.csv"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/data/run-summary.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/data/top-100.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/filters/index.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/generator/index.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/generator/run.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/BRAND_GENESIS_REPORT_v1.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/FINAL_5.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/FINAL_BRAND_DECISION.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/REJECTED_CANDIDATES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/TOP_100_NAMES.csv"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/TOP_10_DEEP_REVIEW.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/reports/TOP_30_NAMES.md"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/scoring/index.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/tests/brand-genesis.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/analyze-bundle.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/audit-mobile-production.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/audit-yvl-product-styles.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/check-release-consistency.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/generate-basoul-identity.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/generate-yvl-tokens.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/test-project-files-rls.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/validate-accessibility.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/validate-foundation.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/validate-yvl-product-compliance.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/validate-yvl-tokens.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/vercel-ignore-build.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/vercel-ignore-cad-build.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "scripts/yvl-artifacts.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/functions/architectural-analyze-v2/deno.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/functions/architectural-analyze-v2/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/functions/architectural-analyze/deno.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/functions/architectural-analyze/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/functions/organization-admin/deno.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/functions/organization-admin/index.ts"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.1.0.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.1.1.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.3.0.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.5.0.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.6.0.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.7.0.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.8.0.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.9.2.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v0.9.3.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v1.0.0_rc1.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v1.1.1.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.11.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.21.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.22.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.5.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.6.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_alpha.9.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.2.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migration_v3.0.0_beta.3.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204800_clients_baseline_repair.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204811_iam_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204818_iam_rls.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260802204825_iam_indexes.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260805000100_platform_organization_workspaces.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260809175830_secure_member_invitations.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260809181500_administration_audit_actions.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260809182500_invitation_audit_index.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260809193000_basoul_administration_boundaries.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260822121500_owner_onboarding_tenant_isolation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260822130633_allow_membership_changed_activity_event.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260824004500_architecture_scenes.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260828002500_architecture_scenes_privilege_hardening.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260828035500_project_files_tenant_upload_repair.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260828042500_project_files_storage_policy_name_collision_fix.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260828044500_architectural_drawings_tenant_upload_repair.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20260828051000_architectural_analysis_tenant_context_repair.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/migrations/20261025043328_invitation_owner_null_guard.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "supabase/schema.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/administration-permissions.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/android-audit-policy.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/android-build-security-boundary.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architectural-analysis-tenant-context.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architectural-drawings-tenant-upload.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architectural-hybrid-parser.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-ai-tools.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-direct-manipulation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-editing-foundation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-foundation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-geometry-reconciliation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-ifc-gateway.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-persistence.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-primary-entry.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-runtime-persistence.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-workspace-persistence-ui.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-workspace.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/basoul-ai-runtime-contract.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-2d-opening-overlay.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-door-swing-fidelity.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-health-route.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-ingest-boundary.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-ingestion.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-launch-readiness.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-native-opening-geometry.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-opening-topology.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-review-workspace.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-semantic-rooms.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-shx-decoding.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-wall-thickness-analysis.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/commercial-readiness-metadata.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-regression.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-reproduce.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-seed.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/foundation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/google-play-production.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/i18n-legacy-bridge.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/login-release-label.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/mobile-brand-identity.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/mobile-logout.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/mobile-organization-context.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/organization-foundation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-camera-fit.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-door-visibility.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-provenance-gate.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-semantic-integration.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-wall-coverage.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-live-wiring.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-node-id-compatibility.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/platform-foundation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/project-file-upload-integrity.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/project-files-storage-policy-collision.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/rls-write-boundary.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/secure-member-invitations.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/signup-geography.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/tenant-owner-onboarding.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/unified-modules.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/user-identity.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/vercel-ignore-build.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/vercel-ignore-cad-build.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/workspace-resource-ordering.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/yvl-foundation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/yvl-product-integration.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/yvl-review-layer.test.mjs"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/Dockerfile"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/Dockerfile.vercel"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/cad_ingest.py"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/requirements.txt"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/server.py"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/shx_decode.py"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tsconfig.json"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "vercel.json"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": ".env.example"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": ".github/workflows/android-preview.yml"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": ".github/workflows/ci.yml"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": ".github/workflows/mobile-quality.yml"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": ".github/workflows/quality.yml"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": ".gitignore"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "DOMAIN_ACCOUNTING_BASOUL_NET.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "README.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "RELEASE_NOTES_v1.3.1.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "VERSION"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/accounts/accounts.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/accounts/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/api/team/invitations/route.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/approved-brand-assets.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/assets/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/auth/callback/route.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/basoul-v08.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/basoul-yvl-system.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/contacts/[id]/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/contacts/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/credit-notes/[id]/print/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/credit-notes/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/customers/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/dashboard-os-isolation.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/dashboard/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/desktop-composition-v2.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/desktop-yvl-polish.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/expenses/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/financial-position/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/globals.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/items/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/journals/[entryId]/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/journals/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/layout.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/login/login.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/login/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/mobile-responsive.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/mobile-shell-correction.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/mobile-shell-polish.css"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/onboarding/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/orders/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/payments/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/privacy/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/purchases/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/quotes/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/receipts/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/aging/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/cash-flow/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/cash-ledger/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/income-statement/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/inventory/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/ledger/[entryId]/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/ledger/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/reports/trial-balance/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/sales-returns/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/sales/[id]/edit/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/sales/[id]/print/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/sales/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/settings/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/suppliers/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/team/accept/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/team/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "app/vat-report/page.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/account-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/address-location-fields.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/app-shell.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/auth-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/basoul-mobile-navigation.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/company-profile-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/contact-edit-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/contact-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/credit-note-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/financial-summary-chart.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/general-disbursement-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/inventory-adjustment-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/invoice-draft-editor-v12.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/invoice-draft-editor.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/item-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/language-switcher.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/manual-journal-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/onboarding-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/print-button.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/purchase-invoice-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/purchase-invoice-reversal-button.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/receipt-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/sales-document-actions.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/sales-document-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/sales-invoice-form-v12.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/sales-invoice-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/sign-out-button.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/supplier-payment-form.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "components/zatca-phase1-card.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/ACCOUNTING_CANONICAL_TENANT_MIGRATION.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/ACCOUNTING_TENANT_ROLLBACK_PLAN.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/ACCOUNTING_TENANT_VALIDATION_MATRIX.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/ACCOUNT_HIERARCHY_V150_ACTIVATION.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/baselines/ACCOUNTING_CORE_STABLE_BASELINE.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/baselines/README.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_ROLLBACK_2026-08-31.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_VALIDATION_2026-08-31.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_VALIDATION_CHECKLIST_2026-08-31.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/operations/CANONICAL_TENANT_VALIDATION_DECISION_2026-08-31.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/releases/V1_7_FINANCIAL_REPORTING_RC.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "docs/releases/V1_8_ACCOUNTING_OPERATIONS_ALPHA.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/account-taxonomy.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/accounting-capabilities.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/canonical-membership.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/current-membership.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/financial-reporting.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/i18n.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/locale.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/operational-i18n.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/supabase/client.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/supabase/config.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "lib/supabase/server.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/.env.example"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/ANDROID_LAUNCH_READINESS.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/ANDROID_RELEASE_RC.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/BETA2_FINAL_RUNTIME_GATE.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/BETA2_ROADMAP.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/GOOGLE_PLAY_APP_CONTENT_DRAFT.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/GOOGLE_PLAY_DATA_SAFETY_DRAFT.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/GOOGLE_PLAY_LISTING_DRAFT.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/PLAY_STORE_RELEASE.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/README.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app.json"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/_layout.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/index.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/invoice-detail.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/privacy.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/purchase-invoice.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/reports.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/sales-invoice.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/app/settlement.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/assets/BASOUL_App_Icon_1024.png"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/components/contact-editor.tsx"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/eas.json"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/lib/accounting-capabilities.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/lib/accounting-data.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/lib/membership.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/lib/organization-context.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/lib/reporting.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/lib/supabase.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/package.json"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/scripts/prepare-approved-assets.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/scripts/verify-release-assets.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v1-reference.png"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v2-candidate.png"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/store-assets/README.md"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/tsconfig.json"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "next-env.d.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "next.config.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "package.json"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "proxy.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/functions/send-team-invitation/index.ts"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223419_zatca_phase1_foundation.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816223641_zatca_phase1_readiness_gate.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816224500_zatca_contact_vat_registration_cleanup.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816224700_zatca_audit_schema_alignment.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233257_zatca_phase1_credit_debit_notes_v122.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233332_zatca_phase1_note_immutability_v122.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233556_zatca_phase1_balance_view_security_v122.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816233800_zatca_phase1_note_rpc_guard_v122.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234056_zatca_phase1_note_rpc_permissions_v122.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260816234302_zatca_security_hardening_v122.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817003500_v1_3_legacy_invoice_returns_compatibility.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817021700_zatca_phase1_validation_layer_v121.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260817220000_v1_3_inventory_alerts_and_vat_reporting.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260820143000_atomic_sales_receipt_posting.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821165500_atomic_sales_invoice_issue_and_post.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821195000_fix_regression_defects.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201000_security_rls_and_fk_index_hardening.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260821201100_split_authenticated_all_policies.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822011500_team_access_v140.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260822012500_team_invitation_accept_v140.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828214000_account_hierarchy_v150.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260828232500_security_performance_cleanup_v151.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829014500_general_disbursement_v160.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260829203000_manual_journal_operations_v180.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831151239_canonical_tenant_shadow_adapter_v181.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260831190000_canonical_invitation_boundary_v190.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260904183500_fix_onboarding_canonical_membership_v191.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926132513_mobile_sales_invoice_workspace_v201.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260926143900_mobile_purchases_receipts_payments_v202.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260927084006_android_020_physical_gate_reconciliation.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "supabase/migrations/20260928134730_canonical_purchase_invoice_reversal.sql"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/android-physical-gate-v203.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/canonical-invitation-boundary.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/canonical-membership-contract.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/mobile-invoice-detail-navigation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/onboarding-canonical-membership-v191.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/purchase-invoice-reversal-v204.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tsconfig.json"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": ".env.example"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": ".github/workflows/ci.yml"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": ".gitignore"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "CHANGELOG.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "COPYRIGHT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "MIGRATION_NOTES_v1.0.0.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "PRODUCTION_CERTIFICATE_v1.0.0.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "PRODUCTION_READY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "README.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.1.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.1.1-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.2.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.3.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.3.1.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.4.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.5.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.6.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.7.0-beta.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.7.5-beta.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.8.0-beta.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v0.9.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "RELEASE_NOTES_v1.0.0.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v0.5.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v0.6.0-alpha.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v0.7.0-beta.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v0.7.5-beta.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v0.8.0-beta.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v0.9.0-rc.1.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "VERIFICATION_v1.0.0.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/agency-center.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/agency/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/companion/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/conversation/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/health/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/memory/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/multimodal/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/operations/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/personality/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/sessions/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/api/vision/route.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/basoul-ai-workspace.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/basoul-auth.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/basoul-brand.css"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/basoul-product.css"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/basoul-storage.css"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/chatgpt-auth.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/companion-center.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/companion.css"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/embodied-controls.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/error.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/global-error.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/globals.css"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/layout.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/loading.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/memory-personality-center.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/multimodal-workspace.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/operations-center.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/page.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/r1-workspace.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "app/vision-center.tsx"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/approval/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/audit/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/execution/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/permissions/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/planner/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/reports/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/risk/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/scheduler/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/state-machine/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/types.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "apps/r1/src/agency/undo/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ACCESSIBILITY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ADMINISTRATOR_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ADR.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/AGENCY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/API.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/API_FREEZE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/APPROVALS.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ARCHITECTURAL_ANALYSIS.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ARCHITECTURE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ARCHITECTURE_BOOK.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/AUDIT_REPORTS.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/BACKUP_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/BASOUL_AI_FOUNDATION_AUDIT_2026-08-23.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/BASOUL_AI_PRODUCTIZATION_PHASE_1.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/BASOUL_AI_PRODUCT_SURFACE_ACCEPTANCE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/BASOUL_ECOSYSTEM_AUDIT_2026-08-24.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/BASOUL_FIRST_REAL_PRODUCT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/CANONICAL_TENANT_CONTEXT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/COMPANION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/CONNECTED_INTELLIGENCE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/CONTEXT_FUSION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/DAILY_BRIEF.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/DEPLOYMENT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/DEVELOPMENT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/DIGITAL_FACE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/DOCUMENT_VISION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/DOGFOODING.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ECOSYSTEM_REGISTRY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/EMBODIED_INTERACTION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/EMOTION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ENGINEERING_MEMORY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/EXECUTION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/EXPRESSION_POLICY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/LIP_SYNC.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/MEETING_MODE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/MEMORY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/MEMORY_POLICY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/MODULES.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/MULTIMODAL.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/OBSERVABILITY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/OPERATIONS_CENTER.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/OPERATIONS_RUNBOOK.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PERFORMANCE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PERSONALITY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PERSONALITY_MODES.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PRESENTATION_MODE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PRIVACY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PRIVACY_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PRODUCTION_CERTIFICATION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PROJECT_INTELLIGENCE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/PROVIDERS.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/REALTIME_INTERACTION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/RECOVERY_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/RELEASE_ASSISTANT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/RELIABILITY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/RETRIEVAL.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/ROADMAP.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/SECURITY.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/SECURITY_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/SUPABASE_CONSOLIDATION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/THREAT_MODEL.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/TOOLS.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/TURN_TAKING.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/USER_GUIDE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/VISION.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/VISUAL_EVIDENCE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/VOICE.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/VOICE_STREAMING.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/WHITEPAPER.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/WHITEPAPER_DRAFT.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/WORKSPACE_AWARENESS.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "docs/reference/CHATGPT_HOSTED_IDENTITY_PATTERN.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "eslint.config.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "next.config.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "package.json"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/ai-storage/server.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/animation/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/companion/engine.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/companion/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/companion/mock.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/companion/types.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/conversation/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/emotion/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/integrations/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/interaction-state/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/knowledge/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/memory/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/memory/policy.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/memory/server.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/fusion.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/modes.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/performance.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/session.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/state-machine.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/multimodal/types.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/operations/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/operations/intelligence.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/operations/registry.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/operations/release.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/operations/reliability.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/operations/types.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/orchestration/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/personality/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/production/budgets.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/production/certification.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/production/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/production/reliability.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/production/security.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/adapters.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/base.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/config.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/mock.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/openai.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/registry.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/providers/types.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/sdk/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/security/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/tenant-context/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/tenant-context/server.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/ui/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/adapters.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/agency.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/engine.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/mock.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/privacy.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/registry.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/vision/types.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "packages/voice/index.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "proxy.ts"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "public/favicon.svg"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "public/file.svg"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "public/globe.svg"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "public/window.svg"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "scripts/live-provider.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/ROLLBACK.md"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608010001_r1_durable_memory.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608010002_r1_memory_personality.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608010003_r1_memory_audit_index.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608040001_r1_unified_platform.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608040002_r1_unified_platform_grants.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608040003_r1_unified_platform_indexes.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608040004_r1_seed_platform_memberships.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608230001_basoul_ai_canonical_domain_storage.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "supabase/migrations/202608230002_basoul_ai_foreign_key_indexes.sql"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/agency-v05.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/ai-domain-storage.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/architecture.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/canonical-tenant-context.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/companion-v08.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/embodied-interaction.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/memory-personality-v04.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/memory.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/multimodal-v07.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/operations-v075.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/product-surface.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/production-candidate-v09.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/production-readiness.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/provider-contract.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/retrieval.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/security-accessibility.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/supabase-consolidation.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/tool-permissions.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/vision-v06.test.mjs"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tsconfig.json"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "vercel.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": ".github/workflows/quality.yml"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": ".gitignore"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "BASOUL_VISUAL_BOUNDARY.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "CHANGELOG.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "COPYRIGHT.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "LICENSE"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "README.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "apps/docs/index.html"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "apps/docs/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/CONSUMER_INTEGRATION_CONTRACT.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/PACKAGE_DISTRIBUTION_CONTRACT.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/RELEASE.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/brand/principles.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/components/button.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/components/forms.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/components/getting-started.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/accessibility.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/color.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/iconography.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/motion.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/spacing-layout.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/theming.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/foundations/typography.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/migration/BASOUL_DESIGN_SYSTEM_RENAME_READINESS_2026-08-23.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "docs/migration/from-yosseuf-os.md"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/badge.tsx"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/button.tsx"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/card.tsx"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/index.ts"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/input.tsx"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/select.tsx"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/styles.css"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/src/utils.ts"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/components/tsconfig.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/config/eslint.js"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/config/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/config/typescript.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/css/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/css/src/foundation.css"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/icons/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/icons/src/index.js"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/motion/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/motion/src/index.js"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/tailwind/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/tailwind/src/index.js"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/themes/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/tokens/package.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/tokens/src/index.js"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/tokens/src/themes.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "packages/tokens/src/tokens.json"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "scripts/build.mjs"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "scripts/check.mjs"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "tests/component-contract.test.mjs"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "tests/foundation.test.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": ".github/CODEOWNERS"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": ".github/workflows/ci.yml"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": ".gitignore"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "CONTRIBUTING.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "COPYRIGHT.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "GOVERNANCE.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "SECURITY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "app/basoul-brand.css"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "app/foundation.css"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "app/globals.css"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "app/layout.tsx"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "app/page.tsx"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "app/portal/page.tsx"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/ARCHITECTURE.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/ATLAS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0000-template.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0001-establish-yosseuf-hq.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0002-trunk-based-development.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0003-semantic-versioning.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0004-repository-metadata-source-of-truth.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0005-foundation-semantic-contract.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/0006-ecosystem-manifest-source-of-truth.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-001-evolutionary-modular-platform.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-002-repository-strategy.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-003-shared-package-strategy.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-004-service-extraction-policy.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-005-data-ownership.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-006-dependency-direction.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-007-r1-r2-boundary.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-008-hq-authority.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-009-local-offline-strategy.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/ADR-P20-010-mobile-desktop-strategy.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "architecture/decisions/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/ECOSYSTEM.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/MISSION.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/ONBOARDING.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/PRODUCTS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/REPOSITORY_TEMPLATE.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/VISION.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/architecture/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/consolidation/CONSOLIDATION_COMPLETE_2026-08-30.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/consolidation/LEGACY_REPOSITORY_AUDIT_2026-08-29.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/consolidation/PLATFORM_PMO_ABSORPTION_2026-08-29.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/engineering/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/governance/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/legacy/ai-core/chatgpt-auth.ts"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/legacy/ai-core/design-system-migration.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/operations/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/operations/SUPABASE_PROJECT_REGISTRY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/AI_CORE_ARCHIVE_VERIFICATION_2026-08-10.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/AI_CORE_RETIREMENT_2026-08-10.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/AI_CORE_STATUS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/CI_GAPS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/DOCUMENTATION_GAPS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/EXECUTIVE_SUMMARY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/OPEN_QUESTIONS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/OS_LIFECYCLE.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/REGISTRY_GAPS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/RISK_REGISTER.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/reconciliation/VERIFICATION_REPORT.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/releases/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/releases/YOSSEUF_OS_v3.1.0_PRODUCTION.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/roadmap/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "docs/standards/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "eslint.config.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/BASOUL_VISUAL_IDENTITY_CONTRACT.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/CI_BASELINE.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/COPYRIGHT_POLICY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/DATA_OWNERSHIP.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/DOCUMENTATION_STANDARD.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/LEGACY_OS_V1_ARCHIVE_VERIFICATION.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/PMO_APPROVAL.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/ci-baseline.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/data-ownership.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/examples/document-metadata/adr.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/examples/document-metadata/architecture.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/examples/document-metadata/product-guide.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/examples/document-metadata/release-notes.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/examples/document-metadata/research.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/examples/document-metadata/security-guide.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/repository-consolidation/2026-08-29-retirement-approval.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "governance/repository-consolidation/2026-08-29.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "manifest/ecosystem.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "next.config.ts"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "operations/OBSERVABILITY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "operations/OPERATING_MODEL.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "operations/runbooks/incident-response.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "operations/runbooks/rollback.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "operations/runbooks/service-degradation.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "package.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "pmo/CURRENT_STATE.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "pmo/archive/2026-08-02/PORTFOLIO_STRATEGY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "pmo/archive/2026-08-02/PROGRAM_CHARTER.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "pmo/archive/2026-08-02/PROJECT_REGISTRY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "public/favicon.svg"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "registry/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/ECOSYSTEM_v1.0.0.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/LAUNCH_REPORT.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/MIGRATION_SUMMARY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/PLATFORM_2_PHASE_0.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/PLATFORM_v2.0.0.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/RELEASES.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/RELEASE_PROCESS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/VERSION_MATRIX.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "releases/YOSSEUF_HQ_v1.0.0.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "roadmap/ROADMAP.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "schemas/ci-baseline.schema.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "schemas/data-ownership.schema.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "schemas/document-metadata.schema.json"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/analyze-bundle.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/scan-secrets.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/validate-design-system.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/validate-docs.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/validate-foundation.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/validate-governance.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/validate-phase0.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "scripts/validate-registry.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "standards/APIS.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "standards/DOCUMENTATION.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "standards/ENGINEERING.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "standards/SECURITY.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "templates/COPYRIGHT.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "templates/ci/README.md"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "templates/ci/baseline.yml"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "tests/hq-contracts.test.mjs"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "tsconfig.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": ".env.example"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": ".github/workflows/ci.yml"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": ".gitignore"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": ".openai/hosting.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "ARCHITECTURE.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "BENCHMARKS.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "CHANGELOG.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "CONTRIBUTING.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "COPYRIGHT.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "COST_GOVERNANCE.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "ETHICS.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "EVALUATION.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "EXPERIMENTS.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "GOVERNANCE.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "PRIVACY.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "R2_TO_R1.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "RESEARCH_METHOD.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "RESEARCH_TRACKS.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "ROADMAP.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "SECURITY.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "VISION.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "app/chatgpt-auth.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "app/globals.css"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "app/layout.tsx"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "app/page.tsx"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "benchmarks/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "benchmarks/agents/spec.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "benchmarks/memory/spec.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "benchmarks/multimodal/spec.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "benchmarks/privacy/spec.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "benchmarks/safety/spec.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "build/sites-vite-plugin.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/architecture/ADR-0001-isolation.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/architecture/ADR-0002-offline-default.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/ethics/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/findings/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/governance/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/promotion-process/R2_TO_R1.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/release-notes/v0.1.0.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/research-method/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/safety/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/verification/DEPENDENCY_AUDIT.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/verification/v0.1.0.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "docs/vision/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "eslint.config.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/active/R2-HAC-001.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/active/R2-LOCAL-001.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/active/R2-MA-001.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/active/R2-MEM-001.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/active/R2-MM-001.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/completed/.gitkeep"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/paused/.gitkeep"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/promoted/.gitkeep"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "experiments/rejected/.gitkeep"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "next.config.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "outputs/R2_V0.1.0_RELEASE_REPORT.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "outputs/charts/.gitkeep"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "outputs/reports/.gitkeep"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "package.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/datasets/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/evaluation/src/index.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/experiment-sdk/src/index.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/local-runtime/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/observability/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/provider-lab/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/safety/src/index.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "packages/simulation/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "postcss.config.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "public/favicon.svg"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "registry/experiments.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "registry/findings.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "registry/hypotheses.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "registry/promotions.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "registry/tracks.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/adaptive-personality/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/human-ai-collaboration/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/local-intelligence/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/long-term-intelligence/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/multi-agent/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/spatial-computing/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/synthetic-presence/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "research/world-models/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "schemas/experiment-manifest.schema.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "schemas/experiment-result.schema.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tests/contracts.test.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tests/validator.test.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tools/benchmark-runner/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tools/cost-analyzer/README.md"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tools/experiment-runner/index.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tools/report-generator/index.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tools/result-validator/index.mjs"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tsconfig.json"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "vite.config.ts"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "worker/index.ts"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "status": "CONFIRMED_RENDERER_FIDELITY_GAP_FIXED_IN_TEST_FIXTURE",
+  "originalSqlUnchanged": true,
+  "sourceFunctions": 57,
+  "capturedRoutineGrants": 219,
+  "example": "Captured zatca_next_document_number EXECUTE grants list postgres/service_role only; original replay had null ACL and therefore default PUBLIC EXECUTE.",
+  "sourceMetadataSha256": "046cb240e90240cf49549e0cdf122dead4e9f2648a246bccb593531690d7ad3b",
+  "derivedFixtureSha256": "8861e0c7ef5f02d952b0fef437d4a95d4a9f64a815280c9af059f2a24cd6ce85",
+  "productionImpact": "Unknown; mismatch is between historical replay SQL and its own captured metadata, not a verified production vulnerability."
+}

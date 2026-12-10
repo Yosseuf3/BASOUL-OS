@@ -1,0 +1,64 @@
+/* BASOUL Accounting — mobile drawer polish layer.
+   Loaded after the Safari containing-block correction. */
+@media (max-width:900px){
+  .basoulDrawer{
+    width:min(80vw,340px)!important;
+    max-width:340px!important;
+    padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))!important;
+  }
+  .basoulDrawerTop{
+    min-height:66px!important;
+    grid-template-columns:40px minmax(0,1fr)!important;
+    gap:10px!important;
+    padding-bottom:10px!important;
+  }
+  .basoulDrawerClose{
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    border-radius:12px!important;
+  }
+  .basoulDrawerClose svg{width:20px!important;height:20px!important}
+  .basoulDrawerBrand{gap:3px!important}
+  .basoulDrawerBrand img{
+    width:138px!important;height:40px!important;max-width:138px!important;max-height:40px!important;
+  }
+  .basoulDrawerBrand small{font-size:8px!important;letter-spacing:.11em!important}
+  .basoulWorkspaceCard{
+    grid-template-columns:36px minmax(0,1fr) 16px!important;
+    min-height:60px!important;
+    gap:9px!important;
+    margin:12px 0!important;
+    padding:9px 10px!important;
+    border-radius:15px!important;
+  }
+  .basoulWorkspaceIcon{width:36px!important;height:36px!important;border-radius:10px!important}
+  .basoulWorkspaceIcon img{max-width:36px!important;max-height:36px!important}
+  .basoulWorkspaceCard small{font-size:8px!important}
+  .basoulWorkspaceCard strong{font-size:12.5px!important;line-height:1.3!important}
+  .basoulDrawerDivider{margin-bottom:8px!important}
+  .basoulDrawerNav{padding:0 1px 10px!important}
+  .basoulNavGroup{margin-bottom:8px!important}
+  .basoulNavGroupLabel{
+    padding:0 9px 4px!important;
+    font-size:8px!important;
+    letter-spacing:.11em!important;
+  }
+  .basoulDrawerNav a{
+    grid-template-columns:22px minmax(0,1fr)!important;
+    gap:10px!important;
+    min-height:44px!important;
+    padding:8px 11px!important;
+    margin:1px 0!important;
+    border-radius:12px!important;
+    font-size:13.5px!important;
+  }
+  .basoulDrawerNav a svg{
+    width:19px!important;height:19px!important;min-width:19px!important;
+  }
+  .basoulDrawerFoot{padding:10px 7px 1px!important;font-size:8px!important}
+}
+@media(max-width:430px){
+  .basoulDrawer{width:82vw!important;max-width:336px!important}
+}
+@media(max-width:390px){
+  .basoulDrawer{width:86vw!important;max-width:328px!important}
+}

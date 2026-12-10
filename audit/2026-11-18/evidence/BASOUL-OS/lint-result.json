@@ -1,0 +1,11 @@
+{
+  "repo": "BASOUL-OS",
+  "step": "lint",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\source\\BASOUL-OS",
+  "start": "2026-11-18T21:18:10.137Z",
+  "end": "2026-11-18T21:18:46.252Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 0,
+  "signal": null
+}

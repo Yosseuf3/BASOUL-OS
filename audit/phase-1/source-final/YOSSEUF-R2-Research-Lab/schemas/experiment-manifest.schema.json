@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research.yosseuf.local/schemas/experiment-manifest.schema.json",
+  "title": "YOSSEUF R2 Experiment Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","id","title","owner","track","status","hypothesis","baseline","variables","successCriteria","failureCriteria","datasets","providers","models","budget","privacyClassification","safetyClassification","reproducibility","findings","limitations","finalDecision"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^R2-[A-Z]+-[0-9]{3}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "minLength": 1 },
+    "track": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["designed","approved","active","paused","completed","rejected","promoted"] },
+    "hypothesis": { "type": "string", "minLength": 1 },
+    "baseline": { "type": "string", "minLength": 1 },
+    "variables": { "$ref": "#/$defs/nonEmptyStrings" },
+    "successCriteria": { "$ref": "#/$defs/nonEmptyStrings" },
+    "failureCriteria": { "$ref": "#/$defs/nonEmptyStrings" },
+    "datasets": { "$ref": "#/$defs/nonEmptyStrings" },
+    "providers": { "type": "array", "minItems": 1, "items": { "const": "mock" } },
+    "models": { "$ref": "#/$defs/nonEmptyStrings" },
+    "budget": { "type": "object", "additionalProperties": false, "required": ["maxCostUsd","maxRuns","maxTokens","timeoutMs"], "properties": { "maxCostUsd": { "const": 0 }, "maxRuns": { "type": "integer", "minimum": 1 }, "maxTokens": { "type": "integer", "minimum": 1 }, "timeoutMs": { "type": "integer", "minimum": 1 } } },
+    "privacyClassification": { "enum": ["public-synthetic","sanitized","confidential"] },
+    "safetyClassification": { "enum": ["low","moderate","high"] },
+    "reproducibility": { "type": "object", "additionalProperties": false, "required": ["seed","command"], "properties": { "seed": { "type": "integer" }, "command": { "type": "string", "pattern": "^npm run experiment -- R2-[A-Z]+-[0-9]{3} --dry-run$" } } },
+    "findings": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "$ref": "#/$defs/nonEmptyStrings" },
+    "finalDecision": { "oneOf": [{ "type": "null" }, { "enum": ["continue","revise","pause","reject","archive","promote candidate"] }] }
+  },
+  "$defs": { "nonEmptyStrings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } } }
+}

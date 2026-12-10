@@ -1,0 +1,11 @@
+{
+  "repo": "BASOUL-OS",
+  "step": "validate:yvl-product",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\source\\BASOUL-OS",
+  "start": "2026-11-18T21:29:26.400Z",
+  "end": "2026-11-18T21:29:27.401Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 0,
+  "signal": null
+}

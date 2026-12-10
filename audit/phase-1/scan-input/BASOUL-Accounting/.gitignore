@@ -1,0 +1,8 @@
+node_modules
+.next
+.expo
+.env
+.env.local
+.vercel
+.DS_Store
+*.log

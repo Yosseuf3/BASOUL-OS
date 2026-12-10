@@ -1,0 +1,29 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1197 files with 592 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin   Rules                                                                   
+ ─────────────────────────────        ────────────────                                                                  
+  <multilang>      16    1197          Custom     592                                                                   
+  ts              202     385                                                                                           
+  js              192      48                                                                                           
+  python          368       3                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 656 (656 blocking)
+ • Rules run: 586
+ • Targets scanned: 1197
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 9
+   ◦ Files matching .semgrepignore patterns: 100
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 586 rules on 1197 files: 656 findings.

@@ -1,0 +1,9 @@
+import type { ChatRequest, ChatResponse, EmbeddingRequest, EmbeddingResponse, HealthCheck, LLMProvider, ProviderCapabilities, StreamEvent } from "./types";
+export class MockProvider implements LLMProvider {
+  readonly id = "mock" as const; readonly capabilities: ProviderCapabilities = { chat: true, streaming: true, tools: true, structuredOutput: true, embeddings: true };
+  constructor(readonly model = "r1-alpha-mock", private readonly reply = "Mock provider response") {}
+  async chat<TStructured = unknown>(request: ChatRequest): Promise<ChatResponse<TStructured>> { const toolCalls = request.tools?.length ? [{ id: "mock-tool-1", name: request.tools[0].name, arguments: {} }] : []; return { provider: this.id, model: request.model ?? this.model, message: { role: "assistant", content: this.reply }, toolCalls, structured: request.structuredOutput ? ({ mock: true } as TStructured) : undefined, usage: { input: request.messages.length, output: this.reply.length, total: request.messages.length + this.reply.length }, finishReason: toolCalls.length ? "tool_call" : "stop" } }
+  async *stream(request: ChatRequest): AsyncIterable<StreamEvent> { const response = await this.chat(request); for (const word of response.message.content.split(" ")) yield { type: "text_delta", delta: `${word} ` }; yield { type: "usage", usage: response.usage }; yield { type: "done" } }
+  async embed(request: EmbeddingRequest): Promise<EmbeddingResponse> { const inputs = Array.isArray(request.input) ? request.input : [request.input]; const embeddings = inputs.map((value) => [value.length / 100, 0, 1]); return { provider: this.id, model: request.model ?? "mock-embedding", embeddings, usage: { input: inputs.length, output: 0, total: inputs.length } } }
+  async health(): Promise<HealthCheck> { return { healthy: true, provider: this.id, latencyMs: 0, message: "Alpha mock ready", checkedAt: new Date().toISOString() } }
+}

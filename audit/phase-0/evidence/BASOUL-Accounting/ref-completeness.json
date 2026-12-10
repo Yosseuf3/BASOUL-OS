@@ -1,0 +1,6 @@
+{
+  "advertisedRefs": 34,
+  "missing": [],
+  "allAdvertisedTipsPresent": true,
+  "source": "Successful full remote clone; earlier local fallback was incomplete and is not used for final history coverage"
+}

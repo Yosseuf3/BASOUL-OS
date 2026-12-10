@@ -1,0 +1,164 @@
+
+> basoul-accounting@1.8.0-alpha.1 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: mobile membership exposes a display name and never falls back to the UUID
+ok 1 - mobile membership exposes a display name and never falls back to the UUID
+  ---
+  duration_ms: 32.244
+  type: 'test'
+  ...
+# Subtest: web and mobile callers use shared authenticated accounting wrappers
+ok 2 - web and mobile callers use shared authenticated accounting wrappers
+  ---
+  duration_ms: 136.8937
+  type: 'test'
+  ...
+# Subtest: v203 keeps privileged posting private and denies anon execution
+ok 3 - v203 keeps privileged posting private and denies anon execution
+  ---
+  duration_ms: 0.7272
+  type: 'test'
+  ...
+# Subtest: invitation acceptance resolves auth user to legacy app user before compatibility writes
+ok 4 - invitation acceptance resolves auth user to legacy app user before compatibility writes
+  ---
+  duration_ms: 1.1456
+  type: 'test'
+  ...
+# Subtest: accepted invitation writes canonical auth-user membership
+ok 5 - accepted invitation writes canonical auth-user membership
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: public invitation RPC is not security definer
+ok 6 - public invitation RPC is not security definer
+  ---
+  duration_ms: 1.3128
+  type: 'test'
+  ...
+# Subtest: accountant invitations remain fail closed until canonical mapping is approved
+ok 7 - accountant invitations remain fail closed until canonical mapping is approved
+  ---
+  duration_ms: 0.3521
+  type: 'test'
+  ...
+# Subtest: invitation creation only permits canonical admin and viewer mappings
+ok 8 - invitation creation only permits canonical admin and viewer mappings
+  ---
+  duration_ms: 0.1793
+  type: 'test'
+  ...
+# Subtest: canonical membership requires explicit organization context
+ok 9 - canonical membership requires explicit organization context
+  ---
+  duration_ms: 1.0551
+  type: 'test'
+  ...
+# Subtest: canonical membership never selects an implicit first organization
+ok 10 - canonical membership never selects an implicit first organization
+  ---
+  duration_ms: 0.2507
+  type: 'test'
+  ...
+# Subtest: accounting write capability fails closed for member and viewer
+ok 11 - accounting write capability fails closed for member and viewer
+  ---
+  duration_ms: 0.1947
+  type: 'test'
+  ...
+# Subtest: every sales and purchase invoice card opens the shared detail route
+ok 12 - every sales and purchase invoice card opens the shared detail route
+  ---
+  duration_ms: 1.2306
+  type: 'test'
+  ...
+# Subtest: detail exposes required invoice and settlement fields
+ok 13 - detail exposes required invoice and settlement fields
+  ---
+  duration_ms: 0.368
+  type: 'test'
+  ...
+# Subtest: purchase reversal is explicit, refreshed, and unavailable after canonical reversal
+ok 14 - purchase reversal is explicit, refreshed, and unavailable after canonical reversal
+  ---
+  duration_ms: 0.2537
+  type: 'test'
+  ...
+# Subtest: returning from detail refreshes the invoice list and balances
+ok 15 - returning from detail refreshes the invoice list and balances
+  ---
+  duration_ms: 0.1998
+  type: 'test'
+  ...
+# Subtest: organization creation provisions the canonical owner membership atomically
+ok 16 - organization creation provisions the canonical owner membership atomically
+  ---
+  duration_ms: 1.3935
+  type: 'test'
+  ...
+# Subtest: organization creation fails closed without an authenticated user
+ok 17 - organization creation fails closed without an authenticated user
+  ---
+  duration_ms: 0.3042
+  type: 'test'
+  ...
+# Subtest: onboarding verifies the exact active membership before redirecting
+ok 18 - onboarding verifies the exact active membership before redirecting
+  ---
+  duration_ms: 0.8021
+  type: 'test'
+  ...
+# Subtest: onboarding does not select an implicit or cross-tenant membership
+ok 19 - onboarding does not select an implicit or cross-tenant membership
+  ---
+  duration_ms: 0.3986
+  type: 'test'
+  ...
+# Subtest: reversal boundary authenticates and authorizes purchase writers
+ok 20 - reversal boundary authenticates and authorizes purchase writers
+  ---
+  duration_ms: 1.3637
+  type: 'test'
+  ...
+# Subtest: only posted invoices with no settlement activity can be reversed
+ok 21 - only posted invoices with no settlement activity can be reversed
+  ---
+  duration_ms: 0.2711
+  type: 'test'
+  ...
+# Subtest: reversal preserves and links the original journal
+ok 22 - reversal preserves and links the original journal
+  ---
+  duration_ms: 2.2091
+  type: 'test'
+  ...
+# Subtest: authenticated reversal wrapper denies public and anon
+ok 23 - authenticated reversal wrapper denies public and anon
+  ---
+  duration_ms: 0.3973
+  type: 'test'
+  ...
+# Subtest: reversal validates organization ownership for every accounting reference
+ok 24 - reversal validates organization ownership for every accounting reference
+  ---
+  duration_ms: 0.2529
+  type: 'test'
+  ...
+# Subtest: mobile exposes a confirmed Arabic reversal action only for posted purchases
+ok 25 - mobile exposes a confirmed Arabic reversal action only for posted purchases
+  ---
+  duration_ms: 1.2115
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 330.4375

@@ -1,0 +1,1735 @@
+
+> basoul-platform@4.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: role matrix preserves positive and negative authorization boundaries
+ok 1 - role matrix preserves positive and negative authorization boundaries
+  ---
+  duration_ms: 20.8004
+  type: 'test'
+  ...
+# Subtest: database policies are tenant scoped and owner critical settings stay owner-only
+ok 2 - database policies are tenant scoped and owner critical settings stay owner-only
+  ---
+  duration_ms: 99.1782
+  type: 'test'
+  ...
+# Subtest: sensitive administration actions are audited without client secrets
+ok 3 - sensitive administration actions are audited without client secrets
+  ---
+  duration_ms: 17.6824
+  type: 'test'
+  ...
+# Subtest: web and mobile use explicit permission helpers
+ok 4 - web and mobile use explicit permission helpers
+  ---
+  duration_ms: 13.7397
+  type: 'test'
+  ...
+# Subtest: administration navigation and direct route require membership.manage
+ok 5 - administration navigation and direct route require membership.manage
+  ---
+  duration_ms: 10.5981
+  type: 'test'
+  ...
+# Subtest: clean scanner evidence passes without an exception
+ok 6 - clean scanner evidence passes without an exception
+  ---
+  duration_ms: 570.2235
+  type: 'test'
+  ...
+# Subtest: rejects node-forge HIGH finding, including previously excepted advisories
+ok 7 - rejects node-forge HIGH finding, including previously excepted advisories
+  ---
+  duration_ms: 1202.8508
+  type: 'test'
+  ...
+# Subtest: rejects braces HIGH finding, including previously excepted advisories
+ok 8 - rejects braces HIGH finding, including previously excepted advisories
+  ---
+  duration_ms: 742.8689
+  type: 'test'
+  ...
+# Subtest: rejects new-package HIGH finding, including previously excepted advisories
+ok 9 - rejects new-package HIGH finding, including previously excepted advisories
+  ---
+  duration_ms: 640.5769
+  type: 'test'
+  ...
+# Subtest: missing, malformed, incomplete and failed scanner evidence never passes
+ok 10 - missing, malformed, incomplete and failed scanner evidence never passes
+  ---
+  duration_ms: 1286.5087
+  type: 'test'
+  ...
+# Subtest: unreviewed vulnerable forge lockfile is rejected before audit
+ok 11 - unreviewed vulnerable forge lockfile is rejected before audit
+  ---
+  duration_ms: 129.0593
+  type: 'test'
+  ...
+# Subtest: runtime tooling import is rejected despite a clean audit
+ok 12 - runtime tooling import is rejected despite a clean audit
+  ---
+  duration_ms: 120.1282
+  type: 'test'
+  ...
+# Subtest: code-signing and application identity boundaries stay fail closed
+ok 13 - code-signing and application identity boundaries stay fail closed
+  ---
+  duration_ms: 236.9663
+  type: 'test'
+  ...
+# Subtest: Android preview workflow enforces strict audit before credential use and build
+ok 14 - Android preview workflow enforces strict audit before credential use and build
+  ---
+  duration_ms: 36.3713
+  type: 'test'
+  ...
+# Subtest: analysis persistence no longer depends on default organization inference
+ok 15 - analysis persistence no longer depends on default organization inference
+  ---
+  duration_ms: 2.7851
+  type: 'test'
+  ...
+# Subtest: tenant context is derived from drawing and review lineage
+ok 16 - tenant context is derived from drawing and review lineage
+  ---
+  duration_ms: 0.8129
+  type: 'test'
+  ...
+# Subtest: all analysis persistence tables install tenant triggers
+ok 17 - all analysis persistence tables install tenant triggers
+  ---
+  duration_ms: 0.6235
+  type: 'test'
+  ...
+# Subtest: architectural drawing upload resolves and persists the selected project organization
+ok 18 - architectural drawing upload resolves and persists the selected project organization
+  ---
+  duration_ms: 2.2699
+  type: 'test'
+  ...
+# Subtest: architectural drawing persistence no longer relies on default organization inference
+ok 19 - architectural drawing persistence no longer relies on default organization inference
+  ---
+  duration_ms: 0.5672
+  type: 'test'
+  ...
+# Subtest: architectural drawing storage policies bind user folder to project tenant
+ok 20 - architectural drawing storage policies bind user folder to project tenant
+  ---
+  duration_ms: 0.483
+  type: 'test'
+  ...
+# Subtest: hybrid Architecture parser decompresses AutoCAD PDF streams
+ok 21 - hybrid Architecture parser decompresses AutoCAD PDF streams
+  ---
+  duration_ms: 2.8313
+  type: 'test'
+  ...
+# Subtest: hybrid parser applies PDF transformation matrices and vector geometry
+ok 22 - hybrid parser applies PDF transformation matrices and vector geometry
+  ---
+  duration_ms: 2.3209
+  type: 'test'
+  ...
+# Subtest: hybrid parser reads both Tj and TJ text operators
+ok 23 - hybrid parser reads both Tj and TJ text operators
+  ---
+  duration_ms: 0.6651
+  type: 'test'
+  ...
+# Subtest: vision augments vector extraction instead of only zero-element fallback
+ok 24 - vision augments vector extraction instead of only zero-element fallback
+  ---
+  duration_ms: 0.7187
+  type: 'test'
+  ...
+# Subtest: hybrid analysis has a distinct engine version and persists fusion metadata
+ok 25 - hybrid analysis has a distinct engine version and persists fusion metadata
+  ---
+  duration_ms: 0.5672
+  type: 'test'
+  ...
+# Subtest: AI tool requires explicit architecture edit permission
+ok 26 - AI tool requires explicit architecture edit permission
+  ---
+  duration_ms: 2.0673
+  type: 'test'
+  ...
+# Subtest: AI tool validates window geometry before mutation
+ok 27 - AI tool validates window geometry before mutation
+  ---
+  duration_ms: 0.4471
+  type: 'test'
+  ...
+# Subtest: AI tool rejects a missing or non-wall target
+ok 28 - AI tool rejects a missing or non-wall target
+  ---
+  duration_ms: 0.3479
+  type: 'test'
+  ...
+# Subtest: AI tool emits organization-aware audit metadata
+ok 29 - AI tool emits organization-aware audit metadata
+  ---
+  duration_ms: 2.3869
+  type: 'test'
+  ...
+# Subtest: AI tool does not expose raw MCP access
+ok 30 - AI tool does not expose raw MCP access
+  ---
+  duration_ms: 0.64
+  type: 'test'
+  ...
+# Subtest: 3D runtime exposes direct editable-element selection and native highlight bridge
+ok 31 - 3D runtime exposes direct editable-element selection and native highlight bridge
+  ---
+  duration_ms: 6.3311
+  type: 'test'
+  ...
+# Subtest: direct manipulation uses a snapped 3D translate gizmo and suppresses camera drag conflicts
+ok 32 - direct manipulation uses a snapped 3D translate gizmo and suppresses camera drag conflicts
+  ---
+  duration_ms: 2.1357
+  type: 'test'
+  ...
+# Subtest: 3D deltas are mapped into BASOUL ArchitectureScene geometry
+ok 33 - 3D deltas are mapped into BASOUL ArchitectureScene geometry
+  ---
+  duration_ms: 1.7316
+  type: 'test'
+  ...
+# Subtest: workspace synchronizes list and 3D selection and keeps edits explicitly unsaved
+ok 34 - workspace synchronizes list and 3D selection and keeps edits explicitly unsaved
+  ---
+  duration_ms: 0.8684
+  type: 'test'
+  ...
+# Subtest: editing remains behind BASOUL ArchitectureScene boundary
+ok 35 - editing remains behind BASOUL ArchitectureScene boundary
+  ---
+  duration_ms: 2.3598
+  type: 'test'
+  ...
+# Subtest: editor supports walls doors windows and deletion
+ok 36 - editor supports walls doors windows and deletion
+  ---
+  duration_ms: 0.6819
+  type: 'test'
+  ...
+# Subtest: workspace marks edits unsaved and persists only through existing save flow
+ok 37 - workspace marks edits unsaved and persists only through existing save flow
+  ---
+  duration_ms: 0.5144
+  type: 'test'
+  ...
+# Subtest: architecture engine exposes BASOUL-owned ports
+ok 38 - architecture engine exposes BASOUL-owned ports
+  ---
+  duration_ms: 2.629
+  type: 'test'
+  ...
+# Subtest: architecture engine does not leak Pascal package imports
+ok 39 - architecture engine does not leak Pascal package imports
+  ---
+  duration_ms: 0.6567
+  type: 'test'
+  ...
+# Subtest: adapter validates scene identity invariants
+ok 40 - adapter validates scene identity invariants
+  ---
+  duration_ms: 0.4629
+  type: 'test'
+  ...
+# Subtest: BASOUL reconciliation owns detected-plan to scene conversion
+ok 41 - BASOUL reconciliation owns detected-plan to scene conversion
+  ---
+  duration_ms: 2.6634
+  type: 'test'
+  ...
+# Subtest: reconciliation does not leak Pascal packages into architecture engine
+ok 42 - reconciliation does not leak Pascal packages into architecture engine
+  ---
+  duration_ms: 0.5173
+  type: 'test'
+  ...
+# Subtest: Pascal bridge is isolated to the feature adapter boundary
+ok 43 - Pascal bridge is isolated to the feature adapter boundary
+  ---
+  duration_ms: 0.7765
+  type: 'test'
+  ...
+# Subtest: IFC gateway enforces bounded input
+ok 44 - IFC gateway enforces bounded input
+  ---
+  duration_ms: 2.5734
+  type: 'test'
+  ...
+# Subtest: IFC gateway refuses invalid scenes and can fail incomplete conversion
+ok 45 - IFC gateway refuses invalid scenes and can fail incomplete conversion
+  ---
+  duration_ms: 0.5118
+  type: 'test'
+  ...
+# Subtest: IFC converter remains injected behind BASOUL port
+ok 46 - IFC converter remains injected behind BASOUL port
+  ---
+  duration_ms: 0.5043
+  type: 'test'
+  ...
+# Subtest: IFC diagnostics expose generated nodes and warnings
+ok 47 - IFC diagnostics expose generated nodes and warnings
+  ---
+  duration_ms: 0.9094
+  type: 'test'
+  ...
+# Subtest: scene repository requires organization and project scope
+ok 48 - scene repository requires organization and project scope
+  ---
+  duration_ms: 2.4004
+  type: 'test'
+  ...
+# Subtest: architecture scenes migration is deny-by-default
+ok 49 - architecture scenes migration is deny-by-default
+  ---
+  duration_ms: 1.1478
+  type: 'test'
+  ...
+# Subtest: architecture scenes RLS enforces project and organization integrity
+ok 50 - architecture scenes RLS enforces project and organization integrity
+  ---
+  duration_ms: 0.9566
+  type: 'test'
+  ...
+# Subtest: architecture scenes grants authenticated users CRUD only
+ok 51 - architecture scenes grants authenticated users CRUD only
+  ---
+  duration_ms: 2.5359
+  type: 'test'
+  ...
+# Subtest: dashboard Architecture entry routes to native CAD workspace
+ok 52 - dashboard Architecture entry routes to native CAD workspace
+  ---
+  duration_ms: 2.5317
+  type: 'test'
+  ...
+# Subtest: native Architecture workspace exposes DWG and DXF upload
+ok 53 - native Architecture workspace exposes DWG and DXF upload
+  ---
+  duration_ms: 0.4489
+  type: 'test'
+  ...
+# Subtest: PDF and image review remains an explicit fallback
+ok 54 - PDF and image review remains an explicit fallback
+  ---
+  duration_ms: 0.6264
+  type: 'test'
+  ...
+# Subtest: architecture persistence API requires authenticated organization context
+ok 55 - architecture persistence API requires authenticated organization context
+  ---
+  duration_ms: 2.2767
+  type: 'test'
+  ...
+# Subtest: architecture persistence API validates project tenancy before scene access
+ok 56 - architecture persistence API validates project tenancy before scene access
+  ---
+  duration_ms: 0.5254
+  type: 'test'
+  ...
+# Subtest: architecture scene load and save are scoped by organization and project
+ok 57 - architecture scene load and save are scoped by organization and project
+  ---
+  duration_ms: 0.6681
+  type: 'test'
+  ...
+# Subtest: architecture scene writes preserve trusted identity
+ok 58 - architecture scene writes preserve trusted identity
+  ---
+  duration_ms: 0.5423
+  type: 'test'
+  ...
+# Subtest: architecture workspace loads projects and project-scoped scenes through authenticated APIs
+ok 59 - architecture workspace loads projects and project-scoped scenes through authenticated APIs
+  ---
+  duration_ms: 2.712
+  type: 'test'
+  ...
+# Subtest: architecture workspace exposes explicit unsaved, saving, saved and error states
+ok 60 - architecture workspace exposes explicit unsaved, saving, saved and error states
+  ---
+  duration_ms: 0.6022
+  type: 'test'
+  ...
+# Subtest: Pascal runtime is controlled by the BASOUL-owned architecture scene
+ok 61 - Pascal runtime is controlled by the BASOUL-owned architecture scene
+  ---
+  duration_ms: 0.5682
+  type: 'test'
+  ...
+# Subtest: workspace does not expose privileged database access
+ok 62 - workspace does not expose privileged database access
+  ---
+  duration_ms: 0.8047
+  type: 'test'
+  ...
+# Subtest: architecture workspace exposes the adopted engine boundaries
+ok 63 - architecture workspace exposes the adopted engine boundaries
+  ---
+  duration_ms: 2.1599
+  type: 'test'
+  ...
+# Subtest: architecture workspace does not mutate Supabase or expose raw MCP
+ok 64 - architecture workspace does not mutate Supabase or expose raw MCP
+  ---
+  duration_ms: 0.6666
+  type: 'test'
+  ...
+# Subtest: architecture workspace is bilingual and returns to dashboard
+ok 65 - architecture workspace is bilingual and returns to dashboard
+  ---
+  duration_ms: 0.5161
+  type: 'test'
+  ...
+# Subtest: BASOUL OS AI gateway delegates tenant authority to BASOUL AI
+ok 66 - BASOUL OS AI gateway delegates tenant authority to BASOUL AI
+  ---
+  duration_ms: 2.5419
+  type: 'test'
+  ...
+# Subtest: BASOUL OS AI gateway is streaming, no-store and fail-closed
+ok 67 - BASOUL OS AI gateway is streaming, no-store and fail-closed
+  ---
+  duration_ms: 0.5929
+  type: 'test'
+  ...
+# Subtest: 2D CAD review renders graph openings from the same normalized CAD document
+ok 68 - 2D CAD review renders graph openings from the same normalized CAD document
+  ---
+  duration_ms: 3.0645
+  type: 'test'
+  ...
+# Subtest: 2D opening overlay prefers CAD geometry, then INSERT bounds, then insertion point
+ok 69 - 2D opening overlay prefers CAD geometry, then INSERT bounds, then insertion point
+  ---
+  duration_ms: 0.6214
+  type: 'test'
+  ...
+# Subtest: native CAD door swing requires explicit arc and leaf geometry with confidence gate
+ok 70 - native CAD door swing requires explicit arc and leaf geometry with confidence gate
+  ---
+  duration_ms: 2.6186
+  type: 'test'
+  ...
+# Subtest: Pascal scene prefers native swing but preserves insert rotation fallback
+ok 71 - Pascal scene prefers native swing but preserves insert rotation fallback
+  ---
+  duration_ms: 0.5094
+  type: 'test'
+  ...
+# Subtest: 3D door leaf anchors at the CAD hinge only when native swing confidence passes
+ok 72 - 3D door leaf anchors at the CAD hinge only when native swing confidence passes
+  ---
+  duration_ms: 0.5119
+  type: 'test'
+  ...
+# Subtest: missing identity or organization never contacts the private service
+ok 73 - missing identity or organization never contacts the private service
+  ---
+  duration_ms: 137.6613
+  type: 'test'
+  ...
+# Subtest: revoked or unauthorized membership fails closed before gateway access
+ok 74 - revoked or unauthorized membership fails closed before gateway access
+  ---
+  duration_ms: 3.0878
+  type: 'test'
+  ...
+# Subtest: authorized health probe uses private binding, no cache and server credential only
+ok 75 - authorized health probe uses private binding, no cache and server credential only
+  ---
+  duration_ms: 13.1267
+  type: 'test'
+  ...
+# Subtest: missing binding and unavailable DWG support cannot report healthy
+ok 76 - missing binding and unavailable DWG support cannot report healthy
+  ---
+  duration_ms: 12.1252
+  type: 'test'
+  ...
+# Subtest: gateway failures do not expose internal exception details
+ok 77 - gateway failures do not expose internal exception details
+  ---
+  duration_ms: 3.5639
+  type: 'test'
+  ...
+# Subtest: missing credentials never authenticate or read body
+ok 78 - missing credentials never authenticate or read body
+  ---
+  duration_ms: 120.2875
+  type: 'test'
+  ...
+# Subtest: invalid bearer or inactive/missing membership does not read body
+ok 79 - invalid bearer or inactive/missing membership does not read body
+  ---
+  duration_ms: 8.6758
+  type: 'test'
+  ...
+# Subtest: cross tenant project never invokes gateway and filters organization
+ok 80 - cross tenant project never invokes gateway and filters organization
+  ---
+  duration_ms: 29.0471
+  type: 'test'
+  ...
+# Subtest: malformed multipart is sanitized
+ok 81 - malformed multipart is sanitized
+  ---
+  duration_ms: 4.848
+  type: 'test'
+  ...
+# Subtest: actual streamed bytes capped without or with deceptive length
+ok 82 - actual streamed bytes capped without or with deceptive length
+  ---
+  duration_ms: 16.1026
+  type: 'test'
+  ...
+# Subtest: oversized declared length rejects without body reader
+ok 83 - oversized declared length rejects without body reader
+  ---
+  duration_ms: 4.941
+  type: 'test'
+  ...
+# Subtest: gateway config requires authentication token
+ok 84 - gateway config requires authentication token
+  ---
+  duration_ms: 11.2705
+  type: 'test'
+  ...
+# Subtest: upstream failure markers never disclosed
+ok 85 - upstream failure markers never disclosed
+  ---
+  duration_ms: 12.4905
+  type: 'test'
+  ...
+# Subtest: valid authorized CAD reaches gateway
+ok 86 - valid authorized CAD reaches gateway
+  ---
+  duration_ms: 12.4884
+  type: 'test'
+  ...
+# Subtest: per-file limit rejects before gateway invocation
+ok 87 - per-file limit rejects before gateway invocation
+  ---
+  duration_ms: 27.0944
+  type: 'test'
+  ...
+# Subtest: request abort cancels a pending upload read
+ok 88 - request abort cancels a pending upload read
+  ---
+  duration_ms: 28.6798
+  type: 'test'
+  ...
+# Subtest: CAD ingestion normalizes native CAD semantics before ArchitectureScene
+ok 89 - CAD ingestion normalizes native CAD semantics before ArchitectureScene
+  ---
+  duration_ms: 3.6374
+  type: 'test'
+  ...
+# Subtest: CAD layer semantics v2.5 canonicalize separators, xrefs and Arabic aliases without discarding raw names
+ok 90 - CAD layer semantics v2.5 canonicalize separators, xrefs and Arabic aliases without discarding raw names
+  ---
+  duration_ms: 0.5524
+  type: 'test'
+  ...
+# Subtest: CAD text semantics v2.6 keep annotation layers such as tx-arab as labels, not rooms
+ok 91 - CAD text semantics v2.6 keep annotation layers such as tx-arab as labels, not rooms
+  ---
+  duration_ms: 0.5181
+  type: 'test'
+  ...
+# Subtest: CAD review exposes per-layer diagnostics before the 3D gate
+ok 92 - CAD review exposes per-layer diagnostics before the 3D gate
+  ---
+  duration_ms: 0.745
+  type: 'test'
+  ...
+# Subtest: CAD floor graph uses native geometry, topology, hosted openings and bounded faces
+ok 93 - CAD floor graph uses native geometry, topology, hosted openings and bounded faces
+  ---
+  duration_ms: 0.8475
+  type: 'test'
+  ...
+# Subtest: CAD Floor Graph v2 hardens opening hosting and room semantics
+ok 94 - CAD Floor Graph v2 hardens opening hosting and room semantics
+  ---
+  duration_ms: 0.4355
+  type: 'test'
+  ...
+# Subtest: Opening Hosting v2.1 uses transformed INSERT geometry footprint before insertion-point fallback
+ok 95 - Opening Hosting v2.1 uses transformed INSERT geometry footprint before insertion-point fallback
+  ---
+  duration_ms: 0.7865
+  type: 'test'
+  ...
+# Subtest: Pascal-ready CAD scene is blocked unless deterministic geometry gate passes
+ok 96 - Pascal-ready CAD scene is blocked unless deterministic geometry gate passes
+  ---
+  duration_ms: 2.938
+  type: 'test'
+  ...
+# Subtest: DWG decoding is isolated behind LibreDWG and ezdxf gateway
+ok 97 - DWG decoding is isolated behind LibreDWG and ezdxf gateway
+  ---
+  duration_ms: 3.1923
+  type: 'test'
+  ...
+# Subtest: Vercel CAD gateway is a private service binding with bounded HTTP ingestion
+ok 98 - Vercel CAD gateway is a private service binding with bounded HTTP ingestion
+  ---
+  duration_ms: 1.3531
+  type: 'test'
+  ...
+# Subtest: CAD semantic core does not depend directly on LibreDWG or ezdxf
+ok 99 - CAD semantic core does not depend directly on LibreDWG or ezdxf
+  ---
+  duration_ms: 0.6272
+  type: 'test'
+  ...
+# Subtest: CAD ingestion fingerprints the exact uploaded source bytes
+ok 100 - CAD ingestion fingerprints the exact uploaded source bytes
+  ---
+  duration_ms: 2.1497
+  type: 'test'
+  ...
+# Subtest: declared empty CAD layers remain neutral instead of reporting a fabricated dominant wall kind
+ok 101 - declared empty CAD layers remain neutral instead of reporting a fabricated dominant wall kind
+  ---
+  duration_ms: 0.6057
+  type: 'test'
+  ...
+# Subtest: CAD gateway preserves native INSERT geometry for opening fidelity
+ok 102 - CAD gateway preserves native INSERT geometry for opening fidelity
+  ---
+  duration_ms: 2.3105
+  type: 'test'
+  ...
+# Subtest: 2D opening renderer prefers native INSERT geometry before fallback bounds
+ok 103 - 2D opening renderer prefers native INSERT geometry before fallback bounds
+  ---
+  duration_ms: 0.6576
+  type: 'test'
+  ...
+# Subtest: opening topology only derives reveal depth from high-confidence wall thickness
+ok 104 - opening topology only derives reveal depth from high-confidence wall thickness
+  ---
+  duration_ms: 2.7828
+  type: 'test'
+  ...
+# Subtest: unhosted CAD openings remain unresolved and are not fabricated
+ok 105 - unhosted CAD openings remain unresolved and are not fabricated
+  ---
+  duration_ms: 0.9339
+  type: 'test'
+  ...
+# Subtest: Pascal scene publishes CAD opening topology and reveal-depth provenance
+ok 106 - Pascal scene publishes CAD opening topology and reveal-depth provenance
+  ---
+  duration_ms: 0.9452
+  type: 'test'
+  ...
+# Subtest: architecture workspace exposes CAD review before Pascal
+ok 107 - architecture workspace exposes CAD review before Pascal
+  ---
+  duration_ms: 2.0826
+  type: 'test'
+  ...
+# Subtest: CAD review renders floor graph and blocks 3D until geometry and Pascal semantic gates pass
+ok 108 - CAD review renders floor graph and blocks 3D until geometry and Pascal semantic gates pass
+  ---
+  duration_ms: 1.3568
+  type: 'test'
+  ...
+# Subtest: CAD ingest route validates tenant project, format, size and gateway response
+ok 109 - CAD ingest route validates tenant project, format, size and gateway response
+  ---
+  duration_ms: 0.4674
+  type: 'test'
+  ...
+# Subtest: semantic room recovery uses decoded room labels as seeds and wall runs as boundaries
+ok 110 - semantic room recovery uses decoded room labels as seeds and wall runs as boundaries
+  ---
+  duration_ms: 2.2053
+  type: 'test'
+  ...
+# Subtest: semantic rooms remain inside BASOUL CAD boundary and are injected before Pascal normalization
+ok 111 - semantic rooms remain inside BASOUL CAD boundary and are injected before Pascal normalization
+  ---
+  duration_ms: 0.5706
+  type: 'test'
+  ...
+# Subtest: XARAB legacy SHX decoder preserves raw text and emits Unicode Arabic
+ok 112 - XARAB legacy SHX decoder preserves raw text and emits Unicode Arabic
+  ---
+  duration_ms: 2.8208
+  type: 'test'
+  ...
+# Subtest: CAD containers include the isolated SHX decoder module
+ok 113 - CAD containers include the isolated SHX decoder module
+  ---
+  duration_ms: 0.5455
+  type: 'test'
+  ...
+# Subtest: wall thickness reconstruction starts from paired parallel CAD edges
+ok 114 - wall thickness reconstruction starts from paired parallel CAD edges
+  ---
+  duration_ms: 3.642
+  type: 'test'
+  ...
+# Subtest: wall thickness materialization requires high confidence, plausible size and median consistency
+ok 115 - wall thickness materialization requires high confidence, plausible size and median consistency
+  ---
+  duration_ms: 0.6172
+  type: 'test'
+  ...
+# Subtest: wall thickness analysis never invents a fallback inside the inference engine
+ok 116 - wall thickness analysis never invents a fallback inside the inference engine
+  ---
+  duration_ms: 1.7525
+  type: 'test'
+  ...
+# Subtest: current product metadata reflects the stable BASOUL baseline
+ok 117 - current product metadata reflects the stable BASOUL baseline
+  ---
+  duration_ms: 53.6008
+  type: 'test'
+  ...
+# Subtest: runtime registry preserves external identifiers and authority boundaries
+ok 118 - runtime registry preserves external identifiers and authority boundaries
+  ---
+  duration_ms: 38.642
+  type: 'test'
+  ...
+# Subtest: release metadata is aligned
+ok 119 - release metadata is aligned
+  ---
+  duration_ms: 26.3825
+  type: 'test'
+  ...
+# Subtest: Foundation adapters expose semantic status roles
+ok 120 - Foundation adapters expose semantic status roles
+  ---
+  duration_ms: 13.0709
+  type: 'test'
+  ...
+# Subtest: Google Play production produces a reproducible signed bundle without changing identity
+ok 121 - Google Play production produces a reproducible signed bundle without changing identity
+  ---
+  duration_ms: 27.7566
+  type: 'test'
+  ...
+# Subtest: Beta 2 legacy shell compatibility bridge covers tester-reported mixed-language labels
+ok 122 - Beta 2 legacy shell compatibility bridge covers tester-reported mixed-language labels
+  ---
+  duration_ms: 33.8055
+  type: 'test'
+  ...
+# Subtest: login release label is sourced from canonical APP_INFO
+ok 123 - login release label is sourced from canonical APP_INFO
+  ---
+  duration_ms: 34.3296
+  type: 'test'
+  ...
+# Subtest: native identity resolves approved palette, never legacy gold, preserving YVL mechanics
+ok 124 - native identity resolves approved palette, never legacy gold, preserving YVL mechanics
+  ---
+  duration_ms: 252.1311
+  type: 'test'
+  ...
+# Subtest: Web identity CSS is generated from the same shared identity and consumed by its adapter
+ok 125 - Web identity CSS is generated from the same shared identity and consumed by its adapter
+  ---
+  duration_ms: 145.192
+  type: 'test'
+  ...
+# Subtest: approved action and accent-text pairings preserve readable contrast
+ok 126 - approved action and accent-text pairings preserve readable contrast
+  ---
+  duration_ms: 42.3294
+  type: 'test'
+  ...
+# Subtest: login renders accessible original BASOUL logo without replacing artwork
+ok 127 - login renders accessible original BASOUL logo without replacing artwork
+  ---
+  duration_ms: 204.081
+  type: 'test'
+  ...
+# Subtest: Login uses a keyboard-bounded, naturally growing RTL scroll form on android
+ok 128 - Login uses a keyboard-bounded, naturally growing RTL scroll form on android
+  ---
+  duration_ms: 96.0712
+  type: 'test'
+  ...
+# Subtest: Login uses a keyboard-bounded, naturally growing RTL scroll form on ios
+ok 129 - Login uses a keyboard-bounded, naturally growing RTL scroll form on ios
+  ---
+  duration_ms: 79.4102
+  type: 'test'
+  ...
+# Subtest: authenticated dashboard renders compact accessible original BASOUL OS lockup
+ok 130 - authenticated dashboard renders compact accessible original BASOUL OS lockup
+  ---
+  duration_ms: 130.3013
+  type: 'test'
+  ...
+# Subtest: launcher resolves to the pinned approved artwork and protected Android identity
+ok 131 - launcher resolves to the pinned approved artwork and protected Android identity
+  ---
+  duration_ms: 25.8347
+  type: 'test'
+  ...
+# Subtest: footer renders version from configuration, not a stale release literal
+ok 132 - footer renders version from configuration, not a stale release literal
+  ---
+  duration_ms: 375.1967
+  type: 'test'
+  ...
+# Subtest: authenticated header exposes Account, whose neutral logout control is reachable and touch-safe
+ok 133 - authenticated header exposes Account, whose neutral logout control is reachable and touch-safe
+  ---
+  duration_ms: 445.2675
+  type: 'test'
+  ...
+# Subtest: logout rejects a late workspace refresh and clears navigation, role and cached workspace
+ok 134 - logout rejects a late workspace refresh and clears navigation, role and cached workspace
+  ---
+  duration_ms: 210.2353
+  type: 'test'
+  ...
+# Subtest: pending logout disables the control and prevents a second sign-out request
+ok 135 - pending logout disables the control and prevents a second sign-out request
+  ---
+  duration_ms: 168.6868
+  type: 'test'
+  ...
+# Subtest: sign-out errors are accessible and retryable without inventing successful logout
+ok 136 - sign-out errors are accessible and retryable without inventing successful logout
+  ---
+  duration_ms: 130.615
+  type: 'test'
+  ...
+# Subtest: installed Supabase SDK removes persisted session; relaunch returns to Login without organization writes
+ok 137 - installed Supabase SDK removes persisted session; relaunch returns to Login without organization writes
+  ---
+  duration_ms: 323.5757
+  type: 'test'
+  ...
+# Subtest: account access keeps current BASOUL branding and no duplicated auth/storage logic
+ok 138 - account access keeps current BASOUL branding and no duplicated auth/storage logic
+  ---
+  duration_ms: 1.1113
+  type: 'test'
+  ...
+# Subtest: no membership hides tenant screens but leaves Account and explicit onboarding state reachable
+ok 139 - no membership hides tenant screens but leaves Account and explicit onboarding state reachable
+  ---
+  duration_ms: 120.3579
+  type: 'test'
+  ...
+# Subtest: App clears cache on selection and rejects an older organization's late workspace response
+ok 140 - App clears cache on selection and rejects an older organization's late workspace response
+  ---
+  duration_ms: 113.035
+  type: 'test'
+  ...
+# Subtest: App account change immediately hides previous user's tenant data before effects run
+ok 141 - App account change immediately hides previous user's tenant data before effects run
+  ---
+  duration_ms: 102.7314
+  type: 'test'
+  ...
+# Subtest: App membership refresh clears a revoked organization's cached data and privileged role
+ok 142 - App membership refresh clears a revoked organization's cached data and privileged role
+  ---
+  duration_ms: 103.6581
+  type: 'test'
+  ...
+# Subtest: App failed task mutation retains valid organization, cached data and no retry
+ok 143 - App failed task mutation retains valid organization, cached data and no retry
+  ---
+  duration_ms: 105.931
+  type: 'test'
+  ...
+# Subtest: App same-user session event preserves selected organization and navigation before revalidation
+ok 144 - App same-user session event preserves selected organization and navigation before revalidation
+  ---
+  duration_ms: 110.5628
+  type: 'test'
+  ...
+# Subtest: App temporary membership-fetch failure retains identity but hides data and write UI
+ok 145 - App temporary membership-fetch failure retains identity but hides data and write UI
+  ---
+  duration_ms: 100.862
+  type: 'test'
+  ...
+# Subtest: zero organizations produces explicit empty context
+ok 146 - zero organizations produces explicit empty context
+  ---
+  duration_ms: 5.8402
+  type: 'test'
+  ...
+# Subtest: one active organization is automatically selected with name and role
+ok 147 - one active organization is automatically selected with name and role
+  ---
+  duration_ms: 1.3069
+  type: 'test'
+  ...
+# Subtest: multiple organizations require explicit selection when there is no valid preference
+ok 148 - multiple organizations require explicit selection when there is no valid preference
+  ---
+  duration_ms: 1.0777
+  type: 'test'
+  ...
+# Subtest: organization switching persists only the selected ID for the current user
+ok 149 - organization switching persists only the selected ID for the current user
+  ---
+  duration_ms: 1.2187
+  type: 'test'
+  ...
+# Subtest: invalid persisted selection is discarded rather than trusted
+ok 150 - invalid persisted selection is discarded rather than trusted
+  ---
+  duration_ms: 1.0173
+  type: 'test'
+  ...
+# Subtest: revoked membership clears selected context on revalidation
+ok 151 - revoked membership clears selected context on revalidation
+  ---
+  duration_ms: 0.7306
+  type: 'test'
+  ...
+# Subtest: logout clears persisted selection and invalidates request generation
+ok 152 - logout clears persisted selection and invalidates request generation
+  ---
+  duration_ms: 19.5816
+  type: 'test'
+  ...
+# Subtest: account switching never restores another user's selection
+ok 153 - account switching never restores another user's selection
+  ---
+  duration_ms: 0.9863
+  type: 'test'
+  ...
+# Subtest: session restoration revalidates membership and role before restoring selection
+ok 154 - session restoration revalidates membership and role before restoring selection
+  ---
+  duration_ms: 1.6044
+  type: 'test'
+  ...
+# Subtest: cache generation is invalidated as soon as organization switch begins
+ok 155 - cache generation is invalidated as soon as organization switch begins
+  ---
+  duration_ms: 1.5158
+  type: 'test'
+  ...
+# Subtest: late membership responses cannot replace a newly selected organization
+ok 156 - late membership responses cannot replace a newly selected organization
+  ---
+  duration_ms: 2.8392
+  type: 'test'
+  ...
+# Subtest: explicit selection rejects inactive or cross-account organizations
+ok 157 - explicit selection rejects inactive or cross-account organizations
+  ---
+  duration_ms: 1.3696
+  type: 'test'
+  ...
+# Subtest: organization-scoped reads load only active tenant data, including colleague-owned projects
+ok 158 - organization-scoped reads load only active tenant data, including colleague-owned projects
+  ---
+  duration_ms: 260.5348
+  type: 'test'
+  ...
+# Subtest: recipient-private notification behavior remains user filtered within the selected tenant
+ok 159 - recipient-private notification behavior remains user filtered within the selected tenant
+  ---
+  duration_ms: 189.8082
+  type: 'test'
+  ...
+# Subtest: organization-scoped writes specify tenant and authenticated owner without default inference
+ok 160 - organization-scoped writes specify tenant and authenticated owner without default inference
+  ---
+  duration_ms: 133.743
+  type: 'test'
+  ...
+# Subtest: cross-organization project references are rejected before a task write
+ok 161 - cross-organization project references are rejected before a task write
+  ---
+  duration_ms: 115.2948
+  type: 'test'
+  ...
+# Subtest: cross-organization task mutations cannot modify a stale record
+ok 162 - cross-organization task mutations cannot modify a stale record
+  ---
+  duration_ms: 100.7759
+  type: 'test'
+  ...
+# Subtest: revoked membership and different authenticated user reject reads and writes before workspace I/O
+ok 163 - revoked membership and different authenticated user reject reads and writes before workspace I/O
+  ---
+  duration_ms: 78.3857
+  type: 'test'
+  ...
+# Subtest: fresh role prevents viewer writes even if cached context claims owner
+ok 164 - fresh role prevents viewer writes even if cached context claims owner
+  ---
+  duration_ms: 87.405
+  type: 'test'
+  ...
+# Subtest: all Mobile mutation entry points reject foreign-tenant records or contexts
+ok 165 - all Mobile mutation entry points reject foreign-tenant records or contexts
+  ---
+  duration_ms: 82.3987
+  type: 'test'
+  ...
+# Subtest: notification writes preserve recipient privacy even within an accessible organization
+ok 166 - notification writes preserve recipient privacy even within an accessible organization
+  ---
+  duration_ms: 65.7952
+  type: 'test'
+  ...
+# Subtest: ordinary structured task failure preserves organization and never retries the write
+ok 167 - ordinary structured task failure preserves organization and never retries the write
+  ---
+  duration_ms: 1.2342
+  type: 'test'
+  ...
+# Subtest: confirmed revocation removes context while permission rejection alone does not
+ok 168 - confirmed revocation removes context while permission rejection alone does not
+  ---
+  duration_ms: 0.8251
+  type: 'test'
+  ...
+# Subtest: temporary identity verification failure blocks task submission without claiming revocation
+ok 169 - temporary identity verification failure blocks task submission without claiming revocation
+  ---
+  duration_ms: 50.6907
+  type: 'test'
+  ...
+# Subtest: same-user session refresh differs from logout and account switching
+ok 170 - same-user session refresh differs from logout and account switching
+  ---
+  duration_ms: 0.2056
+  type: 'test'
+  ...
+# Subtest: late failed operation cannot invalidate a newer tenant
+ok 171 - late failed operation cannot invalidate a newer tenant
+  ---
+  duration_ms: 0.9083
+  type: 'test'
+  ...
+# Subtest: safe error normalization never includes arbitrary messages or secrets
+ok 172 - safe error normalization never includes arbitrary messages or secrets
+  ---
+  duration_ms: 0.7378
+  type: 'test'
+  ...
+# Subtest: ambiguous network write failure is attempted once and cannot trigger success callbacks
+ok 173 - ambiguous network write failure is attempted once and cannot trigger success callbacks
+  ---
+  duration_ms: 0.4457
+  type: 'test'
+  ...
+# Subtest: App delegates guarded operations and only clears auth state on account change
+ok 174 - App delegates guarded operations and only clears auth state on account change
+  ---
+  duration_ms: 0.636
+  type: 'test'
+  ...
+# Subtest: organization APIs resolve tenant context from a verified membership
+ok 175 - organization APIs resolve tenant context from a verified membership
+  ---
+  duration_ms: 30.3389
+  type: 'test'
+  ...
+# Subtest: RBAC and policies are deny by default
+ok 176 - RBAC and policies are deny by default
+  ---
+  duration_ms: 4.293
+  type: 'test'
+  ...
+# Subtest: workspace migration enforces organization RLS
+ok 177 - workspace migration enforces organization RLS
+  ---
+  duration_ms: 25.0636
+  type: 'test'
+  ...
+# Subtest: business data is tenant-scoped with forced RLS and verified actor identity
+ok 178 - business data is tenant-scoped with forced RLS and verified actor identity
+  ---
+  duration_ms: 40.8801
+  type: 'test'
+  ...
+# Subtest: owner onboarding cannot create a second tenant or bypass a pending invitation
+ok 179 - owner onboarding cannot create a second tenant or bypass a pending invitation
+  ---
+  duration_ms: 41.5292
+  type: 'test'
+  ...
+# Subtest: organization profile and invitations are owner-bound
+ok 180 - organization profile and invitations are owner-bound
+  ---
+  duration_ms: 2.8797
+  type: 'test'
+  ...
+# Subtest: storage remains isolated to the authenticated user's folder
+ok 181 - storage remains isolated to the authenticated user's folder
+  ---
+  duration_ms: 8.1017
+  type: 'test'
+  ...
+# Subtest: Pascal runtime derives camera framing from live scene bounds
+ok 182 - Pascal runtime derives camera framing from live scene bounds
+  ---
+  duration_ms: 2.0131
+  type: 'test'
+  ...
+# Subtest: live CAD framing is not anchored to the starter-scene target
+ok 183 - live CAD framing is not anchored to the starter-scene target
+  ---
+  duration_ms: 0.622
+  type: 'test'
+  ...
+# Subtest: verified CAD doors render as visible leaves in the Pascal viewer
+ok 184 - verified CAD doors render as visible leaves in the Pascal viewer
+  ---
+  duration_ms: 2.0448
+  type: 'test'
+  ...
+# Subtest: Pascal runtime never substitutes starter geometry for CAD
+ok 185 - Pascal runtime never substitutes starter geometry for CAD
+  ---
+  duration_ms: 2.0728
+  type: 'test'
+  ...
+# Subtest: starter geometry is not available as a CAD fallback
+ok 186 - starter geometry is not available as a CAD fallback
+  ---
+  duration_ms: 0.4649
+  type: 'test'
+  ...
+# Subtest: Pascal CAD v3.3 materializes native walls, hosted doors/windows and room slabs
+ok 187 - Pascal CAD v3.3 materializes native walls, hosted doors/windows and room slabs
+  ---
+  duration_ms: 2.6624
+  type: 'test'
+  ...
+# Subtest: 3D Fidelity v3 derives opening width along the host wall and uses trustworthy CAD Z extents
+ok 188 - 3D Fidelity v3 derives opening width along the host wall and uses trustworthy CAD Z extents
+  ---
+  duration_ms: 0.6467
+  type: 'test'
+  ...
+# Subtest: 3D Fidelity v3.3 preserves CAD door block orientation through Pascal and the visible leaf
+ok 189 - 3D Fidelity v3.3 preserves CAD door block orientation through Pascal and the visible leaf
+  ---
+  duration_ms: 0.651
+  type: 'test'
+  ...
+# Subtest: 3D Fidelity v3.3 applies only gated CAD-derived wall thickness and preserves fallback elsewhere
+ok 190 - 3D Fidelity v3.3 applies only gated CAD-derived wall thickness and preserves fallback elsewhere
+  ---
+  duration_ms: 0.5792
+  type: 'test'
+  ...
+# Subtest: Pascal keeps verified wall geometry available when some openings cannot be hosted
+ok 191 - Pascal keeps verified wall geometry available when some openings cannot be hosted
+  ---
+  duration_ms: 0.51
+  type: 'test'
+  ...
+# Subtest: CAD Pascal entrypoint uses the native semantic adapter
+ok 192 - CAD Pascal entrypoint uses the native semantic adapter
+  ---
+  duration_ms: 0.3797
+  type: 'test'
+  ...
+# Subtest: Pascal viewer renders recovered Arabic semantic room labels in 3D
+ok 193 - Pascal viewer renders recovered Arabic semantic room labels in 3D
+  ---
+  duration_ms: 0.7762
+  type: 'test'
+  ...
+# Subtest: Pascal materialization covers every classified CAD wall entity and floor-graph edge
+ok 194 - Pascal materialization covers every classified CAD wall entity and floor-graph edge
+  ---
+  duration_ms: 2.6007
+  type: 'test'
+  ...
+# Subtest: live CAD review materializes Pascal automatically from the same normalized document
+ok 195 - live CAD review materializes Pascal automatically from the same normalized document
+  ---
+  duration_ms: 2.3312
+  type: 'test'
+  ...
+# Subtest: CAD runtime reports verified degraded scenes instead of blocking unresolved openings
+ok 196 - CAD runtime reports verified degraded scenes instead of blocking unresolved openings
+  ---
+  duration_ms: 0.5232
+  type: 'test'
+  ...
+# Subtest: architecture workspace has one CAD scene owner and never substitutes a starter scene
+ok 197 - architecture workspace has one CAD scene owner and never substitutes a starter scene
+  ---
+  duration_ms: 0.5602
+  type: 'test'
+  ...
+# Subtest: CAD Pascal materialization uses node ids compatible with Pascal beta.5 schemas
+ok 198 - CAD Pascal materialization uses node ids compatible with Pascal beta.5 schemas
+  ---
+  duration_ms: 2.3909
+  type: 'test'
+  ...
+# Subtest: Platform manifest exposes BASOUL identity while preserving OS compatibility
+ok 199 - Platform manifest exposes BASOUL identity while preserving OS compatibility
+  ---
+  duration_ms: 24.8299
+  type: 'test'
+  ...
+# Subtest: Platform registry contains every required business module and gateway
+ok 200 - Platform registry contains every required business module and gateway
+  ---
+  duration_ms: 3.8652
+  type: 'test'
+  ...
+# Subtest: project file uploads inherit organization_id from the selected project
+ok 201 - project file uploads inherit organization_id from the selected project
+  ---
+  duration_ms: 2.3681
+  type: 'test'
+  ...
+# Subtest: project file migration repairs bucket and enforces project/organization integrity
+ok 202 - project file migration repairs bucket and enforces project/organization integrity
+  ---
+  duration_ms: 0.6432
+  type: 'test'
+  ...
+# Subtest: project files expose only authenticated CRUD grants
+ok 203 - project files expose only authenticated CRUD grants
+  ---
+  duration_ms: 0.3848
+  type: 'test'
+  ...
+# Subtest: project file storage policies qualify storage.objects.name
+ok 204 - project file storage policies qualify storage.objects.name
+  ---
+  duration_ms: 3.3152
+  type: 'test'
+  ...
+# Subtest: project file storage insert policy remains tenant permission aware
+ok 205 - project file storage insert policy remains tenant permission aware
+  ---
+  duration_ms: 0.4258
+  type: 'test'
+  ...
+# Subtest: core workspace writes use the server authorization boundary
+ok 206 - core workspace writes use the server authorization boundary
+  ---
+  duration_ms: 45.4424
+  type: 'test'
+  ...
+# Subtest: the server strips client identity claims and injects the verified user
+ok 207 - the server strips client identity claims and injects the verified user
+  ---
+  duration_ms: 5.1826
+  type: 'test'
+  ...
+# Subtest: IAM migrations cover every business table with organization RLS
+ok 208 - IAM migrations cover every business table with organization RLS
+  ---
+  duration_ms: 12.1853
+  type: 'test'
+  ...
+# Subtest: invitation records are private, tenant-scoped, expiring, and non-owner
+ok 209 - invitation records are private, tenant-scoped, expiring, and non-owner
+  ---
+  duration_ms: 38.8169
+  type: 'test'
+  ...
+# Subtest: positive invitation and role operations are server authorized
+ok 210 - positive invitation and role operations are server authorized
+  ---
+  duration_ms: 2.7306
+  type: 'test'
+  ...
+# Subtest: negative authorization boundaries are explicit
+ok 211 - negative authorization boundaries are explicit
+  ---
+  duration_ms: 4.3138
+  type: 'test'
+  ...
+# Subtest: Edge Function keeps Auth Admin server-side and verifies the caller
+ok 212 - Edge Function keeps Auth Admin server-side and verifies the caller
+  ---
+  duration_ms: 36.2935
+  type: 'test'
+  ...
+# Subtest: Auth invitations can use the canonical BASOUL production origin without hard-coding it
+ok 213 - Auth invitations can use the canonical BASOUL production origin without hard-coding it
+  ---
+  duration_ms: 4.8238
+  type: 'test'
+  ...
+# Subtest: password recovery follows the current application origin so custom domains remain valid
+ok 214 - password recovery follows the current application origin so custom domains remain valid
+  ---
+  duration_ms: 4.4787
+  type: 'test'
+  ...
+# Subtest: sensitive invitation operations emit audit events
+ok 215 - sensitive invitation operations emit audit events
+  ---
+  duration_ms: 3.2406
+  type: 'test'
+  ...
+# Subtest: web mutations use only the secure Edge Function and mobile stays read-only
+ok 216 - web mutations use only the secure Edge Function and mobile stays read-only
+  ---
+  duration_ms: 3.7284
+  type: 'test'
+  ...
+# Subtest: login exposes a separate account creation path
+ok 217 - login exposes a separate account creation path
+  ---
+  duration_ms: 26.7668
+  type: 'test'
+  ...
+# Subtest: signup route remains public through the global session gate
+ok 218 - signup route remains public through the global session gate
+  ---
+  duration_ms: 15.6717
+  type: 'test'
+  ...
+# Subtest: signup keeps identity creation separate and uses enumeration-safe confirmation copy
+ok 219 - signup keeps identity creation separate and uses enumeration-safe confirmation copy
+  ---
+  duration_ms: 6.4566
+  type: 'test'
+  ...
+# Subtest: owner onboarding uses cascading country region and city selectors
+ok 220 - owner onboarding uses cascading country region and city selectors
+  ---
+  duration_ms: 8.129
+  type: 'test'
+  ...
+# Subtest: owner can manage the organization profile after onboarding
+ok 221 - owner can manage the organization profile after onboarding
+  ---
+  duration_ms: 4.4353
+  type: 'test'
+  ...
+# Subtest: geography provider remains server-side and validates supported levels
+ok 222 - geography provider remains server-side and validates supported levels
+  ---
+  duration_ms: 2.8287
+  type: 'test'
+  ...
+# Subtest: workspace loading never creates a tenant implicitly
+ok 223 - workspace loading never creates a tenant implicitly
+  ---
+  duration_ms: 24.1052
+  type: 'test'
+  ...
+# Subtest: server authorization resolves an existing active membership without provisioning
+ok 224 - server authorization resolves an existing active membership without provisioning
+  ---
+  duration_ms: 3.4214
+  type: 'test'
+  ...
+# Subtest: new owner onboarding creates isolated organization and owner membership
+ok 225 - new owner onboarding creates isolated organization and owner membership
+  ---
+  duration_ms: 3.4509
+  type: 'test'
+  ...
+# Subtest: team invitation origination and revocation are owner-only
+ok 226 - team invitation origination and revocation are owner-only
+  ---
+  duration_ms: 5.4801
+  type: 'test'
+  ...
+# Subtest: login routes authenticated identities through organization resolution
+ok 227 - login routes authenticated identities through organization resolution
+  ---
+  duration_ms: 5.6508
+  type: 'test'
+  ...
+# Subtest: business modules reuse existing resources instead of duplicating products
+ok 228 - business modules reuse existing resources instead of duplicating products
+  ---
+  duration_ms: 21.3736
+  type: 'test'
+  ...
+# Subtest: unified API returns versioned envelopes and organization scope
+ok 229 - unified API returns versioned envelopes and organization scope
+  ---
+  duration_ms: 4.0238
+  type: 'test'
+  ...
+# Subtest: AI and Digital Human gateways expose read-only health
+ok 230 - AI and Digital Human gateways expose read-only health
+  ---
+  duration_ms: 47.5567
+  type: 'test'
+  ...
+# Subtest: identity resolver uses per-user metadata then email fallback
+ok 231 - identity resolver uses per-user metadata then email fallback
+  ---
+  duration_ms: 57.5197
+  type: 'test'
+  ...
+# Subtest: signup captures a full name into Supabase auth metadata
+ok 232 - signup captures a full name into Supabase auth metadata
+  ---
+  duration_ms: 3.5857
+  type: 'test'
+  ...
+# Subtest: sidebar and executive dashboard resolve the current auth session identity
+ok 233 - sidebar and executive dashboard resolve the current auth session identity
+  ---
+  duration_ms: 4.1959
+  type: 'test'
+  ...
+# Subtest: authenticated users can edit only their personal full name from profile settings
+ok 234 - authenticated users can edit only their personal full name from profile settings
+  ---
+  duration_ms: 5.4889
+  type: 'test'
+  ...
+# Vercel Ignore Build:
+# BUILD — unable to determine a safe change set: missing or ambiguous Vercel Git commit metadata
+# Vercel Ignore Build:
+# BUILD — unable to determine a safe change set: missing or ambiguous Vercel Git commit metadata
+# Subtest: mobile source
+ok 235 - mobile source
+  ---
+  duration_ms: 4.4393
+  type: 'test'
+  ...
+# Subtest: documentation
+ok 236 - documentation
+  ---
+  duration_ms: 0.7605
+  type: 'test'
+  ...
+# Subtest: mobile workflow
+ok 237 - mobile workflow
+  ---
+  duration_ms: 0.7723
+  type: 'test'
+  ...
+# Subtest: web app
+ok 238 - web app
+  ---
+  duration_ms: 0.3715
+  type: 'test'
+  ...
+# Subtest: root package manifest
+ok 239 - root package manifest
+  ---
+  duration_ms: 0.5935
+  type: 'test'
+  ...
+# Subtest: npm lockfile
+ok 240 - npm lockfile
+  ---
+  duration_ms: 0.3744
+  type: 'test'
+  ...
+# Subtest: pnpm lockfile
+ok 241 - pnpm lockfile
+  ---
+  duration_ms: 0.9049
+  type: 'test'
+  ...
+# Subtest: yarn lockfile
+ok 242 - yarn lockfile
+  ---
+  duration_ms: 1.2624
+  type: 'test'
+  ...
+# Subtest: Vercel config
+ok 243 - Vercel config
+  ---
+  duration_ms: 1.2324
+  type: 'test'
+  ...
+# Subtest: mixed mobile and web
+ok 244 - mixed mobile and web
+  ---
+  duration_ms: 1.5797
+  type: 'test'
+  ...
+# Subtest: mixed docs and package manifest
+ok 245 - mixed docs and package manifest
+  ---
+  duration_ms: 0.5787
+  type: 'test'
+  ...
+# Subtest: unknown directory
+ok 246 - unknown directory
+  ---
+  duration_ms: 0.2548
+  type: 'test'
+  ...
+# Subtest: root Markdown
+ok 247 - root Markdown
+  ---
+  duration_ms: 0.2832
+  type: 'test'
+  ...
+# Subtest: empty change set
+ok 248 - empty change set
+  ---
+  duration_ms: 0.2212
+  type: 'test'
+  ...
+# Subtest: missing Git metadata fails open
+ok 249 - missing Git metadata fails open
+  ---
+  duration_ms: 2.0571
+  type: 'test'
+  ...
+# Subtest: ambiguous commit range fails open
+ok 250 - ambiguous commit range fails open
+  ---
+  duration_ms: 0.8469
+  type: 'test'
+  ...
+# CAD container: BUILD — cannot verify changes: missing or ambiguous Vercel Git commit metadata
+# Subtest: Web-only change
+ok 251 - Web-only change
+  ---
+  duration_ms: 3.4941
+  type: 'test'
+  ...
+# Subtest: RLS migration
+ok 252 - RLS migration
+  ---
+  duration_ms: 0.4045
+  type: 'test'
+  ...
+# Subtest: Mobile and docs
+ok 253 - Mobile and docs
+  ---
+  duration_ms: 0.3175
+  type: 'test'
+  ...
+# Subtest: CAD source
+ok 254 - CAD source
+  ---
+  duration_ms: 0.2683
+  type: 'test'
+  ...
+# Subtest: CAD Dockerfile
+ok 255 - CAD Dockerfile
+  ---
+  duration_ms: 0.7086
+  type: 'test'
+  ...
+# Subtest: Vercel configuration
+ok 256 - Vercel configuration
+  ---
+  duration_ms: 0.4088
+  type: 'test'
+  ...
+# Subtest: CAD ignore script
+ok 257 - CAD ignore script
+  ---
+  duration_ms: 0.5916
+  type: 'test'
+  ...
+# Subtest: shared ignore script
+ok 258 - shared ignore script
+  ---
+  duration_ms: 0.3577
+  type: 'test'
+  ...
+# Subtest: root npm lock is not a Python container input
+ok 259 - root npm lock is not a Python container input
+  ---
+  duration_ms: 1.2742
+  type: 'test'
+  ...
+# Subtest: root Web manifest is not a Python container input
+ok 260 - root Web manifest is not a Python container input
+  ---
+  duration_ms: 1.2192
+  type: 'test'
+  ...
+# Subtest: unknown root file
+ok 261 - unknown root file
+  ---
+  duration_ms: 0.5767
+  type: 'test'
+  ...
+# Subtest: unknown folder
+ok 262 - unknown folder
+  ---
+  duration_ms: 0.1854
+  type: 'test'
+  ...
+# Subtest: mixed CAD and Web
+ok 263 - mixed CAD and Web
+  ---
+  duration_ms: 0.1269
+  type: 'test'
+  ...
+# Subtest: empty diff
+ok 264 - empty diff
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: path traversal
+ok 265 - path traversal
+  ---
+  duration_ms: 1.2565
+  type: 'test'
+  ...
+# Subtest: missing Vercel Git metadata fails open (build)
+ok 266 - missing Vercel Git metadata fails open (build)
+  ---
+  duration_ms: 1.8575
+  type: 'test'
+  ...
+# Subtest: notifications uses its actual schema timestamp and remains tenant-scoped
+ok 267 - notifications uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 94.8985
+  type: 'test'
+  ...
+# Subtest: activity_events uses its actual schema timestamp and remains tenant-scoped
+ok 268 - activity_events uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 1.9392
+  type: 'test'
+  ...
+# Subtest: projects uses its actual schema timestamp and remains tenant-scoped
+ok 269 - projects uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 2.525
+  type: 'test'
+  ...
+# Subtest: tasks uses its actual schema timestamp and remains tenant-scoped
+ok 270 - tasks uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 2.068
+  type: 'test'
+  ...
+# Subtest: clients uses its actual schema timestamp and remains tenant-scoped
+ok 271 - clients uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 2.4423
+  type: 'test'
+  ...
+# Subtest: content_items uses its actual schema timestamp and remains tenant-scoped
+ok 272 - content_items uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 2.3335
+  type: 'test'
+  ...
+# Subtest: knowledge_items uses its actual schema timestamp and remains tenant-scoped
+ok 273 - knowledge_items uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 2.3093
+  type: 'test'
+  ...
+# Subtest: finance_transactions uses its actual schema timestamp and remains tenant-scoped
+ok 274 - finance_transactions uses its actual schema timestamp and remains tenant-scoped
+  ---
+  duration_ms: 2.2674
+  type: 'test'
+  ...
+# Subtest: unauthorized workspace read does not query a resource
+ok 275 - unauthorized workspace read does not query a resource
+  ---
+  duration_ms: 3.5392
+  type: 'test'
+  ...
+# Subtest: YVL semantic color contract is complete
+ok 276 - YVL semantic color contract is complete
+  ---
+  duration_ms: 35.5304
+  type: 'test'
+  ...
+# Subtest: YVL package exposes web and native-compatible aliases
+ok 277 - YVL package exposes web and native-compatible aliases
+  ---
+  duration_ms: 4.8951
+  type: 'test'
+  ...
+# Subtest: BASOUL adapter consumes canonical YVL without redefining it
+ok 278 - BASOUL adapter consumes canonical YVL without redefining it
+  ---
+  duration_ms: 17.9502
+  type: 'test'
+  ...
+# Subtest: adapter exposes the complete semantic contract and compatibility bridge
+ok 279 - adapter exposes the complete semantic contract and compatibility bridge
+  ---
+  duration_ms: 20.6068
+  type: 'test'
+  ...
+# Subtest: shared web and native primitives consume only the BASOUL YVL adapter
+ok 280 - shared web and native primitives consume only the BASOUL YVL adapter
+  ---
+  duration_ms: 7.0196
+  type: 'test'
+  ...
+# Subtest: mobile resolves local adapter peers for TypeScript and Metro
+ok 281 - mobile resolves local adapter peers for TypeScript and Metro
+  ---
+  duration_ms: 31.5731
+  type: 'test'
+  ...
+# Subtest: target web and mobile screens are adapter governed
+ok 282 - target web and mobile screens are adapter governed
+  ---
+  duration_ms: 5.4703
+  type: 'test'
+  ...
+# Subtest: machine-readable inventory has no missing semantic mappings
+ok 283 - machine-readable inventory has no missing semantic mappings
+  ---
+  duration_ms: 23.5787
+  type: 'test'
+  ...
+# Subtest: YVL schemas and generated artifacts validate
+ok 284 - YVL schemas and generated artifacts validate
+  ---
+  duration_ms: 335.6001
+  type: 'test'
+  ...
+# Subtest: generated web and native maps preserve canonical category parity
+ok 285 - generated web and native maps preserve canonical category parity
+  ---
+  duration_ms: 12.4738
+  type: 'test'
+  ...
+# Subtest: review showcase is isolated and exposes stable targets
+ok 286 - review showcase is isolated and exposes stable targets
+  ---
+  duration_ms: 36.7595
+  type: 'test'
+  ...
+1..286
+# tests 286
+# suites 0
+# pass 286
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5876.3032

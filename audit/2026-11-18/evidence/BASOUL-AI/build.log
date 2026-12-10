@@ -1,0 +1,46 @@
+npm notice run yosseuf-r1@1.0.1 build
+npm notice run next build
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of E:\Codex\Repos\BASOUL-OS\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * E:\Codex\Repos\BASOUL-OS\audit\2026-11-18\snapshots\BASOUL-AI\package-lock.json
+
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+▲ Next.js 16.2.12 (Turbopack)
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.3s
+  Running TypeScript ...
+  Finished TypeScript in 12.2s ...
+  Collecting page data using 14 workers ...
+  Generating static pages using 14 workers (0/8) ...
+  Generating static pages using 14 workers (2/8) 
+  Generating static pages using 14 workers (4/8) 
+  Generating static pages using 14 workers (6/8) 
+✓ Generating static pages using 14 workers (8/8) in 1892ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/agency
+├ ƒ /api/companion
+├ ƒ /api/conversation
+├ ƒ /api/health
+├ ƒ /api/memory
+├ ƒ /api/multimodal
+├ ƒ /api/operations
+├ ƒ /api/personality
+├ ƒ /api/sessions
+└ ƒ /api/vision
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,26 @@
+{
+  "sourceDefaultProject": "qwvipqxjrfgdpaoumkns",
+  "method": "Supabase connector get_project with id",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":{\"name\":\"ProtocolError\",\"message\":\"MCP error -32600: You do not have permission to perform this action\"}}"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "outcome": "BLOCKED: connector permission denied; separately authorized CLI lists Accounting project as INACTIVE. No database-backed request or activation.",
+  "currentDeploymentBinding": "SOURCE_DEFAULT_ONLY; public URL environment override exists; production environment values not retrieved",
+  "canonicalBackend": "okghyypmkymxvtsuvdvb",
+  "canonicalBackendBlocker": "Previous hibernated/wake-on-next-request evidence unresolved despite ACTIVE_HEALTHY management label",
+  "cliDiscovery": {
+    "available": true,
+    "targetListed": true,
+    "status": "INACTIVE",
+    "databaseRequestAttempted": false
+  }
+}

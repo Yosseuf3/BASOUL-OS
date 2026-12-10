@@ -1,0 +1,28 @@
+rules:
+  - id: dynamic-eval
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review dynamic evaluation input trust.
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: new Function(...)
+  - id: html-injection-sink
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Review sanitization before raw HTML rendering.
+    pattern: <$TAG ... dangerouslySetInnerHTML={$X} ... />
+  - id: python-shell-execution
+    languages: [python]
+    severity: WARNING
+    message: Review shell interpolation and untrusted arguments.
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: python-disabled-tls-verification
+    languages: [python]
+    severity: ERROR
+    message: TLS certificate validation disabled.
+    pattern: requests.$F(..., verify=False, ...)
+  - id: user-metadata-authorization-candidate
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: User editable metadata must not grant authorization.
+    pattern: $X.user_metadata

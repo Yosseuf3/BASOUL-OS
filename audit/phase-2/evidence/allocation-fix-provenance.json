@@ -1,0 +1,20 @@
+{
+  "path": "supabase/migrations/20261122113623_enforce_allocation_invoice_organization.sql",
+  "source": "supabase/migrations/20260926131618_mobile_transactional_capability_hardening_v200.sql",
+  "oldPolicy": {
+    "cmd": "ALL",
+    "qual": "(EXISTS ( SELECT 1\n   FROM payments p\n  WHERE ((p.id = payment_allocations.payment_id) AND private.has_accounting_capability(p.organization_id, 'payments.write'::text))))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "payment_allocations",
+    "permissive": "PERMISSIVE",
+    "policyname": "payment_allocations_org_write",
+    "schemaname": "public",
+    "with_check": "(EXISTS ( SELECT 1\n   FROM payments p\n  WHERE ((p.id = payment_allocations.payment_id) AND private.has_accounting_capability(p.organization_id, 'payments.write'::text))))"
+  },
+  "expectedQualMd5": "08a55c78bb10100714a319ec5fd598f1",
+  "expectedCheckMd5": "08a55c78bb10100714a319ec5fd598f1",
+  "change": "Require allocation target invoices to belong to the payment organization; preserve ALL command, authenticated role and existing financial routines.",
+  "productionApplied": false
+}

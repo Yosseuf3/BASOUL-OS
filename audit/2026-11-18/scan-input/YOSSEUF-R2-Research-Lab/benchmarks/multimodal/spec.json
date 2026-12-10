@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","id":"BENCH-MM-001","title":"Architectural-plan evidence classification","status":"specified","fixturePolicy":"synthetic-only","metrics":["multimodal_accuracy","groundedness","hallucination_rate"],"minimumCases":20,"seed":4103,"limitations":["Specification only; no real plans included"]}

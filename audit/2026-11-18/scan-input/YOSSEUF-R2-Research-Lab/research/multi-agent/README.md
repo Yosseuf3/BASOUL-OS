@@ -1,0 +1,2 @@
+# Multi-Agent Intelligence
+Questions: when do specialist roles outperform one agent; how should memory isolate; how do review, conflict resolution, cancellation, recovery, and budgets work? Risks include error amplification, hidden token cost, unsafe delegation, and false consensus. Initial benchmark: bounded synthetic engineering tasks scored for accuracy, completion, latency, cost, recovery, and unsafe-action prevention. Candidate: R2-MA-001.

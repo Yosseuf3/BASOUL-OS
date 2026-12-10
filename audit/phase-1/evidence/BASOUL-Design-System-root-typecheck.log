@@ -1,0 +1,4 @@
+
+> @yosseuf/foundation@1.0.0 typecheck
+> tsc --noEmit -p packages/components/tsconfig.json
+

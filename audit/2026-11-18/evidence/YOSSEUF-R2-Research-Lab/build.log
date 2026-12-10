@@ -1,0 +1,40 @@
+npm notice run yosseuf-r2-research-lab@0.1.0 build
+npm notice run vinext build
+
+  vinext build  (Vite 8.0.13)
+
+[1/5] analyze client references...
+[2Ktransforming...✓ 136 modules transformed.
+rendering chunks...
+✓ built in 809ms
+[2/5] analyze server references...
+[2Ktransforming...✓ 47 modules transformed.
+rendering chunks...
+✓ built in 96ms
+[3/5] build rsc environment...
+[2Ktransforming...✓ 142 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 608ms
+[4/5] build client environment...
+[2Ktransforming...✓ 55 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 246ms
+[5/5] build ssr environment...
+[2Ktransforming...✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 263ms
+[0m
+  Route (app)
+  ─ ? /
+
+  ? Unknown
+
+  ? Some routes could not be classified. vinext currently uses static analysis
+    and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+    Automatic classification will be improved in a future release.
+
+  Build complete. Run `vinext start` to start the production server.
+

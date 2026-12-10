@@ -1,0 +1,387 @@
+[
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "mobile/package.json",
+    "name": "yosseuf-platform-mobile",
+    "dependencies": {
+      "@basoul/yvl-adapter": "file:../packages/basoul-yvl-adapter",
+      "@react-native-async-storage/async-storage": "^2.2.0",
+      "@supabase/supabase-js": "^2.110.8",
+      "@yosseuf/ui-tokens": "file:../packages/ui-tokens",
+      "@yosseuf/yvl-tokens": "file:../packages/yvl-tokens",
+      "expo": "57.0.31",
+      "expo-dev-client": "57.0.20",
+      "expo-document-picker": "~57.0.3",
+      "expo-status-bar": "~57.0.1",
+      "react": "19.2.3",
+      "react-native": "0.86.3",
+      "react-native-url-polyfill": "^2.0.0"
+    },
+    "devDependencies": {
+      "@types/node": "^26.1.1",
+      "@types/react": "~19.2.2",
+      "typescript": "~6.0.3"
+    },
+    "lockPresent": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "package.json",
+    "name": "basoul-platform",
+    "dependencies": {
+      "@pascal-app/core": "1.0.0-beta.5",
+      "@pascal-app/editor": "1.0.0-beta.5",
+      "@pascal-app/nodes": "1.0.0-beta.5",
+      "@pascal-app/viewer": "1.0.0-beta.5",
+      "@react-three/drei": "10.7.7",
+      "@react-three/fiber": "9.4.2",
+      "@supabase/supabase-js": "^2.111.0",
+      "lucide-react": "1.7.0",
+      "next": "16.4.3",
+      "react": "^19.2.2",
+      "react-dom": "^19.2.2",
+      "three": "0.185.0",
+      "zustand": "5.0.8"
+    },
+    "devDependencies": {
+      "@types/node": "22.10.2",
+      "@types/react": "^19.2.17",
+      "@types/react-dom": "^19.2.3",
+      "eslint": "^9.39.5",
+      "eslint-config-next": "^16.3.3",
+      "typescript": "5.7.2"
+    },
+    "engines": {
+      "node": ">=20.9.0"
+    },
+    "lockPresent": true
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/architectural-intelligence/package.json",
+    "name": "@basoul/architectural-intelligence",
+    "dependencies": {
+      "@basoul/cognitive-core": "*"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/basoul-yvl-adapter/package.json",
+    "name": "@basoul/yvl-adapter",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/cognitive-core/package.json",
+    "name": "@basoul/cognitive-core",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/core/package.json",
+    "name": "@basoul/core",
+    "dependencies": {
+      "@basoul/shared-types": "*"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/decision-engine/package.json",
+    "name": "@basoul/decision-engine",
+    "dependencies": {
+      "@basoul/shared-types": "*"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/event-bus/package.json",
+    "name": "@basoul/event-bus",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/intelligence/package.json",
+    "name": "@basoul/intelligence",
+    "dependencies": {
+      "@basoul/shared-types": "*"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/platform/package.json",
+    "name": "@basoul/platform",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/services/package.json",
+    "name": "@basoul/services",
+    "dependencies": {
+      "@basoul/shared-types": "*"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/shared-types/package.json",
+    "name": "@basoul/shared-types",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/ui-tokens/package.json",
+    "name": "@yosseuf/ui-tokens",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "packages/yvl-tokens/package.json",
+    "name": "@yosseuf/yvl-tokens",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "tools/cad-ingestion/requirements.txt",
+    "nonJsonContent": "ezdxf==1.4.2\r\nfastapi==0.115.12\r\nuvicorn[standard]==0.34.2\r\npython-multipart==0.0.20\r\n"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": "mobile/package.json",
+    "name": "basoul-accounting-mobile",
+    "dependencies": {
+      "@react-native-async-storage/async-storage": "^2.2.0",
+      "@supabase/supabase-js": "^2.110.8",
+      "expo": "~57.0.24",
+      "expo-constants": "~57.0.20",
+      "expo-linking": "~57.0.10",
+      "expo-router": "~57.0.22",
+      "expo-splash-screen": "~57.0.9",
+      "expo-status-bar": "~57.0.1",
+      "react": "19.2.3",
+      "react-dom": "19.2.3",
+      "react-native": "0.86.3",
+      "react-native-safe-area-context": "~5.7.0",
+      "react-native-screens": "4.26.0",
+      "react-native-url-polyfill": "^2.0.0"
+    },
+    "devDependencies": {
+      "@types/node": "^22.18.6",
+      "@types/react": "~19.2.2",
+      "typescript": "~6.0.3"
+    },
+    "lockPresent": true
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": "package.json",
+    "name": "basoul-accounting",
+    "dependencies": {
+      "@supabase/ssr": "latest",
+      "@supabase/supabase-js": "latest",
+      "lucide-react": "latest",
+      "next": "latest",
+      "qrcode": "latest",
+      "react": "latest",
+      "react-dom": "latest"
+    },
+    "devDependencies": {
+      "@types/node": "latest",
+      "@types/qrcode": "latest",
+      "@types/react": "latest",
+      "@types/react-dom": "latest",
+      "typescript": "latest"
+    },
+    "engines": {
+      "node": ">=22.13 <23"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "package.json",
+    "name": "yosseuf-r1",
+    "dependencies": {
+      "@supabase/supabase-js": "2.111.0",
+      "next": "16.2.12",
+      "openai": "7.3.0",
+      "react": "19.2.8",
+      "react-dom": "19.2.8",
+      "zod": "4.4.3"
+    },
+    "devDependencies": {
+      "@types/node": "22.19.19",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "eslint": "9.39.4",
+      "eslint-config-next": "16.2.12",
+      "typescript": "5.9.3"
+    },
+    "engines": {
+      "node": ">=22.13.0"
+    },
+    "lockPresent": true
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "apps/docs/package.json",
+    "name": "@yosseuf/docs",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "package.json",
+    "name": "@yosseuf/foundation",
+    "devDependencies": {
+      "@types/react": "^19.2.0",
+      "@types/react-dom": "^19.2.0",
+      "react": "^19.2.0",
+      "react-dom": "^19.2.0",
+      "typescript": "^5.7.0"
+    },
+    "engines": {
+      "node": ">=20.9.0"
+    },
+    "lockPresent": true
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/components/package.json",
+    "name": "@yosseuf/components",
+    "dependencies": {
+      "@yosseuf/css": "1.0.0"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/config/package.json",
+    "name": "@yosseuf/config",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/css/package.json",
+    "name": "@yosseuf/css",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/icons/package.json",
+    "name": "@yosseuf/icons",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/motion/package.json",
+    "name": "@yosseuf/motion",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/tailwind/package.json",
+    "name": "@yosseuf/tailwind",
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/themes/package.json",
+    "name": "@yosseuf/themes",
+    "dependencies": {
+      "@yosseuf/tokens": "1.0.0"
+    },
+    "lockPresent": false
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "commit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "path": "packages/tokens/package.json",
+    "name": "@yosseuf/tokens",
+    "lockPresent": false
+  },
+  {
+    "repo": "yosseuf-hq",
+    "commit": "d3050901985784a87d181bb638d210dc566d7db7",
+    "path": "package.json",
+    "name": "yosseuf-hq",
+    "dependencies": {
+      "next": "16.2.12",
+      "react": "19.2.8",
+      "react-dom": "19.2.8"
+    },
+    "devDependencies": {
+      "@types/node": "22.19.19",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "eslint": "9.39.4",
+      "eslint-config-next": "16.2.12",
+      "typescript": "5.9.3"
+    },
+    "engines": {
+      "node": ">=22.13.0"
+    },
+    "lockPresent": true
+  },
+  {
+    "repo": "YOSSEUF-R2-Research-Lab",
+    "commit": "57add42ee2f98247b40e4e36441533825d6b01a5",
+    "path": "package.json",
+    "name": "yosseuf-r2-research-lab",
+    "dependencies": {
+      "next": "16.2.6",
+      "react": "19.2.6",
+      "react-dom": "19.2.6"
+    },
+    "devDependencies": {
+      "@cloudflare/vite-plugin": "1.37.1",
+      "@tailwindcss/postcss": "4.2.1",
+      "@types/node": "22.19.19",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "@vitejs/plugin-react": "6.0.2",
+      "@vitejs/plugin-rsc": "0.5.26",
+      "eslint": "9.39.4",
+      "eslint-config-next": "16.2.6",
+      "react-server-dom-webpack": "19.2.6",
+      "tailwindcss": "4.2.1",
+      "typescript": "5.9.3",
+      "vinext": "0.0.50",
+      "vite": "8.0.13",
+      "wrangler": "4.92.0"
+    },
+    "engines": {
+      "node": ">=22.13.0"
+    },
+    "lockPresent": true
+  }
+]

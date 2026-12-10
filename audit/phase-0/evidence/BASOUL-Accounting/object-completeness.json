@@ -1,0 +1,58 @@
+{
+  "total": 34,
+  "present": 21,
+  "missing": [
+    {
+      "sha": "7f1bb008aced346b1df97158a228996ca5531a73",
+      "ref": "refs/heads/archive/android-beta2-working-2026-09-03"
+    },
+    {
+      "sha": "c748031616555ef77b2f5207277cbdbef2beedd7",
+      "ref": "refs/heads/archive/basoul-accounting-working-2026-09-03"
+    },
+    {
+      "sha": "0acaf0df348f9e5f820828041b9fbdb07833bc58",
+      "ref": "refs/heads/archive/codex-20260903-144057-basoul-accounting"
+    },
+    {
+      "sha": "1632bd3200225187809cd5c667fed523a0dd0926",
+      "ref": "refs/heads/archive/codex-20260903-144057-basoul-accounting-v2"
+    },
+    {
+      "sha": "428314da93682177d60df4143420ce4244ace1b7",
+      "ref": "refs/heads/archive/codex-20260903-144057-continue-basoul-accounting-android-release-preparation"
+    },
+    {
+      "sha": "8db28605741c9dcd523386dfb9b83eb37ed0940f",
+      "ref": "refs/heads/chore/android-beta2-branding"
+    },
+    {
+      "sha": "428314da93682177d60df4143420ce4244ace1b7",
+      "ref": "refs/heads/chore/android-beta2-stabilization"
+    },
+    {
+      "sha": "791d6bacc675f7ad4ce55f6d99a299971e5a66e3",
+      "ref": "refs/heads/codex/production-launch-remediation-20260922"
+    },
+    {
+      "sha": "0063977e9196893366f55ebeace36795e48269ad",
+      "ref": "refs/heads/feat/v1.9-tenant-security-hardening"
+    },
+    {
+      "sha": "0969acaa1e09df2eb321bd5bd2f67fd4dcf7aba0",
+      "ref": "refs/heads/migration/accounting-canonical-tenant-staging-v2"
+    },
+    {
+      "sha": "73ed5a583771881072ffa6b088b947d893608fbe",
+      "ref": "refs/heads/mobile-purchases-receipts-payments-0.2.0"
+    },
+    {
+      "sha": "3bd084a7fd74de32b5b3c62936626ea79692a5b7",
+      "ref": "refs/heads/mobile-sales-invoice-workspace-0.2.0"
+    },
+    {
+      "sha": "4a6e094d6d4ebbcaecb050e032fbf007f701a20e",
+      "ref": "refs/heads/mobile-transactional-0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "repository": "BASOUL-Accounting",
+    "platform": "android",
+    "args": [
+      "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-Accounting\\mobile\\node_modules\\expo\\bin\\cli",
+      "export",
+      "--platform",
+      "android",
+      "--max-workers",
+      "2",
+      "--output-dir",
+      "E:\\Codex\\Repos\\BASOUL-OS\\audit\\phase-1\\local-bundles\\BASOUL-Accounting-android"
+    ],
+    "exitCode": 0,
+    "cloudBuild": false,
+    "syntheticConfiguration": true
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "platform": "ios",
+    "args": [
+      "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-Accounting\\mobile\\node_modules\\expo\\bin\\cli",
+      "export",
+      "--platform",
+      "ios",
+      "--max-workers",
+      "2",
+      "--output-dir",
+      "E:\\Codex\\Repos\\BASOUL-OS\\audit\\phase-1\\local-bundles\\BASOUL-Accounting-ios"
+    ],
+    "exitCode": 0,
+    "cloudBuild": false,
+    "syntheticConfiguration": true
+  }
+]

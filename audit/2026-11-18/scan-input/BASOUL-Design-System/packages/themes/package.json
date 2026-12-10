@@ -1,0 +1,4 @@
+{
+  "name": "@yosseuf/themes", "version": "1.0.0", "type": "module", "dependencies": { "@yosseuf/tokens": "1.0.0" },
+  "exports": { ".": "./dist/index.js", "./native": "./dist/native.js" }, "files": ["dist"]
+}

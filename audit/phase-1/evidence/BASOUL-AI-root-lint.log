@@ -1,0 +1,4 @@
+
+> yosseuf-r1@1.0.1 lint
+> eslint . --max-warnings=0 --ignore-pattern .next --ignore-pattern dist --ignore-pattern work
+

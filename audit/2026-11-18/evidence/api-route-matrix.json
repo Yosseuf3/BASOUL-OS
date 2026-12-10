@@ -1,0 +1,283 @@
+[
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/architecture/cad/health/route.ts",
+    "methods": [
+      "GET"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/architecture/cad/ingest/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [
+      "formData"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/architecture/scene/route.ts",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/geography/route.ts",
+    "methods": [
+      "GET"
+    ],
+    "tenantBoundary": "No direct tenant gate; inspect intended public contract",
+    "jsonParsers": [],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/integrations/ai/conversation/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "Bearer syntax; delegates upstream (organization header gap)",
+    "jsonParsers": [
+      "text"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/platform/gateways/[gateway]/route.ts",
+    "methods": [
+      "GET"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/platform/modules/[module]/route.ts",
+    "methods": [
+      "GET"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/platform/organizations/route.ts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/platform/workspaces/route.ts",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-OS",
+    "commit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "path": "app/api/workspace/[resource]/route.ts",
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "tenantBoundary": "OS active membership database client",
+    "jsonParsers": [
+      "json",
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "commit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "path": "app/api/team/invitations/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "No direct tenant gate; inspect intended public contract",
+    "jsonParsers": [
+      "formData"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/agency/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "Mock/preview/stateless route; no live tenant storage observed",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/companion/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "Mock/preview/stateless route; no live tenant storage observed",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/conversation/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "Canonical tenant gate",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/health/route.ts",
+    "methods": [
+      "GET"
+    ],
+    "tenantBoundary": "No direct tenant gate; inspect intended public contract",
+    "jsonParsers": [],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/memory/route.ts",
+    "methods": [
+      "GET",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "tenantBoundary": "Canonical tenant gate",
+    "jsonParsers": [
+      "json",
+      "json",
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/multimodal/route.ts",
+    "methods": [
+      "POST",
+      "DELETE"
+    ],
+    "tenantBoundary": "Mock/preview/stateless route; no live tenant storage observed",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/operations/route.ts",
+    "methods": [
+      "POST"
+    ],
+    "tenantBoundary": "Mock/preview/stateless route; no live tenant storage observed",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/personality/route.ts",
+    "methods": [
+      "GET",
+      "PUT"
+    ],
+    "tenantBoundary": "Canonical tenant gate",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/sessions/route.ts",
+    "methods": [
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "tenantBoundary": "Canonical tenant gate",
+    "jsonParsers": [
+      "json",
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  },
+  {
+    "repo": "BASOUL-AI",
+    "commit": "0566689695f1290803a618618ecb8f215479b90b",
+    "path": "app/api/vision/route.ts",
+    "methods": [
+      "POST",
+      "DELETE"
+    ],
+    "tenantBoundary": "Mock/preview/stateless route; no live tenant storage observed",
+    "jsonParsers": [
+      "json"
+    ],
+    "evidence": "Source only, not a runtime authorization PASS"
+  }
+]

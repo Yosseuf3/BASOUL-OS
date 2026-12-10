@@ -1,0 +1,25 @@
+Signer #?:
+
+Certificate #?:
+Owner: CN=, OU=, O=, L=, ST=, C=
+Issuer: CN=, OU=, O=, L=, ST=, C=
+Serial number: 8b932beefbb5b119
+Valid from: Wed Sep 02 15:31:46 EEST 2026 until: Sun Jan 18 14:31:46 EET 2054
+Certificate fingerprints:
+	 SHA1: 70:05:E0:B5:5F:F7:42:AD:E3:D8:0B:D8:CA:79:FB:F9:58:3E:62:13
+	 SHA256: FC:1D:FC:9A:7F:28:DA:00:B5:C0:EE:91:82:74:44:67:DF:3C:3F:0D:34:77:A9:AC:42:D6:4F:C0:B0:8C:3C:76
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: ????-bit RSA key
+Version: ?
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: BB 16 D6 97 64 E6 30 AB   10 A0 E3 53 71 70 8D A6  ....d.0....Sqp..
+0010: E8 0C 2F E3                                        ../.
+]
+]
+
+

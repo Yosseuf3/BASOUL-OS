@@ -1,0 +1,155 @@
+[
+  {
+    "repo": "BASOUL-OS",
+    "step": "audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 0,
+      "critical": 0,
+      "total": 8
+    },
+    "dependencies": {
+      "prod": 223,
+      "dev": 343,
+      "optional": 68,
+      "peer": 3,
+      "peerOptional": 0,
+      "total": 603
+    }
+  },
+  {
+    "repo": "BASOUL-OS",
+    "step": "mobile-audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 10,
+      "high": 0,
+      "critical": 0,
+      "total": 10
+    },
+    "dependencies": {
+      "prod": 501,
+      "dev": 0,
+      "optional": 11,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 511
+    }
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "step": "audit",
+    "status": "BLOCKED",
+    "reason": "No parseable advisory JSON; see log"
+  },
+  {
+    "repo": "BASOUL-Accounting",
+    "step": "mobile-audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 7,
+      "critical": 1,
+      "total": 16
+    },
+    "dependencies": {
+      "prod": 552,
+      "dev": 0,
+      "optional": 12,
+      "peer": 20,
+      "peerOptional": 0,
+      "total": 582
+    }
+  },
+  {
+    "repo": "BASOUL-AI",
+    "step": "audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 7,
+      "high": 5,
+      "critical": 1,
+      "total": 13
+    },
+    "dependencies": {
+      "prod": 26,
+      "dev": 346,
+      "optional": 66,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 410
+    }
+  },
+  {
+    "repo": "BASOUL-Design-System",
+    "step": "audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 3,
+      "high": 1,
+      "critical": 0,
+      "total": 4
+    },
+    "dependencies": {
+      "prod": 23,
+      "dev": 3,
+      "optional": 0,
+      "peer": 70,
+      "peerOptional": 0,
+      "total": 95
+    }
+  },
+  {
+    "repo": "yosseuf-hq",
+    "step": "audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 6,
+      "critical": 1,
+      "total": 15
+    },
+    "dependencies": {
+      "prod": 16,
+      "dev": 355,
+      "optional": 66,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 409
+    }
+  },
+  {
+    "repo": "YOSSEUF-R2-Research-Lab",
+    "step": "audit",
+    "status": "COMPLETED",
+    "counts": {
+      "info": 0,
+      "low": 1,
+      "moderate": 11,
+      "high": 17,
+      "critical": 2,
+      "total": 31
+    },
+    "dependencies": {
+      "prod": 20,
+      "dev": 573,
+      "optional": 144,
+      "peer": 48,
+      "peerOptional": 0,
+      "total": 625
+    }
+  }
+]

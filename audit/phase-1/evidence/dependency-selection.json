@@ -1,0 +1,50 @@
+{
+  "plans": {
+    "BASOUL-OS": {
+      "dependencies": {
+        "next": "16.4.6"
+      },
+      "devDependencies": {
+        "eslint-config-next": "16.4.6"
+      }
+    },
+    "BASOUL-AI": {
+      "dependencies": {
+        "next": "16.4.6",
+        "zod": "4.6.7"
+      },
+      "devDependencies": {
+        "eslint-config-next": "16.4.6"
+      },
+      "overrides": {
+        "sharp": "0.35.5"
+      }
+    },
+    "yosseuf-hq": {
+      "dependencies": {
+        "next": "16.4.6"
+      },
+      "devDependencies": {
+        "eslint-config-next": "16.4.6"
+      },
+      "overrides": {
+        "sharp": "0.35.5"
+      }
+    },
+    "YOSSEUF-R2-Research-Lab": {
+      "dependencies": {
+        "next": "16.4.6",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "devDependencies": {
+        "eslint-config-next": "16.4.6",
+        "react-server-dom-webpack": "19.3.1",
+        "@cloudflare/vite-plugin": "1.70.1",
+        "vite": "8.3.8"
+      }
+    }
+  },
+  "mobile": "Expo SDK 57 patch 57.0.33; no Expo Router major migration",
+  "basis": "npm audit exact advisory ranges and fixAvailable suggestions, same major parent upgrades; no audit force or new overrides"
+}

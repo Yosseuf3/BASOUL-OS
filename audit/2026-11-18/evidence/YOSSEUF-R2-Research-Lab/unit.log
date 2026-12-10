@@ -1,0 +1,21 @@
+✔ all registry experiments are explicitly not promotion-ready (16.856ms)
+✔ environment defaults prohibit network and writes (3.4ms)
+✔ schemas are strict and versioned (16.3911ms)
+✔ benchmark specifications are deterministic, synthetic, and use known metrics (14.7792ms)
+✔ experiment lifecycle state directories remain present (3.6975ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.2633
+ℹ start of coverage report
+ℹ ----------------------------------------------------------
+ℹ file      | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------
+ℹ ----------------------------------------------------------
+ℹ all files | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------
+ℹ end of coverage report

@@ -1,0 +1,11 @@
+{
+  "repo": "BASOUL-OS",
+  "step": "mobile-audit",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\source\\BASOUL-OS",
+  "start": "2026-11-18T21:31:52.332Z",
+  "end": "2026-11-18T21:32:26.417Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 1,
+  "signal": null
+}

@@ -1,0 +1,108 @@
+✔ missing credentials never authenticate or read body (38.0873ms)
+✖ invalid bearer or inactive/missing membership does not read body (3.3664ms)
+✔ cross tenant project never invokes gateway and filters organization (18.8355ms)
+✔ malformed multipart is sanitized (5.6914ms)
+✖ actual streamed bytes capped without or with deceptive length (6.898ms)
+✖ oversized declared length rejects without body reader (1.4921ms)
+✖ gateway config requires authentication token (8.2541ms)
+✖ upstream failure markers never disclosed (6.2676ms)
+✔ valid authorized CAD reaches gateway (9.6721ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 622.7042
+
+✖ failing tests:
+
+test at ..\..\..\phase-1\route-security-test.mjs:20:1
+✖ invalid bearer or inactive/missing membership does not read body (3.3664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  400 !== 401
+  
+      at TestContext.<anonymous> (file:///E:/Codex/Repos/BASOUL-OS/audit/phase-1/route-security-test.mjs:20:344)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\phase-1\route-security-test.mjs:23:1
+✖ actual streamed bytes capped without or with deceptive length (6.898ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  400 !== 413
+  
+      at TestContext.<anonymous> (file:///E:/Codex/Repos/BASOUL-OS/audit/phase-1/route-security-test.mjs:23:581)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\phase-1\route-security-test.mjs:24:1
+✖ oversized declared length rejects without body reader (1.4921ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  400 !== 413
+  
+      at TestContext.<anonymous> (file:///E:/Codex/Repos/BASOUL-OS/audit/phase-1/route-security-test.mjs:24:259)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 400,
+    expected: 413,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\phase-1\route-security-test.mjs:25:1
+✖ gateway config requires authentication token (8.2541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 503
+  
+      at TestContext.<anonymous> (file:///E:/Codex/Repos/BASOUL-OS/audit/phase-1/route-security-test.mjs:25:137)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 503,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ..\..\..\phase-1\route-security-test.mjs:26:1
+✖ upstream failure markers never disclosed (6.2676ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   detail: 'SECRET_MARKER /private/customer.dwg',
+      error: 'architecture.cad.gateway_failed'
+    }
+  
+      at TestContext.<anonymous> (file:///E:/Codex/Repos/BASOUL-OS/audit/phase-1/route-security-test.mjs:26:229)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { error: 'architecture.cad.gateway_failed', detail: 'SECRET_MARKER /private/customer.dwg' },
+    expected: { error: 'architecture.cad.gateway_failed' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

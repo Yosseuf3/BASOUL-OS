@@ -1,0 +1,6 @@
+{
+  "candidateCount": 1,
+  "confirmedSecrets": 0,
+  "conclusion": "Accounting BETA2_FINAL_RUNTIME_GATE.md line 20 is an EAS build UUID reference, not a credential; same documentation false positive retained from Phase 0. No credential values copied or tested.",
+  "suppressionAdded": false
+}

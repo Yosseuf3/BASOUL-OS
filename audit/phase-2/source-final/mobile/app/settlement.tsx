@@ -1,0 +1,24 @@
+import {useEffect,useState} from "react";
+import {ActivityIndicator,Alert,Pressable,ScrollView,Text,TextInput,View} from "react-native";
+import {useLocalSearchParams,useRouter} from "expo-router";
+import {createInvoiceSettlement,loadSettlementOptions} from "@/lib/accounting-data";
+const navy="#07152B",blue="#155EEF",ink="#14213D",muted="#667085",surface="#F4F7FB",danger="#B42318";
+const input={minHeight:46,borderWidth:1,borderColor:"#D0D5DD",borderRadius:12,paddingHorizontal:12,textAlign:"right" as const,color:ink,backgroundColor:"white"};
+export default function Settlement(){
+ const router=useRouter();const p=useLocalSearchParams<{organizationId:string;kind:"receipt"|"payment"}>();const org=String(p.organizationId||"");const kind=p.kind==="payment"?"payment":"receipt";
+ const [o,setO]=useState<any>(null),[invoice,setInvoice]=useState(""),[branch,setBranch]=useState<string|null>(null),[account,setAccount]=useState(""),[no,setNo]=useState(""),[date,setDate]=useState(new Date().toISOString().slice(0,10)),[amount,setAmount]=useState(0),[reference,setReference]=useState(""),[busy,setBusy]=useState(true),[message,setMessage]=useState<string|null>(null);
+ useEffect(()=>{(async()=>{try{const x=await loadSettlementOptions(org,kind);setO(x);setBranch(x.branches[0]?.id||null);setAccount(x.accounts[0]?.id||"");if(x.invoices[0]){setInvoice(x.invoices[0].id);setAmount(x.invoices[0].outstanding)}}catch(e:any){setMessage(e?.message||"تعذر تحميل البيانات.")}finally{setBusy(false)}})()},[org,kind]);
+ function choose(i:any){setInvoice(i.id);setAmount(i.outstanding)}
+ async function save(){if(!invoice||!account||!no.trim()||amount<=0){setMessage("اختر الفاتورة والحساب وأدخل رقم السند ومبلغًا صحيحًا.");return}const max=o.invoices.find((x:any)=>x.id===invoice)?.outstanding||0;if(amount>max){setMessage("المبلغ أكبر من الرصيد المستحق.");return}Alert.alert("تأكيد الترحيل",kind==="receipt"?"سيتم ترحيل سند القبض محاسبيًا.":"سيتم ترحيل دفعة المورد محاسبيًا.",[{text:"إلغاء",style:"cancel"},{text:"ترحيل",onPress:async()=>{try{setBusy(true);await createInvoiceSettlement(org,kind,{branch_id:branch,invoice_id:invoice,payment_no:no,payment_date:date,bank_account_id:account,amount,reference});router.back()}catch(e:any){setMessage(e?.message||"تعذر تنفيذ العملية.")}finally{setBusy(false)}}}])}
+ if(busy&&!o)return <View style={{flex:1,alignItems:"center",justifyContent:"center"}}><ActivityIndicator/></View>;
+ return <ScrollView contentContainerStyle={{padding:14,gap:12,paddingBottom:40}}>
+  <View style={{backgroundColor:navy,padding:18,borderRadius:22}}><Text style={{color:"white",fontSize:22,fontWeight:"900",textAlign:"right"}}>{kind==="receipt"?"سند قبض عميل":"دفعة مورد"}</Text><Text style={{color:"#CFD8E8",textAlign:"right"}}>تسوية فاتورة قائمة وترحيل محاسبي مباشر</Text></View>
+  <Text style={{fontWeight:"900",color:ink,textAlign:"right"}}>الفاتورة</Text><ScrollView horizontal contentContainerStyle={{flexDirection:"row-reverse",gap:7}}>{o?.invoices.map((x:any)=><Chip key={x.id} label={x.label} active={invoice===x.id} onPress={()=>choose(x)}/>)}</ScrollView>
+  <Text style={{fontWeight:"900",color:ink,textAlign:"right"}}>حساب البنك / النقدية</Text><ScrollView horizontal contentContainerStyle={{flexDirection:"row-reverse",gap:7}}>{o?.accounts.map((x:any)=><Chip key={x.id} label={x.label} active={account===x.id} onPress={()=>setAccount(x.id)}/>)}</ScrollView>
+  <Text style={{fontWeight:"900",color:ink,textAlign:"right"}}>الفرع</Text><ScrollView horizontal contentContainerStyle={{flexDirection:"row-reverse",gap:7}}>{o?.branches.map((x:any)=><Chip key={x.id} label={x.label} active={branch===x.id} onPress={()=>setBranch(x.id)}/>)}</ScrollView>
+  <TextInput value={no} onChangeText={setNo} placeholder="رقم السند" style={input}/><TextInput value={date} onChangeText={setDate} placeholder="YYYY-MM-DD" style={input}/><TextInput value={String(amount)} onChangeText={v=>setAmount(Number(v.replace(",","."))||0)} keyboardType="decimal-pad" placeholder="المبلغ" style={input}/><TextInput value={reference} onChangeText={setReference} placeholder="المرجع (اختياري)" style={input}/>
+  {message?<Text style={{color:danger,textAlign:"right"}}>{message}</Text>:null}
+  <Pressable onPress={()=>void save()} style={{minHeight:50,alignItems:"center",justifyContent:"center",borderRadius:13,backgroundColor:blue}}><Text style={{color:"white",fontWeight:"900"}}>ترحيل العملية</Text></Pressable><Pressable onPress={()=>router.back()}><Text style={{color:muted,textAlign:"center",padding:12}}>رجوع</Text></Pressable>
+ </ScrollView>
+}
+function Chip({label,active,onPress}:{label:string;active:boolean;onPress:()=>void}){return <Pressable onPress={onPress} style={{minHeight:40,maxWidth:250,justifyContent:"center",paddingHorizontal:11,borderRadius:11,backgroundColor:active?blue:surface}}><Text numberOfLines={1} style={{color:active?"white":ink,fontWeight:"800"}}>{label}</Text></Pressable>}

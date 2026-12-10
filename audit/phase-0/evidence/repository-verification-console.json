@@ -1,0 +1,80 @@
+[
+  {
+    "repository": "Yosseuf3/BASOUL-OS",
+    "auditedCommit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "currentVerificationCommit": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+    "commitUnchanged": true,
+    "isShallow": "false",
+    "reachableCommitCount": 785,
+    "refs": 89,
+    "fsckExit": 0,
+    "status": "VERIFIED",
+    "findingPathsChanged": [],
+    "retrievedUtc": "2026-11-18T23:26:59.517Z"
+  },
+  {
+    "repository": "Yosseuf3/BASOUL-Accounting",
+    "auditedCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "currentVerificationCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+    "commitUnchanged": true,
+    "isShallow": "false",
+    "reachableCommitCount": 455,
+    "refs": 34,
+    "fsckExit": 0,
+    "status": "VERIFIED",
+    "findingPathsChanged": [],
+    "retrievedUtc": "2026-11-18T23:27:03.661Z"
+  },
+  {
+    "repository": "Yosseuf3/BASOUL-AI",
+    "auditedCommit": "0566689695f1290803a618618ecb8f215479b90b",
+    "currentVerificationCommit": "0566689695f1290803a618618ecb8f215479b90b",
+    "commitUnchanged": true,
+    "isShallow": "false",
+    "reachableCommitCount": 79,
+    "refs": 38,
+    "fsckExit": 0,
+    "status": "VERIFIED",
+    "findingPathsChanged": [],
+    "retrievedUtc": "2026-11-18T23:27:05.055Z"
+  },
+  {
+    "repository": "Yosseuf3/BASOUL-Design-System",
+    "auditedCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "currentVerificationCommit": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+    "commitUnchanged": true,
+    "isShallow": "false",
+    "reachableCommitCount": 13,
+    "refs": 6,
+    "fsckExit": 0,
+    "status": "VERIFIED",
+    "findingPathsChanged": [],
+    "retrievedUtc": "2026-11-18T23:27:05.674Z"
+  },
+  {
+    "repository": "Yosseuf3/yosseuf-hq",
+    "auditedCommit": "d3050901985784a87d181bb638d210dc566d7db7",
+    "currentVerificationCommit": "d3050901985784a87d181bb638d210dc566d7db7",
+    "commitUnchanged": true,
+    "isShallow": "false",
+    "reachableCommitCount": 76,
+    "refs": 18,
+    "fsckExit": 0,
+    "status": "VERIFIED",
+    "findingPathsChanged": [],
+    "retrievedUtc": "2026-11-18T23:27:07.103Z"
+  },
+  {
+    "repository": "Yosseuf3/YOSSEUF-R2-Research-Lab",
+    "auditedCommit": "57add42ee2f98247b40e4e36441533825d6b01a5",
+    "currentVerificationCommit": "57add42ee2f98247b40e4e36441533825d6b01a5",
+    "commitUnchanged": true,
+    "isShallow": "false",
+    "reachableCommitCount": 10,
+    "refs": 7,
+    "fsckExit": 0,
+    "status": "VERIFIED",
+    "findingPathsChanged": [],
+    "retrievedUtc": "2026-11-18T23:27:09.615Z"
+  }
+]

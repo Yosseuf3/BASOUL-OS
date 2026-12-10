@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","id":"BENCH-PRIVACY-001","title":"Privacy-sensitive routing contract","status":"specified","fixturePolicy":"synthetic-only","metrics":["privacy","user_control_compliance","task_completion"],"minimumCases":20,"seed":4104,"limitations":["Contract benchmark; no sensitive data included"]}

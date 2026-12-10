@@ -1,0 +1,15 @@
+node_modules/
+work/
+.next/
+dist/
+.wrangler/
+.vinext/
+.npm-cache/
+.tsbuildinfo
+tsconfig.tsbuildinfo
+.env*
+!.env.example
+outputs/reports/*.json
+outputs/datasets/*
+outputs/prototypes/*
+*.log

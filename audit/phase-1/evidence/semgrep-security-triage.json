@@ -1,0 +1,233 @@
+[
+  {
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp",
+    "path": "/source/BASOUL-OS/mobile/src/features/auth/mobileAuth.ts",
+    "start": {
+      "line": 12,
+      "col": 27,
+      "offset": 419
+    },
+    "end": {
+      "line": 12,
+      "col": 68,
+      "offset": 460
+    },
+    "severity": "WARNING",
+    "message": "RegExp() called with a `key` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+    "metadata": {
+      "owasp": [
+        "A05:2021 - Security Misconfiguration",
+        "A06:2017 - Security Misconfiguration",
+        "A02:2025 - Security Misconfiguration"
+      ],
+      "cwe": [
+        "CWE-1333: Inefficient Regular Expression Complexity"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS"
+      ],
+      "category": "security",
+      "technology": [
+        "javascript"
+      ],
+      "likelihood": "MEDIUM",
+      "impact": "MEDIUM",
+      "confidence": "LOW"
+    },
+    "reviewStatus": "REVIEWED_NO_CONFIRMED_INJECTION",
+    "rationale": "Regex interpolation uses escaped key, not raw expression."
+  },
+  {
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp",
+    "path": "/source/BASOUL-OS/scripts/audit-yvl-product-styles.mjs",
+    "start": {
+      "line": 48,
+      "col": 73,
+      "offset": 2511
+    },
+    "end": {
+      "line": 48,
+      "col": 104,
+      "offset": 2542
+    },
+    "severity": "WARNING",
+    "message": "RegExp() called with a `semantic` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+    "metadata": {
+      "owasp": [
+        "A05:2021 - Security Misconfiguration",
+        "A06:2017 - Security Misconfiguration",
+        "A02:2025 - Security Misconfiguration"
+      ],
+      "cwe": [
+        "CWE-1333: Inefficient Regular Expression Complexity"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS"
+      ],
+      "category": "security",
+      "technology": [
+        "javascript"
+      ],
+      "likelihood": "MEDIUM",
+      "impact": "MEDIUM",
+      "confidence": "LOW"
+    },
+    "reviewStatus": "REVIEWED_NO_CONFIRMED_INJECTION",
+    "rationale": "Semantic token names are version-controlled validation vocabulary."
+  },
+  {
+    "rule": "rules.javascript.lang.security.audit.detect-non-literal-regexp",
+    "path": "/source/BASOUL-OS/scripts/validate-yvl-tokens.mjs",
+    "start": {
+      "line": 10,
+      "col": 55,
+      "offset": 605
+    },
+    "end": {
+      "line": 10,
+      "col": 81,
+      "offset": 631
+    },
+    "severity": "WARNING",
+    "message": "RegExp() called with a `schema` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+    "metadata": {
+      "owasp": [
+        "A05:2021 - Security Misconfiguration",
+        "A06:2017 - Security Misconfiguration",
+        "A02:2025 - Security Misconfiguration"
+      ],
+      "cwe": [
+        "CWE-1333: Inefficient Regular Expression Complexity"
+      ],
+      "references": [
+        "https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS"
+      ],
+      "category": "security",
+      "technology": [
+        "javascript"
+      ],
+      "likelihood": "MEDIUM",
+      "impact": "MEDIUM",
+      "confidence": "LOW"
+    },
+    "reviewStatus": "REVIEWED_NO_CONFIRMED_INJECTION",
+    "rationale": "Schema patterns come from version-controlled repository schema; no external request selects them."
+  },
+  {
+    "rule": "rules.python.lang.security.audit.dangerous-subprocess-use-audit",
+    "path": "/source/BASOUL-OS/tools/cad-ingestion/process_budget.py",
+    "start": {
+      "line": 12,
+      "col": 15,
+      "offset": 313
+    },
+    "end": {
+      "line": 16,
+      "col": 69,
+      "offset": 720
+    },
+    "severity": "ERROR",
+    "message": "Detected subprocess function 'Popen' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.",
+    "metadata": {
+      "owasp": [
+        "A01:2017 - Injection",
+        "A03:2021 - Injection",
+        "A05:2025 - Injection"
+      ],
+      "cwe": [
+        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+      ],
+      "references": [
+        "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+        "https://docs.python.org/3/library/subprocess.html",
+        "https://docs.python.org/3/library/shlex.html",
+        "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+      ],
+      "category": "security",
+      "technology": [
+        "python"
+      ],
+      "confidence": "LOW",
+      "likelihood": "LOW",
+      "impact": "HIGH"
+    },
+    "reviewStatus": "REVIEWED_NO_CONFIRMED_INJECTION",
+    "rationale": "Popen uses argv list with fixed Python resource-runner, shell disabled; caller selects internal Python worker or resolved converter, untrusted filename is separate argument. Environment allowlisted and service token removed."
+  },
+  {
+    "rule": "rules.python.lang.security.audit.dangerous-os-exec-audit",
+    "path": "/source/BASOUL-OS/tools/cad-ingestion/resource_runner.py",
+    "start": {
+      "line": 11,
+      "col": 1,
+      "offset": 410
+    },
+    "end": {
+      "line": 11,
+      "col": 36,
+      "offset": 445
+    },
+    "severity": "ERROR",
+    "message": "Found dynamic content when spawning a process. This is dangerous if external data can reach this function call because it allows a malicious actor to execute commands. Ensure no external data reaches here.",
+    "metadata": {
+      "cwe": [
+        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+      ],
+      "owasp": [
+        "A01:2017 - Injection",
+        "A03:2021 - Injection",
+        "A05:2025 - Injection"
+      ],
+      "references": [
+        "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+      ],
+      "category": "security",
+      "technology": [
+        "python"
+      ],
+      "confidence": "LOW",
+      "likelihood": "LOW",
+      "impact": "HIGH"
+    },
+    "reviewStatus": "REVIEWED_NO_CONFIRMED_INJECTION",
+    "rationale": "os.execv receives argv from trusted internal wrapper, executable selected by application code, not HTTP payload. No shell interpolation. CLI invocation requires local code execution already."
+  },
+  {
+    "rule": "rules.python.lang.security.audit.dangerous-os-exec-tainted-env-args",
+    "path": "/source/BASOUL-OS/tools/cad-ingestion/resource_runner.py",
+    "start": {
+      "line": 11,
+      "col": 1,
+      "offset": 410
+    },
+    "end": {
+      "line": 11,
+      "col": 36,
+      "offset": 445
+    },
+    "severity": "ERROR",
+    "message": "Found user controlled content when spawning a process. This is dangerous because it allows a malicious actor to execute commands.",
+    "metadata": {
+      "cwe": [
+        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+      ],
+      "owasp": [
+        "A01:2017 - Injection",
+        "A03:2021 - Injection",
+        "A05:2025 - Injection"
+      ],
+      "references": [
+        "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+      ],
+      "confidence": "MEDIUM",
+      "category": "security",
+      "technology": [
+        "python"
+      ],
+      "likelihood": "MEDIUM",
+      "impact": "HIGH"
+    },
+    "reviewStatus": "REVIEWED_NO_CONFIRMED_INJECTION",
+    "rationale": "os.execv receives argv from trusted internal wrapper, executable selected by application code, not HTTP payload. No shell interpolation. CLI invocation requires local code execution already."
+  }
+]

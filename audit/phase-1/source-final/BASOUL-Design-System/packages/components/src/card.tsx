@@ -1,0 +1,4 @@
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import { cx } from "./utils";
+export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> { eyebrow?: ReactNode; title?: ReactNode; description?: ReactNode; actions?: ReactNode }
+export const Card = forwardRef<HTMLElement, CardProps>(function Card({ actions, children, className, description, eyebrow, title, ...props }, ref) { return <article ref={ref} className={cx("ys-card", className)} {...props}>{eyebrow ? <div className="ys-card__eyebrow">{eyebrow}</div> : null}{title ? <h3 className="ys-card__title">{title}</h3> : null}{description ? <p className="ys-card__description">{description}</p> : null}{children !== undefined && children !== null ? <div className="ys-card__body">{children}</div> : null}{actions ? <div className="ys-card__actions">{actions}</div> : null}</article>; });

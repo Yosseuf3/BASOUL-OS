@@ -1,0 +1,1 @@
+import { readFile } from "node:fs/promises"; const id=process.argv[2]; if(!id)throw new Error("Provide experiment ID"); const result=JSON.parse(await readFile(new URL(`../../outputs/reports/${id}-dry-run.json`,import.meta.url))); console.log(`# ${id}\n\nDry run: ${result.dryRun}\nMetrics recorded: ${result.metrics.length}\nNo capability claim is supported by a dry run.`);

@@ -1,0 +1,712 @@
+[
+  {
+    "repository": "BASOUL-OS",
+    "path": "tools/cad-ingestion/requirements.lock",
+    "sha256": "7747c258fccdd50672824530daa7f602e43dc7cc61b9d1946385bcc72b252f61"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "app/basoul-review/brand-lockup.css",
+    "sha256": "7defe604e0c3b2ac8a070dc9f6603d98994bb88dad5dd27c8074b2d94868173e"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_1024.png",
+    "sha256": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_128.png",
+    "sha256": "86e0cbb5a2b065bf667f21ab379a0f06b69cc79abfa9e79150da7a175876c5bd"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_180.png",
+    "sha256": "c1ef1cfe82deeba5efd18a2241f3aedb92a0f7fb6b4234ae13cb7986c7f4c0d6"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_192.png",
+    "sha256": "0b71e7f7deb4d6fe4e80dcfa6cbc46b6f29926b8bc33a37b3b4ebe9ef3d2b246"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_256.png",
+    "sha256": "340930d0f959f97d31ff61465b53315869dc1ea90f96e3ba4adb113ca31d1925"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_32.png",
+    "sha256": "92eb796ca511e9fdf0897c23827b1e6b755063a859aadb54ae435b2f10772937"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_512.png",
+    "sha256": "25230103b90e5fb525aa44066aa701f1b299d449b44386104044d420b7949c4b"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_64.png",
+    "sha256": "38d78cb69ab7c7ad1b5ed7e2bc23a83ef7c118201ebb3986cbf4076d28908454"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_Approved_Crop.png",
+    "sha256": "e1ff1736f8345c6de3f31c80b5f36df384fe40e7b7c36b05337858efbc1bc58f"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png",
+    "sha256": "3643eb9645d50164eeac39e463b887119f4bc1a5ffc77f54d90f5cf9a10de486"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master_4x.png",
+    "sha256": "b64c2921afd3acaa4527866cb3c10f1428839bb400aa55a4ba8785e09c930197"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_AI_Lockup.png",
+    "sha256": "9a8556a1b5f5f541cdbf5e2dcc3debc6fa8f982b76cfa03f827260706b85758f"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_AI_Lockup_4x.png",
+    "sha256": "7a2b6792f4868e963594fdad88b208226d1ce9d29897832df75fe8b9d793e6d7"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_LABS_Lockup.png",
+    "sha256": "161104338dcbdff97bf063d0c113b974608ee741c46ccf056fe796dcf0636d6d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_LABS_Lockup_4x.png",
+    "sha256": "401c9fff1a77eeb28fdcb3b296d58e45c8a2db4933963ab4d2e039d0fdea4c69"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_ONE_Lockup.png",
+    "sha256": "74089711eaf1cb8990bd5ad616c66605266cd1d675308cb3d94603189c800b1b"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_ONE_Lockup_4x.png",
+    "sha256": "09b9addce0f201687f590c6889fedb8fd9c00f8410c29b04b8c703d06f53590c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup.png",
+    "sha256": "f6b5487910e395cdab7a6796873f97116615269ce702c393270742f14b287308"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_4x.png",
+    "sha256": "1504bbc496998f2b116ce9519436a48d9aa89827916182148a600ef2ba3718d7"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/symbol/BASOUL_Symbol_Master.png",
+    "sha256": "72506c132474a9260df038015604a3841569111cd708f00dcfcdf5a853db2d17"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/symbol/BASOUL_Symbol_Master_4x.png",
+    "sha256": "7a4b96396a1d04b800336c0f900f2184546f5bf32932eb106c5b258daa5307fe"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/wordmark/BASOUL_Wordmark_Master.png",
+    "sha256": "adecedca705c22e825074ea55f8a8d3838bb59f2e29c38d0350109573d98b70c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/assets/wordmark/BASOUL_Wordmark_Master_4x.png",
+    "sha256": "cd7dc0df9ea3c021b365d528a077a1b3b4363a4b061dc104050fcc6209e665e7"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "brand/basoul/reference/BASOUL_Product_Family_Approved_Reference.png",
+    "sha256": "539d394e4ccd3276b2de71e42438b4dc8734dd4b9637f839d42144bb33db627b"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/android-4.0.0-build32-login.png",
+    "sha256": "2127e23aa59d939c680d88db7fcc1797f6ecb46ad8dab2791ddfa8069f8e191e"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/executive-dashboard-v1.0.0.png",
+    "sha256": "623eafe4df4d26894ec87dd4bfbd22f1807a7ebe024b2eabc6c58f979d20925c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/yvl-product-desktop.jpg",
+    "sha256": "937af7b760a05632e1795b49d1d749a6c06235d87c3753e141ec05748c22e4e9"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/assets/screenshots/yvl-product-mobile.jpg",
+    "sha256": "052364d53c0479909bc932a23074643a58f1542eb754f31083ba3172aa5d7ca2"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/google-play/assets/app-icon-512.png",
+    "sha256": "8d2fdba81e984e80061bbf6fbcc7e8c53b343fe8e0a6edfe1e793d762c2e75f9"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "docs/releases/google-play/assets/feature-graphic-1024x500.png",
+    "sha256": "3d99f843fe9c5199400918f586399dcf26735109ddf00d0fc3bf1c6d82b4a1a2"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/assets/icon.png",
+    "sha256": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "mobile/package-lock.json",
+    "sha256": "a6d84f343103f02b586b649da48143f53db722cef05ff160918c4df8778f5a11"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "package-lock.json",
+    "sha256": "7246d27eee323e8d1b22a20c64aa6db220d5610ca7a932d05421613e16b732b6"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "public/icons/basoul-192.png",
+    "sha256": "0b71e7f7deb4d6fe4e80dcfa6cbc46b6f29926b8bc33a37b3b4ebe9ef3d2b246"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "public/icons/basoul-512.png",
+    "sha256": "25230103b90e5fb525aa44066aa701f1b299d449b44386104044d420b7949c4b"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "research/brand-genesis/tests/brand-genesis.test.mjs",
+    "sha256": "e0b6463720716b35f2a3e0d255aefdc24ffebf89a1e073584fc13354bc005c71"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/administration-permissions.test.mjs",
+    "sha256": "c00aa3f6e81896cb4ffa524780d15cde6949fc8b2ce227f6c476e55dab3cb48e"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/android-audit-policy.test.mjs",
+    "sha256": "e49a27b4b3ad6c3f526deaa4b8a393868e198116765683da6509d354bfd09af6"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/android-build-security-boundary.test.mjs",
+    "sha256": "76fc5e12a830b808475f5ec05c2b3db2867a4d2d2d48f06861c695d3888be6d2"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architectural-analysis-tenant-context.test.mjs",
+    "sha256": "74b334a02d99ab9cd02a06346aa4258b28054b6188aee8a20640a87cb76d4121"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architectural-drawings-tenant-upload.test.mjs",
+    "sha256": "428d6d199e826faaa249bea51f28bc1281cffd46bff7251ead3b21d11ba318eb"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architectural-hybrid-parser.test.mjs",
+    "sha256": "c0037945f2d7bcbc67ccbd2ac2c58535825ea86dfc12507f52e282fc2b82d23f"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-ai-tools.test.mjs",
+    "sha256": "31476cb29032685ae218064e4c72c4ba7234ffa0e0e839c3843bd14be7d72afd"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-direct-manipulation.test.mjs",
+    "sha256": "c1f132e278a7127190361b745df9fe75641d1e896e3a27d4378984d0ba215999"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-editing-foundation.test.mjs",
+    "sha256": "fef2e3f4f4fdcf28d5f83fdd2f9f6b71b631c8b57682a9702f43ccc7e45d68a8"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-foundation.test.mjs",
+    "sha256": "768608a7c513fe7727f449aff1c05d0f977cba4e70cb6f4b9ca9ffc13aaf072c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-geometry-reconciliation.test.mjs",
+    "sha256": "5b4979b8322089f6b81dc16a4c95da171f204308e3a658cd493ed49ac44c8d8d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-ifc-gateway.test.mjs",
+    "sha256": "441d244a242f8c605fd3603aa017e9d092e154362ab2e5eb73a937cbeeeac0a8"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-persistence.test.mjs",
+    "sha256": "ab09de1affd4ce4b4e86bf74707c0cbb5ae0820c1dde874187c44f3981a00c83"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-primary-entry.test.mjs",
+    "sha256": "d90dba3e7ba0786cce4fcc6fb16240024452653c9300524b907d297e47787018"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-runtime-persistence.test.mjs",
+    "sha256": "77968673331e47f7da373cff7c6997b01f68800c55c6103cf2ce34c1d53e71e1"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-workspace-persistence-ui.test.mjs",
+    "sha256": "b541ea0161bad661a108eea4a6681b6ba8469be9064b9f1db6df5e98c8bfd0f1"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/architecture-workspace.test.mjs",
+    "sha256": "8f5863b161b3488a3277dd6a14c6c8cbbc198c75d39f5a8891215371eec90d71"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/basoul-ai-runtime-contract.test.mjs",
+    "sha256": "cdc06f67abafdab482e1efffda8ece2a616be4769e8de29da4259799a12025ad"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-2d-opening-overlay.test.mjs",
+    "sha256": "5a218c2c7837075d3be8131fc92ef297fcf704cacea4440be01e6837753f6c8d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-door-swing-fidelity.test.mjs",
+    "sha256": "35a5fdfeb47dbbeea218e52a941a9950b87acd4bb619568dc3dc29e1b4291e32"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-health-route.test.mjs",
+    "sha256": "c80f935848c49212c49f782f964d2e812770cba81c704016a3462c98ddb5ba38"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-ingest-boundary.test.mjs",
+    "sha256": "3adcc8561fad3630fbd81473bc53cc7d9d4d572316b7bd27aaa46c7c9c48d839"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-ingestion.test.mjs",
+    "sha256": "76a88e0d3f09f99bd21c2e2affb8b1ec405b7000871cef1a05effc62542f25d5"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-launch-readiness.test.mjs",
+    "sha256": "e723ba974dd30fac94dd344e6cd56ff54d3e435a64990e581f8182ae6f6b57ef"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-native-opening-geometry.test.mjs",
+    "sha256": "bc2ae6bea6d2305f400ccc9ee0afd4dab145c3d87015714fdc461f8e9c6162ca"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-opening-topology.test.mjs",
+    "sha256": "3a1cf9b4d6ef59c9dcdf3e446083e9be036ac977a08f14f9bb76cd00850291ff"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-review-workspace.test.mjs",
+    "sha256": "eb14e0b2201fadd683a0f056c51b868ae5f775188733da213b060ae565dc87fa"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-semantic-rooms.test.mjs",
+    "sha256": "df0681e5d8b386c6678689dc285c1ed6a440b97d063387531c4f24f3925aa6af"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-shx-decoding.test.mjs",
+    "sha256": "6edfed86b1c99f45ba2524e3f111090f0b4ce7574a5578b3218bebfb3c584793"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/cad-wall-thickness-analysis.test.mjs",
+    "sha256": "7ea51faeb7f63d89eca4c99a52b2768ff94445bf81d7d934040eb877d93c70a4"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/commercial-readiness-metadata.test.mjs",
+    "sha256": "333b722b349dbe858ea1503510a7de4dfc870eafd1e3172b660d4608d5f5ed4c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-regression.sql",
+    "sha256": "db6b60dda80a3798146401f8da0f5c9c0f74eaf6222c8758deffb21d55302bac"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-reproduce.sql",
+    "sha256": "0c5137fdf2599334485871407668d11896d55b41d27b64b2b58d21e4016f7c5d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-seed.sql",
+    "sha256": "8018c0c842d851be04b1ba6e09efe4036578b94bc1eec9bf274017d8cd6ab31a"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/fixtures/project-files-rls-setup.sql",
+    "sha256": "ea7e3eadbe4cefd24c1135d26f61413d2fc1f649218e39a7c0bdec858b38ce20"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/foundation.test.mjs",
+    "sha256": "a8f7ea397f55548241d33feaf3cec7f6812deb765665bcd0f4427ac0cec28ad0"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/google-play-production.test.mjs",
+    "sha256": "5e9fd3e26a9bddd27524554b519ee5891c1a7ec9be46a2c2d6485258aabafdb4"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/i18n-legacy-bridge.test.mjs",
+    "sha256": "8021a40566b4c77526b3b749b3902f37d4c02f2e089233d6c74aa188f9a42071"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/login-release-label.test.mjs",
+    "sha256": "487d42137a2d6c401e7004f6aca21dd7631626624f7c92c18c7fbe7925b13fe2"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/mobile-brand-identity.test.mjs",
+    "sha256": "5ea89b7b1f1d0d2ca8203c102fec02a915b27ab513d17e2f42c549d82ceb5588"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/mobile-logout.test.mjs",
+    "sha256": "406c3cd0a2e357da4fce0f7a3158cbee5fd8c782c17c2e49214088bb6406e9e7"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/mobile-organization-context.test.mjs",
+    "sha256": "d21a9f0a119129ae0b3cb074bb3778a6696a5dc52d46f29c14726fc781deea96"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/organization-foundation.test.mjs",
+    "sha256": "46221e0a54e3d2c2343f6250f4d9633c30ea035c7709e41c0643ac81b85792e2"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-camera-fit.test.mjs",
+    "sha256": "acb7c5d66f4757f5ef0deed96023f1cd60fcbc8eff49bc7245f5fcd96488d851"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-door-visibility.test.mjs",
+    "sha256": "654e2ebd2a371d7ee09de83748ecd545b6c9da9dd0f7c5ec70cb7c517e40816c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-provenance-gate.test.mjs",
+    "sha256": "89eb2b4615cd02d2d56d612fbb964481130cdb511587ada349635cd651bf269c"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-semantic-integration.test.mjs",
+    "sha256": "f24406c8190faaa0f4c5e1b089f0d6e1b3be04733a41f188ff7a4b50b6cf1994"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-cad-wall-coverage.test.mjs",
+    "sha256": "f0ca03b444435fa060b704e41366588f59857ca518d5b0a48d5a92d401433ebf"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-live-wiring.test.mjs",
+    "sha256": "55a09f01ed6c195fdd22beb13b8f958d87812a8d89581284ce1578a446dc7026"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/pascal-node-id-compatibility.test.mjs",
+    "sha256": "f5785b08a1c4f2e8704d97c455a3fd0f919037fe28995c0ead92ec11a0ac2401"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/platform-foundation.test.mjs",
+    "sha256": "635ad5e1372d152050b8ab3d23125ee27a9da413e171f4f4b6b32195a3cdd60d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/project-file-upload-integrity.test.mjs",
+    "sha256": "c556f83498a076a0fd6f465d6b779df3051e2cadafdbecf716c957eef67b4ac0"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/project-files-storage-policy-collision.test.mjs",
+    "sha256": "d931c2c911e8defb55df2bf8825aee4e5f1d41e7bace880fed6b61805d47a4a0"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/rls-write-boundary.test.mjs",
+    "sha256": "f19d9fcbd4bc9d6be6250c037e187dbf7c6a519b63b60a985186f135bc41be1e"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/secure-member-invitations.test.mjs",
+    "sha256": "07617b70ed6ce59d482f5fe915fd1a8fa341783d6da56a03609903cdbd2413e1"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/signup-geography.test.mjs",
+    "sha256": "0d86a688f1056e717ceeb40740b4436e42ea37639ee397259a99bfd92130300d"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/tenant-owner-onboarding.test.mjs",
+    "sha256": "eaf110396351541fcb5528c2dc4188637038a6623e0827697d4b30d17d672a78"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/unified-modules.test.mjs",
+    "sha256": "723c526cf8d598a878d308566b7595085feca226672844e813f0a964277cfde7"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/user-identity.test.mjs",
+    "sha256": "0c47505fdd59b60663429231c588f0785316861518cef215902e30f84d492d80"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/vercel-ignore-build.test.mjs",
+    "sha256": "2597d181e95a51188a6cc5a897e3963f8507ed7e8b5b28a9ae75cad942f60937"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/vercel-ignore-cad-build.test.mjs",
+    "sha256": "41dbe3d41bbcc9c6d6ed4567d77b9f8c92149803440b9cf7da99081e1a92484a"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/workspace-resource-ordering.test.mjs",
+    "sha256": "f39e4876ace8e28bfcc7329144c7d54aeba0357e0b8bbdda25b09df9545143a0"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/yvl-foundation.test.mjs",
+    "sha256": "5074556b9e31aee7a4ff06d535eb9835dcbfba5719c0e6eb2e6384d98a880c7e"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/yvl-product-integration.test.mjs",
+    "sha256": "eea06f32c79a13f1ef8fd56ffc5df7433d6345dfd87a4eb946455465a6b7a2e5"
+  },
+  {
+    "repository": "BASOUL-OS",
+    "path": "tests/yvl-review-layer.test.mjs",
+    "sha256": "fc29cb717b547eb86ea85c1fea31440b3bef13cb479b163ed30428ea581edfd3"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/assets/BASOUL_App_Icon_1024.png",
+    "sha256": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/package-lock.json",
+    "sha256": "517c1e6f6a0dac33442a09a4a66046ca5568f49a9f98debf5705a23913033eed"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v1-reference.png",
+    "sha256": "608d4bc9364bb1a3d9c5b54aa27d20ba5d2be81c4a43599ae64b8c1cba51dea3"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v2-candidate.png",
+    "sha256": "322c6f782f3eb63e7ff445c6a9915b44f650ded153c2474c4b74dc4c2cc2e02f"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/android-physical-gate-v203.test.mjs",
+    "sha256": "41194db8a6cd7a6552be55d689918dd2b08796236f82ad5a4cf2361593338ef7"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/canonical-invitation-boundary.test.mjs",
+    "sha256": "e8ce5e711ec3974439ac57507b6fe219bbdc96b94abffa95efdcc41e9268d48d"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/canonical-membership-contract.test.mjs",
+    "sha256": "fe886455136a4a9e8fa370fa41d4b20b44289ad1ba27369241fe029c4af1e179"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/mobile-invoice-detail-navigation.test.mjs",
+    "sha256": "e17c4eecfa14224a49f962ab2b3113bc8c811fe4bfe769f54cbfcf80206ff2a1"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/onboarding-canonical-membership-v191.test.mjs",
+    "sha256": "aa828de5f48d261819130f3b7d76d0e717fb5daa61a50b92d81571020b922849"
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "path": "tests/purchase-invoice-reversal-v204.test.mjs",
+    "sha256": "aa7f3bfb2ad559a517f83d1fdad4dd597d6622128bb13c1a2dc7c2af0a42a0db"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "package-lock.json",
+    "sha256": "3914b93633e452c37a28098a23561c89f65927133c33721c9883fe03b745d0cd"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/agency-v05.test.mjs",
+    "sha256": "73be73424219f68cec695a8ec0b1ba14e896585eaa78110007437d6b4a4d69cf"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/ai-domain-storage.test.mjs",
+    "sha256": "29722161c2f7a56860a27edded3f52af0c5173a183495ac6f0bf9489ec9e432c"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/architecture.test.mjs",
+    "sha256": "b73f7bbc9ec96477468fcdedb1266ae08dce1464130aad540d508d8d3b1e1c68"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/canonical-tenant-context.test.mjs",
+    "sha256": "be42038b5fcc437adc6beb465ee3a23613ce6038fe45fcf06909ea563b887c1d"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/companion-v08.test.mjs",
+    "sha256": "274716b77644fe5e790f7d1cd7cccfe42d3c5bb716ac79b3c3fd8d55e8763040"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/embodied-interaction.test.mjs",
+    "sha256": "df37e85b5a38aaac13a9b5835e0ae97b48452433417aa5d2450d91feb26562ce"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/memory-personality-v04.test.mjs",
+    "sha256": "bfe4f1fd2311b54a5398edf389c8c6cc02f9fb9aa1c045e53a70ce590502c337"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/memory.test.mjs",
+    "sha256": "8ee89c4bf14204933dc55b58ddb0e26a96219b8fb634d485606d08a5c94e3ae1"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/multimodal-v07.test.mjs",
+    "sha256": "89cf9d56741fa9d75b7fd478f434c8cd69a53e65d470879abafde17e1116c3b9"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/operations-v075.test.mjs",
+    "sha256": "a98459684fb698d4590b27ea28a0af33613083c202b4a5606acd64fc516ea8ac"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/product-surface.test.mjs",
+    "sha256": "4b90399b8c3896b40058b2a8b76fb28de7ab0a17a2a454b7f58a8d48a82fb6e0"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/production-candidate-v09.test.mjs",
+    "sha256": "38f3b8229fe1f9c761a52150e825d136beb6b98a6d4814f27258148c7a303c30"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/production-readiness.test.mjs",
+    "sha256": "f074b7293bf2f3abb312dfbd478082d3655bf797e2af2070c1ca1577cd5569df"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/provider-contract.test.mjs",
+    "sha256": "88e277ab0c236076cf88700f5516a0e7064470e110ff6f6f4a06644b99b3b707"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/retrieval.test.mjs",
+    "sha256": "9ebdab0f4052cbe1775ddb0a2f4aaf7674597dbb8ff6262f170a4cc354ae48fc"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/security-accessibility.test.mjs",
+    "sha256": "7efac7caeaae0955a30e2b5e1ed046922e808ba9052c1c863b1374766da52afd"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/supabase-consolidation.test.mjs",
+    "sha256": "157538d6d326da2d508fd70786daf885e09dc8f5ebc0a9feaec926d5ab41461e"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/tool-permissions.test.mjs",
+    "sha256": "90ef618f82e176b7f304fb8a07807eec2bbfdf7159fce5a8005308b15cf1bf9c"
+  },
+  {
+    "repository": "BASOUL-AI",
+    "path": "tests/vision-v06.test.mjs",
+    "sha256": "1c7d1a2e9b349cd5fa9e048936e861560e2c0c40335c74c1242b540ccd4d8743"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "package-lock.json",
+    "sha256": "a8f85fbba2db14552053523172432a079a7c4a5a2c235ce338ace7ad2b3740aa"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "tests/component-contract.test.mjs",
+    "sha256": "c6d8156cd61b2e005836a71bdaa73e66af60cab4d2febba0db99dcc06772e745"
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "path": "tests/foundation.test.mjs",
+    "sha256": "20116db2435df13b5d9cf57360c82b51b400d906c6368c7b7556cef0649dc640"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "package-lock.json",
+    "sha256": "a10cf92f008fd7ca0d814f29d7b7e518b0969e37a069c2a0e47c545f776f18a3"
+  },
+  {
+    "repository": "yosseuf-hq",
+    "path": "tests/hq-contracts.test.mjs",
+    "sha256": "5180dc2fdca41ab5779cf90560220c4207e3fbf3906707fbf258e6830fa566e4"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "build/sites-vite-plugin.ts",
+    "sha256": "abd6bc3a592961e978ab72fceb8ee7647824d9a2321ee5b5777b2a05d69526cc"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "package-lock.json",
+    "sha256": "c405ea073805253380a350c396f1ae6515b26a0f8696a21b293e19542dc33c53"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tests/contracts.test.mjs",
+    "sha256": "56dd1f093e10921698279d905f20914f6688f5a97df94c21e1dd0e1fcffd92df"
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "path": "tests/validator.test.mjs",
+    "sha256": "14b8e935e2f4e14fee45a5a3c269b13eda71626405de0085677ae01b4b2808c0"
+  }
+]

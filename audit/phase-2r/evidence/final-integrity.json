@@ -1,0 +1,68 @@
+{
+  "preservedWorkingTrees": 3,
+  "preservedTrackedSourceFiles": 206,
+  "phase2ResultSourceChecks": [
+    {
+      "path": ".gitattributes",
+      "valid": true
+    },
+    {
+      "path": ".gitignore",
+      "valid": true
+    },
+    {
+      "path": "package-lock.json",
+      "valid": true
+    },
+    {
+      "path": "package.json",
+      "valid": true
+    },
+    {
+      "path": "supabase/migrations/20261122113227_require_active_canonical_accounting_membership.sql",
+      "valid": true
+    },
+    {
+      "path": "supabase/migrations/20261122113623_enforce_allocation_invoice_organization.sql",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/README.md",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/historical/ORIGINAL_README.md",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/historical/PROVENANCE.json",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/historical/platform-prelude.sql",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/historical/routine-acls.sql",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/historical/schema.sql",
+      "valid": true
+    },
+    {
+      "path": "tests/accounting-db/runner.mjs",
+      "valid": true
+    }
+  ],
+  "allPreservedSourceValid": true,
+  "originalMigrationsUnchanged": 34,
+  "protectedIdentityAssetFilesUnchanged": 5,
+  "reversePatchCheck": "PASS",
+  "sourceCommit": "ca9c7f8f86a73347224c3e6009d28834e464b439",
+  "productionMutationCount": 0,
+  "productionDatabaseRequests": 0,
+  "databaseActivations": 0,
+  "customerFinancialRecordsRetrieved": 0,
+  "paidBuilds": 0
+}

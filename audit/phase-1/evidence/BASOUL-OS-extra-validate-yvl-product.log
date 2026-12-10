@@ -1,0 +1,5 @@
+
+> basoul-platform@4.0.0 validate:yvl-product
+> node scripts/validate-yvl-product-compliance.mjs
+
+YVL product compliance passed for 12 migrated areas; no raw colors or increased legacy metrics.

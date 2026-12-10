@@ -1,0 +1,9 @@
+{
+  "before": "90b80deb9888636ec8e2dd49740cc8bc6dbcf2588832fc501370e9bd3a4e2c28",
+  "after": "90b80deb9888636ec8e2dd49740cc8bc6dbcf2588832fc501370e9bd3a4e2c28",
+  "unchanged": true,
+  "cleanInstallRuns": 2,
+  "firstInstallExit": 0,
+  "secondInstallExit": 0,
+  "engine": "Node 22.23.5 / npm 10.9.9"
+}

@@ -1,0 +1,21 @@
+# BASOUL Accounting canonical tenant validation checklist
+
+- [x] Non-Production project positively identified.
+- [x] Supabase changelog/security guidance reviewed for current RLS/Data API behavior.
+- [x] Preflight counts captured.
+- [x] Canonical `organization_memberships` adapter applied in validation only.
+- [x] RLS enabled; authenticated access limited to own membership rows.
+- [x] Legacy authority retained for compatibility/rollback.
+- [x] Deterministic owner/admin memberships backfilled; unsupported role mapping fails closed.
+- [x] Zero canonical membership orphan users.
+- [x] Zero canonical membership orphan organizations.
+- [x] Bidirectional tenant authorization isolation passed.
+- [x] Accounting-domain row counts preserved across schema cutover.
+- [x] Explicit canonical application resolver added.
+- [x] Implicit first-organization selection prohibited in canonical resolver contract test.
+- [x] Rollback reference committed for validation.
+- [ ] Authenticated browser regression against a deployment configured to the validation project.
+- [ ] Production organization/user mapping decisions approved.
+- [ ] Legacy `accountant` capability mapping approved.
+- [ ] Exact Production preflight/rollback captured.
+- [ ] Production cutover explicitly approved.

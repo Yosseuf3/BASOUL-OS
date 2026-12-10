@@ -1,0 +1,36 @@
+[
+  {
+    "repository": "BASOUL-OS",
+    "platform": "android",
+    "args": [
+      "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-OS\\mobile\\node_modules\\expo\\bin\\cli",
+      "export",
+      "--platform",
+      "android",
+      "--max-workers",
+      "2",
+      "--output-dir",
+      "E:\\Codex\\Repos\\BASOUL-OS\\audit\\phase-1\\local-bundles\\BASOUL-OS-android"
+    ],
+    "exitCode": 0,
+    "cloudBuild": false,
+    "syntheticConfiguration": true
+  },
+  {
+    "repository": "BASOUL-OS",
+    "platform": "ios",
+    "args": [
+      "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-OS\\mobile\\node_modules\\expo\\bin\\cli",
+      "export",
+      "--platform",
+      "ios",
+      "--max-workers",
+      "2",
+      "--output-dir",
+      "E:\\Codex\\Repos\\BASOUL-OS\\audit\\phase-1\\local-bundles\\BASOUL-OS-ios"
+    ],
+    "exitCode": 0,
+    "cloudBuild": false,
+    "syntheticConfiguration": true
+  }
+]

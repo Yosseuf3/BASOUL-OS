@@ -1,0 +1,14 @@
+[
+  {
+    "step": "typecheck",
+    "exitCode": 0
+  },
+  {
+    "step": "test",
+    "exitCode": 0
+  },
+  {
+    "step": "build",
+    "exitCode": 0
+  }
+]

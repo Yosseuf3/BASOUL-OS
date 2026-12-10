@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/tmp/audit-tools/bin/pysemgrep", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/audit-tools/semgrep/console_scripts/pysemgrep.py", line 64, in main
+    sys.exit(semgrep.main.main())
+             ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/audit-tools/semgrep/main.py", line 141, in main
+    from semgrep.cli import cli
+  File "/tmp/audit-tools/semgrep/cli.py", line 25, in <module>
+    from semgrep.commands.mcp import semgrep_mcp
+  File "/tmp/audit-tools/semgrep/commands/mcp.py", line 16, in <module>
+    from mcp.server.fastmcp import FastMCP
+  File "/tmp/audit-tools/mcp/__init__.py", line 4, in <module>
+    from .server.session import ServerSession
+  File "/tmp/audit-tools/mcp/server/__init__.py", line 1, in <module>
+    from .fastmcp import FastMCP
+  File "/tmp/audit-tools/mcp/server/fastmcp/__init__.py", line 7, in <module>
+    from .server import Context, FastMCP
+  File "/tmp/audit-tools/mcp/server/fastmcp/server.py", line 30, in <module>
+    from mcp.server.fastmcp.prompts import Prompt, PromptManager
+  File "/tmp/audit-tools/mcp/server/fastmcp/prompts/__init__.py", line 1, in <module>
+    from .base import Prompt
+  File "/tmp/audit-tools/mcp/server/fastmcp/prompts/base.py", line 13, in <module>
+    from mcp.server.fastmcp.utilities.func_metadata import func_metadata
+  File "/tmp/audit-tools/mcp/server/fastmcp/utilities/func_metadata.py", line 17, in <module>
+    from pydantic._internal._typing_extra import eval_type_backport
+ImportError: cannot import name 'eval_type_backport' from 'pydantic._internal._typing_extra' (/tmp/audit-tools/pydantic/_internal/_typing_extra.py)

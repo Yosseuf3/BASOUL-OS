@@ -1,0 +1,6 @@
+{
+  "command": "git clone --no-hardlinks (no depth restriction)",
+  "code": 0,
+  "startScope": "all advertised branches/tags; unreachable/deleted refs excluded",
+  "completedUtc": "2026-11-18T23:16:30.931Z"
+}

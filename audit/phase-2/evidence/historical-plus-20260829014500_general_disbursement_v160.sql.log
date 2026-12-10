@@ -1,0 +1,16 @@
+ALTER TABLE
+DO
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+DROP POLICY
+CREATE POLICY
+REVOKE
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+NOTICE:  policy "payment_lines_select_member" for relation "public.payment_lines" does not exist, skipping

@@ -1,0 +1,29 @@
+{
+  "dark": {
+    "color-scheme": "dark",
+    "surface.canvas": "#080b0d", "surface.base": "#111519", "surface.subtle": "#181d21", "surface.raised": "#1d2227", "surface.overlay": "#111519f2",
+    "text.primary": "#f7f3e8", "text.secondary": "#b8bab8", "text.muted": "#9ba2a8", "text.inverse": "#080b0d",
+    "border.default": "#293036", "border.strong": "#3c444a", "border.accent": "#d7ad43",
+    "action.primary": "#d7ad43", "action.primaryHover": "#e9ce7d", "action.primaryText": "#080b0d", "action.secondary": "#1d2227", "action.secondaryHover": "#293036",
+    "status.success": "#54d39a", "status.warning": "#e9ce7d", "status.danger": "#ef7777", "status.info": "#6ca8ff",
+    "focus.ring": "#e9ce7d", "selection.background": "#8c681d", "selection.text": "#ffffff"
+  },
+  "light": {
+    "color-scheme": "light",
+    "surface.canvas": "#f7f3e8", "surface.base": "#ffffff", "surface.subtle": "#eeeae0", "surface.raised": "#ffffff", "surface.overlay": "#fffffff2",
+    "text.primary": "#111519", "text.secondary": "#3c444a", "text.muted": "#626a70", "text.inverse": "#ffffff",
+    "border.default": "#c9cac5", "border.strong": "#7f878d", "border.accent": "#8c681d",
+    "action.primary": "#8c681d", "action.primaryHover": "#6f5117", "action.primaryText": "#ffffff", "action.secondary": "#e8e5dc", "action.secondaryHover": "#d9d5cc",
+    "status.success": "#237a55", "status.warning": "#76530c", "status.danger": "#a84444", "status.info": "#356eae",
+    "focus.ring": "#8c681d", "selection.background": "#f8ebbd", "selection.text": "#111519"
+  },
+  "highContrast": {
+    "color-scheme": "dark",
+    "surface.canvas": "#000000", "surface.base": "#000000", "surface.subtle": "#111111", "surface.raised": "#191919", "surface.overlay": "#000000fa",
+    "text.primary": "#ffffff", "text.secondary": "#ffffff", "text.muted": "#e8e5dc", "text.inverse": "#000000",
+    "border.default": "#ffffff", "border.strong": "#ffffff", "border.accent": "#fff1a8",
+    "action.primary": "#fff1a8", "action.primaryHover": "#ffffff", "action.primaryText": "#000000", "action.secondary": "#000000", "action.secondaryHover": "#252525",
+    "status.success": "#73ffba", "status.warning": "#fff1a8", "status.danger": "#ff9b9b", "status.info": "#9ac8ff",
+    "focus.ring": "#ffffff", "selection.background": "#fff1a8", "selection.text": "#000000"
+  }
+}

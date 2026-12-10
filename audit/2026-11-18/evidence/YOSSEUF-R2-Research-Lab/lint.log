@@ -1,0 +1,2 @@
+npm notice run yosseuf-r2-research-lab@0.1.0 lint
+npm notice run eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern outputs

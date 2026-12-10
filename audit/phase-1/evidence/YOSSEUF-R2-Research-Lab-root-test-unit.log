@@ -1,0 +1,44 @@
+
+> yosseuf-r2-research-lab@0.1.0 test:unit
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: all registry experiments are explicitly not promotion-ready
+ok 1 - all registry experiments are explicitly not promotion-ready
+  ---
+  duration_ms: 6.3605
+  type: 'test'
+  ...
+# Subtest: environment defaults prohibit network and writes
+ok 2 - environment defaults prohibit network and writes
+  ---
+  duration_ms: 2.2132
+  type: 'test'
+  ...
+# Subtest: schemas are strict and versioned
+ok 3 - schemas are strict and versioned
+  ---
+  duration_ms: 7.1874
+  type: 'test'
+  ...
+# Subtest: benchmark specifications are deterministic, synthetic, and use known metrics
+ok 4 - benchmark specifications are deterministic, synthetic, and use known metrics
+  ---
+  duration_ms: 4.1733
+  type: 'test'
+  ...
+# Subtest: experiment lifecycle state directories remain present
+ok 5 - experiment lifecycle state directories remain present
+  ---
+  duration_ms: 0.8854
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.8107

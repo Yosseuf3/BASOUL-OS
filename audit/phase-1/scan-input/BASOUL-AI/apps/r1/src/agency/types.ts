@@ -1,0 +1,8 @@
+export type ActionClassification = "SAFE" | "REQUIRES_APPROVAL" | "BLOCKED";
+export type RiskLevel = "low" | "medium" | "high" | "critical";
+export type AgencyState = "Idle" | "Understand" | "Plan" | "Validate" | "Approval" | "Execute" | "Verify" | "Report";
+export type AgencyPermission = { resource: string; operation: string; scope: string; destructive?: boolean };
+export type PlanStep = { id: string; title: string; description: string; tool: "github" | "vercel" | "supabase" | string; operation: string; input: unknown; dependencies: string[]; requiredPermissions: AgencyPermission[]; classification: ActionClassification; risk: RiskLevel; estimatedDurationMs: number; successCriteria: string[]; condition?: { stepId: string; result: "succeeded" | "failed" }; retries?: number; failureBranch?: string };
+export type ExecutionPlan = { id: string; goal: string; createdAt: string; steps: PlanStep[]; requiredPermissions: AgencyPermission[]; estimatedRisk: RiskLevel; estimatedDurationMs: number; successCriteria: string[]; status: "draft" | "validated" | "awaiting-approval" | "approved" | "rejected" | "executing" | "completed" | "failed" };
+export type ActionResult = { stepId: string; status: "succeeded" | "failed" | "skipped" | "blocked" | "rolled-back"; startedAt: string; completedAt: string; durationMs: number; output?: unknown; error?: string; artifactIds: string[]; rollbackId?: string };
+export type ExecutionReport = { executionId: string; planId: string; goal: string; startedAt: string; completedAt: string; durationMs: number; summary: string; completedActions: ActionResult[]; failedActions: ActionResult[]; warnings: string[]; artifacts: string[]; rollbackIds: string[] };

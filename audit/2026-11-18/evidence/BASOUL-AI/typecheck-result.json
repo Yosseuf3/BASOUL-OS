@@ -1,0 +1,11 @@
+{
+  "repo": "BASOUL-AI",
+  "step": "typecheck",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\snapshots\\BASOUL-AI",
+  "start": "2026-11-18T21:21:46.373Z",
+  "end": "2026-11-18T21:22:04.490Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 0,
+  "signal": null
+}

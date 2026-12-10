@@ -1,0 +1,4 @@
+
+> yosseuf-platform-mobile@4.0.0 typecheck
+> tsc --noEmit
+

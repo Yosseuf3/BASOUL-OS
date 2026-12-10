@@ -1,0 +1,19 @@
+ALTER TABLE
+DO
+CREATE INDEX
+CREATE INDEX
+ALTER TABLE
+UPDATE 0
+ALTER TABLE
+UPDATE 0
+CREATE FUNCTION
+DROP TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+NOTICE:  constraint "accounts_account_class_check" of relation "accounts" does not exist, skipping
+NOTICE:  trigger "trg_accounts_parent_same_org" for relation "public.accounts" does not exist, skipping
+NOTICE:  trigger "trg_accounts_validate_hierarchy" for relation "public.accounts" does not exist, skipping
+NOTICE:  trigger "trg_journal_lines_reject_control_account" for relation "public.journal_lines" does not exist, skipping

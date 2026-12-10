@@ -1,0 +1,9 @@
+{
+  "repository": "Yosseuf3/BASOUL-Accounting",
+  "verifiedDate": "2026-11-22",
+  "method": "GitHub connector fetch_commit main",
+  "mainCommit": "28820e1703613783f918b64dc4ce9015637ab7e8",
+  "url": "https://github.com/Yosseuf3/BASOUL-Accounting/commit/28820e1703613783f918b64dc4ce9015637ab7e8",
+  "shellGitAttempt": "Initial ls-remote failed DNS; connector independently verified main twice.",
+  "phase2Parent": "a5cb200be93d791cbd3414802ede5f77d7998745"
+}

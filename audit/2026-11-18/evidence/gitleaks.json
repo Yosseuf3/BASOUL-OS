@@ -1,0 +1,3 @@
+[
+{"rule":"generic-api-key","file":"/audit/scan-input/BASOUL-Accounting/mobile/BETA2_FINAL_RUNTIME_GATE.md","line_start":20,"line_end":20,"description":"Detected a Generic API Key, potentially exposing access to various services and sensitive operations."}
+]

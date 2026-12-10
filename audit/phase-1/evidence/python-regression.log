@@ -1,0 +1,30 @@
+/tmp/clean/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_chunked_and_deceptive_length_are_bounded (test_security.GatewaySecurity.test_chunked_and_deceptive_length_are_bounded) ... ok
+test_conversion_failure_redacts_markers (test_security.GatewaySecurity.test_conversion_failure_redacts_markers) ... CAD normalization failed
+ok
+test_invalid_context_and_format (test_security.GatewaySecurity.test_invalid_context_and_format) ... ok
+test_missing_and_invalid_auth_before_receive (test_security.GatewaySecurity.test_missing_and_invalid_auth_before_receive) ... ok
+test_process_timeout_and_output_budget (test_security.GatewaySecurity.test_process_timeout_and_output_budget) ... ok
+test_real_malformed_multipart (test_security.GatewaySecurity.test_real_malformed_multipart) ... ok
+test_unconfigured_auth_fails_closed (test_security.GatewaySecurity.test_unconfigured_auth_fails_closed) ... ok
+test_valid_synthetic_dxf_conversion (test_security.GatewaySecurity.test_valid_synthetic_dxf_conversion) ... /tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:50: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  number.addParseAction(lambda t: float(t[0]))  # convert to float
+/tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:51: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+  string_ = quotedString.addParseAction(lambda t: t[0][1:-1])  # remove quotes
+/tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:57: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  Relation = oneOf(["==", "!=", "<", "<=", ">", ">=", "?", "!?"])
+/tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:63: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+  ).setResultsName("EntityQuery")
+/tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:65: PyparsingDeprecationWarning: 'infixNotation' deprecated - use 'infix_notation'
+  InfixBoolQuery = infixNotation(
+/tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:72: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+  ).setResultsName("AttribQuery")
+/tmp/clean/lib/python3.12/site-packages/ezdxf/queryparser.py:74: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+  AttribQueryOptions = Literal("i").setResultsName("AttribQueryOptions")
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.222s
+
+OK

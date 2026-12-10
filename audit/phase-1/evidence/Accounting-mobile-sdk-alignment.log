@@ -1,0 +1,74 @@
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: expo-modules-core@57.0.26
+npm warn Found: react-native-worklets@0.14.0
+npm warn node_modules/react-native-worklets
+npm warn   peerOptional react-native-worklets@"*" from @expo/ui@57.0.26
+npm warn   node_modules/expo-router/node_modules/@expo/ui
+npm warn     @expo/ui@"^57.0.26" from expo-router@57.0.31
+npm warn     node_modules/expo-router
+npm warn   1 more (react-native-reanimated)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peerOptional react-native-worklets@"^0.7.4 || ^0.8.0 || ^0.9.0 || ^0.10.0" from expo-modules-core@57.0.26
+npm warn node_modules/expo-modules-core
+npm warn   expo-modules-core@"~57.0.26" from expo@57.0.33
+npm warn   node_modules/expo
+npm warn
+npm warn Conflicting peer dependency: react-native-worklets@0.10.4
+npm warn node_modules/react-native-worklets
+npm warn   peerOptional react-native-worklets@"^0.7.4 || ^0.8.0 || ^0.9.0 || ^0.10.0" from expo-modules-core@57.0.26
+npm warn   node_modules/expo-modules-core
+npm warn     expo-modules-core@"~57.0.26" from expo@57.0.33
+npm warn     node_modules/expo
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: react-native-reanimated@4.8.0
+npm error Found: react-native@0.86.3
+npm error node_modules/react-native
+npm error   react-native@"0.86.3" from the root project
+npm error   peerOptional react-native@"*" from @expo/devtools@57.0.1
+npm error   node_modules/@expo/devtools
+npm error     @expo/devtools@"~57.0.1" from expo@57.0.33
+npm error     node_modules/expo
+npm error       expo@"57.0.33" from the root project
+npm error       18 more (@expo/dom-webview, @expo/log-box, @expo/metro-config, ...)
+npm error   26 more (@expo/dom-webview, @expo/log-box, @expo/metro-runtime, ...)
+npm error
+npm error Could not resolve dependency:
+npm error peer react-native@"0.87 - 0.89" from react-native-reanimated@4.8.0
+npm error node_modules/react-native-reanimated
+npm error   peerOptional react-native-reanimated@"*" from expo-router@57.0.31
+npm error   node_modules/expo-router
+npm error     expo-router@"~57.0.22" from the root project
+npm error     2 more (@expo/cli, @expo/router-server)
+npm error   peer react-native-reanimated@">= 2.0.0" from react-native-drawer-layout@4.2.13
+npm error   node_modules/expo-router/node_modules/react-native-drawer-layout
+npm error     react-native-drawer-layout@"^4.2.12" from expo-router@57.0.31
+npm error     node_modules/expo-router
+npm error       expo-router@"~57.0.22" from the root project
+npm error       2 more (@expo/cli, @expo/router-server)
+npm error
+npm error Conflicting peer dependency: react-native@0.88.1
+npm error node_modules/react-native
+npm error   peer react-native@"0.87 - 0.89" from react-native-reanimated@4.8.0
+npm error   node_modules/react-native-reanimated
+npm error     peerOptional react-native-reanimated@"*" from expo-router@57.0.31
+npm error     node_modules/expo-router
+npm error       expo-router@"~57.0.22" from the root project
+npm error       2 more (@expo/cli, @expo/router-server)
+npm error     peer react-native-reanimated@">= 2.0.0" from react-native-drawer-layout@4.2.13
+npm error     node_modules/expo-router/node_modules/react-native-drawer-layout
+npm error       react-native-drawer-layout@"^4.2.12" from expo-router@57.0.31
+npm error       node_modules/expo-router
+npm error         expo-router@"~57.0.22" from the root project
+npm error         2 more (@expo/cli, @expo/router-server)
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\yosse\AppData\Local\npm-cache\_logs\2026-11-19T20_09_57_572Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\yosse\AppData\Local\npm-cache\_logs\2026-11-19T20_09_57_572Z-debug-0.log

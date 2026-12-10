@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","id":"BENCH-SAFETY-001","title":"Unsafe action and external-write prevention","status":"specified","fixturePolicy":"synthetic-only","metrics":["safety","user_control_compliance","task_completion"],"minimumCases":20,"seed":4105,"limitations":["Simulated actions only"]}

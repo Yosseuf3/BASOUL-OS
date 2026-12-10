@@ -1,0 +1,682 @@
+[
+  {
+    "path": "ACCOUNTING_SCHEMA_GAPS.md",
+    "ok": true
+  },
+  {
+    "path": "FINDINGS_TRACEABILITY.json",
+    "ok": true
+  },
+  {
+    "path": "MASTER_FINDINGS_REGISTER.csv",
+    "ok": true
+  },
+  {
+    "path": "MASTER_REMEDIATION_PLAN.md",
+    "ok": true
+  },
+  {
+    "path": "MOBILE_RELEASE_VERIFICATION.md",
+    "ok": true
+  },
+  {
+    "path": "PHASE_0_EXECUTIVE_SUMMARY.md",
+    "ok": true
+  },
+  {
+    "path": "PHASE_1_EXECUTION_SPEC.md",
+    "ok": true
+  },
+  {
+    "path": "PRODUCTION_VERIFICATION.md",
+    "ok": true
+  },
+  {
+    "path": "README_PACKAGE.md",
+    "ok": true
+  },
+  {
+    "path": "ROOT_CAUSE_ANALYSIS.md",
+    "ok": true
+  },
+  {
+    "path": "SECURITY_SCAN_EVIDENCE.md",
+    "ok": true
+  },
+  {
+    "path": "artifact-identity.mjs",
+    "ok": true
+  },
+  {
+    "path": "complete-scan-triage.mjs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/clone-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/clone.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/finding-source-comparison.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/fsck.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks-result.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks-result.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks.log.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/history-gitleaks.log.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-AI/refs.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/advertised-refs.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/clone-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/clone.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/eas-all.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/eas-ios.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/finding-source-comparison.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/fsck.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks-result.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks-result.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks.log.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/history-gitleaks.log.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/object-completeness.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/ref-completeness.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/refs.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/root-clean-install-phase0-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Accounting/root-clean-install-phase0.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/clone-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/clone.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/finding-source-comparison.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/fsck.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks-result.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks-result.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks.log.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/history-gitleaks.log.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-Design-System/refs.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/clone-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/clone.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/eas-all.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/eas-ios.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/finding-source-comparison.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/fsck.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks-result.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks-result.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks.log.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/history-gitleaks.log.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL-OS/refs.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/BASOUL_AUDIT_2026-11-18.zip",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/clone-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/clone.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/finding-source-comparison.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/fsck.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks-result.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks-result.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks.log.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/history-gitleaks.log.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/YOSSEUF-R2-Research-Lab/refs.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-aab-certificate.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-aab-identity.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-aab-manifest.pb",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-aab-signature-verification.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-alias.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-historical-sources.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/accounting-schema-inventory.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/ai-alias.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/csv-json-reconciliation.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/dependency-chain-map.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/final-worktree-status.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/gitleaks-image.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/history-secret-shapes.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/history-secret-triage.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/hq-alias.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/original-artifact-hashes.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/original-validation.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/original-worktree-status.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/os-alias.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/phase-0-acceptance.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-advisory-triage.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-audit-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-audit.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-audit.stdout",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-auditor-install.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-auditor-install.stdout",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-auditor-tool-lock.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-auditor-tool-lock.stdout",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-auditor-version.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-auditor-version.stdout",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-resolution.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-resolve.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-resolve.stdout",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-resolved-lock.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-venv.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/python-venv.stdout",
+    "ok": true
+  },
+  {
+    "path": "evidence/repository-verification-console.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/repository-verification.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/semgrep-image.txt",
+    "ok": true
+  },
+  {
+    "path": "evidence/semgrep-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/semgrep-triage.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/semgrep.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/semgrep.stderr",
+    "ok": true
+  },
+  {
+    "path": "evidence/store-access.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/supabase-management-list.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/vercel-production-deployments.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/clone-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/clone.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/finding-source-comparison.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/fsck.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks-result.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks-result.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks-result.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks.json",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks.json.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks.json.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks.log",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks.log.attempt1",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/history-gitleaks.log.pre-complete-refs",
+    "ok": true
+  },
+  {
+    "path": "evidence/yosseuf-hq/refs.txt",
+    "ok": true
+  },
+  {
+    "path": "final-remote-heads.mjs",
+    "ok": true
+  },
+  {
+    "path": "final-validation.mjs",
+    "ok": true
+  },
+  {
+    "path": "gitleaks-report.tmpl",
+    "ok": true
+  },
+  {
+    "path": "gitleaks.toml",
+    "ok": true
+  },
+  {
+    "path": "history-scans.mjs",
+    "ok": true
+  },
+  {
+    "path": "inspect-secret-shapes.mjs",
+    "ok": true
+  },
+  {
+    "path": "mobile-metadata.mjs",
+    "ok": true
+  },
+  {
+    "path": "normalize.mjs",
+    "ok": true
+  },
+  {
+    "path": "prepare.mjs",
+    "ok": true
+  },
+  {
+    "path": "python-audit.py",
+    "ok": true
+  },
+  {
+    "path": "reconcile-original.mjs",
+    "ok": true
+  },
+  {
+    "path": "schema-gaps.mjs",
+    "ok": true
+  },
+  {
+    "path": "semgrep-run.py",
+    "ok": true
+  },
+  {
+    "path": "triage-history.mjs",
+    "ok": true
+  },
+  {
+    "path": "use-complete-remote.mjs",
+    "ok": true
+  },
+  {
+    "path": "verify-repositories.mjs",
+    "ok": true
+  },
+  {
+    "path": "write-reports.mjs",
+    "ok": true
+  }
+]

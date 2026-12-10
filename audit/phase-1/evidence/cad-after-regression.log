@@ -1,0 +1,17 @@
+✔ missing credentials never authenticate or read body (37.2524ms)
+✔ invalid bearer or inactive/missing membership does not read body (3.8801ms)
+✔ cross tenant project never invokes gateway and filters organization (16.9438ms)
+✔ malformed multipart is sanitized (7.0301ms)
+✔ actual streamed bytes capped without or with deceptive length (8.2799ms)
+✔ oversized declared length rejects without body reader (1.4277ms)
+✔ gateway config requires authentication token (5.2179ms)
+✔ upstream failure markers never disclosed (6.1614ms)
+✔ valid authorized CAD reaches gateway (7.5575ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 560.1529

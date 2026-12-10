@@ -1,0 +1,9 @@
+export type Expression = "neutral" | "attentive" | "thoughtful" | "confident" | "warm" | "concerned" | "pleased" | "focused" | "clarifying" | "apologetic";
+export type ConversationEvent = "session_started" | "user_speaking" | "retrieving" | "reasoning" | "answering" | "completed" | "recoverable_error";
+export type ExpressionProposal = { expression: Expression; intensity: 0 | 1 | 2; rationale: string; expiresAfterMs: number };
+export interface EmotionPolicy { propose(event: ConversationEvent, options?: { expressive?: boolean; reducedMotion?: boolean }): ExpressionProposal }
+export class BoundedEmotionPolicy implements EmotionPolicy { propose(event: ConversationEvent, options: { expressive?: boolean; reducedMotion?: boolean } = {}): ExpressionProposal { if (options.expressive === false) return { expression: "neutral", intensity: 0, rationale: "Expression disabled by user", expiresAfterMs: 0 }; const map: Record<ConversationEvent, Expression> = { session_started: "warm", user_speaking: "attentive", retrieving: "thoughtful", reasoning: "thoughtful", answering: "confident", completed: "pleased", recoverable_error: "concerned" }; return { expression: map[event], intensity: options.reducedMotion ? 1 : 2, rationale: "Bounded communication cue; not a claim of felt emotion", expiresAfterMs: 4_000 } } }
+export const prohibitedEmotionInferences = ["race", "religion", "health", "sexuality", "politics", "identity", "biometric"] as const;
+export type ExpressionAudit = { expression: Expression; allowed: boolean; policyReason: string; contentStored: false; at: number };
+export function auditExpression(proposal: ExpressionProposal): ExpressionAudit { return { expression: proposal.expression, allowed: true, policyReason: proposal.rationale, contentStored: false, at: Date.now() }; }
+export const expressionPolicy = { claimsRealFeelings: false, manipulativeDistress: false, emotionalPressure: false, userCanReduce: true, userCanDisable: true } as const;

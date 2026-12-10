@@ -1,0 +1,12 @@
+{
+  "authority": "Historical 2026-08-24 source plus subsequent canonical migrations; not current-production attestation",
+  "container": "basoul-p2-test-1795346708283",
+  "image": "postgres@sha256:b8faeff7712663c2773a190181e1246e37e364b887611c04658c28b44e2408fe",
+  "results": [
+    {
+      "name": "HARNESS_SETUP_OR_FATAL",
+      "status": "BLOCKED",
+      "error": "ERROR:  23514: new row for relation \"organization_memberships\" violates check constraint \"organization_memberships_status_check\"\nDETAIL:  Failing row contains (00000000-0000-4000-8000-000000000105, 00000000-0000-4000-8000-000000000001, member, suspended, 2026-11-22 11:25:18.550231+00, 2026-11-22 11:25:18.550231+00).\nSCHEMA NAME:  public\nTABLE NAME:  organization_memberships\nCONSTRAINT NAME:  organization_memberships_status_check\nLOCATION:  ExecConstraints, execMain.c:2074"
+    }
+  ]
+}

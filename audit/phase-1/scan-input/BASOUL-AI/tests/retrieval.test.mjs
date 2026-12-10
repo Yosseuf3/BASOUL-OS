@@ -1,0 +1,2 @@
+import assert from "node:assert/strict"; import { readFile } from "node:fs/promises"; import test from "node:test"; const root = new URL("../", import.meta.url);
+test("retrieval validates sources, duplicates, freshness, and citations", async () => { const code = await readFile(new URL("packages/knowledge/index.ts", root), "utf8"); for (const term of ["sourceRegistry", "checksum", "duplicateOf", "reindex", "freshAt", "citation", "semanticIndex"]) assert.match(code, new RegExp(term)); assert.match(code, /Unapproved knowledge source/); });

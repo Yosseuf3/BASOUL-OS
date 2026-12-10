@@ -1,0 +1,3 @@
+{
+  "name": "@yosseuf/config", "version": "1.0.0", "type": "module", "exports": { "./typescript": "./typescript.json", "./eslint": "./eslint.js" }, "files": ["typescript.json", "eslint.js"], "peerDependencies": { "eslint": ">=9", "typescript": ">=5.7" }
+}

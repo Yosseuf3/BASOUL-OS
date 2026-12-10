@@ -1,0 +1,5 @@
+npm warn deprecated tsconfck@3.1.6: unmaintained
+npm warn deprecated image-size@2.0.2: Use latest 2.x please
+npm warn deprecated eslint@9.39.4: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 503 packages in 2m

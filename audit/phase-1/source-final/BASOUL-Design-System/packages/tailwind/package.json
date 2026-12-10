@@ -1,0 +1,3 @@
+{
+  "name": "@yosseuf/tailwind", "version": "1.0.0", "type": "module", "exports": { ".": "./src/index.js" }, "files": ["src"], "sideEffects": false
+}

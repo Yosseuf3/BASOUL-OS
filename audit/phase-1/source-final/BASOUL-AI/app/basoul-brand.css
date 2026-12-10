@@ -1,0 +1,45 @@
+/* BASOUL visual identity override for R1.
+   BASOUL Brand Foundation owns identity; R1 keeps interaction/runtime authority only. */
+:root{
+  --basoul-navy:#0B1020;
+  --basoul-navy-2:#11182A;
+  --basoul-surface:#1B2230;
+  --basoul-electric:#2563EB;
+  --basoul-sky:#38B2F6;
+  --basoul-violet:#8B5CF6;
+  --basoul-light:#E5E7EB;
+  --basoul-white:#FFFFFF;
+  --basoul-muted:#94A3B8;
+  --basoul-line:rgb(56 178 246 / .18);
+  --basoul-symbol:url("https://raw.githubusercontent.com/Yosseuf3/BASOUL-OS/3122092e9bc18acd696911aeb54eee7a3dcc26e2/brand/basoul/assets/symbol/BASOUL_Symbol_Master.png");
+  --basoul-wordmark:url("https://raw.githubusercontent.com/Yosseuf3/BASOUL-OS/3122092e9bc18acd696911aeb54eee7a3dcc26e2/brand/basoul/assets/wordmark/BASOUL_Wordmark_Master.png");
+  --ivory:var(--basoul-navy);
+  --paper:var(--basoul-navy-2);
+  --ink:var(--basoul-white);
+  --muted:var(--basoul-muted);
+  --line:var(--basoul-line);
+  --gold:var(--basoul-sky);
+  --gold-soft:rgb(37 99 235 / .14);
+  --panel:var(--basoul-surface);
+  --green:#34D399;
+  --shadow:0 18px 60px rgb(0 0 0 / .24);
+}
+html,body{background:var(--basoul-navy)!important;color:var(--basoul-white)!important}
+body{background:radial-gradient(circle at 76% 0%,rgb(56 178 246 / .10),transparent 28%),radial-gradient(circle at 4% 100%,rgb(139 92 246 / .10),transparent 30%),linear-gradient(180deg,#0B1020 0%,#080D1A 100%)!important}
+.sidebar{background:linear-gradient(180deg,#0A1020 0%,#080D19 100%)!important;border-color:var(--basoul-line)!important}
+.brand{padding-bottom:28px!important;gap:12px!important}
+.brand-mark{width:46px!important;height:46px!important;border-radius:0!important;background:transparent var(--basoul-symbol) center/contain no-repeat!important;font-size:0!important;box-shadow:none!important}
+.brand>span:last-child{font-size:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+.brand>span:last-child::before{content:"";display:block;width:122px;height:30px;background:transparent var(--basoul-wordmark) left center/contain no-repeat}
+.brand>span:last-child::after{content:"AI · R1";display:block;color:var(--basoul-sky);font-size:9px;letter-spacing:.16em;font-weight:800}
+.sidebar nav button:hover,.sidebar nav button:focus-visible{background:rgb(37 99 235 / .07)!important;color:var(--basoul-light)!important}
+.sidebar nav button.active{background:linear-gradient(90deg,rgb(37 99 235 / .22),rgb(56 178 246 / .06))!important;color:white!important;border:1px solid var(--basoul-line)!important}
+.active .nav-dot{background:var(--basoul-sky)!important;border-color:var(--basoul-sky)!important}
+.topbar{border-color:var(--basoul-line)!important}.topbar .eyebrow{font-size:0!important}.topbar .eyebrow::after{content:"BASOUL AI · R1 / PRODUCTION";font-size:10px;color:var(--basoul-sky);letter-spacing:.18em;font-weight:800}.eyebrow,.section-title small,.focus-card>small,.module-grid small,.memory-list article>span,.dev-table code{color:var(--basoul-sky)!important}
+.top-actions button,.presence-copy button,.composer .send{background:linear-gradient(135deg,var(--basoul-electric),var(--basoul-sky))!important;color:white!important}
+.presence-card,.briefing,.focus-card,.content-panel,.conversation-panel,.companion-dashboard>article,.companion-panel,.companion-boundaries{background:linear-gradient(145deg,rgb(17 24 42 / .96),rgb(11 16 32 / .98))!important;border-color:var(--basoul-line)!important;box-shadow:var(--shadow)!important}
+.companion-hero{background:radial-gradient(circle at 84% 14%,rgb(56 178 246 / .14),transparent 30%),linear-gradient(135deg,#11182A 0%,#0B1020 76%)!important;border-color:var(--basoul-line)!important}
+.composer{background:rgb(7 14 30 / .72)!important;border-color:var(--basoul-line)!important;color:var(--basoul-white)!important}.composer textarea{color:var(--basoul-white)!important}
+.message.r1{background:var(--basoul-surface)!important}.message.you{background:linear-gradient(135deg,var(--basoul-electric),var(--basoul-violet))!important;color:white!important}
+.memory-disclosure{border-color:var(--basoul-sky)!important;background:rgb(37 99 235 / .10)!important}.proposal-card{border-color:var(--basoul-sky)!important;background:rgb(37 99 235 / .08)!important}
+@media(max-width:600px){.sidebar{background:#080D19!important}}

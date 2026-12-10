@@ -1,0 +1,2806 @@
+[
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-SHELL-QUOTE",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-SHELL-QUOTE",
+    "parentPackage": "shell-quote",
+    "rootPackage": "shell-quote",
+    "chains": [
+      {
+        "node": "node_modules/shell-quote",
+        "version": "1.10.0",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/react-native",
+            "node_modules/react-devtools-core",
+            "node_modules/shell-quote"
+          ],
+          "entry": "react-native",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-NEXT",
+    "canonicalId": "BAS-AI-DEP-ROOT-NEXT",
+    "parentPackage": "next",
+    "rootPackage": "next",
+    "chains": [
+      {
+        "node": "node_modules/next",
+        "version": "16.2.12",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-NEXT",
+    "canonicalId": "BAS-AI-DEP-ROOT-SHARP",
+    "parentPackage": "next",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.35.3",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-NEXT",
+    "canonicalId": "BAS-R2-DEP-ROOT-NEXT",
+    "parentPackage": "next",
+    "rootPackage": "next",
+    "chains": [
+      {
+        "node": "node_modules/next",
+        "version": "16.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-NEXT",
+    "canonicalId": "BAS-R2-DEP-ROOT-POSTCSS",
+    "parentPackage": "next",
+    "rootPackage": "postcss",
+    "chains": [
+      {
+        "node": "node_modules/next/node_modules/postcss",
+        "version": "8.4.31",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/next/node_modules/postcss"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-NEXT",
+    "canonicalId": "BAS-R2-DEP-ROOT-SHARP",
+    "parentPackage": "next",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.34.5",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/sharp"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-REACT-SERVER-DOM-WEBPACK",
+    "canonicalId": "BAS-R2-DEP-ROOT-REACT-SERVER-DOM-WEBPACK",
+    "parentPackage": "react-server-dom-webpack",
+    "rootPackage": "react-server-dom-webpack",
+    "chains": [
+      {
+        "node": "node_modules/react-server-dom-webpack",
+        "version": "19.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/react-server-dom-webpack"
+          ],
+          "entry": "react-server-dom-webpack",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-NEXT",
+    "canonicalId": "BAS-HQ-DEP-ROOT-NEXT",
+    "parentPackage": "next",
+    "rootPackage": "next",
+    "chains": [
+      {
+        "node": "node_modules/next",
+        "version": "16.2.12",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-NEXT",
+    "canonicalId": "BAS-HQ-DEP-ROOT-SHARP",
+    "parentPackage": "next",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.35.3",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CLI",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/cli",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CLI",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/cli",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CLI",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-ZOD",
+    "parentPackage": "@expo/cli",
+    "rootPackage": "zod",
+    "chains": [
+      {
+        "node": "node_modules/zod",
+        "version": "3.25.76",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/zod"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-DECODE-URI-COMPONENT",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-DECODE-URI-COMPONENT",
+    "parentPackage": "decode-uri-component",
+    "rootPackage": "decode-uri-component",
+    "chains": [
+      {
+        "node": "node_modules/decode-uri-component",
+        "version": "0.2.2",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo-router",
+            "node_modules/query-string",
+            "node_modules/decode-uri-component"
+          ],
+          "entry": "expo-router",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-EXPO-ROUTER",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-DECODE-URI-COMPONENT",
+    "parentPackage": "expo-router",
+    "rootPackage": "decode-uri-component",
+    "chains": [
+      {
+        "node": "node_modules/decode-uri-component",
+        "version": "0.2.2",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo-router",
+            "node_modules/query-string",
+            "node_modules/decode-uri-component"
+          ],
+          "entry": "expo-router",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-NODE-FORGE",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-NODE-FORGE",
+    "parentPackage": "node-forge",
+    "rootPackage": "node-forge",
+    "chains": [
+      {
+        "node": "node_modules/node-forge",
+        "version": "1.4.0",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/node-forge"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-QUERY-STRING",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-DECODE-URI-COMPONENT",
+    "parentPackage": "query-string",
+    "rootPackage": "decode-uri-component",
+    "chains": [
+      {
+        "node": "node_modules/decode-uri-component",
+        "version": "0.2.2",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo-router",
+            "node_modules/query-string",
+            "node_modules/decode-uri-component"
+          ],
+          "entry": "expo-router",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-SOURCE-MAP-JS",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-SOURCE-MAP-JS",
+    "parentPackage": "source-map-js",
+    "rootPackage": "source-map-js",
+    "chains": [
+      {
+        "node": "node_modules/source-map-js",
+        "version": "1.2.1",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/metro-config",
+            "node_modules/postcss",
+            "node_modules/source-map-js"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-ZOD",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-ZOD",
+    "parentPackage": "zod",
+    "rootPackage": "zod",
+    "chains": [
+      {
+        "node": "node_modules/zod",
+        "version": "3.25.76",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/zod"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-BRACE-EXPANSION",
+    "canonicalId": "BAS-AI-DEP-ROOT-BRACE-EXPANSION",
+    "parentPackage": "brace-expansion",
+    "rootPackage": "brace-expansion",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+        "version": "5.0.9",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      },
+      {
+        "node": "node_modules/brace-expansion",
+        "version": "1.1.18",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/minimatch",
+            "node_modules/brace-expansion"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-JS-YAML",
+    "canonicalId": "BAS-AI-DEP-ROOT-JS-YAML",
+    "parentPackage": "js-yaml",
+    "rootPackage": "js-yaml",
+    "chains": [
+      {
+        "node": "node_modules/js-yaml",
+        "version": "4.3.1",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/@eslint/eslintrc",
+            "node_modules/js-yaml"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-SHARP",
+    "canonicalId": "BAS-AI-DEP-ROOT-SHARP",
+    "parentPackage": "sharp",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.35.3",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-SOURCE-MAP-JS",
+    "canonicalId": "BAS-AI-DEP-ROOT-SOURCE-MAP-JS",
+    "parentPackage": "source-map-js",
+    "rootPackage": "source-map-js",
+    "chains": [
+      {
+        "node": "node_modules/source-map-js",
+        "version": "1.2.1",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/postcss",
+            "node_modules/source-map-js"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-ZOD",
+    "canonicalId": "BAS-AI-DEP-ROOT-ZOD",
+    "parentPackage": "zod",
+    "rootPackage": "zod",
+    "chains": [
+      {
+        "node": "node_modules/zod",
+        "version": "4.4.3",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/zod"
+          ],
+          "entry": "zod",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT-BRACE-EXPANSION",
+    "canonicalId": "BAS-DS-DEP-ROOT-BRACE-EXPANSION",
+    "parentPackage": "brace-expansion",
+    "rootPackage": "brace-expansion",
+    "chains": [
+      {
+        "node": "node_modules/brace-expansion",
+        "version": "5.0.9",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--CLOUDFLARE-VITE-PLUGIN",
+    "canonicalId": "BAS-R2-DEP-ROOT-SHARP",
+    "parentPackage": "@cloudflare/vite-plugin",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.34.5",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/sharp"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--CLOUDFLARE-VITE-PLUGIN",
+    "canonicalId": "BAS-R2-DEP-ROOT-UNDICI",
+    "parentPackage": "@cloudflare/vite-plugin",
+    "rootPackage": "undici",
+    "chains": [
+      {
+        "node": "node_modules/undici",
+        "version": "7.24.8",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/undici"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--CLOUDFLARE-VITE-PLUGIN",
+    "canonicalId": "BAS-R2-DEP-ROOT-WS",
+    "parentPackage": "@cloudflare/vite-plugin",
+    "rootPackage": "ws",
+    "chains": [
+      {
+        "node": "node_modules/ws",
+        "version": "8.18.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/ws"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--CLOUDFLARE-VITE-PLUGIN",
+    "canonicalId": "BAS-R2-DEP-ROOT-ESBUILD",
+    "parentPackage": "@cloudflare/vite-plugin",
+    "rootPackage": "esbuild",
+    "chains": [
+      {
+        "node": "node_modules/esbuild",
+        "version": "0.27.3",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/wrangler",
+            "node_modules/esbuild"
+          ],
+          "entry": "wrangler",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-BRACE-EXPANSION",
+    "canonicalId": "BAS-R2-DEP-ROOT-BRACE-EXPANSION",
+    "parentPackage": "brace-expansion",
+    "rootPackage": "brace-expansion",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+        "version": "5.0.9",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      },
+      {
+        "node": "node_modules/brace-expansion",
+        "version": "1.1.18",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/minimatch",
+            "node_modules/brace-expansion"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-BROWSERSLIST",
+    "canonicalId": "BAS-R2-DEP-ROOT-BROWSERSLIST",
+    "parentPackage": "browserslist",
+    "rootPackage": "browserslist",
+    "chains": [
+      {
+        "node": "node_modules/browserslist",
+        "version": "4.28.2",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/eslint-plugin-react-hooks",
+            "node_modules/@babel/core",
+            "node_modules/@babel/helper-compilation-targets",
+            "node_modules/browserslist"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-FAST-URI",
+    "canonicalId": "BAS-R2-DEP-ROOT-FAST-URI",
+    "parentPackage": "fast-uri",
+    "rootPackage": "fast-uri",
+    "chains": [
+      {
+        "node": "node_modules/fast-uri",
+        "version": "3.1.5",
+        "devFlag": true,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-IMAGE-SIZE",
+    "canonicalId": "BAS-R2-DEP-ROOT-IMAGE-SIZE",
+    "parentPackage": "image-size",
+    "rootPackage": "image-size",
+    "chains": [
+      {
+        "node": "node_modules/image-size",
+        "version": "2.0.2",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vinext",
+            "node_modules/image-size"
+          ],
+          "entry": "vinext",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-JS-YAML",
+    "canonicalId": "BAS-R2-DEP-ROOT-JS-YAML",
+    "parentPackage": "js-yaml",
+    "rootPackage": "js-yaml",
+    "chains": [
+      {
+        "node": "node_modules/js-yaml",
+        "version": "4.3.1",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/@eslint/eslintrc",
+            "node_modules/js-yaml"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-MINIFLARE",
+    "canonicalId": "BAS-R2-DEP-ROOT-SHARP",
+    "parentPackage": "miniflare",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.34.5",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/sharp"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-MINIFLARE",
+    "canonicalId": "BAS-R2-DEP-ROOT-UNDICI",
+    "parentPackage": "miniflare",
+    "rootPackage": "undici",
+    "chains": [
+      {
+        "node": "node_modules/undici",
+        "version": "7.24.8",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/undici"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-MINIFLARE",
+    "canonicalId": "BAS-R2-DEP-ROOT-WS",
+    "parentPackage": "miniflare",
+    "rootPackage": "ws",
+    "chains": [
+      {
+        "node": "node_modules/ws",
+        "version": "8.18.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/ws"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-NANOID",
+    "canonicalId": "BAS-R2-DEP-ROOT-NANOID",
+    "parentPackage": "nanoid",
+    "rootPackage": "nanoid",
+    "chains": [
+      {
+        "node": "node_modules/nanoid",
+        "version": "3.3.16",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/next/node_modules/postcss",
+            "node_modules/nanoid"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-POSTCSS",
+    "canonicalId": "BAS-R2-DEP-ROOT-POSTCSS",
+    "parentPackage": "postcss",
+    "rootPackage": "postcss",
+    "chains": [
+      {
+        "node": "node_modules/next/node_modules/postcss",
+        "version": "8.4.31",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/next/node_modules/postcss"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-SHARP",
+    "canonicalId": "BAS-R2-DEP-ROOT-SHARP",
+    "parentPackage": "sharp",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.34.5",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/sharp"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-SOURCE-MAP-JS",
+    "canonicalId": "BAS-R2-DEP-ROOT-SOURCE-MAP-JS",
+    "parentPackage": "source-map-js",
+    "rootPackage": "source-map-js",
+    "chains": [
+      {
+        "node": "node_modules/source-map-js",
+        "version": "1.2.1",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/next/node_modules/postcss",
+            "node_modules/source-map-js"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-UNDICI",
+    "canonicalId": "BAS-R2-DEP-ROOT-UNDICI",
+    "parentPackage": "undici",
+    "rootPackage": "undici",
+    "chains": [
+      {
+        "node": "node_modules/undici",
+        "version": "7.24.8",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/undici"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-VINEXT",
+    "canonicalId": "BAS-R2-DEP-ROOT-SATORI",
+    "parentPackage": "vinext",
+    "rootPackage": "satori",
+    "chains": [
+      {
+        "node": "node_modules/satori",
+        "version": "0.16.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vinext",
+            "node_modules/@vercel/og",
+            "node_modules/satori"
+          ],
+          "entry": "vinext",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-VINEXT",
+    "canonicalId": "BAS-R2-DEP-ROOT-IMAGE-SIZE",
+    "parentPackage": "vinext",
+    "rootPackage": "image-size",
+    "chains": [
+      {
+        "node": "node_modules/image-size",
+        "version": "2.0.2",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vinext",
+            "node_modules/image-size"
+          ],
+          "entry": "vinext",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-VITE",
+    "canonicalId": "BAS-R2-DEP-ROOT-VITE",
+    "parentPackage": "vite",
+    "rootPackage": "vite",
+    "chains": [
+      {
+        "node": "node_modules/vite",
+        "version": "8.0.13",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vite"
+          ],
+          "entry": "vite",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-WRANGLER",
+    "canonicalId": "BAS-R2-DEP-ROOT-ESBUILD",
+    "parentPackage": "wrangler",
+    "rootPackage": "esbuild",
+    "chains": [
+      {
+        "node": "node_modules/esbuild",
+        "version": "0.27.3",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/wrangler",
+            "node_modules/esbuild"
+          ],
+          "entry": "wrangler",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-WRANGLER",
+    "canonicalId": "BAS-R2-DEP-ROOT-SHARP",
+    "parentPackage": "wrangler",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.34.5",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/sharp"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-WRANGLER",
+    "canonicalId": "BAS-R2-DEP-ROOT-UNDICI",
+    "parentPackage": "wrangler",
+    "rootPackage": "undici",
+    "chains": [
+      {
+        "node": "node_modules/undici",
+        "version": "7.24.8",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/miniflare",
+            "node_modules/undici"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-WRANGLER",
+    "canonicalId": "BAS-R2-DEP-ROOT-WS",
+    "parentPackage": "wrangler",
+    "rootPackage": "ws",
+    "chains": [
+      {
+        "node": "node_modules/ws",
+        "version": "8.18.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/ws"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-WS",
+    "canonicalId": "BAS-R2-DEP-ROOT-WS",
+    "parentPackage": "ws",
+    "rootPackage": "ws",
+    "chains": [
+      {
+        "node": "node_modules/ws",
+        "version": "8.18.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/@cloudflare/vite-plugin",
+            "node_modules/ws"
+          ],
+          "entry": "@cloudflare/vite-plugin",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-ZOD",
+    "canonicalId": "BAS-R2-DEP-ROOT-ZOD",
+    "parentPackage": "zod",
+    "rootPackage": "zod",
+    "chains": [
+      {
+        "node": "node_modules/zod",
+        "version": "4.4.3",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/eslint-plugin-react-hooks",
+            "node_modules/zod"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-BRACE-EXPANSION",
+    "canonicalId": "BAS-HQ-DEP-ROOT-BRACE-EXPANSION",
+    "parentPackage": "brace-expansion",
+    "rootPackage": "brace-expansion",
+    "chains": [
+      {
+        "node": "node_modules/@eslint/config-array/node_modules/brace-expansion",
+        "version": "1.1.18",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/@eslint/config-array",
+            "node_modules/@eslint/config-array/node_modules/minimatch",
+            "node_modules/@eslint/config-array/node_modules/brace-expansion"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      },
+      {
+        "node": "node_modules/@eslint/eslintrc/node_modules/brace-expansion",
+        "version": "1.1.18",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/@eslint/eslintrc",
+            "node_modules/@eslint/eslintrc/node_modules/minimatch",
+            "node_modules/@eslint/eslintrc/node_modules/brace-expansion"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      },
+      {
+        "node": "node_modules/brace-expansion",
+        "version": "5.0.9",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch",
+            "node_modules/brace-expansion"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      },
+      {
+        "node": "node_modules/eslint-config-next/node_modules/brace-expansion",
+        "version": "1.1.18",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/eslint-config-next/node_modules/eslint-plugin-import",
+            "node_modules/eslint-config-next/node_modules/minimatch",
+            "node_modules/eslint-config-next/node_modules/brace-expansion"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      },
+      {
+        "node": "node_modules/eslint/node_modules/brace-expansion",
+        "version": "1.1.18",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/eslint/node_modules/minimatch",
+            "node_modules/eslint/node_modules/brace-expansion"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-BROWSERSLIST",
+    "canonicalId": "BAS-HQ-DEP-ROOT-BROWSERSLIST",
+    "parentPackage": "browserslist",
+    "rootPackage": "browserslist",
+    "chains": [
+      {
+        "node": "node_modules/browserslist",
+        "version": "4.28.2",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/eslint-plugin-react-hooks",
+            "node_modules/@babel/core",
+            "node_modules/@babel/helper-compilation-targets",
+            "node_modules/browserslist"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-JS-YAML",
+    "canonicalId": "BAS-HQ-DEP-ROOT-JS-YAML",
+    "parentPackage": "js-yaml",
+    "rootPackage": "js-yaml",
+    "chains": [
+      {
+        "node": "node_modules/js-yaml",
+        "version": "4.3.1",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint",
+            "node_modules/@eslint/eslintrc",
+            "node_modules/js-yaml"
+          ],
+          "entry": "eslint",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-SHARP",
+    "canonicalId": "BAS-HQ-DEP-ROOT-SHARP",
+    "parentPackage": "sharp",
+    "rootPackage": "sharp",
+    "chains": [
+      {
+        "node": "node_modules/sharp",
+        "version": "0.35.3",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-SOURCE-MAP-JS",
+    "canonicalId": "BAS-HQ-DEP-ROOT-SOURCE-MAP-JS",
+    "parentPackage": "source-map-js",
+    "rootPackage": "source-map-js",
+    "chains": [
+      {
+        "node": "node_modules/source-map-js",
+        "version": "1.2.1",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/postcss",
+            "node_modules/source-map-js"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-ZOD",
+    "canonicalId": "BAS-HQ-DEP-ROOT-ZOD",
+    "parentPackage": "zod",
+    "rootPackage": "zod",
+    "chains": [
+      {
+        "node": "node_modules/zod",
+        "version": "4.4.3",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/eslint-plugin-react-hooks",
+            "node_modules/zod"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CONFIG",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/config",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CONFIG",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/config",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CONFIG-PLUGINS",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/config-plugins",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CONFIG-PLUGINS",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/config-plugins",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-CONFIG-PLUGINS",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-UUID",
+    "parentPackage": "@expo/config-plugins",
+    "rootPackage": "uuid",
+    "chains": [
+      {
+        "node": "node_modules/uuid",
+        "version": "7.0.3",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/config-plugins",
+            "node_modules/xcode",
+            "node_modules/uuid"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-FINGERPRINT",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/fingerprint",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-FINGERPRINT",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/fingerprint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-METRO-CONFIG",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/metro-config",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE--EXPO-METRO-CONFIG",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/metro-config",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-GLOB",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-GLOB",
+    "parentPackage": "glob",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-GLOB",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "glob",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-MINIMATCH",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-UUID",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-UUID",
+    "parentPackage": "uuid",
+    "rootPackage": "uuid",
+    "chains": [
+      {
+        "node": "node_modules/uuid",
+        "version": "7.0.3",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/config-plugins",
+            "node_modules/xcode",
+            "node_modules/uuid"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-ACCOUNTING-MOBILE-XCODE",
+    "canonicalId": "BAS-ACC-DEP-MOBILE-UUID",
+    "parentPackage": "xcode",
+    "rootPackage": "uuid",
+    "chains": [
+      {
+        "node": "node_modules/uuid",
+        "version": "7.0.3",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/config-plugins",
+            "node_modules/xcode",
+            "node_modules/uuid"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT--TYPESCRIPT-ESLINT-ESLINT-PLUGIN",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/eslint-plugin",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT--TYPESCRIPT-ESLINT-PARSER",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/parser",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT--TYPESCRIPT-ESLINT-TYPE-UTILS",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/type-utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT--TYPESCRIPT-ESLINT-TYPESCRIPT-ESTREE",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/typescript-estree",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT--TYPESCRIPT-ESLINT-UTILS",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-MINIMATCH",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-AI-ROOT-TYPESCRIPT-ESLINT",
+    "canonicalId": "BAS-AI-DEP-ROOT-MINIMATCH",
+    "parentPackage": "typescript-eslint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT--ESLINT-CONFIG-ARRAY",
+    "canonicalId": "BAS-DS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@eslint/config-array",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT-ESLINT",
+    "canonicalId": "BAS-DS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "eslint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-DESIGN-SYSTEM-ROOT-MINIMATCH",
+    "canonicalId": "BAS-DS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": null
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-CLI",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/cli",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-CLI",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/cli",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-CONFIG",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/config",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-CONFIG",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/config",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-CONFIG-PLUGINS",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/config-plugins",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-CONFIG-PLUGINS",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/config-plugins",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-FINGERPRINT",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/fingerprint",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-FINGERPRINT",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/fingerprint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-INLINE-MODULES",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/inline-modules",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-INLINE-MODULES",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/inline-modules",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-METRO-CONFIG",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "@expo/metro-config",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE--EXPO-METRO-CONFIG",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "@expo/metro-config",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE-EXPO",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "expo",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE-EXPO",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "expo",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE-GLOB",
+    "canonicalId": "BAS-OS-DEP-MOBILE-GLOB",
+    "parentPackage": "glob",
+    "rootPackage": "glob",
+    "chains": [
+      {
+        "node": "node_modules/glob",
+        "version": "13.0.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/glob"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE-GLOB",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "glob",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE-MINIMATCH",
+    "canonicalId": "BAS-OS-DEP-MOBILE-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/@expo/fingerprint",
+            "node_modules/minimatch"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-MOBILE-NODE-FORGE",
+    "canonicalId": "BAS-OS-DEP-MOBILE-NODE-FORGE",
+    "parentPackage": "node-forge",
+    "rootPackage": "node-forge",
+    "chains": [
+      {
+        "node": "node_modules/node-forge",
+        "version": "1.4.2",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/expo",
+            "node_modules/expo/node_modules/@expo/cli",
+            "node_modules/node-forge"
+          ],
+          "entry": "expo",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT--TYPESCRIPT-ESLINT-ESLINT-PLUGIN",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/eslint-plugin",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT--TYPESCRIPT-ESLINT-PARSER",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/parser",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT--TYPESCRIPT-ESLINT-TYPE-UTILS",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/type-utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT--TYPESCRIPT-ESLINT-TYPESCRIPT-ESTREE",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/typescript-estree",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT--TYPESCRIPT-ESLINT-UTILS",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT-MINIMATCH",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT-NEXT",
+    "canonicalId": "BAS-OS-DEP-ROOT-NEXT",
+    "parentPackage": "next",
+    "rootPackage": "next",
+    "chains": [
+      {
+        "node": "node_modules/next",
+        "version": "16.4.3",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-OS-ROOT-TYPESCRIPT-ESLINT",
+    "canonicalId": "BAS-OS-DEP-ROOT-MINIMATCH",
+    "parentPackage": "typescript-eslint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--TYPESCRIPT-ESLINT-ESLINT-PLUGIN",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/eslint-plugin",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--TYPESCRIPT-ESLINT-PARSER",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/parser",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--TYPESCRIPT-ESLINT-TYPE-UTILS",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/type-utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--TYPESCRIPT-ESLINT-TYPESCRIPT-ESTREE",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/typescript-estree",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--TYPESCRIPT-ESLINT-UTILS",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT--VERCEL-OG",
+    "canonicalId": "BAS-R2-DEP-ROOT-SATORI",
+    "parentPackage": "@vercel/og",
+    "rootPackage": "satori",
+    "chains": [
+      {
+        "node": "node_modules/satori",
+        "version": "0.16.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vinext",
+            "node_modules/@vercel/og",
+            "node_modules/satori"
+          ],
+          "entry": "vinext",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-BASELINE-BROWSER-MAPPING",
+    "canonicalId": "BAS-R2-DEP-ROOT-BASELINE-BROWSER-MAPPING",
+    "parentPackage": "baseline-browser-mapping",
+    "rootPackage": "baseline-browser-mapping",
+    "chains": [
+      {
+        "node": "node_modules/baseline-browser-mapping",
+        "version": "2.10.30",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/baseline-browser-mapping"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-FFLATE",
+    "canonicalId": "BAS-R2-DEP-ROOT-FFLATE",
+    "parentPackage": "fflate",
+    "rootPackage": "fflate",
+    "chains": [
+      {
+        "node": "node_modules/fflate",
+        "version": "0.7.4",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vinext",
+            "node_modules/@vercel/og",
+            "node_modules/satori",
+            "node_modules/@shuding/opentype.js",
+            "node_modules/fflate"
+          ],
+          "entry": "vinext",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-MINIMATCH",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-SATORI",
+    "canonicalId": "BAS-R2-DEP-ROOT-SATORI",
+    "parentPackage": "satori",
+    "rootPackage": "satori",
+    "chains": [
+      {
+        "node": "node_modules/satori",
+        "version": "0.16.0",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/vinext",
+            "node_modules/@vercel/og",
+            "node_modules/satori"
+          ],
+          "entry": "vinext",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-TYPESCRIPT-ESLINT",
+    "canonicalId": "BAS-R2-DEP-ROOT-MINIMATCH",
+    "parentPackage": "typescript-eslint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+        "version": "10.2.5",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT--TYPESCRIPT-ESLINT-ESLINT-PLUGIN",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/eslint-plugin",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT--TYPESCRIPT-ESLINT-PARSER",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/parser",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT--TYPESCRIPT-ESLINT-TYPE-UTILS",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/type-utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT--TYPESCRIPT-ESLINT-TYPESCRIPT-ESTREE",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/typescript-estree",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT--TYPESCRIPT-ESLINT-UTILS",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "@typescript-eslint/utils",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-BASELINE-BROWSER-MAPPING",
+    "canonicalId": "BAS-HQ-DEP-ROOT-BASELINE-BROWSER-MAPPING",
+    "parentPackage": "baseline-browser-mapping",
+    "rootPackage": "baseline-browser-mapping",
+    "chains": [
+      {
+        "node": "node_modules/baseline-browser-mapping",
+        "version": "2.10.30",
+        "devFlag": false,
+        "path": {
+          "nodes": [
+            "node_modules/next",
+            "node_modules/baseline-browser-mapping"
+          ],
+          "entry": "next",
+          "entryType": "RUNTIME_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-MINIMATCH",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "minimatch",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-YOSSEUF-HQ-ROOT-TYPESCRIPT-ESLINT",
+    "canonicalId": "BAS-HQ-DEP-ROOT-MINIMATCH",
+    "parentPackage": "typescript-eslint",
+    "rootPackage": "minimatch",
+    "chains": [
+      {
+        "node": "node_modules/minimatch",
+        "version": "10.2.6",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/eslint-config-next",
+            "node_modules/typescript-eslint",
+            "node_modules/@typescript-eslint/typescript-estree",
+            "node_modules/minimatch"
+          ],
+          "entry": "eslint-config-next",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  },
+  {
+    "originalId": "DEP-R2-RESEARCH-LAB-ROOT-ESBUILD",
+    "canonicalId": "BAS-R2-DEP-ROOT-ESBUILD",
+    "parentPackage": "esbuild",
+    "rootPackage": "esbuild",
+    "chains": [
+      {
+        "node": "node_modules/esbuild",
+        "version": "0.27.3",
+        "devFlag": true,
+        "path": {
+          "nodes": [
+            "node_modules/wrangler",
+            "node_modules/esbuild"
+          ],
+          "entry": "wrangler",
+          "entryType": "DEV_DECLARED"
+        }
+      }
+    ]
+  }
+]

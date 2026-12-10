@@ -1,0 +1,182 @@
+[
+  {
+    "path": "BASOUL-AI/app/multimodal-workspace.tsx",
+    "sha256": "27dae959a3d51ac4a20e6ddb7b71df2fddc0a14e6f27b05100d9fa16020b7c0c",
+    "lineRange": [
+      1,
+      22
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "User-triggered browser media permissions; tracks stopped; transcript export local Blob; filenames rendered as React text; no external command or raw HTML sink. Browser lifecycle/race concerns are not evidence of server authorization.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-AI/app/r1-workspace.tsx",
+    "sha256": "db3313d01f01e0b8f266769f2e11fbd2ec3ab63fe471dac8e9f6e6285b31f544",
+    "lineRange": [
+      1,
+      40
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Same-origin conversation request, AbortController, NDJSON response rendered as React text; no eval/innerHTML/dynamic executable. API authentication authority remains in server handlers, not UI state.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-AI/app/vision-center.tsx",
+    "sha256": "d9e83ddefdaf2fdcad4207292bcfb38b1343cf5f4f29476ac6adb766d08493b6",
+    "lineRange": [
+      1,
+      93
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Upload metadata and Blob URL previews; same-origin vision request; object URL revocation; screen capture explicit; response rendered as escaped text. Headers are caller props, not an independently trusted identity proof.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-AI/packages/operations/release.ts",
+    "sha256": "472a2c95c32e930f9a4a1f8be8aa4b878e63cc36bde88d14098f59a5305e3225",
+    "lineRange": [
+      1,
+      5
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Pure release-score calculation, no I/O or execution; decimal ternary ?.5 is valid TypeScript conditional syntax. go recommendation is not an authorization to deploy.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/app/dashboard/page.tsx",
+    "sha256": "a951bc4514dc3e193cab5b62bd0633f6dba417a5c50da48c53b8366b476271e1",
+    "lineRange": [
+      1,
+      83
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Membership-derived organization ID applied to all direct database queries; redirect on missing user/membership; values rendered as escaped JSX. Effective view RLS and financial interpretation require blocked schema/production work.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/app/items/page.tsx",
+    "sha256": "e4c17556556671685bbb494f72a40adf92254257f02ad13fb9b00f0559ece3e5",
+    "lineRange": [
+      1,
+      11
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Membership/app identity checked; all direct queries organization-scoped; role-code capability gates UI. No raw HTML or arbitrary query composition. Database policies remain authoritative.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/app/reports/cash-ledger/page.tsx",
+    "sha256": "2f3b559443c427c78bd895892a645d8f28615ef716aa4a28004884b07323df8e",
+    "lineRange": [
+      1,
+      125
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Membership-derived org passed to report loader; account selection restricted to returned cash accounts; route components URL-encoded; values escaped by React. Loader/effective schema verification remains separate.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/mobile/app/invoice-detail.tsx",
+    "sha256": "4c125dc8035432893050ca6aa6a444f9422f282c218d9b3f5b686971bc0f5ee6",
+    "lineRange": [
+      1,
+      67
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Route params including canWrite are untrusted UI hints; loadInvoiceDetail/post RPC must enforce tenancy independently. No local credential or dynamic code sink; accounting mutation authorization remains Phase2 schema prerequisite.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/mobile/app/purchase-invoice.tsx",
+    "sha256": "cd73703abda1b1176f54ee680b29e22fa869c6e655bb3af475bd548d8cea77fa",
+    "lineRange": [
+      1,
+      50
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Organization route param passed to shared data layer; draft fields user-controlled and only client-validated; confirmation before posting. No command/eval/raw HTML; authoritative server financial checks are Phase2, not implied by client validation.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/mobile/app/sales-invoice.tsx",
+    "sha256": "7109225a242a527bef7c6423130e031732fd7474e08533c8b6952d3494338174",
+    "lineRange": [
+      1,
+      50
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Same source/sink review as purchase editor: draft/UI validation and explicit post confirmation; no executable injection sink. Shared data layer/RPC must independently authorize all route/input IDs.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "BASOUL-Accounting/mobile/components/contact-editor.tsx",
+    "sha256": "d4910c97bf202078cb35cf2bc401ea6d14c9820eb76fc4ca10f4aa99b2a7f8f2",
+    "lineRange": [
+      1,
+      52
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Explicit contact-field allowlist passed to data helpers, plain React Native text rendering; organization prop is not trusted security authority. Numeric/database error handling not a verified production authorization boundary.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  },
+  {
+    "path": "YOSSEUF-R2-Research-Lab/app/page.tsx",
+    "sha256": "358c0fc87e8d5e4460d4b398994f20cd221d0ea515214f7db33de8cb0fcaff1b",
+    "lineRange": [
+      1,
+      54
+    ],
+    "manualReview": "COMPLETED_SECURITY_SOURCE_SINK_REVIEW",
+    "manualConclusion": "Static imported version-controlled research registries rendered with escaped JSX; no network action, credential, command, or raw HTML sink; research isolation preserved.",
+    "automatedAlternativeParser": {
+      "engine": "TypeScript 5.7.2",
+      "parseDiagnosticCount": 0
+    },
+    "semgrepAutomatedStatus": "PARTIAL_PARSE_REMAINS_IN_1.185.0; MANUAL_REVIEW_COMPLETED"
+  }
+]

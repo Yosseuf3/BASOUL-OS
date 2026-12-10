@@ -1,0 +1,421 @@
+[
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "lock-refresh",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "install",
+      "--package-lock-only",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 15.96
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "clean-install",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 134.007
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "typecheck",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 39.223
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "lint",
+    "status": "NOT_TESTED",
+    "reason": "No script declared"
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "test",
+    "status": "NOT_TESTED",
+    "reason": "No script declared"
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "build",
+    "status": "NOT_TESTED",
+    "reason": "No script declared"
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "security-patches",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "test:security-patches"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 3.52
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "clean-install",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 201.02
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "audit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "seconds": 35.665
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "audit-production",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json",
+      "--omit=dev"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "seconds": 15.91
+  },
+  {
+    "label": "BASOUL-OS-mobile",
+    "step": "lock-reproducibility",
+    "unchanged": false,
+    "cleanInstallPassed": true
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "lock-refresh",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "install",
+      "--package-lock-only",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 4.508
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "typecheck",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 61.101
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "lint",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 128.294
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "test",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "test"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 6.324
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "build",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 156.597
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "audit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 17.106
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "audit-production",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json",
+      "--omit=dev"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 3.201
+  },
+  {
+    "label": "BASOUL-OS-root",
+    "step": "lock-reproducibility",
+    "unchanged": true,
+    "cleanInstallPassed": true
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "clean-install",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 338.084
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "typecheck",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 9.535
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "lint",
+    "status": "NOT_TESTED",
+    "reason": "No script declared"
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "test",
+    "status": "NOT_TESTED",
+    "reason": "No script declared"
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "build",
+    "status": "NOT_TESTED",
+    "reason": "No script declared"
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "audit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "seconds": 39.864
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "audit-production",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json",
+      "--omit=dev"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "seconds": 3.191
+  },
+  {
+    "label": "BASOUL-Accounting-mobile",
+    "step": "lock-reproducibility",
+    "unchanged": true,
+    "cleanInstallPassed": true
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "lock-refresh",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "install",
+      "--package-lock-only",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 193.973
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "clean-install",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "ci",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 308.275
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "typecheck",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 14.868
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "lint",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 62.252
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "test-unit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 0.561
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "build",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 21.992
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "audit",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "seconds": 11.339
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "audit-production",
+    "command": [
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node.exe",
+      "E:/Codex/Temp/basoul-p1-tools/node-v22.23.5-win-x64/node_modules/npm/bin/npm-cli.js",
+      "audit",
+      "--json",
+      "--omit=dev"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 2.362
+  },
+  {
+    "label": "YOSSEUF-R2-Research-Lab-root",
+    "step": "lock-reproducibility",
+    "unchanged": false,
+    "cleanInstallPassed": true
+  }
+]

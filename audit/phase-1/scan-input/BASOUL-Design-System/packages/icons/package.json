@@ -1,0 +1,3 @@
+{
+  "name": "@yosseuf/icons", "version": "1.0.0", "type": "module", "exports": { ".": "./src/index.js" }, "files": ["src"], "sideEffects": false, "peerDependencies": { "lucide-react": ">=0.468.0" }
+}

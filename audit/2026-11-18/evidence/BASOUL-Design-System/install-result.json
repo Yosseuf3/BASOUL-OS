@@ -1,0 +1,11 @@
+{
+  "repo": "BASOUL-Design-System",
+  "step": "install",
+  "cwd": "E:\\Codex\\Repos\\BASOUL-OS\\audit\\2026-11-18\\source\\BASOUL-Design-System",
+  "start": "2026-11-18T21:17:05.868Z",
+  "end": "2026-11-18T21:17:51.667Z",
+  "node": "v24.18.0",
+  "sanitizedEnvironment": true,
+  "code": 0,
+  "signal": null
+}

@@ -1,0 +1,3 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://yosseuf.dev/schemas/ci-baseline.schema.json","type":"object","additionalProperties":false,"required":["version","gates","exceptionProcess"],"properties":{"version":{"type":"string"},"gates":{"type":"array","minItems":10,"items":{"type":"object","additionalProperties":false,"required":["id","requirement","severityThreshold","evidenceFormat","appliesWhen"],"properties":{"id":{"type":"string"},"requirement":{"enum":["required","conditional","optional"]},"severityThreshold":{"type":"string"},"evidenceFormat":{"type":"string"},"appliesWhen":{"type":"string"}}}},"exceptionProcess":{"type":"string","minLength":1}}
+}

@@ -1,0 +1,7 @@
+{
+  "tag": "basoul-cad-recovery:b3f8982",
+  "immutableId": "sha256:3a61670aff4939c2419937d067d4c97e98eb8bbc134836b58424cad2182b3ff1",
+  "python": "3.12.15",
+  "os": "Debian",
+  "sourceMountReadOnly": true
+}

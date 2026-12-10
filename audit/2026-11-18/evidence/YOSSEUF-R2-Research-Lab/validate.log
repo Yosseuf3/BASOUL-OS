@@ -1,0 +1,3 @@
+npm notice run yosseuf-r2-research-lab@0.1.0 validate
+npm notice run node tools/result-validator/index.mjs
+Validated 5 manifests, 5 registry records, 5 hypotheses, and 8 tracks.

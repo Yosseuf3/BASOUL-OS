@@ -1,0 +1,1 @@
+import fs from'node:fs';const p='E:/Codex/Worktrees/basoul-p1/BASOUL-OS/tools/cad-ingestion/Dockerfile';let s=fs.readFileSync(p,'utf8').replace('COPY tools/cad-ingestion/resource_runner.py ./resource_runner.py','COPY tools/cad-ingestion/resource_runner.py ./resource_runner.py\nCOPY tools/cad-ingestion/server.py ./server.py');fs.writeFileSync(p,s);

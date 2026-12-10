@@ -1,0 +1,263 @@
+{
+  "phase": "P1",
+  "status": "PARTIAL",
+  "branch": "codex/basoul-remediation-p1",
+  "repositories": [
+    {
+      "name": "BASOUL-OS",
+      "baseline": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+      "remote": "9aaa8cc6e22be2dc6abc512dfb918099d457c615",
+      "branches": "",
+      "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-OS",
+      "commits": [
+        "63f0db6b7ca3b305545a6f10746900b1b0f119c6",
+        "20a573cebc61a842654d72de0edbf0962bc2244b"
+      ],
+      "resultingCommit": "20a573cebc61a842654d72de0edbf0962bc2244b",
+      "status": "",
+      "changedFiles": [
+        ".gitignore",
+        "app/api/architecture/cad/ingest/route.ts",
+        "mobile/package-lock.json",
+        "mobile/package.json",
+        "mobile/scripts/test-security-patches.mjs",
+        "package-lock.json",
+        "package.json",
+        "scripts/audit-mobile-production.mjs",
+        "tests/cad-ingest-boundary.test.mjs",
+        "tests/cad-ingestion.test.mjs",
+        "tools/cad-ingestion/Dockerfile",
+        "tools/cad-ingestion/Dockerfile.vercel",
+        "tools/cad-ingestion/SECURITY.md",
+        "tools/cad-ingestion/cad_ingest.py",
+        "tools/cad-ingestion/process_budget.py",
+        "tools/cad-ingestion/requirements.lock",
+        "tools/cad-ingestion/requirements.txt",
+        "tools/cad-ingestion/resource_runner.py",
+        "tools/cad-ingestion/server.py",
+        "tools/cad-ingestion/test_security.py"
+      ],
+      "files": [
+        {
+          "path": ".gitignore",
+          "sha256": "80ade3433700b7224ee0d6b37993fc198c61fd6e7f999cdf6ec381cb1cc40b64"
+        },
+        {
+          "path": "app/api/architecture/cad/ingest/route.ts",
+          "sha256": "2f55ae2a0e0c548959de6f7707cddd4c9f3178b5b512a8f38b12cdfce15bcbf7"
+        },
+        {
+          "path": "mobile/package-lock.json",
+          "sha256": "a6d84f343103f02b586b649da48143f53db722cef05ff160918c4df8778f5a11"
+        },
+        {
+          "path": "mobile/package.json",
+          "sha256": "bfa77b8c1f95b2cbf0ae58cb6c08cae5fbec5d96e239121a2cfc2b854f9ad50e"
+        },
+        {
+          "path": "mobile/scripts/test-security-patches.mjs",
+          "sha256": "32ff501a2fa135cd0f3d6f8d5a38e8a800b2eb06282acfa846200e5647cd5224"
+        },
+        {
+          "path": "package-lock.json",
+          "sha256": "7246d27eee323e8d1b22a20c64aa6db220d5610ca7a932d05421613e16b732b6"
+        },
+        {
+          "path": "package.json",
+          "sha256": "51836bdcee9a934dc69474a7e5e60775aa166c6ae17ad7107242ba075f31d2fd"
+        },
+        {
+          "path": "scripts/audit-mobile-production.mjs",
+          "sha256": "9a47a065d671c2ff58d2a8c090e32d15ab0731f442eac91ca3fd1e7cedcf64d1"
+        },
+        {
+          "path": "tests/cad-ingest-boundary.test.mjs",
+          "sha256": "3adcc8561fad3630fbd81473bc53cc7d9d4d572316b7bd27aaa46c7c9c48d839"
+        },
+        {
+          "path": "tests/cad-ingestion.test.mjs",
+          "sha256": "76a88e0d3f09f99bd21c2e2affb8b1ec405b7000871cef1a05effc62542f25d5"
+        },
+        {
+          "path": "tools/cad-ingestion/Dockerfile",
+          "sha256": "7286eac7541c02a6c794fdb25fc02a9f0b073af6349b7dab7c339c3a721c6320"
+        },
+        {
+          "path": "tools/cad-ingestion/Dockerfile.vercel",
+          "sha256": "7b7275aa4214096d648c9d08ef26bec891ca817ac02478c7a0ce3500183d84a0"
+        },
+        {
+          "path": "tools/cad-ingestion/SECURITY.md",
+          "sha256": "71ad0a8fd4b69c4765649edf40cd9a86ab420108531f8831affd8adfbf930c71"
+        },
+        {
+          "path": "tools/cad-ingestion/cad_ingest.py",
+          "sha256": "f00922d0d3568ad263a3840ce32ff95f80e9ed068d2a60893f6d544e43ec73a3"
+        },
+        {
+          "path": "tools/cad-ingestion/process_budget.py",
+          "sha256": "50ab98cf68b96c672759d190669068ee8fed94af205dcaac5ee8733ee4b345b6"
+        },
+        {
+          "path": "tools/cad-ingestion/requirements.lock",
+          "sha256": "7747c258fccdd50672824530daa7f602e43dc7cc61b9d1946385bcc72b252f61"
+        },
+        {
+          "path": "tools/cad-ingestion/requirements.txt",
+          "sha256": "9df71651da1902fdcea2a655b4097b237002fdc96460678e3da9bcc855e43504"
+        },
+        {
+          "path": "tools/cad-ingestion/resource_runner.py",
+          "sha256": "384bf279e5c73972e591610eddc793af2a38f562cca9cc1263a206bfaeeb8093"
+        },
+        {
+          "path": "tools/cad-ingestion/server.py",
+          "sha256": "c22bacef0d7492e4c3a06c3daa72c613f9c35483bb4e2170568c9e6910346a4f"
+        },
+        {
+          "path": "tools/cad-ingestion/test_security.py",
+          "sha256": "818db677a032b5ce7dd89d8a944be2a461f02ef0642120d1adbf9b99db22a45c"
+        }
+      ]
+    },
+    {
+      "name": "BASOUL-Accounting",
+      "baseline": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "remote": "28820e1703613783f918b64dc4ce9015637ab7e8",
+      "branches": "",
+      "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-Accounting",
+      "commits": [
+        "a5cb200be93d791cbd3414802ede5f77d7998745"
+      ],
+      "resultingCommit": "a5cb200be93d791cbd3414802ede5f77d7998745",
+      "status": "",
+      "changedFiles": [
+        "mobile/package-lock.json",
+        "mobile/package.json"
+      ],
+      "files": [
+        {
+          "path": "mobile/package-lock.json",
+          "sha256": "517c1e6f6a0dac33442a09a4a66046ca5568f49a9f98debf5705a23913033eed"
+        },
+        {
+          "path": "mobile/package.json",
+          "sha256": "db2cae4911dd853e875b26b4a5ca0557e40a8a28c2a3f7c127afc1fa9b7a8a59"
+        }
+      ]
+    },
+    {
+      "name": "BASOUL-AI",
+      "baseline": "0566689695f1290803a618618ecb8f215479b90b",
+      "remote": "0566689695f1290803a618618ecb8f215479b90b",
+      "branches": "",
+      "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-AI",
+      "commits": [
+        "acd43d5214b420a20e7fa674dbc98497ad7fc7fd"
+      ],
+      "resultingCommit": "acd43d5214b420a20e7fa674dbc98497ad7fc7fd",
+      "status": "",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "files": [
+        {
+          "path": "package-lock.json",
+          "sha256": "3914b93633e452c37a28098a23561c89f65927133c33721c9883fe03b745d0cd"
+        },
+        {
+          "path": "package.json",
+          "sha256": "6802aec4d7d37f34bfaedf394ffa1d049b048d70e4e67f153d755c2e0c165250"
+        }
+      ]
+    },
+    {
+      "name": "BASOUL-Design-System",
+      "baseline": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+      "remote": "c9dc700e62d8de87ce10b9afc9fb0e6b5b3022d1",
+      "branches": "",
+      "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\BASOUL-Design-System",
+      "commits": [
+        "ebd78230e762bf5b05b0a85f95a85c39c71085be"
+      ],
+      "resultingCommit": "ebd78230e762bf5b05b0a85f95a85c39c71085be",
+      "status": "",
+      "changedFiles": [
+        "package-lock.json"
+      ],
+      "files": [
+        {
+          "path": "package-lock.json",
+          "sha256": "a8f85fbba2db14552053523172432a079a7c4a5a2c235ce338ace7ad2b3740aa"
+        }
+      ]
+    },
+    {
+      "name": "yosseuf-hq",
+      "baseline": "d3050901985784a87d181bb638d210dc566d7db7",
+      "remote": "d3050901985784a87d181bb638d210dc566d7db7",
+      "branches": "",
+      "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\yosseuf-hq",
+      "commits": [
+        "5209d481baec1622cd466bc1a48a599091f16418"
+      ],
+      "resultingCommit": "5209d481baec1622cd466bc1a48a599091f16418",
+      "status": "",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "files": [
+        {
+          "path": "package-lock.json",
+          "sha256": "a10cf92f008fd7ca0d814f29d7b7e518b0969e37a069c2a0e47c545f776f18a3"
+        },
+        {
+          "path": "package.json",
+          "sha256": "ebc8087a1e484ea82432ae930c6a5d41a5e2e06521d41247187f26969d4387be"
+        }
+      ]
+    },
+    {
+      "name": "YOSSEUF-R2-Research-Lab",
+      "baseline": "57add42ee2f98247b40e4e36441533825d6b01a5",
+      "remote": "57add42ee2f98247b40e4e36441533825d6b01a5",
+      "branches": "",
+      "worktree": "E:\\Codex\\Worktrees\\basoul-p1\\YOSSEUF-R2-Research-Lab",
+      "commits": [
+        "f9561804d005a208a34818eb5dcb05832bffaaaa"
+      ],
+      "resultingCommit": "f9561804d005a208a34818eb5dcb05832bffaaaa",
+      "status": "",
+      "changedFiles": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "files": [
+        {
+          "path": "package-lock.json",
+          "sha256": "c405ea073805253380a350c396f1ae6515b26a0f8696a21b293e19542dc33c53"
+        },
+        {
+          "path": "package.json",
+          "sha256": "655097180004946aef685729d6001692d0d6b24fab13ef47de5615ae2f812def"
+        }
+      ]
+    }
+  ],
+  "dispositions": {
+    "BLOCKED": 3,
+    "FIXED_AND_VERIFIED_LOCALLY": 52,
+    "RETAINED_SOURCE_FIXED_PRODUCTION_UNVERIFIED": 2,
+    "DEFERRED_REQUIRES_APPROVAL": 3
+  },
+  "sourceSnapshot": "evidence/final-source-snapshot.json",
+  "scannerReconciliation": "evidence/scanner-input-reconciliation.json",
+  "dependencyInventory": "evidence/final-dependency-inventory.json",
+  "preservation": "evidence/identity-and-asset-integrity.json",
+  "productionMutations": 0,
+  "existingUserWorktreeSourceMutations": 0,
+  "paidBuilds": 0,
+  "artifactWrites": "Requested audit/phase-1 output only in original OS worktree; no existing user source assets changed."
+}

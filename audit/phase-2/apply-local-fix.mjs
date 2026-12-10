@@ -1,0 +1,4 @@
+import fs from'node:fs';import path from'node:path';import{spawnSync}from'node:child_process';
+const base=import.meta.dirname,ev=path.join(base,'evidence'),{worktree}=JSON.parse(fs.readFileSync(path.join(ev,'baseline.json'))),fix=JSON.parse(fs.readFileSync(path.join(ev,'membership-fix-provenance.json')));
+fs.copyFileSync(path.join(ev,'local-catalog.json'),path.join(ev,'local-catalog-before-membership-fix.json'));
+const p=spawnSync('docker',['exec','-i','basoul-p2-accounting-20261120','psql','-X','-U','postgres','-d','historical_replay','-v','ON_ERROR_STOP=1'],{input:fs.readFileSync(path.join(worktree,fix.path)),encoding:'utf8'});fs.writeFileSync(path.join(ev,'membership-migration-local-apply.log'),p.stdout+p.stderr);fs.writeFileSync(path.join(ev,'membership-migration-local-apply.json'),JSON.stringify({target:'Disposable network-none local historical_replay only',exitCode:p.status,migration:fix.path,productionMutations:0},null,2));if(p.status)throw Error(p.stderr);

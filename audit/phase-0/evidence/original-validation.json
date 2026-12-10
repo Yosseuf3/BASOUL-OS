@@ -1,0 +1,50 @@
+{
+  "reports": [
+    {
+      "path": "EXECUTIVE_SUMMARY.md",
+      "exists": true
+    },
+    {
+      "path": "REPOSITORY_INVENTORY.json",
+      "exists": true
+    },
+    {
+      "path": "SOURCE_CODE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "path": "SECURITY_FINDINGS.csv",
+      "exists": true
+    },
+    {
+      "path": "DATABASE_RLS_AUDIT.md",
+      "exists": true
+    },
+    {
+      "path": "INFRASTRUCTURE_AUDIT.md",
+      "exists": true
+    },
+    {
+      "path": "CROSS_REPOSITORY_DEPENDENCY_MAP.md",
+      "exists": true
+    },
+    {
+      "path": "TEST_EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "path": "RELEASE_READINESS_MATRIX.md",
+      "exists": true
+    },
+    {
+      "path": "REMEDIATION_BACKLOG.md",
+      "exists": true
+    }
+  ],
+  "findings": 118,
+  "uniqueIds": 118,
+  "checksumFailures": [],
+  "invalidSourceRanges": [],
+  "sourceCodeMutations": 0,
+  "productionMutations": 0
+}

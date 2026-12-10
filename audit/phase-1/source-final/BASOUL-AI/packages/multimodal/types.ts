@@ -1,0 +1,9 @@
+export type Modality = "text" | "voice" | "image" | "document" | "screen";
+export type EvidenceKind = "observation" | "inference" | "memory" | "knowledge" | "tool" | "instruction";
+export type SessionMode = "conversation" | "meeting" | "presentation" | "architecture-review" | "focus" | "quiet";
+export type SourceReference = { id: string; label: string; kind: EvidenceKind; capturedAt: number; confidence: number; freshnessMs: number; untrusted: boolean; citation?: string };
+export type ModalityMetadata = { modality: Modality; locale?: "en-US" | "ar-SA"; mimeType?: string; temporary: true; consentedAt?: number };
+export type MultimodalTurn = { id: string; sessionId: string; createdAt: number; input: string; modalities: ModalityMetadata[]; sources: SourceReference[]; cancelledAt?: number; interruptedAt?: number; resumedAt?: number };
+export type MultimodalSession = { id: string; mode: SessionMode; createdAt: number; updatedAt: number; turns: MultimodalTurn[]; memoryEnabled: boolean; personalityMode: string; deletedAt?: number };
+export type ContextConflict = { sourceIds: string[]; description: string; requiresClarification: boolean };
+export type NormalizedContext = { instruction: string; observations: SourceReference[]; inferences: SourceReference[]; memory: SourceReference[]; retrieval: SourceReference[]; toolEvidence: SourceReference[]; conflicts: ContextConflict[]; confidence: number; requiredClarification?: string };

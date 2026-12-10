@@ -1,0 +1,644 @@
+[
+  {
+    "repository": "BASOUL-OS",
+    "checks": [
+      {
+        "path": "brand/basoul/BRAND_STATUS.md",
+        "before": "ebe1ac5c91a722655992000b79ec41f98981c42d3ec8bcb35d781d05a269bc0d",
+        "after": "ebe1ac5c91a722655992000b79ec41f98981c42d3ec8bcb35d781d05a269bc0d",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/MIGRATION_BOUNDARY.md",
+        "before": "2299dd73e7d3201f5358ed29e33872a9ce0f7a43be717a5e2e0a072e577a8647",
+        "after": "2299dd73e7d3201f5358ed29e33872a9ce0f7a43be717a5e2e0a072e577a8647",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/PHASE_2_VISUAL_BRANDING_PLAN.md",
+        "before": "91895a3e9b8db39f80247c1c994011105af2ec936eb196961ebb3661a1f32cb4",
+        "after": "91895a3e9b8db39f80247c1c994011105af2ec936eb196961ebb3661a1f32cb4",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/README.md",
+        "before": "0a6d176cadfa3467d310124991bd6912fdb564c344c39141605b326752f6ab54",
+        "after": "0a6d176cadfa3467d310124991bd6912fdb564c344c39141605b326752f6ab54",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_1024.png",
+        "before": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+        "after": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_128.png",
+        "before": "86e0cbb5a2b065bf667f21ab379a0f06b69cc79abfa9e79150da7a175876c5bd",
+        "after": "86e0cbb5a2b065bf667f21ab379a0f06b69cc79abfa9e79150da7a175876c5bd",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_180.png",
+        "before": "c1ef1cfe82deeba5efd18a2241f3aedb92a0f7fb6b4234ae13cb7986c7f4c0d6",
+        "after": "c1ef1cfe82deeba5efd18a2241f3aedb92a0f7fb6b4234ae13cb7986c7f4c0d6",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_192.png",
+        "before": "0b71e7f7deb4d6fe4e80dcfa6cbc46b6f29926b8bc33a37b3b4ebe9ef3d2b246",
+        "after": "0b71e7f7deb4d6fe4e80dcfa6cbc46b6f29926b8bc33a37b3b4ebe9ef3d2b246",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_256.png",
+        "before": "340930d0f959f97d31ff61465b53315869dc1ea90f96e3ba4adb113ca31d1925",
+        "after": "340930d0f959f97d31ff61465b53315869dc1ea90f96e3ba4adb113ca31d1925",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_32.png",
+        "before": "92eb796ca511e9fdf0897c23827b1e6b755063a859aadb54ae435b2f10772937",
+        "after": "92eb796ca511e9fdf0897c23827b1e6b755063a859aadb54ae435b2f10772937",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_512.png",
+        "before": "25230103b90e5fb525aa44066aa701f1b299d449b44386104044d420b7949c4b",
+        "after": "25230103b90e5fb525aa44066aa701f1b299d449b44386104044d420b7949c4b",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_64.png",
+        "before": "38d78cb69ab7c7ad1b5ed7e2bc23a83ef7c118201ebb3986cbf4076d28908454",
+        "after": "38d78cb69ab7c7ad1b5ed7e2bc23a83ef7c118201ebb3986cbf4076d28908454",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/app-icons/BASOUL_App_Icon_Approved_Crop.png",
+        "before": "e1ff1736f8345c6de3f31c80b5f36df384fe40e7b7c36b05337858efbc1bc58f",
+        "after": "e1ff1736f8345c6de3f31c80b5f36df384fe40e7b7c36b05337858efbc1bc58f",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png",
+        "before": "3643eb9645d50164eeac39e463b887119f4bc1a5ffc77f54d90f5cf9a10de486",
+        "after": "3643eb9645d50164eeac39e463b887119f4bc1a5ffc77f54d90f5cf9a10de486",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master_4x.png",
+        "before": "b64c2921afd3acaa4527866cb3c10f1428839bb400aa55a4ba8785e09c930197",
+        "after": "b64c2921afd3acaa4527866cb3c10f1428839bb400aa55a4ba8785e09c930197",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_AI_Lockup.png",
+        "before": "9a8556a1b5f5f541cdbf5e2dcc3debc6fa8f982b76cfa03f827260706b85758f",
+        "after": "9a8556a1b5f5f541cdbf5e2dcc3debc6fa8f982b76cfa03f827260706b85758f",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_AI_Lockup_4x.png",
+        "before": "7a2b6792f4868e963594fdad88b208226d1ce9d29897832df75fe8b9d793e6d7",
+        "after": "7a2b6792f4868e963594fdad88b208226d1ce9d29897832df75fe8b9d793e6d7",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_LABS_Lockup.png",
+        "before": "161104338dcbdff97bf063d0c113b974608ee741c46ccf056fe796dcf0636d6d",
+        "after": "161104338dcbdff97bf063d0c113b974608ee741c46ccf056fe796dcf0636d6d",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_LABS_Lockup_4x.png",
+        "before": "401c9fff1a77eeb28fdcb3b296d58e45c8a2db4933963ab4d2e039d0fdea4c69",
+        "after": "401c9fff1a77eeb28fdcb3b296d58e45c8a2db4933963ab4d2e039d0fdea4c69",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_ONE_Lockup.png",
+        "before": "74089711eaf1cb8990bd5ad616c66605266cd1d675308cb3d94603189c800b1b",
+        "after": "74089711eaf1cb8990bd5ad616c66605266cd1d675308cb3d94603189c800b1b",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_ONE_Lockup_4x.png",
+        "before": "09b9addce0f201687f590c6889fedb8fd9c00f8410c29b04b8c703d06f53590c",
+        "after": "09b9addce0f201687f590c6889fedb8fd9c00f8410c29b04b8c703d06f53590c",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup.png",
+        "before": "f6b5487910e395cdab7a6796873f97116615269ce702c393270742f14b287308",
+        "after": "f6b5487910e395cdab7a6796873f97116615269ce702c393270742f14b287308",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_4x.png",
+        "before": "1504bbc496998f2b116ce9519436a48d9aa89827916182148a600ef2ba3718d7",
+        "after": "1504bbc496998f2b116ce9519436a48d9aa89827916182148a600ef2ba3718d7",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/symbol/BASOUL_Symbol_Master.png",
+        "before": "72506c132474a9260df038015604a3841569111cd708f00dcfcdf5a853db2d17",
+        "after": "72506c132474a9260df038015604a3841569111cd708f00dcfcdf5a853db2d17",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/symbol/BASOUL_Symbol_Master_4x.png",
+        "before": "7a4b96396a1d04b800336c0f900f2184546f5bf32932eb106c5b258daa5307fe",
+        "after": "7a4b96396a1d04b800336c0f900f2184546f5bf32932eb106c5b258daa5307fe",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/wordmark/BASOUL_Wordmark_Master.png",
+        "before": "adecedca705c22e825074ea55f8a8d3838bb59f2e29c38d0350109573d98b70c",
+        "after": "adecedca705c22e825074ea55f8a8d3838bb59f2e29c38d0350109573d98b70c",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/assets/wordmark/BASOUL_Wordmark_Master_4x.png",
+        "before": "cd7dc0df9ea3c021b365d528a077a1b3b4363a4b061dc104050fcc6209e665e7",
+        "after": "cd7dc0df9ea3c021b365d528a077a1b3b4363a4b061dc104050fcc6209e665e7",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/foundation/SUPPLIED_README.md",
+        "before": "bc2bab32338f678c76826db9bd8e4218765fc86923b1782c732ae039529ff45b",
+        "after": "bc2bab32338f678c76826db9bd8e4218765fc86923b1782c732ae039529ff45b",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/APPROVAL_CHECKLIST.md",
+        "before": "0c87504d3dde3a26d98bbc7a7428b3f617edd472cb7e20c4947253e5433c2939",
+        "after": "0c87504d3dde3a26d98bbc7a7428b3f617edd472cb7e20c4947253e5433c2939",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/BRAND_TRANSITION_RULES.md",
+        "before": "bdf2abd13a6255b4b4c99ef2e64c103008d1868a6eaef5b3560a31fd52ae1b10",
+        "after": "bdf2abd13a6255b4b4c99ef2e64c103008d1868a6eaef5b3560a31fd52ae1b10",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/DEPENDENCY_MAP.md",
+        "before": "2ece8eeb0094c2fe1a8a550c11b01d69db82c7ca040028d2acfb70f8e2a620a7",
+        "after": "2ece8eeb0094c2fe1a8a550c11b01d69db82c7ca040028d2acfb70f8e2a620a7",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/MIGRATION_ARCHITECTURE_v1.md",
+        "before": "5a0f1992b34383ea3aeae2f628741357d9ae759054c2297ea631ecb649f1fec6",
+        "after": "5a0f1992b34383ea3aeae2f628741357d9ae759054c2297ea631ecb649f1fec6",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/MIGRATION_INVENTORY.csv",
+        "before": "3951021703a073dc4fad719c10e879d9b5af29a0654772af56340c0cd565c216",
+        "after": "3951021703a073dc4fad719c10e879d9b5af29a0654772af56340c0cd565c216",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/MIGRATION_PHASES.md",
+        "before": "db0f0b5c352a5661af751eb7449a62e5746fff5274d652433f91b23a2ed2edf3",
+        "after": "db0f0b5c352a5661af751eb7449a62e5746fff5274d652433f91b23a2ed2edf3",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_1_EXECUTION_REPORT.md",
+        "before": "8da7be947cc6b3a813c79faf36b834376a0c1f50c7f339c82d276131ff2ac051",
+        "after": "8da7be947cc6b3a813c79faf36b834376a0c1f50c7f339c82d276131ff2ac051",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_2_EXECUTION_REPORT.md",
+        "before": "9811776f058ec73d41cf3b2d2905f43c223e5994674f0f3c527cfc57d3aea50a",
+        "after": "9811776f058ec73d41cf3b2d2905f43c223e5994674f0f3c527cfc57d3aea50a",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_2_INVENTORY_ADDENDUM.csv",
+        "before": "81bb84548fd5521333b6817521e3f87fe6a4d51a156ebc41ec6d1c38e6764525",
+        "after": "81bb84548fd5521333b6817521e3f87fe6a4d51a156ebc41ec6d1c38e6764525",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_3B_EXECUTION_REPORT.md",
+        "before": "c00fe1e14ea0eebf5f3c043ff9fe5ff1c6ea906778cf683136a2b3e0ea09b9a9",
+        "after": "c00fe1e14ea0eebf5f3c043ff9fe5ff1c6ea906778cf683136a2b3e0ea09b9a9",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_3C_EXECUTION_REPORT.md",
+        "before": "578fc85aa51bdbc29086fa11c98afa13cd07da83f454f56d2a611ddd971ed5e2",
+        "after": "578fc85aa51bdbc29086fa11c98afa13cd07da83f454f56d2a611ddd971ed5e2",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_3_EXECUTION_REPORT.md",
+        "before": "71dceb8be7105d81d4fae582876777bf0497bdd2522a0f738e0ca3f3954d8516",
+        "after": "71dceb8be7105d81d4fae582876777bf0497bdd2522a0f738e0ca3f3954d8516",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_4_EXECUTION_REPORT.md",
+        "before": "604b5c767e8fdbee79f0df3eb86dfdf8ab0703daca3cff9919484a312970a185",
+        "after": "604b5c767e8fdbee79f0df3eb86dfdf8ab0703daca3cff9919484a312970a185",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_4_READINESS_REPORT.md",
+        "before": "657202f96b2a8d5c01d9253bb82d3d99c6c62b7e39dbf3519fbe3faf5e5af345",
+        "after": "657202f96b2a8d5c01d9253bb82d3d99c6c62b7e39dbf3519fbe3faf5e5af345",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_5_EXECUTION_REPORT.md",
+        "before": "d09f04f529ddba6380fe9208e2e793332c516febf5dae729b95851c89a352f6e",
+        "after": "d09f04f529ddba6380fe9208e2e793332c516febf5dae729b95851c89a352f6e",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/PHASE_6_MOBILE_RUNTIME_VALIDATION.md",
+        "before": "60128f82ea39e782911362f2f43afb7e77b3908b69e972094b0423cf648ebb10",
+        "after": "60128f82ea39e782911362f2f43afb7e77b3908b69e972094b0423cf648ebb10",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/README.md",
+        "before": "4319c1f7be88bcf0adb10172df506e6096188e7c8145d87ba8889378647824a9",
+        "after": "4319c1f7be88bcf0adb10172df506e6096188e7c8145d87ba8889378647824a9",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/REDIRECT_MATRIX.md",
+        "before": "f7513c5dd79353a78c852d7ff522bcbfb7ad4bbc2d8e9e7dfa7547b3d6bdbc53",
+        "after": "f7513c5dd79353a78c852d7ff522bcbfb7ad4bbc2d8e9e7dfa7547b3d6bdbc53",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/RENAME_POLICY.md",
+        "before": "eac3e9a38360e043fe7813a27b19d3f4ea126be00278e7c2ff913af216a34c74",
+        "after": "eac3e9a38360e043fe7813a27b19d3f4ea126be00278e7c2ff913af216a34c74",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/migration/ROLLBACK_PLAN.md",
+        "before": "c2fc87fbaff293956873abe075d0dc0010a947073f087d93b9423d5214747968",
+        "after": "c2fc87fbaff293956873abe075d0dc0010a947073f087d93b9423d5214747968",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/preview/index.html",
+        "before": "603d742b7439fd4b7552de33b236cde558e16a9042f10b4ea7dedbd425d8cc12",
+        "after": "603d742b7439fd4b7552de33b236cde558e16a9042f10b4ea7dedbd425d8cc12",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/reference/BASOUL_Product_Family_Approved_Reference.png",
+        "before": "539d394e4ccd3276b2de71e42438b4dc8734dd4b9637f839d42144bb33db627b",
+        "after": "539d394e4ccd3276b2de71e42438b4dc8734dd4b9637f839d42144bb33db627b",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/specs/SHA256_MANIFEST.csv",
+        "before": "c8845d6ad6f237c031c6ef8cef535a6e23507967cab1b18c7bb9b6fd9814765a",
+        "after": "c8845d6ad6f237c031c6ef8cef535a6e23507967cab1b18c7bb9b6fd9814765a",
+        "unchanged": true
+      },
+      {
+        "path": "brand/basoul/specs/manifest.json",
+        "before": "48f2c69cc9e69aed1ae904268b09e57c3e9518696c300454cc2e4998602a0b93",
+        "after": "48f2c69cc9e69aed1ae904268b09e57c3e9518696c300454cc2e4998602a0b93",
+        "unchanged": true
+      },
+      {
+        "path": "design-system/yvl/assets/README.md",
+        "before": "874a94a1bab6fc250eb43a31da60e04dc0f67b56a7c4e50448ce4475e305ac18",
+        "after": "874a94a1bab6fc250eb43a31da60e04dc0f67b56a7c4e50448ce4475e305ac18",
+        "unchanged": true
+      },
+      {
+        "path": "design-system/yvl/branding/clear-space.md",
+        "before": "1607bb08425fca7c75536ae145e8628678b18c833036bd56fca8a0e68d29a4cc",
+        "after": "1607bb08425fca7c75536ae145e8628678b18c833036bd56fca8a0e68d29a4cc",
+        "unchanged": true
+      },
+      {
+        "path": "design-system/yvl/branding/logo-system.md",
+        "before": "e5a5996ecb0eb09634304a6eafa9e69b6998777854a23b557c03552d20f9f38f",
+        "after": "e5a5996ecb0eb09634304a6eafa9e69b6998777854a23b557c03552d20f9f38f",
+        "unchanged": true
+      },
+      {
+        "path": "design-system/yvl/branding/logo-usage.md",
+        "before": "f044d633c70e70251c70b95bc744cf617f5fc6921ac4e0abc022e2943bddb4cf",
+        "after": "f044d633c70e70251c70b95bc744cf617f5fc6921ac4e0abc022e2943bddb4cf",
+        "unchanged": true
+      },
+      {
+        "path": "docs/assets/screenshots/android-4.0.0-build32-login.png",
+        "before": "2127e23aa59d939c680d88db7fcc1797f6ecb46ad8dab2791ddfa8069f8e191e",
+        "after": "2127e23aa59d939c680d88db7fcc1797f6ecb46ad8dab2791ddfa8069f8e191e",
+        "unchanged": true
+      },
+      {
+        "path": "docs/assets/screenshots/executive-dashboard-v1.0.0.png",
+        "before": "623eafe4df4d26894ec87dd4bfbd22f1807a7ebe024b2eabc6c58f979d20925c",
+        "after": "623eafe4df4d26894ec87dd4bfbd22f1807a7ebe024b2eabc6c58f979d20925c",
+        "unchanged": true
+      },
+      {
+        "path": "docs/assets/screenshots/yvl-product-desktop.jpg",
+        "before": "937af7b760a05632e1795b49d1d749a6c06235d87c3753e141ec05748c22e4e9",
+        "after": "937af7b760a05632e1795b49d1d749a6c06235d87c3753e141ec05748c22e4e9",
+        "unchanged": true
+      },
+      {
+        "path": "docs/assets/screenshots/yvl-product-mobile.jpg",
+        "before": "052364d53c0479909bc932a23074643a58f1542eb754f31083ba3172aa5d7ca2",
+        "after": "052364d53c0479909bc932a23074643a58f1542eb754f31083ba3172aa5d7ca2",
+        "unchanged": true
+      },
+      {
+        "path": "docs/releases/google-play/assets/app-icon-512.png",
+        "before": "8d2fdba81e984e80061bbf6fbcc7e8c53b343fe8e0a6edfe1e793d762c2e75f9",
+        "after": "8d2fdba81e984e80061bbf6fbcc7e8c53b343fe8e0a6edfe1e793d762c2e75f9",
+        "unchanged": true
+      },
+      {
+        "path": "docs/releases/google-play/assets/feature-graphic-1024x500.png",
+        "before": "3d99f843fe9c5199400918f586399dcf26735109ddf00d0fc3bf1c6d82b4a1a2",
+        "after": "3d99f843fe9c5199400918f586399dcf26735109ddf00d0fc3bf1c6d82b4a1a2",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/app.json",
+        "before": "48e475652be9811dcdad10a338539dbf64cb520d6670457dc81e0527191548b9",
+        "after": "48e475652be9811dcdad10a338539dbf64cb520d6670457dc81e0527191548b9",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/assets/icon.png",
+        "before": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+        "after": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/eas.json",
+        "before": "1d19deabfcdc66a18a69049a338b0d966c75e738a6d29cbc5c57e85647462022",
+        "after": "1d19deabfcdc66a18a69049a338b0d966c75e738a6d29cbc5c57e85647462022",
+        "unchanged": true
+      },
+      {
+        "path": "packages/ui-tokens/package.json",
+        "before": "d12bf9e5a1f6ed92b5b2662d903b09eaed9e3c41866f00dec69b7f8bf896d5f7",
+        "after": "d12bf9e5a1f6ed92b5b2662d903b09eaed9e3c41866f00dec69b7f8bf896d5f7",
+        "unchanged": true
+      },
+      {
+        "path": "packages/ui-tokens/src/index.ts",
+        "before": "7c82083a8d051468afbe93cec3cb75cd1ce5fc88daf8f2506874f08a942c7217",
+        "after": "7c82083a8d051468afbe93cec3cb75cd1ce5fc88daf8f2506874f08a942c7217",
+        "unchanged": true
+      },
+      {
+        "path": "packages/ui-tokens/src/native.ts",
+        "before": "5cd05b967a65bda370ca235b87ea1b85d07a415ac2e4aa6cb85f8f2bc840dc41",
+        "after": "5cd05b967a65bda370ca235b87ea1b85d07a415ac2e4aa6cb85f8f2bc840dc41",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/README.md",
+        "before": "e76152171249c61625eed898cb85e527b230c48d97fa275b5af67597499f73d9",
+        "after": "e76152171249c61625eed898cb85e527b230c48d97fa275b5af67597499f73d9",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/generated/manifest.json",
+        "before": "4cfac3534d4a2fcc6f019ae12612c52213a30a4cf430271c2daf12269cedcb9c",
+        "after": "4cfac3534d4a2fcc6f019ae12612c52213a30a4cf430271c2daf12269cedcb9c",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/generated/react-native.ts",
+        "before": "75b593028a72e805e7f4f3e63821843c4026c42e74d2e706861cab085155e174",
+        "after": "75b593028a72e805e7f4f3e63821843c4026c42e74d2e706861cab085155e174",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/generated/tokens.ts",
+        "before": "24a97ce329725bcf979fd9a4392bf0cb319cd45be23630d3198887291f3f9fc0",
+        "after": "24a97ce329725bcf979fd9a4392bf0cb319cd45be23630d3198887291f3f9fc0",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/generated/yvl.css",
+        "before": "f52655f03259602135a7a318920b1d8d6905f8c351a9f7ff6f715628098235c3",
+        "after": "f52655f03259602135a7a318920b1d8d6905f8c351a9f7ff6f715628098235c3",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/package.json",
+        "before": "b15396ea1b727d76bbdb9a18bfc1c05c3baab83e8ed770ee7423dd73cf1d2170",
+        "after": "b15396ea1b727d76bbdb9a18bfc1c05c3baab83e8ed770ee7423dd73cf1d2170",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/src/colors.ts",
+        "before": "75d5846e8202750b832008f5c923563651ed3570e4236b3aaaaac8fdf52ae39a",
+        "after": "75d5846e8202750b832008f5c923563651ed3570e4236b3aaaaac8fdf52ae39a",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/src/index.ts",
+        "before": "af5d19a23ba5b3590f568fa0a600150f5676c6d3c699a118447846f62e60f6ea",
+        "after": "af5d19a23ba5b3590f568fa0a600150f5676c6d3c699a118447846f62e60f6ea",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/src/motion.ts",
+        "before": "a5dc04e1305d9ff6b9f047966930bb67f328af30b5c073cad87d2c9c19cbcc62",
+        "after": "a5dc04e1305d9ff6b9f047966930bb67f328af30b5c073cad87d2c9c19cbcc62",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/src/radii.ts",
+        "before": "18ca24cb86b379775aa71cf09458c5edce61ac04c5b4ba32cc15ac9d4287df59",
+        "after": "18ca24cb86b379775aa71cf09458c5edce61ac04c5b4ba32cc15ac9d4287df59",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/src/spacing.ts",
+        "before": "f15a801c09babe29a0da61f279bc487345577abcefc608501bddd7e742fa9e11",
+        "after": "f15a801c09babe29a0da61f279bc487345577abcefc608501bddd7e742fa9e11",
+        "unchanged": true
+      },
+      {
+        "path": "packages/yvl-tokens/src/typography.ts",
+        "before": "9ad89270569cb8605d57cafe9329a75eeec50d61b99991e46d0c7e9b913bfc47",
+        "after": "9ad89270569cb8605d57cafe9329a75eeec50d61b99991e46d0c7e9b913bfc47",
+        "unchanged": true
+      },
+      {
+        "path": "public/icons/basoul-192.png",
+        "before": "0b71e7f7deb4d6fe4e80dcfa6cbc46b6f29926b8bc33a37b3b4ebe9ef3d2b246",
+        "after": "0b71e7f7deb4d6fe4e80dcfa6cbc46b6f29926b8bc33a37b3b4ebe9ef3d2b246",
+        "unchanged": true
+      },
+      {
+        "path": "public/icons/basoul-512.png",
+        "before": "25230103b90e5fb525aa44066aa701f1b299d449b44386104044d420b7949c4b",
+        "after": "25230103b90e5fb525aa44066aa701f1b299d449b44386104044d420b7949c4b",
+        "unchanged": true
+      },
+      {
+        "path": "public/icons/yosseuf-os-192.svg",
+        "before": "660a5dd96c7b8c84db6cb434279a40f2aaf72e050abcb67cb27b4e3b677eb63e",
+        "after": "660a5dd96c7b8c84db6cb434279a40f2aaf72e050abcb67cb27b4e3b677eb63e",
+        "unchanged": true
+      },
+      {
+        "path": "public/icons/yosseuf-os-512.svg",
+        "before": "f74d198c516eec42e1a6f4a2f9bb0b0395caf9750c8fe586fb0ed35f8a85e984",
+        "after": "f74d198c516eec42e1a6f4a2f9bb0b0395caf9750c8fe586fb0ed35f8a85e984",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/20261025043233_project_files_organization_correlation.sql",
+        "before": "95ffe1120e3c69e048810e0febaef7c96341a02f986b38d22a639d69db5cb0a3",
+        "after": "95ffe1120e3c69e048810e0febaef7c96341a02f986b38d22a639d69db5cb0a3",
+        "unchanged": true
+      },
+      {
+        "path": "supabase/migrations/20261025043328_invitation_owner_null_guard.sql",
+        "before": "94086b2db43a20e3f098d3d2b2c4b4ac195a345cc9ce2d6e53e32548f5d9c740",
+        "after": "94086b2db43a20e3f098d3d2b2c4b4ac195a345cc9ce2d6e53e32548f5d9c740",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "repository": "BASOUL-Accounting",
+    "checks": [
+      {
+        "path": "app/assets/page.tsx",
+        "before": "b6649c3aca67626bf6167bd641f37f24a116b77183fdfa0d77fd8bc8b2641870",
+        "after": "b6649c3aca67626bf6167bd641f37f24a116b77183fdfa0d77fd8bc8b2641870",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/app.json",
+        "before": "881dab2e11926d4df5755ba38d352ff3adf6b249b435570dd13e5feacd9eee1e",
+        "after": "881dab2e11926d4df5755ba38d352ff3adf6b249b435570dd13e5feacd9eee1e",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/assets/BASOUL_App_Icon_1024.png",
+        "before": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+        "after": "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/eas.json",
+        "before": "2cc2549e2147ee75d2366d72a2bdcf9d423a113d82cdab2c3befd6df32d08524",
+        "after": "2cc2549e2147ee75d2366d72a2bdcf9d423a113d82cdab2c3befd6df32d08524",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v1-reference.png",
+        "before": "608d4bc9364bb1a3d9c5b54aa27d20ba5d2be81c4a43599ae64b8c1cba51dea3",
+        "after": "608d4bc9364bb1a3d9c5b54aa27d20ba5d2be81c4a43599ae64b8c1cba51dea3",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/store-assets/BASOUL-Play-Feature-1024x500-v2-candidate.png",
+        "before": "322c6f782f3eb63e7ff445c6a9915b44f650ded153c2474c4b74dc4c2cc2e02f",
+        "after": "322c6f782f3eb63e7ff445c6a9915b44f650ded153c2474c4b74dc4c2cc2e02f",
+        "unchanged": true
+      },
+      {
+        "path": "mobile/store-assets/README.md",
+        "before": "5d342ae25623b91895d5d05893acea1444ac791b2c8a7217917963cf8a1ef2ba",
+        "after": "5d342ae25623b91895d5d05893acea1444ac791b2c8a7217917963cf8a1ef2ba",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "repository": "BASOUL-AI",
+    "checks": [
+      {
+        "path": "public/favicon.svg",
+        "before": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+        "after": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+        "unchanged": true
+      },
+      {
+        "path": "public/file.svg",
+        "before": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4",
+        "after": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4",
+        "unchanged": true
+      },
+      {
+        "path": "public/globe.svg",
+        "before": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf",
+        "after": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf",
+        "unchanged": true
+      },
+      {
+        "path": "public/window.svg",
+        "before": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1",
+        "after": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "repository": "BASOUL-Design-System",
+    "checks": [
+      {
+        "path": "docs/brand/principles.md",
+        "before": "b172e62a04e1acf496b19fed47bdb36ebed8a867e4ac42818a025b874f344f8b",
+        "after": "b172e62a04e1acf496b19fed47bdb36ebed8a867e4ac42818a025b874f344f8b",
+        "unchanged": true
+      },
+      {
+        "path": "packages/icons/package.json",
+        "before": "070d0afb23b4940f23c4a18ad1e4e495069c3f3192068a4618b67d74ffd067c2",
+        "after": "070d0afb23b4940f23c4a18ad1e4e495069c3f3192068a4618b67d74ffd067c2",
+        "unchanged": true
+      },
+      {
+        "path": "packages/icons/src/index.js",
+        "before": "df4e1352a121f852f4a406eeff534a632af86ba21011a26fc671c8172d82f0f8",
+        "after": "df4e1352a121f852f4a406eeff534a632af86ba21011a26fc671c8172d82f0f8",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "repository": "yosseuf-hq",
+    "checks": [
+      {
+        "path": "public/favicon.svg",
+        "before": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+        "after": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+        "unchanged": true
+      }
+    ]
+  },
+  {
+    "repository": "YOSSEUF-R2-Research-Lab",
+    "checks": [
+      {
+        "path": "public/favicon.svg",
+        "before": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+        "after": "3e8863288c2d43dd33d2a71de317dcf9198f09932ea8d61e0def1b846a865435",
+        "unchanged": true
+      }
+    ]
+  }
+]

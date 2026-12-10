@@ -1,0 +1,8 @@
+{
+  "name": "@yosseuf/tokens",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": { ".": "./dist/index.js", "./tokens.json": "./dist/tokens.json" },
+  "files": ["dist"],
+  "sideEffects": false
+}
