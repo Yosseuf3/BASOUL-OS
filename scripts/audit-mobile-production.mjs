@@ -20,16 +20,15 @@ const app = loadJson(join(mobileRoot, "app.json")).expo ?? {};
 // GHSA-vfj7-8cjw-p6xm was withdrawn on 2026-10-23. Every reported
 // HIGH/CRITICAL fails; there are no allowlists or expiry bypasses.
 const expectedVersions = {
-  "node_modules/expo": "57.0.31",
-  "node_modules/expo/node_modules/@expo/cli": "57.0.32",
+  "node_modules/expo": "57.0.34",
+  "node_modules/expo/node_modules/@expo/cli": "57.0.35",
   "node_modules/@expo/code-signing-certificates": "0.0.6",
-  "node_modules/node-forge": "1.4.2",
-  "node_modules/zod": "4.6.6",
+  "node_modules/node-forge": "1.4.4",
 };
 for (const [path, version] of Object.entries(expectedVersions)) {
   if (packages[path]?.version !== version) fail(`Unreviewed mobile dependency: ${path}.`);
 }
-if (manifest.dependencies?.expo !== "57.0.31" || manifest.overrides?.zod !== "4.6.6" ||
+if (manifest.dependencies?.expo !== "~57.0.34" || manifest.overrides?.zod !== "4.6.6" ||
     manifest.scripts?.postinstall || manifest.overrides?.["node-forge"]) {
   fail("Mobile security dependency or install policy changed.");
 }
@@ -40,8 +39,8 @@ const installationsOf = (name) => Object.keys(packages)
 if (JSON.stringify(parentsOf("node-forge")) !== JSON.stringify([
   "node_modules/@expo/code-signing-certificates", "node_modules/expo/node_modules/@expo/cli",
 ].sort()) || JSON.stringify(installationsOf("node-forge")) !== JSON.stringify(["node_modules/node-forge"]) ||
-    JSON.stringify(parentsOf("zod")) !== JSON.stringify(["node_modules/expo/node_modules/@expo/cli"]) ||
-    JSON.stringify(installationsOf("zod")) !== JSON.stringify(["node_modules/zod"])) {
+    JSON.stringify(parentsOf("zod")) !== JSON.stringify([]) ||
+    JSON.stringify(installationsOf("zod")) !== JSON.stringify([])) {
   fail("Mobile tooling dependency topology changed.");
 }
 if (app.android?.package !== "com.yosseufradwan.os" ||
