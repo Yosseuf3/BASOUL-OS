@@ -48,8 +48,11 @@ test("mobile Sentry initialisation is conditional on EXPO_PUBLIC_SENTRY_DSN", ()
   // Root component is wrapped only when enabled; otherwise returned as-is.
   assert.match(source, /sentryEnabled \? Sentry\.wrap\(rootComponent\) : rootComponent/);
   assert.match(read("mobile/App.tsx"), /export default wrapWithSentry\(App\);/);
+  // The Expo config plugin is deliberately not declared yet: CI jobs that run
+  // eas-cli without installing mobile dependencies cannot resolve it. It is
+  // added at activation time (see docs/operations/SENTRY_MONITORING.md).
   const appJson = JSON.parse(read("mobile/app.json"));
-  assert.ok(appJson.expo.plugins.includes("@sentry/react-native/expo"));
+  assert.ok(!(appJson.expo.plugins ?? []).includes("@sentry/react-native/expo"));
 });
 
 test("privacy defaults: no default PII, no tracing, scrubbing before send", () => {

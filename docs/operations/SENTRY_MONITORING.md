@@ -15,11 +15,13 @@ change plus a redeploy/rebuild — no code change.
   when `SENTRY_AUTH_TOKEN` is set.
 - Mobile (`@sentry/react-native`): initialised in `mobile/src/config/sentry.ts`,
   imported by `mobile/App.tsx`, which wraps the root component only when a
-  DSN is present. The `@sentry/react-native/expo` config plugin is declared in
-  `mobile/app.json`; at prebuild/EAS build time it configures the native
-  Android/iOS projects for native crash capture and source-map upload, reading
-  `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` from the build
-  environment. Without those variables it only warns and uploads nothing.
+  DSN is present. The `@sentry/react-native/expo` config plugin is
+  deliberately **not** declared in `mobile/app.json` yet: existing CI jobs
+  run `eas-cli` without installing mobile dependencies and cannot resolve
+  the plugin, which fails those checks. Add it at activation (below); at
+  prebuild/EAS build time it then configures the native Android/iOS projects
+  for native crash capture and source-map upload, reading `SENTRY_ORG` /
+  `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` from the build environment.
 - Privacy defaults on both platforms: `sendDefaultPii: false` on mobile and, on web, the v11 `dataCollection` replacement with every category off (user info, cookies, headers, bodies, query params, stack-frame variables),
   `tracesSampleRate: 0` (errors only, no performance tracing), and a
   `beforeSend` scrubber that removes the user object, cookies,
@@ -37,7 +39,10 @@ change plus a redeploy/rebuild — no code change.
    - for source maps: `SENTRY_AUTH_TOKEN`, `SENTRY_ORG=basoul`,
      `SENTRY_PROJECT=<basoul-os project slug>`
    then redeploy.
-3. Mobile (EAS): set `EXPO_PUBLIC_SENTRY_DSN` (same BASOUL OS project DSN) as
+3. Mobile (EAS): add `"@sentry/react-native/expo"` to `expo.plugins` in
+   `mobile/app.json` (native crash capture + source-map upload; verify the
+   eas-cli CI jobs still pass, installing mobile dependencies first if a job
+   cannot resolve the plugin), set `EXPO_PUBLIC_SENTRY_DSN` (same BASOUL OS project DSN) as
    an EAS environment variable for the build profile, plus `SENTRY_ORG`,
    `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` as EAS secrets for source-map
    upload, then create a new EAS build. The DSN is embedded at build time, so
