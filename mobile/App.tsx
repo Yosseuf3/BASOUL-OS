@@ -23,6 +23,7 @@ import { OrganizationBar } from "./src/organizations/OrganizationBar";
 import { accountChanged, losesOrganizationAccess, runOrganizationOperation, safeOperationError } from "./src/organizations/operation";
 import { loadMobileOrganizations } from "./src/services/organizations";
 import { isMobileConfigured, supabase } from "./src/config/supabase";
+import { wrapWithSentry } from "./src/config/sentry";
 import {
   advanceMobileTask,
   convertMobileFindingToTask,
@@ -41,7 +42,7 @@ import type { ArchitecturalFinding, ArchitecturalReviewComment, MobileWorkspaceD
 const emptyData: MobileWorkspaceData = { projects: [], tasks: [], notifications: [], drawings: [], reviews: [], planElements: [], reviewComments: [] };
 type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "account";
 
-export default function App() {
+function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [booting, setBooting] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -240,5 +241,7 @@ export default function App() {
     <View style={styles.footer}><Text style={styles.version}>v{appConfig.expo.version}</Text></View>
   </SafeAreaView>;
 }
+
+export default wrapWithSentry(App);
 
 const styles = StyleSheet.create({ app: { flex: 1, backgroundColor: tokens.colors.background }, accountBar: { alignItems: "flex-end", paddingHorizontal: tokens.space.lg, paddingTop: Platform.OS === "android" ? NativeStatusBar.currentHeight ?? 0 : 0 }, accountButton: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: tokens.space.md }, accountText: { color: tokens.colors.textPrimary, fontWeight: "700" }, center: { flex: 1, backgroundColor: tokens.colors.background, alignItems: "center", justifyContent: "center" }, errorBar: { backgroundColor: tokens.colors.dangerSubtle, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center" }, errorText: { color: tokens.colors.danger, flex: 1, textAlign: "right" }, dismiss: { color: tokens.colors.danger, fontSize: 24, marginLeft: 12 }, footer: { borderTopWidth: 1, borderTopColor: tokens.colors.border, paddingHorizontal: 18, paddingVertical: 10, flexDirection: "row-reverse", justifyContent: "space-between", backgroundColor: tokens.colors.surface }, version: { color: tokens.colors.muted, fontSize: 11 } });

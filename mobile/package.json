@@ -19,6 +19,7 @@
   "dependencies": {
     "@basoul/yvl-adapter": "file:../packages/basoul-yvl-adapter",
     "@react-native-async-storage/async-storage": "^2.2.0",
+    "@sentry/react-native": "~7.11.0",
     "@supabase/supabase-js": "^2.110.8",
     "@yosseuf/ui-tokens": "file:../packages/ui-tokens",
     "@yosseuf/yvl-tokens": "file:../packages/yvl-tokens",

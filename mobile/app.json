@@ -26,6 +26,9 @@
       }
     },
     "description": "Unified organization-aware platform for business and architectural work.",
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "plugins": [
+      "@sentry/react-native/expo"
+    ]
   }
 }

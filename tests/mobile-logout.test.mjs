@@ -60,6 +60,7 @@ function harness(client, workspace = async () => fixture, memberships = async (u
       if (name === "@yosseuf/yvl-tokens/react-native") return load("packages/yvl-tokens/generated/react-native.ts");
       if (name === "./tokens" && filename.includes("yvl-tokens")) return load("packages/yvl-tokens/generated/tokens.ts");
       if (name.endsWith(".json")) return JSON.parse(readFileSync(resolve(dirname(filename), name), "utf8"));
+      if (name.endsWith("/config/sentry")) return { sentryEnabled: false, wrapWithSentry: (component) => component };
       if (name.endsWith("/supabase")) return { isMobileConfigured: true, supabase: client };
       if (name.endsWith("/mobileAuth")) return { getInitialAuthUrl: async () => null, completeMobileAuthUrl: async () => ({ handled: false }) };
       if (name.endsWith("/workspace")) return { loadMobileWorkspace: workspace, ...operations };

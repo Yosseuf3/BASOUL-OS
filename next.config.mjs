@@ -1,3 +1,5 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: [
@@ -33,4 +35,16 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// Sentry build integration. Source maps are uploaded only when
+// SENTRY_AUTH_TOKEN is present; without it (and without a DSN) monitoring
+// stays dormant and the build behaves as before.
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.SENTRY_AUTH_TOKEN,
+  telemetry: false,
+  sourcemaps: {
+    upload: Boolean(process.env.SENTRY_AUTH_TOKEN),
+  },
+});
