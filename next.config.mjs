@@ -44,6 +44,10 @@ export default withSentryConfig(nextConfig, {
   authToken: process.env.SENTRY_AUTH_TOKEN,
   silent: !process.env.SENTRY_AUTH_TOKEN,
   telemetry: false,
+  // No managed tunnel route: the generated app/sentry-tunnel/route.js breaks
+  // Next's type check in this repo (allowJs is off), and events can go
+  // directly to Sentry once a DSN is configured.
+  tunnelRoute: false,
   sourcemaps: {
     upload: Boolean(process.env.SENTRY_AUTH_TOKEN),
   },

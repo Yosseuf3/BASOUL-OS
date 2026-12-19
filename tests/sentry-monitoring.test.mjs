@@ -97,6 +97,7 @@ test("source-map upload is gated on SENTRY_AUTH_TOKEN and headers are preserved"
   const config = read("next.config.mjs");
   assert.match(config, /upload: Boolean\(process\.env\.SENTRY_AUTH_TOKEN\)/);
   assert.match(config, /authToken: process\.env\.SENTRY_AUTH_TOKEN/);
+  assert.match(config, /tunnelRoute: false/);
   for (const header of [
     "X-Content-Type-Options",
     "X-Frame-Options",
