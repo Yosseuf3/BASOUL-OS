@@ -14,8 +14,9 @@ test("login exposes a separate account creation path", async () => {
 
 test("signup route remains public through the global session gate", async () => {
   const template = await readFile(new URL("../app/template.tsx", import.meta.url), "utf8");
-  assert.match(template, /"\/signup"/);
-  assert.match(template, /PUBLIC_AUTH_PATHS\.has\(pathname\)/);
+  assert.match(template, /const PUBLIC_PATHS = new Set\(\[[\s\S]*"\/signup"[\s\S]*\]\);/);
+  assert.match(template, /const publicPath = PUBLIC_PATHS\.has\(pathname\);/);
+  assert.match(template, /if \(publicPath\) \{\s*setReady\(true\);\s*return;\s*\}/);
 });
 
 test("signup keeps identity creation separate and uses enumeration-safe confirmation copy", async () => {

@@ -1,0 +1,212 @@
+.os-welcome {
+  min-height: 100vh;
+  padding: 56px 20px 40px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.2), transparent 34%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.1), transparent 30%),
+    linear-gradient(180deg, #0b1020 0%, #080d1a 100%);
+  color: #f2f6fc;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.os-welcome-hero {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  animation: os-welcome-rise 420ms ease-out both;
+}
+
+.os-welcome-logo {
+  display: block;
+  width: min(420px, 82vw);
+  height: auto;
+  margin: 0 auto 26px;
+  object-fit: contain;
+}
+
+.os-welcome-status {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 8px 16px;
+  border: 1px solid rgba(56, 178, 246, 0.35);
+  border-radius: 999px;
+  background: rgba(56, 178, 246, 0.08);
+  color: #b9e8ff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.os-welcome-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 5.4vw, 46px);
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.os-welcome-lead {
+  max-width: 680px;
+  margin: 0 auto 30px;
+  color: #b6c3d6;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.os-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.os-welcome-primary,
+.os-welcome-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 160ms ease-out, filter 160ms ease-out, background 160ms ease-out;
+}
+
+.os-welcome-primary {
+  background: linear-gradient(100deg, #2563eb, #38b2f6);
+  color: #fff;
+  box-shadow: 0 12px 34px rgba(37, 99, 235, 0.25);
+}
+
+.os-welcome-secondary {
+  border: 1px solid rgba(56, 178, 246, 0.35);
+  background: rgba(56, 178, 246, 0.07);
+  color: #b9e8ff;
+}
+
+.os-welcome-primary:hover,
+.os-welcome-secondary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.os-welcome-primary:focus-visible,
+.os-welcome-secondary:focus-visible,
+.os-welcome-footer a:focus-visible {
+  outline: 2px solid #38b2f6;
+  outline-offset: 3px;
+}
+
+.os-welcome-features {
+  max-width: 1080px;
+  margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.os-welcome-card {
+  padding: 24px;
+  border: 1px solid rgba(56, 178, 246, 0.16);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(17, 24, 42, 0.92), rgba(11, 16, 32, 0.96));
+  animation: os-welcome-rise 420ms ease-out both;
+}
+
+.os-welcome-card:nth-child(2) { animation-delay: 40ms; }
+.os-welcome-card:nth-child(3) { animation-delay: 80ms; }
+.os-welcome-card:nth-child(4) { animation-delay: 120ms; }
+.os-welcome-card:nth-child(5) { animation-delay: 160ms; }
+.os-welcome-card:nth-child(6) { animation-delay: 200ms; }
+
+.os-welcome-card svg {
+  color: #38b2f6;
+  margin-bottom: 14px;
+}
+
+.os-welcome-card h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.os-welcome-card p {
+  margin: 0;
+  color: #a9b8cc;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+.os-welcome-note {
+  max-width: 760px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+
+.os-welcome-note h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+
+.os-welcome-note p {
+  margin: 0;
+  color: #b6c3d6;
+  line-height: 1.9;
+}
+
+.os-welcome-footer {
+  max-width: 1080px;
+  margin: 56px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(56, 178, 246, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: center;
+}
+
+.os-welcome-footer a {
+  color: #8fd4fa;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.os-welcome-footer a:hover {
+  text-decoration: underline;
+}
+
+@keyframes os-welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .os-welcome {
+    padding: 44px 16px 32px;
+  }
+  .os-welcome-actions a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-welcome-hero,
+  .os-welcome-card {
+    animation: none;
+  }
+  .os-welcome-primary,
+  .os-welcome-secondary {
+    transition: none;
+  }
+  .os-welcome-primary:hover,
+  .os-welcome-secondary:hover {
+    transform: none;
+  }
+}

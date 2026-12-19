@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim AS libredwg-build
 
-ARG LIBREDWG_VERSION=0.14.8531
-ARG LIBREDWG_SHA256=87568728aa2c0340f18c09ce438445009077b55bdab5221f960c35758b7131ac
+ARG LIBREDWG_VERSION=0.15
+ARG LIBREDWG_SHA256=fa24ad4798fcb68ac3432bc6658f037a58d094bde764fa2ca32d86a25266b48d
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl xz-utils build-essential autoconf automake libtool pkg-config python3 \
