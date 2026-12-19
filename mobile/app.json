@@ -18,6 +18,9 @@
       "package": "com.yosseufradwan.os",
       "versionCode": 36
     },
+    "plugins": [
+      "@sentry/react-native/expo"
+    ],
     "extra": {
       "product": "BASOUL",
       "release": "v4.0.0 Stable",
