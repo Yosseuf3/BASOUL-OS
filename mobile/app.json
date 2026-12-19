@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.yosseufradwan.os",
-      "versionCode": 34
+      "versionCode": 36
     },
     "extra": {
       "product": "BASOUL",
