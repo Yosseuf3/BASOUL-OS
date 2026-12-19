@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: '22.13.1'
       - name: Install mobile dependencies
-          working-directory: mobile
+        working-directory: mobile
         run: npm ci
       - name: Verify Expo authentication
         working-directory: mobile
