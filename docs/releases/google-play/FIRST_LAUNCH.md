@@ -5,7 +5,7 @@ Status: PREPARATION; not uploaded, submitted or published.
 ## Identity and build
 
 - Separate app: BASOUL OS; package com.yosseufradwan.os. Accounting net.basoul.accounting must never be edited.
-- Version 4.0.0, versionCode 34 (33 remains historical GitHub APK). Production profile explicitly app-bundle, Android autoIncrement false to make reviewed source reproducible. Existing iOS behavior unchanged.
+- Version 4.0.0, versionCode 36 on main. Play Closed Alpha already published versionCode 35 (build 35 from commit 5a48945, not on main); 34 and 33 are historical. Rule: before every production build, set versionCode above the highest versionCode ever uploaded to Play, and raise the guard floor in tests/google-play-production.test.mjs to match after each upload. Play rejects any bundle whose versionCode is not greater than the published one. Production profile explicitly app-bundle, Android autoIncrement false to make reviewed source reproducible. Existing iOS behavior unchanged.
 - EAS project 6f770730-8c8e-49b0-81b9-f9773faf567a, SDK57, target36 required by Google after August31 2026.
 - Production EAS environment was empty. Added only the two existing public client configuration values from verified Build33 environment, confirming backend ref okghyypmkymxvtsuvdvb and anon/publishable key role. No database changes; no values recorded here.
 - Keep existing signing credentials; build with --freeze-credentials. Verify artifact signer against Build33 upload key before upload. Google Play may enroll a different app-signing key; distinguish upload vs app signing.
