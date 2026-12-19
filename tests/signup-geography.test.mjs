@@ -2,12 +2,17 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 
-test("login exposes a separate account creation path", async () => {
+test("login routes new visitors to the closed-test join request, not account creation", async () => {
   const login = await readFile(new URL("../app/login/page.tsx", import.meta.url), "utf8");
   const signup = await readFile(new URL("../app/signup/page.tsx", import.meta.url), "utf8");
   assert.match(login, /href="\/signup"/);
   assert.match(login, /basoul-signup-cta/);
-  assert.match(signup, /supabase\.auth\.signUp/);
+  assert.match(login, /اطلب الانضمام للاختبار المغلق/);
+  assert.match(login, /Request to join the closed test/);
+  assert.doesNotMatch(login, /إنشاء حساب جديد/);
+  assert.doesNotMatch(login, /Create new account/);
+  assert.doesNotMatch(signup, /supabase\.auth\.signUp/);
+  assert.doesNotMatch(signup, /<form/);
   assert.match(signup, /router\.replace\("\/onboarding"\)/);
   assert.doesNotMatch(signup, /createOwnedOrganization/);
 });
@@ -19,11 +24,19 @@ test("signup route remains public through the global session gate", async () => 
   assert.match(template, /if \(publicPath\) \{\s*setReady\(true\);\s*return;\s*\}/);
 });
 
-test("signup keeps identity creation separate and uses enumeration-safe confirmation copy", async () => {
+test("signup is an honest closed-test join request with tester sign-in", async () => {
   const signup = await readFile(new URL("../app/signup/page.tsx", import.meta.url), "utf8");
-  assert.match(signup, /If this is a new email/);
-  assert.match(signup, /already have an account/);
-  assert.match(signup, /existing invitation is resolved first/);
+  assert.match(signup, /اختبار مغلق/);
+  assert.match(signup, /closed testing/i);
+  assert.match(signup, /public sign-up is not open yet/);
+  assert.match(signup, /mailto:yosseuf\.radwan@gmail\.com/);
+  assert.match(signup, /طلب الانضمام لاختبار BASOUL OS المغلق/);
+  assert.match(signup, /href="\/login"/);
+  assert.match(signup, /تسجيل الدخول للمختبرين/);
+  assert.match(signup, /Tester sign in/);
+  assert.match(signup, /legal\.basoul\.net\/privacy/);
+  assert.match(signup, /legal\.basoul\.net\/account-deletion/);
+  assert.doesNotMatch(signup, /type="password"/);
   assert.doesNotMatch(signup, /organization_id/);
 });
 

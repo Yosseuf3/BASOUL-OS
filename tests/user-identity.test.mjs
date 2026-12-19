@@ -11,13 +11,15 @@ test("identity resolver uses per-user metadata then email fallback", async () =>
   assert.doesNotMatch(identity, /Yosseuf/);
 });
 
-test("signup captures a full name into Supabase auth metadata", async () => {
+test("signup collects no identity while public sign-up is closed", async () => {
   const signup = await readFile(new URL("../app/signup/page.tsx", import.meta.url), "utf8");
-  assert.match(signup, /الاسم الكامل/);
-  assert.match(signup, /Full name/);
-  assert.match(signup, /full_name: fullName\.trim\(\)/);
-  assert.match(signup, /autoComplete="name"/);
-  assert.match(signup, /!fullName\.trim\(\)/);
+  assert.doesNotMatch(signup, /supabase\.auth\.signUp/);
+  assert.doesNotMatch(signup, /الاسم الكامل/);
+  assert.doesNotMatch(signup, /full_name/);
+  assert.doesNotMatch(signup, /autoComplete="name"/);
+  assert.match(signup, /mailto:yosseuf\.radwan@gmail\.com/);
+  assert.match(signup, /تسجيل الدخول للمختبرين/);
+  assert.match(signup, /Tester sign in/);
 });
 
 test("sidebar and executive dashboard resolve the current auth session identity", async () => {
