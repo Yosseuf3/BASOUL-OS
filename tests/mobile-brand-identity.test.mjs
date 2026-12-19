@@ -32,6 +32,7 @@ function load(relative, { states = [], config = appConfig, platform = "android" 
     if (name.endsWith("app.json")) return config;
     if (name.endsWith(".json")) return JSON.parse(readFileSync(resolve(dirname(filename), name)));
     if (name.endsWith(".png")) { const path = resolve(dirname(filename), name); readFileSync(path); return { path }; }
+    if (name.endsWith("/config/sentry")) return { sentryEnabled: false, wrapWithSentry: (component) => component };
     if (name.endsWith("/supabase")) return { isMobileConfigured: true, supabase: {} };
     if (name.endsWith("/organizations/context")) return load("mobile/src/organizations/context.ts");
     if (name.endsWith("/executive")) return { buildExecutiveSnapshot: () => ({ overdueTasks: 0, focusTasks: [], recommendations: [] }) };
@@ -137,7 +138,7 @@ test("launcher resolves to the pinned approved artwork and protected Android ide
   assert.equal(appConfig.expo.android.package, "com.yosseufradwan.os");
   assert.equal(appConfig.expo.extra.eas.projectId, "6f770730-8c8e-49b0-81b9-f9773faf567a");
   assert.equal(appConfig.expo.version, "4.0.0");
-  assert.equal(appConfig.expo.android.versionCode, 34);
+  assert.ok(appConfig.expo.android.versionCode >= 36, "versionCode must exceed published Play versionCode 35");
 });
 
 test("footer renders version from configuration, not a stale release literal", () => {
