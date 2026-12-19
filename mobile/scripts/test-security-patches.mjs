@@ -15,13 +15,13 @@ const publicKey = forge.pki.publicKeyFromPem(keys.publicKey.export({ type: 'spki
 const digest = () => forge.md.sha256.create().update('BASOUL synthetic security regression');
 
 test('official forge is semver-compatible with both Expo parents; no local crypto patch', () => {
-  assert.equal(require('node-forge/package.json').version, '1.4.2');
-  assert.equal(lock.packages['node_modules/node-forge'].version, '1.4.2');
+  assert.equal(require('node-forge/package.json').version, '1.4.5');
+  assert.equal(lock.packages['node_modules/node-forge'].version, '1.4.5');
   assert.equal(lock.packages['node_modules/expo/node_modules/@expo/cli'].dependencies['node-forge'], '^1.3.3');
   assert.equal(lock.packages['node_modules/@expo/code-signing-certificates'].dependencies['node-forge'], '^1.3.3');
   assert.equal(manifest.scripts.postinstall, undefined);
   assert.equal(manifest.overrides['node-forge'], undefined);
-  assert.equal(lock.packages['node_modules/zod'].version, '4.6.6');
+  assert.equal(lock.packages['node_modules/zod'], undefined);
 });
 
 test('valid RSA signature verifies and altered message is rejected', () => {
@@ -30,15 +30,18 @@ test('valid RSA signature verifies and altered message is rejected', () => {
   assert.equal(publicKey.verify(forge.md.sha256.create().update('altered').digest().getBytes(), signature), false);
 });
 
-// Synthetic test-only e=1 key isolates the real PKCS#1 parser, following
-// upstream's canonical-DigestInfo regression approach. Not a signing key.
-const parserKey = forge.pki.rsa.setPublicKey(new forge.jsbn.BigInteger('f'.repeat(256), 16), new forge.jsbn.BigInteger('1'));
+// Raw RSA private operation on hand-built DigestInfo encodings isolates the
+// real PKCS#1 parser, following upstream's canonical-DigestInfo regression
+// approach. forge 1.4.5 rejects the synthetic e=1 key used before.
+const parserKey = publicKey;
 const hash = '7509e5bda0c762d2bac7f90d758b5b2263fa01ccbc542ab5e3df163be08e6ca9';
 const oid = '0609608648016503040201';
 const encodedDigest = '0420' + hash;
 function verifyEncoding(hex) {
-  const padding = 'ff'.repeat(128 - 3 - hex.length / 2);
-  return parserKey.verify(forge.util.hexToBytes(hash), forge.util.hexToBytes('0001' + padding + '00' + hex));
+  const padding = 'ff'.repeat(256 - 3 - hex.length / 2);
+  const padded = new forge.jsbn.BigInteger('0001' + padding + '00' + hex, 16);
+  const signature = padded.modPow(privateKey.d, privateKey.n).toString(16).padStart(512, '0');
+  return parserKey.verify(forge.util.hexToBytes(hash), forge.util.hexToBytes(signature));
 }
 test('canonical DigestInfo works with and without NULL parameters', () => {
   assert.equal(verifyEncoding('3031300d' + oid + '0500' + encodedDigest), true);

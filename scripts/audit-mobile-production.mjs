@@ -15,7 +15,7 @@ const manifest = loadJson(join(mobileRoot, "package.json"));
 const packages = loadJson(join(mobileRoot, "package-lock.json")).packages ?? {};
 const app = loadJson(join(mobileRoot, "app.json")).expo ?? {};
 
-// Official node-forge 1.4.2 includes the canonical DigestInfo fix for
+// Official node-forge 1.4.5 includes the canonical DigestInfo fix for
 // CVE-2026-85393 (also GHSA-2g46-22mc-6gwp). No local crypto patch.
 // GHSA-vfj7-8cjw-p6xm was withdrawn on 2026-10-23. Every reported
 // HIGH/CRITICAL fails; there are no allowlists or expiry bypasses.
