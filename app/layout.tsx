@@ -12,11 +12,30 @@ import { LanguageProvider } from "@/components/i18n/language-provider";
 import { LanguageToggle } from "@/components/i18n/language-toggle";
 
 export const metadata: Metadata = {
-  title: "BASOUL",
-  description: "Unified organization-aware platform for BASOUL business modules.",
-  applicationName: "BASOUL",
+  metadataBase: new URL("https://os.basoul.net"),
+  title: "BASOUL OS | مساحة عمل مؤسستك",
+  description:
+    "BASOUL OS منصة عمل للفرق والمؤسسات الصغيرة: مشاريع ومهام وملفات ومعرفة وإشعارات في مساحة عمل واحدة بصلاحيات واضحة. في اختبار مغلق حالياً.",
+  applicationName: "BASOUL OS",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "BASOUL", statusBarStyle: "black-translucent" },
+  alternates: { canonical: "/welcome" },
+  openGraph: {
+    title: "BASOUL OS | مساحة عمل مؤسستك",
+    description:
+      "مشاريع ومهام وملفات ومعرفة وإشعارات في مساحة عمل واحدة بصلاحيات واضحة. في اختبار مغلق حالياً.",
+    url: "https://os.basoul.net/welcome",
+    siteName: "BASOUL OS",
+    locale: "ar_SA",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "BASOUL OS | مساحة عمل مؤسستك",
+    description:
+      "مشاريع ومهام وملفات ومعرفة وإشعارات في مساحة عمل واحدة بصلاحيات واضحة. في اختبار مغلق حالياً.",
+  },
+  robots: { index: false, follow: false },
+  appleWebApp: { capable: true, title: "BASOUL OS", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
 };
 

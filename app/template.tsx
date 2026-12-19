@@ -4,7 +4,8 @@ import { ReactNode, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
-const PUBLIC_AUTH_PATHS = new Set([
+const PUBLIC_PATHS = new Set([
+  "/welcome",
   "/login",
   "/signup",
   "/forgot-password",
@@ -15,11 +16,11 @@ const PUBLIC_AUTH_PATHS = new Set([
 export default function BasoulSessionGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const publicAuthPath = PUBLIC_AUTH_PATHS.has(pathname);
-  const [ready, setReady] = useState(publicAuthPath);
+  const publicPath = PUBLIC_PATHS.has(pathname);
+  const [ready, setReady] = useState(publicPath);
 
   useEffect(() => {
-    if (publicAuthPath) {
+    if (publicPath) {
       setReady(true);
       return;
     }
@@ -29,7 +30,7 @@ export default function BasoulSessionGate({ children }: { children: ReactNode })
     void supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       if (!data.session) {
-        router.replace("/login");
+        router.replace(pathname === "/" ? "/welcome" : "/login");
         return;
       }
       setReady(true);
@@ -47,7 +48,7 @@ export default function BasoulSessionGate({ children }: { children: ReactNode })
       active = false;
       data.subscription.unsubscribe();
     };
-  }, [publicAuthPath, router]);
+  }, [pathname, publicPath, router]);
 
   if (!ready) {
     return (
