@@ -1,4 +1,4 @@
-name: Experimental Zod 4 Expo CLI Compatibility
+name: Experimental Expo CLI Compatibility
 on:
   pull_request:
     branches: [main]
@@ -7,7 +7,7 @@ on:
       - '.github/workflows/experiment-zod4-compat.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   compatibility:
     runs-on: ubuntu-24.04
@@ -19,29 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22.13.1
-      - name: Regenerate lockfile for Zod 4.6.6
-        run: npm install --package-lock-only --ignore-scripts
-      - name: Commit exact resolved lockfile on experimental branch
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        working-directory: .
-        env:
-          BRANCH_NAME: ${{ github.head_ref }}
-        run: |
-          if ! git diff --quiet -- mobile/package-lock.json; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add mobile/package-lock.json
-            git commit -m 'test(android): lock Zod 4.6.6 resolved dependency graph'
-            git fetch origin "$BRANCH_NAME"
-            git rebase FETCH_HEAD
-            git push origin HEAD:"$BRANCH_NAME"
-          fi
-      - name: Verify reproducible install with Zod 4.6.6
+      - name: Verify reproducible install
         run: npm ci
-      - name: Verify installed Zod version and Expo CLI dependency
+      - name: Verify Zod is absent from the mobile dependency graph
         run: |
-          node -e "const z=require('zod/package.json');if(z.version!=='4.6.6')process.exit(1);console.log('Zod',z.version)"
-          npm ls zod --all
+          node -e "const lock=require('./package-lock.json');const found=Object.keys(lock.packages).filter(p=>p==='node_modules/zod'||p.endsWith('/node_modules/zod'));if(found.length){console.error('Unexpected zod installations:',found);process.exit(1)}console.log('Zod absent from mobile dependency graph')"
       - name: TypeScript
         run: npm run typecheck
       - name: Expo Doctor
@@ -49,6 +31,6 @@ jobs:
       - name: Expo config compatibility
         run: npx expo config --type public --json > /tmp/basoul-expo-config.json
       - name: Android export compatibility
-        run: npx expo export --platform android --output-dir /tmp/basoul-zod4-android-export
+        run: npx expo export --platform android --output-dir /tmp/basoul-android-export
       - name: iOS export compatibility
-        run: npx expo export --platform ios --output-dir /tmp/basoul-zod4-ios-export
+        run: npx expo export --platform ios --output-dir /tmp/basoul-ios-export
