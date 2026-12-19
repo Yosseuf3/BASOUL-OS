@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -13,70 +13,19 @@ const APPROVED_ASSET_ROOT = `https://raw.githubusercontent.com/Yosseuf3/BASOUL-O
 const BASOUL_SYMBOL = `${APPROVED_ASSET_ROOT}/symbol/BASOUL_Symbol_Master.png`;
 const BASOUL_WORDMARK = `${APPROVED_ASSET_ROOT}/wordmark/BASOUL_Wordmark_Master.png`;
 
+const JOIN_MAILTO =
+  "mailto:yosseuf.radwan@gmail.com?subject=" +
+  encodeURIComponent("طلب الانضمام لاختبار BASOUL OS المغلق");
+
 export default function SignupPage() {
   const router = useRouter();
   const { locale, text } = useLanguage();
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session) router.replace("/onboarding");
     });
   }, [router]);
-
-  function authMessage(cause: unknown) {
-    const raw = cause instanceof Error ? cause.message : String(cause ?? "");
-    const value = raw.toLowerCase();
-    if (value.includes("already registered") || value.includes("already exists")) return text("يوجد حساب بهذا البريد بالفعل. استخدم تسجيل الدخول أو استعادة كلمة المرور.", "An account already exists for this email. Sign in or reset your password.");
-    if (value.includes("password")) return text("كلمة المرور لا تحقق متطلبات الأمان المطلوبة.", "The password does not meet the required security rules.");
-    if (value.includes("rate limit")) return text("تمت محاولات كثيرة خلال فترة قصيرة. انتظر قليلًا ثم حاول مرة أخرى.", "Too many attempts in a short period. Wait a moment and try again.");
-    return text("تعذر إنشاء الحساب حاليًا. حاول مرة أخرى.", "Unable to create the account right now. Please try again.");
-  }
-
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    setError("");
-    setSuccess("");
-    if (password !== confirmPassword) {
-      setError(text("كلمتا المرور غير متطابقتين.", "Passwords do not match."));
-      return;
-    }
-
-    setBusy(true);
-    try {
-      const normalizedEmail = email.trim().toLowerCase();
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email: normalizedEmail,
-        password,
-        options: { data: { full_name: fullName.trim() } },
-      });
-      if (signUpError) throw signUpError;
-
-      if (data.session) {
-        router.replace("/onboarding");
-        router.refresh();
-        return;
-      }
-
-      setSuccess(text(
-        "إذا كان هذا بريداً جديداً، فتحقق من صندوق الوارد والرسائل غير المرغوب فيها لإكمال التأكيد. إذا كان لديك حساب بالفعل، استخدم تسجيل الدخول أو استعادة كلمة المرور. بعد الدخول، ستتم معالجة أي دعوة قائمة أولاً، وإلا ستبدأ إعداد مؤسستك.",
-        "If this is a new email, check your inbox and spam folder to complete confirmation. If you already have an account, sign in or reset your password. After sign-in, any existing invitation is resolved first; otherwise you will start organization setup.",
-      ));
-      setPassword("");
-      setConfirmPassword("");
-    } catch (cause) {
-      setError(authMessage(cause));
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
     <main className="basoul-password-page" dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -87,19 +36,47 @@ export default function SignupPage() {
           <img className="basoul-password-wordmark" src={BASOUL_WORDMARK} width="260" height="68" alt="BASOUL" />
         </div>
         <div className="basoul-password-copy">
-          <h1 id="basoul-signup-title">{text("إنشاء حساب", "Create account")}</h1>
-          <p>{text("أنشئ هويتك في BASOUL. إنشاء المؤسسة خطوة مستقلة تتم بعد التحقق من الدعوات والعضويات.", "Create your BASOUL identity. Organization creation is a separate step after invitations and memberships are resolved.")}</p>
+          <h1 id="basoul-signup-title">{text("طلب الانضمام للاختبار المغلق", "Request to join the closed test")}</h1>
+          <p>{text("BASOUL OS في اختبار مغلق حالياً لمختبرين مختارين، والتسجيل العام غير مفتوح بعد. راسلنا بطلب الانضمام وسنضيفك عند توفر مقعد.", "BASOUL OS is currently in closed testing for selected testers, and public sign-up is not open yet. Write to us to request a seat and we will add you when one opens.")}</p>
         </div>
-        <form onSubmit={submit} className="basoul-password-form">
-          <label><span>{text("الاسم الكامل", "Full name")}</span><input type="text" value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" required maxLength={120} /></label>
-          <label><span>{text("البريد الإلكتروني", "Email")}</span><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" inputMode="email" required /></label>
-          <label><span>{text("كلمة المرور", "Password")}</span><input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" required minLength={8} /></label>
-          <label><span>{text("تأكيد كلمة المرور", "Confirm password")}</span><input type="password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} autoComplete="new-password" required minLength={8} /></label>
-          <button type="submit" disabled={busy || !fullName.trim() || !email.trim() || !password || !confirmPassword}>{busy ? text("جارٍ إنشاء الحساب…", "Creating account…") : text("إنشاء الحساب", "Create account")}</button>
-        </form>
-        {error ? <div className="basoul-password-error" role="alert">{error}</div> : null}
-        {success ? <div className="basoul-password-success" role="status">{success}</div> : null}
-        <div className="basoul-auth-switch">{text("لديك حساب بالفعل؟", "Already have an account?")} <Link className="basoul-password-link" href="/login">{text("تسجيل الدخول", "Sign in")}</Link></div>
+        <div className="basoul-password-info" role="status">
+          {text("لا يوجد تسجيل عام في هذه المرحلة — الانضمام بالدعوة فقط أثناء الاختبار المغلق.", "There is no public sign-up at this stage — joining is by invitation only during the closed test.")}
+        </div>
+        <div style={{ display: "grid", gap: 12, marginTop: 18 }}>
+          <a
+            href={JOIN_MAILTO}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: 52,
+              borderRadius: 12,
+              background: "linear-gradient(100deg,#2563EB,#38B2F6)",
+              color: "#fff",
+              fontWeight: 700,
+              fontSize: 16,
+              textDecoration: "none",
+              boxShadow: "0 12px 34px rgba(37,99,235,.22)",
+            }}
+          >
+            {text("اطلب الانضمام للاختبار المغلق", "Request to join the closed test")}
+          </a>
+          <Link className="basoul-signup-cta" href="/login">
+            {text("تسجيل الدخول للمختبرين", "Tester sign in")}
+          </Link>
+        </div>
+        <div className="basoul-auth-switch">
+          <span>{text("لديك حساب مختبر بالفعل؟", "Already have a tester account?")}</span>
+          <Link className="basoul-password-link" href="/login">{text("تسجيل الدخول", "Sign in")}</Link>
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", gap: 18, marginTop: 16, flexWrap: "wrap" }}>
+          <a className="basoul-password-link" href="https://legal.basoul.net/privacy/">
+            {text("سياسة الخصوصية", "Privacy policy")}
+          </a>
+          <a className="basoul-password-link" href="https://legal.basoul.net/account-deletion/">
+            {text("حذف الحساب", "Delete account")}
+          </a>
+        </div>
         <small>{APP_INFO.fullLabel}</small>
       </section>
     </main>

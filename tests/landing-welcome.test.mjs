@@ -36,3 +36,18 @@ test("search console verification tag stays in root metadata", () => {
     /verification: \{ google: "oOHwMTW3cMju37DGYrvPoZiouyIKMpSuer1V49dEb5c" \}/,
   );
 });
+
+test("signup and login stay consistent with the closed-test landing", () => {
+  const signup = read("app/signup/page.tsx");
+  const login = read("app/login/page.tsx");
+  assert.doesNotMatch(signup, /supabase\.auth\.signUp/);
+  assert.match(signup, /اختبار مغلق/);
+  assert.match(signup, /mailto:yosseuf\.radwan@gmail\.com/);
+  assert.match(signup, /طلب الانضمام لاختبار BASOUL OS المغلق/);
+  assert.match(signup, /href="\/login"/);
+  assert.match(signup, /legal\.basoul\.net\/privacy/);
+  assert.match(signup, /legal\.basoul\.net\/account-deletion/);
+  assert.doesNotMatch(login, /إنشاء حساب جديد/);
+  assert.match(login, /اطلب الانضمام للاختبار المغلق/);
+  assert.match(login, /href="\/signup"/);
+});

@@ -74,8 +74,8 @@ export default function PasswordLoginPage() {
         </form>
         {message && <div className="basoul-password-error" role="alert">{message}</div>}
         <div className="basoul-auth-switch">
-          <span>{text("مؤسسة جديدة على BASOUL؟", "New organization on BASOUL?")}</span>
-          <a className="basoul-signup-cta" href="/signup">{text("إنشاء حساب جديد", "Create new account")}</a>
+          <span>{text("ليس لديك حساب مختبر بعد؟ BASOUL OS في اختبار مغلق حالياً.", "Don't have a tester account yet? BASOUL OS is currently in closed testing.")}</span>
+          <a className="basoul-signup-cta" href="/signup">{text("اطلب الانضمام للاختبار المغلق", "Request to join the closed test")}</a>
         </div>
         <small>{APP_INFO.fullLabel}</small>
       </section>
