@@ -35,6 +35,7 @@ export const metadata: Metadata = {
       "مشاريع ومهام وملفات ومعرفة وإشعارات في مساحة عمل واحدة بصلاحيات واضحة. في اختبار مغلق حالياً.",
   },
   robots: { index: false, follow: false },
+  verification: { google: "oOHwMTW3cMju37DGYrvPoZiouyIKMpSuer1V49dEb5c" },
   appleWebApp: { capable: true, title: "BASOUL OS", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
 };

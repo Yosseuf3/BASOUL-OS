@@ -28,3 +28,11 @@ test("robots and sitemap expose only the public landing", () => {
   assert.match(sitemap, /https:\/\/os\.basoul\.net\/welcome/);
   assert.doesNotMatch(sitemap, /login|onboarding|administration/);
 });
+
+test("search console verification tag stays in root metadata", () => {
+  const layout = read("app/layout.tsx");
+  assert.match(
+    layout,
+    /verification: \{ google: "oOHwMTW3cMju37DGYrvPoZiouyIKMpSuer1V49dEb5c" \}/,
+  );
+});
