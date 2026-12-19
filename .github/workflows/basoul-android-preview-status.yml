@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      EAS_BUILD_ID: 1eb15013-a059-436d-84c3-b5c335017b35
+      EAS_BUILD_ID: b6530064-1b46-447e-8be7-ae83416c8da3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
