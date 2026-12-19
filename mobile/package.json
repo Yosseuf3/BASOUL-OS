@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "audit:production": "node ../scripts/audit-mobile-production.mjs",
     "typecheck": "tsc --noEmit",
-    "doctor": "npx expo-doctor",
+    "doctor": "npx expo-doctor@1.20.6",
     "build:development": "eas build --profile development --platform all",
     "build:preview": "eas build --profile preview --platform all",
     "build:production": "eas build --profile production --platform all",
