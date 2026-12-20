@@ -73,7 +73,7 @@ print(f"storage objects: {len(inventory)}")
 PY
 
 echo "== Manifest + encrypt =="
-( cd "$WORK" && find . -type f -exec sha256sum {} + > manifest.sha256 )
+( cd "$WORK" && find . -type f  ! -name manifest.sha256 -exec sha256sum {} + > manifest.sha256 )
 tar -czf "$WORK/backup-$DATE.tar.gz" -C "$WORK" db auth storage manifest.sha256
 printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
   --passphrase-fd 0 --symmetric --cipher-algo AES256 \
