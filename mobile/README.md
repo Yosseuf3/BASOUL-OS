@@ -6,8 +6,11 @@
 
 - الاسم المرئي: **BASOUL**
 - الإصدار: `4.0.0`
-- قناة بناء Android المتحقق منه: `preview` (توزيع داخلي للاختبار، وليس إثباتًا لاجتياز اختبار التشغيل على الأجهزة)
-- سجل بناء Android 4.0.0 (32): [تفاصيل البناء والتحقق](../docs/releases/ANDROID_V4_0_0_BUILD32_2026-10-27.md)
+- المنشور على Google Play: **4.0.0 (versionCode 35)** في Closed Alpha — ليس إنتاجًا عامًا بعد.
+- `versionCode` على `main`: **36** (في `mobile/app.json`)، أي أعلى من المنشور على Play.
+- قاعدة الرفع: قبل كل بناء إنتاجي يجب رفع `versionCode` ليكون أعلى من أعلى `versionCode` رُفع إلى Play على الإطلاق (Play يرفض أي حزمة ليست أعلى من المنشورة)، وبعد كل رفع إلى Play يجب رفع أرضية الحارس في `tests/google-play-production.test.mjs` لتطابق الرقم المنشور الجديد.
+- Sentry للجوال مفعّل في الكود: إضافة `@sentry/react-native/expo` معلنة في `mobile/app.json`، والتهيئة في `mobile/src/config/sentry.ts` تعمل عند توفر `EXPO_PUBLIC_SENTRY_DSN` وقت البناء. أثره يظهر في أول بناء جديد يُبنى بهذا الكود؛ البناء المنشور (35) سابق له.
+- سجل بناء Android 4.0.0 (32) التاريخي: [تفاصيل البناء والتحقق](../docs/releases/ANDROID_V4_0_0_BUILD32_2026-10-27.md)
 - الهوية البصرية: BASOUL Brand Foundation
 - YVL: للميكانيكا فقط مثل spacing وRTL وإمكانية الوصول والحركة
 
