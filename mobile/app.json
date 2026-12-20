@@ -19,7 +19,13 @@
       "versionCode": 36
     },
     "plugins": [
-      "@sentry/react-native/expo"
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "basoul",
+          "project": "basoul-os"
+        }
+      ]
     ],
     "extra": {
       "product": "BASOUL",
