@@ -47,7 +47,7 @@ jobs:
           chmod +x cad-runtime/dwgread cad-runtime/dwg2dxf
           sha256sum cad-runtime/* > cad-runtime/SHA256SUMS
       - name: Upload CAD runtime artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: basoul-cad-runtime-linux-x64
           path: cad-runtime/
