@@ -1,0 +1,57 @@
+# Dependabot version updates: proposals only.
+# Every update lands as a pull request and must pass the required checks
+# (Web quality / Mobile quality) and human review before merging.
+# Nothing here auto-merges. Security updates additionally require
+# Dependabot alerts / security updates to be enabled in repository settings.
+version: 2
+updates:
+  # Web app (Next.js) and workspace packages under packages/* share the
+  # root lockfile, so the root npm entry covers them.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      web-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Mobile app (Expo) has its own lockfile. Major Expo / React Native
+  # upgrades are deliberate SDK migrations, not routine bumps, so
+  # Dependabot must not propose them.
+  - package-ecosystem: "npm"
+    directory: "/mobile"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps-mobile)"
+    ignore:
+      - dependency-name: "expo"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "expo-*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-native"
+        update-types: ["version-update:semver-major"]
+    groups:
+      mobile-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
