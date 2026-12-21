@@ -154,6 +154,49 @@
   line-height: 1.9;
 }
 
+.os-welcome-faq {
+  max-width: 760px;
+  margin: 48px auto 0;
+  display: grid;
+  gap: 12px;
+}
+
+.os-welcome-faq h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.os-welcome-faq details {
+  padding: 16px 20px;
+  border: 1px solid rgba(56, 178, 246, 0.16);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(17, 24, 42, 0.92), rgba(11, 16, 32, 0.96));
+}
+
+.os-welcome-faq summary {
+  cursor: pointer;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.os-welcome-faq summary:focus-visible {
+  outline: 2px solid #38b2f6;
+  outline-offset: 3px;
+}
+
+.os-welcome-faq p {
+  margin: 10px 0 0;
+  color: #b6c3d6;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.os-welcome-faq a {
+  color: #8fd4fa;
+  font-weight: 700;
+}
+
 .os-welcome-footer {
   max-width: 1080px;
   margin: 56px auto 0;
