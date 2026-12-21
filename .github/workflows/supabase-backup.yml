@@ -25,7 +25,9 @@ jobs:
       BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
       BACKUP_REPO: Yosseuf3/basoul-os-backups
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Install Supabase CLI
         run: |
           curl -fsSL https://github.com/supabase/cli/releases/latest/download/supabase_linux_amd64.tar.gz | tar -xz -C /usr/local/bin supabase
