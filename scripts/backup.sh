@@ -144,4 +144,14 @@ else
   git commit --quiet -m "backup $DATE"
   git -c "http.https://github.com/.extraheader=$AUTH_HEADER" push --quiet origin main
 fi
+echo "== Account deletion purge (due requests only) =="
+# Runs after the encrypted backup is pushed, so a fresh backup always
+# exists before any account is purged. Executes only requests whose
+# 30-day grace has elapsed via the operator-only
+# private.execute_due_account_deletions(); a safe no-op (executed=0)
+# when nothing is due. A failure here fails the run and raises the
+# workflow alert issue; due requests simply retry tomorrow.
+count=$(psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -Atc \
+  "select private.execute_due_account_deletions();")
+echo "PURGE_OK executed=$count"
 echo "BACKUP_OK $DATE"
