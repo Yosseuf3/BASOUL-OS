@@ -34,14 +34,20 @@ test("sidebar and executive dashboard resolve the current auth session identity"
   assert.doesNotMatch(dashboard, /userName = "Yosseuf"/);
 });
 
-test("authenticated users can edit only their personal full name from profile settings", async () => {
+test("authenticated users edit their personal name and manage only their own data from profile settings", async () => {
   const profile = await readFile(new URL("../app/settings/profile/page.tsx", import.meta.url), "utf8");
   const switcher = await readFile(new URL("../components/shell/workspace-switcher.tsx", import.meta.url), "utf8");
   assert.match(profile, /supabase\.auth\.getSession\(\)/);
   assert.match(profile, /supabase\.auth\.updateUser\(\{ data: \{ full_name: normalizedName \} \}\)/);
   assert.match(profile, /resolveUserIdentity\(data\.session\.user\)/);
   assert.match(profile, /value=\{email\} readOnly/);
-  assert.doesNotMatch(profile, /supabase\.from\(|organizationId|organization_id/);
+  // Trust layer (G1): profile may read only the signed-in user's own rows
+  // and memberships for export/deletion; it must never write organization
+  // data or query unscoped.
+  assert.match(profile, /\.eq\("user_id", userId\)/);
+  assert.match(profile, /\.eq\("user_id", currentUserId\)/);
+  assert.doesNotMatch(profile, /\.from\([^)]*\)\.(insert|update|upsert|delete)\(/);
+  assert.doesNotMatch(profile, /service_role|SUPABASE_SERVICE/);
   assert.match(switcher, /\/settings\/profile/);
   assert.match(switcher, /الملف الشخصي/);
   assert.match(switcher, /Personal Profile/);

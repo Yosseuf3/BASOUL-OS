@@ -76,6 +76,9 @@ export default function SignupPage() {
           <a className="basoul-password-link" href="https://legal.basoul.net/account-deletion/">
             {text("حذف الحساب", "Delete account")}
           </a>
+          <a className="basoul-password-link" href="mailto:yosseuf.radwan@gmail.com?subject=BASOUL%20OS%20support%20request">
+            {text("الدعم", "Support")}
+          </a>
         </div>
         <small>{APP_INFO.fullLabel}</small>
       </section>
