@@ -167,7 +167,7 @@ export function AccountScreen({ email, onBack, onSignOut, signingOut, error }: {
       >
         <Text style={styles.text}>طلب الحذف دون تسجيل دخول</Text>
       </YvlButton>
-      {notice ? <Text accessibilityRole="status" style={styles.notice}>{notice}</Text> : null}
+      {notice ? <Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text> : null}
       {trustError ? <Text accessibilityRole="alert" style={styles.error}>{trustError}</Text> : null}
     </YvlCard>
   </Screen>;
