@@ -51,3 +51,38 @@ test("signup and login stay consistent with the closed-test landing", () => {
   assert.match(login, /اطلب الانضمام للاختبار المغلق/);
   assert.match(login, /href="\/signup"/);
 });
+
+test("welcome share metadata uses the approved logo asset unchanged", () => {
+  const og = read("app/welcome/opengraph-image.tsx");
+  assert.match(og, /brand\/basoul\/assets\/primary-logo\/BASOUL_Primary_Logo_Master\.png/);
+  assert.match(og, /width: 1200, height: 630/);
+  const twitter = read("app/welcome/twitter-image.tsx");
+  assert.match(twitter, /from "\.\/opengraph-image"/);
+  const layout = read("app/welcome/layout.tsx");
+  assert.match(layout, /summary_large_image/);
+  assert.match(layout, /alternateLocale: \["en_US"\]/);
+  const config = read("next.config.mjs");
+  assert.match(config, /outputFileTracingIncludes/);
+  assert.match(config, /BASOUL_Primary_Logo_Master\.png/);
+});
+
+test("welcome declares Arabic/English hreflang alternates that really switch language", () => {
+  const layout = read("app/welcome/layout.tsx");
+  assert.match(layout, /ar: WELCOME_URL/);
+  assert.match(layout, /en: WELCOME_EN_URL/);
+  assert.match(layout, /"x-default": WELCOME_URL/);
+  assert.match(layout, /welcome\?lang=en/);
+  const sitemap = read("app/sitemap.ts");
+  assert.match(sitemap, /alternates: \{/);
+  assert.match(sitemap, /welcome\?lang=en/);
+  const provider = read("components/i18n/language-provider.tsx");
+  assert.match(provider, /get\("lang"\)/);
+});
+
+test("welcome product preview is a declared simulation, not a fake screenshot", () => {
+  const page = read("app/welcome/page.tsx");
+  assert.match(page, /محاكاة توضيحية معلنة/);
+  assert.match(page, /declared illustrative simulation/i);
+  assert.match(page, /ليست لقطة من حساب حقيقي/);
+  assert.match(page, /not a screenshot of a real account/i);
+});

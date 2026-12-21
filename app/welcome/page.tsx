@@ -125,6 +125,77 @@ export default function WelcomePage() {
         ))}
       </section>
 
+      <section
+        className="os-welcome-preview"
+        aria-label={text("معاينة واجهات BASOUL OS", "BASOUL OS interface preview")}
+      >
+        <h2>{text("هكذا تبدو مساحة العمل", "This is what the workspace looks like")}</h2>
+        <p className="os-welcome-preview-disclosure">
+          {text(
+            "محاكاة توضيحية معلنة مبنية على واجهات المنتج الفعلية (لوحة القيادة والمشاريع والمهام والإشعارات) ببيانات مثال — ليست لقطة من حساب حقيقي.",
+            "A declared illustrative simulation built from the actual product interfaces (dashboard, projects, tasks and notifications) with sample data — not a screenshot of a real account.",
+          )}
+        </p>
+        <div className="os-welcome-frame" aria-hidden="true">
+          <div className="os-welcome-frame-bar">
+            <span />
+            <span />
+            <span />
+            <strong>os.basoul.net</strong>
+          </div>
+          <div className="os-welcome-frame-body">
+            <aside className="os-welcome-frame-side">
+              <span className="is-active">{text("لوحة القيادة", "Dashboard")}</span>
+              <span>{text("المشاريع", "Projects")}</span>
+              <span>{text("المهام", "Tasks")}</span>
+              <span>{text("المعرفة", "Knowledge")}</span>
+              <span>{text("الإشعارات", "Notifications")}</span>
+            </aside>
+            <div className="os-welcome-frame-main">
+              <div className="os-welcome-frame-row">
+                <div className="os-welcome-frame-panel">
+                  <h3>{text("المشاريع", "Projects")}</h3>
+                  <p>{text("مشروع مثال — قيد التنفيذ", "Sample project — in progress")}</p>
+                  <div className="os-welcome-frame-progress">
+                    <span style={{ width: "68%" }} />
+                  </div>
+                  <p>{text("مشروع مثال ثانٍ — للمراجعة", "Second sample project — in review")}</p>
+                  <div className="os-welcome-frame-progress">
+                    <span style={{ width: "35%" }} />
+                  </div>
+                </div>
+                <div className="os-welcome-frame-panel">
+                  <h3>{text("المهام", "Tasks")}</h3>
+                  <ul>
+                    <li>
+                      <span className="os-welcome-frame-dot is-done" />
+                      {text("مهمة مكتملة (مثال)", "Completed task (sample)")}
+                    </li>
+                    <li>
+                      <span className="os-welcome-frame-dot is-open" />
+                      {text("مهمة قيد التنفيذ (مثال)", "Task in progress (sample)")}
+                    </li>
+                    <li>
+                      <span className="os-welcome-frame-dot is-open" />
+                      {text("مهمة قادمة (مثال)", "Upcoming task (sample)")}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div className="os-welcome-frame-panel os-welcome-frame-activity">
+                <h3>{text("الإشعارات والنشاط", "Notifications and activity")}</h3>
+                <p>
+                  {text(
+                    "اكتملت المهمة: مثال على إشعار نشاط داخل مساحة العمل.",
+                    "Task completed: a sample activity notification inside the workspace.",
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="os-welcome-note">
         <h2>{text("أين وصلنا الآن؟", "Where are we now?")}</h2>
         <p>
