@@ -20,20 +20,20 @@
     "@basoul/yvl-adapter": "file:../packages/basoul-yvl-adapter",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@sentry/react-native": "~7.11.0",
-    "@supabase/supabase-js": "^2.110.8",
+    "@supabase/supabase-js": "^2.120.1",
     "@yosseuf/ui-tokens": "file:../packages/ui-tokens",
     "@yosseuf/yvl-tokens": "file:../packages/yvl-tokens",
     "expo": "57.0.34",
     "expo-dev-client": "57.0.22",
     "expo-document-picker": "~57.0.3",
     "expo-status-bar": "~57.0.1",
-    "react": "19.2.3",
-    "react-native": "0.86.3",
+    "react": "19.3.1",
+    "react-native": "0.89.1",
     "react-native-url-polyfill": "^2.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
-    "@types/react": "~19.2.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "~19.3.4",
     "typescript": "~6.0.3"
   },
   "overrides": {
