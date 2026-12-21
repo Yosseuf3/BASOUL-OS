@@ -21,6 +21,16 @@ const nextConfig = {
     "@basoul/platform",
     "@pascal-app/editor",
   ],
+  // The /welcome share images read the approved primary logo asset from
+  // disk at request time; make sure it is traced into those routes.
+  outputFileTracingIncludes: {
+    "/welcome/opengraph-image": [
+      "./brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png",
+    ],
+    "/welcome/twitter-image": [
+      "./brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png",
+    ],
+  },
   async headers() {
     return [{
       source: "/(.*)",
