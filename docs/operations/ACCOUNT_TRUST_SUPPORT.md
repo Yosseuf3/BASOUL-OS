@@ -1,12 +1,9 @@
 # Account trust layer: export, deletion, support (G1+G2)
 
-Status: implemented in a pull request. Nothing here is live until the PR is
-merged, Production is explicitly deployed (merging does not deploy, see
-`DEPLOYMENT.md`), and the deletion migration is separately approved and
-applied. The export and support surfaces work without the migration; the
-in-app deletion form detects a missing backend and honestly falls back to
-the manual request path at https://legal.basoul.net/account-deletion/
-instead of claiming a request was recorded.
+Status: live. Merged and deployed to Production 2026-12-21; the deletion
+migration was applied to Production the same day (Staging could not be
+resumed within the Free-plan active-project limit) and verified
+structurally. The daily purge is scheduled (see below).
 
 ## What shipped in the PR
 
@@ -58,11 +55,15 @@ instead of claiming a request was recorded.
    already used by the landing, join flow and legal pages. A domain
    mailbox such as `support@basoul.net` is not assumed to exist; creating
    one and switching the constant is an owner decision.
-3. Migration application: Staging first, then Production only with
-   separate explicit approval. After applying, schedule the purge daily
-   (pg_cron if available, otherwise a service-role job or a manual SQL
-   editor run) — until it is scheduled, due requests wait for the
-   operator, so do not announce automatic execution.
+3. Migration application: done for Production 2026-12-21 with owner
+   approval (Staging resume was blocked by the Free-plan active-project
+   limit). Purge scheduling: `scripts/backup.sh` runs
+   `private.execute_due_account_deletions()` at the end of the daily
+   encrypted-backup GitHub Actions job (05:15 Asia/Riyadh), after the
+   backup archive is pushed, so a fresh backup always exists before any
+   purge. It is a no-op (`PURGE_OK executed=0`) when nothing is due; a
+   failure fails the run, raises the workflow alert issue, and due
+   requests retry the next day.
 
 ## Staging validation before Production
 
