@@ -146,6 +146,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<BasoulLocale>("ar");
 
   useEffect(() => {
+    // An explicit ?lang=ar|en (the hreflang alternate URLs, e.g.
+    // /welcome?lang=en) wins over the saved preference so shared and
+    // indexed language links open in the language they promise.
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "ar" || requested === "en") {
+      setLocaleState(requested);
+      return;
+    }
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === "ar" || saved === "en") setLocaleState(saved);
   }, []);

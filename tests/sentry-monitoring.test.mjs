@@ -52,7 +52,7 @@ test("mobile Sentry initialisation is conditional on EXPO_PUBLIC_SENTRY_DSN", ()
   // eas-cli without installing mobile dependencies cannot resolve it. It is
   // declared at activation time (see docs/operations/SENTRY_MONITORING.md).
   const appJson = JSON.parse(read("mobile/app.json"));
-  assert.ok((appJson.expo.plugins ?? []).includes("@sentry/react-native/expo"));
+  const sentryPlugin = (appJson.expo.plugins ?? []).find((plugin) => (Array.isArray(plugin) ? plugin[0] : plugin) === "@sentry/react-native/expo");   assert.ok(sentryPlugin);   assert.equal(sentryPlugin[1]?.organization, "basoul");   assert.equal(sentryPlugin[1]?.project, "basoul-os");
 });
 
 test("privacy defaults: no default PII, no tracing, scrubbing before send", () => {
