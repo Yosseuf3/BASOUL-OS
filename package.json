@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test tests/*.test.mjs",
     "validate:foundation": "node scripts/validate-foundation.mjs",
     "validate:yvl": "node scripts/validate-yvl-tokens.mjs --check-generated",
     "audit:yvl-product": "node scripts/audit-yvl-product-styles.mjs --write",
