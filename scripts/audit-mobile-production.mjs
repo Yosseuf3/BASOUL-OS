@@ -8,6 +8,11 @@ const mobileRoot = join(repositoryRoot, "mobile");
 const loadJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const fail = (message, details) => {
   if (details) process.stderr.write(`${details}\n`);
+  // Surface the reason as a CI annotation so the blocker is diagnosable
+  // from the check page without log access.
+  const annotation = String(details ?? message).replace(/%/g, "%25")
+    .replace(/\r/g, "%0D").replace(/\n/g, "%0A").slice(0, 4000);
+  console.error(`::error title=Mobile security audit::${annotation}`);
   console.error(message);
   process.exit(1);
 };
@@ -89,6 +94,10 @@ if (audit.error || audit.status !== 0 || report.error || !counts ||
     Array.isArray(report.vulnerabilities) ||
     !Number.isInteger(counts.high) || !Number.isInteger(counts.critical) ||
     counts.high !== 0 || counts.critical !== 0 || reportedHigh) {
-  fail("Mobile security audit failed: HIGH/CRITICAL finding or incomplete scanner evidence.", audit.stdout);
+  const summary = Object.entries(report.vulnerabilities ?? {})
+    .map(([name, v]) => `${name}@${v.range ?? "?"} ${v.severity} fix=${JSON.stringify(v.fixAvailable)} via=${(v.via ?? []).map((x) => typeof x === "object" ? `${x.title} (${x.url})` : x).join("; ")}`)
+    .join("\n");
+  fail("Mobile security audit failed: HIGH/CRITICAL finding or incomplete scanner evidence.",
+    `counts=${JSON.stringify(counts)} status=${audit.status}\n${summary}\n${audit.stdout}`);
 }
 console.log(`Mobile production dependency audit: 0 HIGH/CRITICAL; ${counts.low ?? 0} LOW, ${counts.moderate ?? 0} MODERATE. No security exceptions.`);
