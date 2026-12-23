@@ -12,11 +12,21 @@ import { readdir, readFile } from "node:fs/promises";
 
 const dir = new URL("../supabase/migrations/", import.meta.url);
 
+// Strip SQL comments so prose like "never grant this to anon" in a
+// comment is not mistaken for a grant statement. The justification
+// marker itself lives in a comment, so it is checked on the raw text.
+function stripComments(sql) {
+  return sql.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/--[^\n]*/g, " ");
+}
+
 async function migrations() {
   const files = (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort();
   assert.ok(files.length > 0, "no migrations found");
   return Promise.all(
-    files.map(async (f) => ({ name: f, sql: await readFile(new URL(f, dir), "utf8") })),
+    files.map(async (f) => {
+      const raw = await readFile(new URL(f, dir), "utf8");
+      return { name: f, raw, sql: stripComments(raw) };
+    }),
   );
 }
 
@@ -33,12 +43,12 @@ test("every public view is created with security_invoker", async () => {
 });
 
 test("materialized views explicitly revoke anon/public", async () => {
-  for (const { name, sql } of await migrations()) {
+  for (const { name, raw, sql } of await migrations()) {
     const views = sql.match(/create\s+(or\s+replace\s+)?materialized\s+view\b/gi) ?? [];
     if (views.length === 0) continue;
     // Materialized views cannot use security_invoker; they must not be
     // readable by anon/public unless justified.
-    const justified = /anon-grant-justified:/i.test(sql);
+    const justified = /anon-grant-justified:/i.test(raw);
     const revoked = /revoke\s+[^;]*\bfrom\s+[^;]*\b(anon|public)\b/i.test(sql);
     assert.ok(
       justified || revoked,
@@ -48,11 +58,11 @@ test("materialized views explicitly revoke anon/public", async () => {
 });
 
 test("no anon table/view grant without documented justification", async () => {
-  for (const { name, sql } of await migrations()) {
+  for (const { name, raw, sql } of await migrations()) {
     const grants = sql.match(/grant\s+[^;]*\bto\s+[^;]*\banon\b[^;]*;/gi) ?? [];
     if (grants.length === 0) continue;
     assert.match(
-      sql,
+      raw,
       /anon-grant-justified:\s*\S/i,
       `${name}: grant to anon without an "anon-grant-justified:" comment`,
     );
