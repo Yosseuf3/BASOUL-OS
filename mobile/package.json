@@ -34,7 +34,7 @@
   "devDependencies": {
     "@types/node": "^26.1.1",
     "@types/react": "~19.2.2",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "overrides": {
     "brace-expansion": "5.0.12",
