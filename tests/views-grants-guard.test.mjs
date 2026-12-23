@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readdir, readFile } from "node:fs/promises";
 
-// Guard against the grants pattern audited live on 2026-12-23: views
+// Guard against the grants pattern audited live in production on 2026-12-23: views
 // without security_invoker bypass RLS, and Supabase default grants leave
 // anon/authenticated holding REFERENCES/TRIGGER/TRUNCATE (and anon
 // holding SELECT on legacy tables). New migrations must not reintroduce
