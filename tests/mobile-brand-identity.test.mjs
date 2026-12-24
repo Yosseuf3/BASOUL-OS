@@ -134,7 +134,7 @@ test("authenticated dashboard renders compact accessible original BASOUL OS lock
 test("launcher resolves to the pinned approved artwork and protected Android identity", () => {
   const icon = resolve(root, "mobile", appConfig.expo.icon);
   assert.equal(hash(icon), hash(resolve(root, "brand/basoul/assets/app-icons/BASOUL_App_Icon_1024.png")));
-  assert.equal(hash(icon), "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d");
+  assert.equal(hash(icon), "8db02824786fb09d8b029991df052d487f93b83adc4112527bbe8edac064acd6");
   assert.equal(appConfig.expo.android.package, "com.yosseufradwan.os");
   assert.equal(appConfig.expo.extra.eas.projectId, "6f770730-8c8e-49b0-81b9-f9773faf567a");
   assert.equal(appConfig.expo.version, "4.0.0");
