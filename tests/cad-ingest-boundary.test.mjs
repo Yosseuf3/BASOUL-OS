@@ -15,15 +15,23 @@ function route(){
   }});
   return{post:exports.POST,calls:()=>authCalls};
 }
-test('CAD ingestion requires explicit identity and organization before parsing any upload',async()=>{
-  for(const headers of [{},{authorization:'Bearer session'},{'x-yosseuf-organization':'00000000-0000-0000-0000-000000000001'}]){
+test('CAD ingestion requires a bearer identity before parsing any upload',async()=>{
+  for(const headers of [{},{'x-yosseuf-organization':'00000000-0000-0000-0000-000000000001'}]){
     const r=route();let parsed=false;
     const response=await r.post({headers:new Headers(headers),formData:async()=>{parsed=true;throw Error('must not parse');}});
-    assert.equal(response.status,401);assert.equal(parsed,false);assert.equal(r.calls(),0);
+    assert.equal(response.status,401);assert.deepEqual(await response.json(),{error:'architecture.cad.unauthorized'});assert.equal(parsed,false);assert.equal(r.calls(),0);
   }
 });
 test('malformed CAD multipart request returns 400 rather than an unhandled server error',async()=>{
   const r=route();
   const response=await r.post({headers:new Headers({authorization:'Bearer session','x-yosseuf-organization':'00000000-0000-0000-0000-000000000001'}),formData:async()=>{throw Error('multipart boundary missing');}});
   assert.equal(response.status,400);assert.deepEqual(await response.json(),{error:'architecture.cad.invalid_request'});assert.equal(r.calls(),0);
+});
+
+test('bearer-only upload (no organization header) is not rejected as unauthorized',async()=>{
+  // Regression: upload client sends only Authorization; organization header
+  // is an optional selector verified via active membership server-side.
+  const r=route();
+  const response=await r.post({headers:new Headers({authorization:'Bearer session'}),formData:async()=>{throw Error('multipart boundary missing');}});
+  assert.equal(response.status,400);assert.deepEqual(await response.json(),{error:'architecture.cad.invalid_request'});
 });

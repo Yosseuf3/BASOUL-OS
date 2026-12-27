@@ -10,14 +10,14 @@ function harness({authorized=true,env={CAD_GATEWAY_URL:'https://private.invalid/
   const calls=[],exports={};
   runInNewContext(compiled,{exports,URL,AbortSignal,process:{env},fetch:async(...args)=>{calls.push(args);return upstream(...args);},require:name=>{
     if(name==='next/server')return{NextResponse:{json:(value,options)=>Response.json(value,options)}};
-    if(name.includes('authorized-workspace'))return{authenticatedDatabase:async(token,organizationId)=>{assert.equal(token,'session');assert.equal(organizationId,org);return authorized?{organizationId}:null;}};
+    if(name.includes('authorized-workspace'))return{authenticatedDatabase:async(token,organizationId)=>{assert.equal(token,'session');assert.ok(organizationId===org||organizationId===undefined);return authorized?{organizationId:organizationId??org}:null;}};
     if(name.includes('organizations/context'))return{requestedOrganization:headers=>headers.get('x-yosseuf-organization')};
     throw Error('Unexpected dependency');
   }});
   return{calls,get:headers=>exports.GET({headers:new Headers(headers??{authorization:'Bearer session','x-yosseuf-organization':org})})};
 }
-test('missing identity or organization never contacts the private service',async()=>{
-  for(const headers of [{},{authorization:'Bearer session'},{'x-yosseuf-organization':org}]){const h=harness();assert.equal((await h.get(headers)).status,401);assert.equal(h.calls.length,0);}
+test('missing identity never contacts the private service',async()=>{
+  for(const headers of [{},{'x-yosseuf-organization':org}]){const h=harness();assert.equal((await h.get(headers)).status,401);assert.equal(h.calls.length,0);}
 });
 test('revoked or unauthorized membership fails closed before gateway access',async()=>{const h=harness({authorized:false});assert.equal((await h.get()).status,401);assert.equal(h.calls.length,0);});
 test('authorized health probe uses private binding, no cache and server credential only',async()=>{
@@ -32,4 +32,9 @@ test('missing binding and unavailable DWG support cannot report healthy',async()
 });
 test('gateway failures do not expose internal exception details',async()=>{
   const response=await harness({upstream:async()=>{throw Error('private address secret');}}).get();assert.equal(response.status,503);assert.deepEqual(await response.json(),{error:'architecture.cad.gateway_unreachable'});
+});
+
+test('bearer-only health probe (no organization header) reaches membership verification',async()=>{
+  const h=harness();const response=await h.get({authorization:'Bearer session'});
+  assert.equal(response.status,200);assert.equal(h.calls.length,1);
 });

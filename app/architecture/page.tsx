@@ -1,18 +1,26 @@
 "use client";
 
 import { Save } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/components/i18n/language-provider";
-import { ArchitectureEditorPanel } from "@/features/architecture/architecture-editor-panel";
-import { CadReviewPanel } from "@/features/architecture/cad-review-panel";
+// Heavy architecture surfaces load lazily so the workspace shell stays light.
+const ArchitectureEditorPanel = dynamic(
+  () => import("@/features/architecture/architecture-editor-panel").then((m) => m.ArchitectureEditorPanel),
+  { ssr: false },
+);
+const CadReviewPanel = dynamic(
+  () => import("@/features/architecture/cad-review-panel").then((m) => m.CadReviewPanel),
+  { ssr: false },
+);
 import {
   loadArchitectureProjects,
   loadArchitectureScene,
   saveArchitectureScene,
   type ArchitectureProject,
 } from "@/features/architecture/architecture-persistence-client";
-import { PascalRuntimeViewer, isCadPascalScene } from "@/features/architecture/pascal-runtime-viewer";
+import { PascalRuntimeViewer, isCadPascalScene } from "@/features/architecture/pascal-adapter";
 import type { ArchitectureScene } from "@/packages/architecture-engine/src";
 import "@/features/dashboard/dashboard-visual-truth.css";
 
