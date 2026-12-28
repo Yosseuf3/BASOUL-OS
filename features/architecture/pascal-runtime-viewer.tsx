@@ -10,7 +10,9 @@ import {
 import { Viewer, useViewer } from '@pascal-app/viewer'
 import { CameraControls, Text, TransformControls, type CameraControlsImpl } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Box3, Vector3, type Group } from 'three'
+import { useThree } from '@react-three/fiber'
+import type { Group } from 'three'
+import { computeCameraFraming } from './camera-framing.mjs'
 import type { ArchitectureScene } from '../../packages/architecture-engine/src/index'
 import { editableElementAnchor, translateEditableElement } from './pascal-scene-editing'
 import { ensurePascalBuiltins } from './pascal-bootstrap'
@@ -290,12 +292,17 @@ function BasoulCamera({ sceneKey, scene, ready }: { sceneKey: string; scene: Arc
   const controls = useRef<CameraControlsImpl>(null)
   const inputDragging = useViewer((state) => state.inputDragging)
   const bounds = useMemo(() => scenePlanBounds(scene), [scene])
+  // The Pascal Viewer owns the default camera (PerspectiveCamera at
+  // [10, 10, 10]); if that camera instance is replaced, drei recreates
+  // CameraControls bound to the new camera and any earlier framing is
+  // lost, leaving the building (centred ~2944 m from the origin in
+  // TEST.dwg) as a speck. Depend on the camera identity and viewport
+  // size so framing re-applies whenever either changes, not only on
+  // scene/ready changes.
+  const camera = useThree((state) => state.camera)
+  const size = useThree((state) => state.size)
 
   useEffect(() => {
-    // The Pascal Viewer applies its own default camera when the scene
-    // becomes ready, after this component first mounts. Re-apply framing
-    // on the ready flip (next frame, so we run after that reset) as well
-    // as on mount, otherwise the building stays a speck on a vast ground.
     let cancelled = false
     const frame = requestAnimationFrame(() => {
       if (cancelled || !controls.current) return
@@ -303,46 +310,30 @@ function BasoulCamera({ sceneKey, scene, ready }: { sceneKey: string; scene: Arc
         void controls.current.setLookAt(12, 9, 12, 4, 1.4, 3, false)
         return
       }
-
-      const centerX = (bounds.minX + bounds.maxX) / 2
-      const centerZ = (bounds.minY + bounds.maxY) / 2
-      const width = Math.max(bounds.maxX - bounds.minX, 1)
-      const depth = Math.max(bounds.maxY - bounds.minY, 1)
-      const span = Math.max(width, depth, 8)
-      const offset = span * 0.9
-      const height = Math.max(span * 1.05, 9)
-
-      void (async () => {
-        if (!controls.current) return
-        await controls.current.setLookAt(
-          centerX + offset,
-          height,
-          centerZ + offset,
-          centerX,
-          0.8,
-          centerZ,
-          false,
-        )
-        if (cancelled || !controls.current) return
-        // Fit the actual plan box to the viewport (fov/aspect aware) so
-        // the building fills the frame instead of relying on span ratios.
-        const box = new Box3(
-          new Vector3(bounds.minX, 0, bounds.minY),
-          new Vector3(bounds.maxX, 3.2, bounds.maxY),
-        )
-        await controls.current.fitToBox(box, false, {
-          paddingTop: 24,
-          paddingLeft: 24,
-          paddingBottom: 24,
-          paddingRight: 24,
-        })
-      })()
+      // Do NOT use camera-controls fitToBox here: its padding is in
+      // world units (24 = +48 m of fit box) and it rounds the camera
+      // angles to the nearest axis, collapsing the isometric view into
+      // a side elevation. That combination rendered the 25.8 x 32.8 m
+      // TEST.dwg building at ~15-20% width and ~5% height in
+      // production. computeCameraFraming fits the plan box directly.
+      const aspect = size.height > 0 ? size.width / size.height : 1
+      const fov = 'fov' in camera && typeof camera.fov === 'number' ? camera.fov : 50
+      const framing = computeCameraFraming(bounds, aspect, fov)
+      void controls.current.setLookAt(
+        framing.position.x,
+        framing.position.y,
+        framing.position.z,
+        framing.target.x,
+        framing.target.y,
+        framing.target.z,
+        false,
+      )
     })
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
     }
-  }, [bounds, sceneKey, ready])
+  }, [bounds, sceneKey, ready, camera, size.width, size.height])
 
   return <CameraControls ref={controls} makeDefault enabled={!inputDragging} />
 }
