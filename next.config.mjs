@@ -2,6 +2,12 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Build typecheck uses the shimmed tsconfig (see
+  // features/architecture/pascal-editor-shim.ts); bundling still resolves
+  // the real @pascal-app/editor package below.
+  typescript: {
+    tsconfigPath: "./tsconfig.typecheck.json",
+  },
   transpilePackages: [
     "@yosseuf/shared-types",
     "@basoul/shared-types",
