@@ -10,7 +10,7 @@ import {
 import { Viewer, useViewer } from '@pascal-app/viewer'
 import { CameraControls, Text, TransformControls, type CameraControlsImpl } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Group } from 'three'
+import { Box3, Vector3, type Group } from 'three'
 import type { ArchitectureScene } from '../../packages/architecture-engine/src/index'
 import { editableElementAnchor, translateEditableElement } from './pascal-scene-editing'
 import { ensurePascalBuiltins } from './pascal-bootstrap'
@@ -107,7 +107,7 @@ export function PascalRuntimeViewer({
       </header>
       <div style={{ height: 'min(68vh, 720px)', minHeight: 420, overflow: 'hidden', borderRadius: 18 }}>
         <Viewer sceneReadyKey={sceneKey} onSceneReadyChange={setReady}>
-          <BasoulCamera sceneKey={sceneKey} scene={activeScene} />
+          <BasoulCamera sceneKey={sceneKey} scene={activeScene} ready={ready} />
           <BasoulSemanticRoomLabels scene={activeScene} />
           <BasoulCadDoorLeaves scene={activeScene} selectedId={selectedId} onSelectionChange={onSelectionChange} />
           <BasoulDirectSelection selectedId={selectedId} onSelectionChange={onSelectionChange} />
@@ -232,19 +232,12 @@ function BasoulSemanticRoomLabels({ scene }: { scene: ArchitectureScene }) {
 }
 
 function scenePlanBounds(scene: ArchitectureScene): ScenePlanBounds | null {
-  let minX = Number.POSITIVE_INFINITY
-  let minY = Number.POSITIVE_INFINITY
-  let maxX = Number.NEGATIVE_INFINITY
-  let maxY = Number.NEGATIVE_INFINITY
-
+  const points: Array<[number, number]> = []
   const include = (point: unknown) => {
     if (!Array.isArray(point) || point.length < 2) return
     const [x, y] = point
     if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return
-    minX = Math.min(minX, x)
-    minY = Math.min(minY, y)
-    maxX = Math.max(maxX, x)
-    maxY = Math.max(maxY, y)
+    points.push([x, y])
   }
 
   for (const node of Object.values(scene.nodes)) {
@@ -257,39 +250,99 @@ function scenePlanBounds(scene: ArchitectureScene): ScenePlanBounds | null {
     }
   }
 
+  if (!points.length) return null
+
+  // A stray CAD point far from the building (dimension/annotation geometry
+  // that survived classification) must not push the camera so far back that
+  // the building renders as a speck. Trim per-axis outliers with the
+  // standard 1.5*IQR fence when there are enough points to judge.
+  const fence = (values: number[]) => {
+    const sorted = [...values].sort((a, b) => a - b)
+    const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.max(0, Math.floor(q * sorted.length)))]
+    const q1 = at(0.25)
+    const q3 = at(0.75)
+    const iqr = q3 - q1
+    if (!(iqr > 0)) return null
+    return { low: q1 - 1.5 * iqr, high: q3 + 1.5 * iqr }
+  }
+  const fenceX = points.length >= 20 ? fence(points.map(([x]) => x)) : null
+  const fenceY = points.length >= 20 ? fence(points.map(([, y]) => y)) : null
+  const kept = points.filter(([x, y]) =>
+    (!fenceX || (x >= fenceX.low && x <= fenceX.high)) &&
+    (!fenceY || (y >= fenceY.low && y <= fenceY.high)))
+  const usable = kept.length >= 4 ? kept : points
+
+  let minX = Number.POSITIVE_INFINITY
+  let minY = Number.POSITIVE_INFINITY
+  let maxX = Number.NEGATIVE_INFINITY
+  let maxY = Number.NEGATIVE_INFINITY
+  for (const [x, y] of usable) {
+    minX = Math.min(minX, x)
+    minY = Math.min(minY, y)
+    maxX = Math.max(maxX, x)
+    maxY = Math.max(maxY, y)
+  }
   if (![minX, minY, maxX, maxY].every(Number.isFinite)) return null
   return { minX, minY, maxX, maxY }
 }
 
-function BasoulCamera({ sceneKey, scene }: { sceneKey: string; scene: ArchitectureScene }) {
+function BasoulCamera({ sceneKey, scene, ready }: { sceneKey: string; scene: ArchitectureScene; ready: boolean }) {
   const controls = useRef<CameraControlsImpl>(null)
   const inputDragging = useViewer((state) => state.inputDragging)
   const bounds = useMemo(() => scenePlanBounds(scene), [scene])
 
   useEffect(() => {
-    if (!bounds) {
-      void controls.current?.setLookAt(12, 9, 12, 4, 1.4, 3, false)
-      return
+    // The Pascal Viewer applies its own default camera when the scene
+    // becomes ready, after this component first mounts. Re-apply framing
+    // on the ready flip (next frame, so we run after that reset) as well
+    // as on mount, otherwise the building stays a speck on a vast ground.
+    let cancelled = false
+    const frame = requestAnimationFrame(() => {
+      if (cancelled || !controls.current) return
+      if (!bounds) {
+        void controls.current.setLookAt(12, 9, 12, 4, 1.4, 3, false)
+        return
+      }
+
+      const centerX = (bounds.minX + bounds.maxX) / 2
+      const centerZ = (bounds.minY + bounds.maxY) / 2
+      const width = Math.max(bounds.maxX - bounds.minX, 1)
+      const depth = Math.max(bounds.maxY - bounds.minY, 1)
+      const span = Math.max(width, depth, 8)
+      const offset = span * 0.9
+      const height = Math.max(span * 1.05, 9)
+
+      void (async () => {
+        if (!controls.current) return
+        await controls.current.setLookAt(
+          centerX + offset,
+          height,
+          centerZ + offset,
+          centerX,
+          0.8,
+          centerZ,
+          false,
+        )
+        if (cancelled || !controls.current) return
+        // Fit the actual plan box to the viewport (fov/aspect aware) so
+        // the building fills the frame instead of relying on span ratios.
+        const box = new Box3(
+          new Vector3(bounds.minX, 0, bounds.minY),
+          new Vector3(bounds.maxX, 3.2, bounds.maxY),
+        )
+        await controls.current.fitToBox(box, false, {
+          paddingTop: 24,
+          paddingLeft: 24,
+          paddingBottom: 24,
+          paddingRight: 24,
+        })
+      })()
+    })
+    return () => {
+      cancelled = true
+      cancelAnimationFrame(frame)
     }
-
-    const centerX = (bounds.minX + bounds.maxX) / 2
-    const centerZ = (bounds.minY + bounds.maxY) / 2
-    const width = Math.max(bounds.maxX - bounds.minX, 1)
-    const depth = Math.max(bounds.maxY - bounds.minY, 1)
-    const span = Math.max(width, depth, 8)
-    const offset = span * 0.9
-    const height = Math.max(span * 1.05, 9)
-
-    void controls.current?.setLookAt(
-      centerX + offset,
-      height,
-      centerZ + offset,
-      centerX,
-      0.8,
-      centerZ,
-      false,
-    )
-  }, [bounds, sceneKey])
+  }, [bounds, sceneKey, ready])
 
   return <CameraControls ref={controls} makeDefault enabled={!inputDragging} />
 }
