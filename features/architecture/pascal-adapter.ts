@@ -9,8 +9,10 @@ import type { ArchitectureScene } from "@/packages/architecture-engine/src";
  * The workspace page imports Pascal only through this adapter: the viewer
  * (and its @pascal-app/*, three and drei dependencies) loads lazily on the
  * client, and the pure provenance check below needs none of those packages.
- * Upgrading Pascal (next step: 1.1.6, which requires three ^0.187) should
- * touch this boundary and pascal-runtime-viewer, not the workspace shell.
+ * Upgrading Pascal (1.1.6, which requires three ^0.187) touches this
+ * boundary and pascal-runtime-viewer, not the workspace shell. The editor
+ * package's types are isolated behind pascal-editor-shim.ts (typecheck
+ * only; runtime bundling uses the real package).
  * No Pascal hosted service and no non-MIT Pascal assets are used.
  */
 export function isCadPascalScene(scene: ArchitectureScene | null | undefined) {
