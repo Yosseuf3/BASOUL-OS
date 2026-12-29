@@ -15,6 +15,16 @@ export function trustedIdentityPayload(input: unknown, userId: string, organizat
   return { ...businessFields, user_id: userId, organization_id: organizationId };
 }
 
+/** Update payload: identity fields are stripped and never re-injected, so an
+ * assigned engineer editing a task does not rewrite its creator (user_id).
+ * The row is still pinned to the caller's organization by the route filter. */
+export function trustedUpdatePayload(input: unknown, organizationId: string) {
+  const source = input && typeof input === "object" && !Array.isArray(input) ? input as Record<string, unknown> : {};
+  const businessFields = { ...source };
+  for (const field of ["user_id", "organization_id", "created_by", "owner_id", "id", "created_at"]) delete businessFields[field];
+  return { ...businessFields, organization_id: organizationId };
+}
+
 export async function authenticatedDatabase(accessToken: string, requestedOrganizationId?: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
