@@ -100,29 +100,61 @@ export function mapBaladyStatusText(text) {
   return null;
 }
 
+const HTML_ENTITIES = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
 function decodeEntities(text) {
-  return text
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)));
+  // Single pass: decoded output is never re-decoded.
+  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, body) => {
+    if (body.startsWith("#x") || body.startsWith("#X")) {
+      return String.fromCodePoint(parseInt(body.slice(2), 16));
+    }
+    if (body.startsWith("#")) return String.fromCodePoint(Number(body.slice(1)));
+    return HTML_ENTITIES[body.toLowerCase()] ?? whole;
+  });
 }
 
-/** Flatten pasted HTML to tab/newline text; plain text passes through. */
+const BLOCK_TAGS = new Set(["tr", "li", "div", "p", "section", "article", "h1", "h2", "h3", "h4", "h5", "h6"]);
+const CELL_TAGS = new Set(["td", "th"]);
+
+/**
+ * Flatten pasted HTML to tab/newline text with a linear tag tokenizer
+ * (no regex sanitization); plain text passes through. Script/style
+ * bodies are dropped. The result is only ever parsed as data — it is
+ * never inserted into the DOM.
+ */
 export function baladyPasteToText(input) {
-  let text = String(input ?? "");
-  if (/<[a-z][\s\S]*>/i.test(text)) {
-    text = text
-      .replace(/<script[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style[\s\S]*?<\/style>/gi, " ")
-      .replace(/<\/(tr|li|div|p|h[1-6]|section|article)>/gi, "\n")
-      .replace(/<br\s*\/?>/gi, "\n")
-      .replace(/<\/(td|th)>/gi, "\t")
-      .replace(/<[^>]+>/g, " ");
-    text = decodeEntities(text);
+  const source = String(input ?? "");
+  let text = source;
+  if (/<[a-z]/i.test(source)) {
+    let out = "";
+    let i = 0;
+    let skipUntil = null; // closing tag name while inside script/style
+    while (i < source.length) {
+      const lt = source.indexOf("<", i);
+      if (lt === -1) {
+        if (!skipUntil) out += source.slice(i);
+        break;
+      }
+      if (!skipUntil) out += source.slice(i, lt);
+      const gt = source.indexOf(">", lt);
+      if (gt === -1) break; // unterminated tag: drop the rest
+      const tagBody = source.slice(lt + 1, gt).trim();
+      const closing = tagBody.startsWith("/");
+      const name = tagBody.replace(/^\//, "").split(/[\s/>]/)[0].toLowerCase();
+      if (skipUntil) {
+        if (closing && name === skipUntil) skipUntil = null;
+      } else if (!closing && (name === "script" || name === "style")) {
+        skipUntil = name;
+      } else if (name === "br" || (closing && BLOCK_TAGS.has(name))) {
+        out += "\n";
+      } else if (closing && CELL_TAGS.has(name)) {
+        out += "\t";
+      } else {
+        out += " ";
+      }
+      i = gt + 1;
+    }
+    text = decodeEntities(out);
   }
   return text
     .split(/\r?\n/)
