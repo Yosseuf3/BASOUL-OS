@@ -9,11 +9,20 @@
 -- == SETUP ==
 -- Minimal tasks table with the pre-existing IAM policy shape, so the
 -- migration's assignee column + update-policy change run against reality.
+-- Production shape (2026-12-29 diagnosis): there is NO public.profiles
+-- table and NO supabase_migrations.schema_migrations ledger, and this
+-- fixture deliberately creates neither. The assignee column pre-exists
+-- with a foreign key to the wrong table, simulating the transformed
+-- artifact whose production apply failed; the migration must repair the
+-- FK to auth.users instead of silently keeping the wrong target (which
+-- ADD COLUMN IF NOT EXISTS alone would do).
+create table public.legacy_assignee_refs (id uuid primary key);
 create table public.tasks (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null,
   user_id uuid not null,
   project_id uuid,
+  assignee_id uuid references public.legacy_assignee_refs(id) on delete set null,
   title text not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -34,6 +43,38 @@ revoke all on public.tasks from anon;
 
 -- == ASSERT ==
 begin;
+-- The migration ran with no profiles table and no migration ledger, and
+-- both assignee foreign keys now target auth.users (the tasks one was
+-- repaired from the wrong pre-existing target above).
+do $$ begin
+  assert to_regclass('public.profiles') is null,'fixture must have no profiles table';
+  assert to_regclass('supabase_migrations.schema_migrations') is null,'fixture must have no migration ledger';
+  assert exists (
+    select 1 from pg_constraint constraint_row
+    where constraint_row.conrelid = 'public.tasks'::regclass
+      and constraint_row.contype = 'f'
+      and constraint_row.confrelid = 'auth.users'::regclass
+      and constraint_row.conkey[1] = (
+        select attnum from pg_attribute
+        where attrelid = 'public.tasks'::regclass and attname = 'assignee_id')
+  ),'tasks.assignee_id FK must target auth.users';
+  assert not exists (
+    select 1 from pg_constraint constraint_row
+    where constraint_row.conrelid = 'public.tasks'::regclass
+      and constraint_row.contype = 'f'
+      and constraint_row.confrelid = 'public.legacy_assignee_refs'::regclass
+  ),'wrong-target tasks.assignee_id FK must be dropped';
+  assert exists (
+    select 1 from pg_constraint constraint_row
+    where constraint_row.conrelid = 'public.government_transactions'::regclass
+      and constraint_row.contype = 'f'
+      and constraint_row.confrelid = 'auth.users'::regclass
+      and constraint_row.conkey[1] = (
+        select attnum from pg_attribute
+        where attrelid = 'public.government_transactions'::regclass
+          and attname = 'assignee_id')
+  ),'government_transactions.assignee_id FK must target auth.users';
+end $$;
 -- Seed as the local test administrator (superuser): one transaction per org.
 insert into public.government_transactions
   (id,organization_id,user_id,project_id,assignee_id,type,authority,status,request_number,owner_name)
