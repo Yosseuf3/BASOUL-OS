@@ -2,8 +2,8 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  AlertTriangle, Building2, CheckCircle2, ClipboardList, Clock3, ExternalLink,
-  Check, Copy, FileText, History, Landmark, Monitor, Paperclip, Plus, RefreshCw, Search, Smartphone, Trash2, Upload, Users, X,
+  AlertTriangle, Building2, CheckCircle2, ClipboardList, Clock3, Download, ExternalLink,
+  Check, Copy, FileText, History, Landmark, Monitor, Paperclip, Plus, RefreshCw, Search, ShieldCheck, Smartphone, Trash2, Upload, Users, X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { Project } from "@/lib/types";
@@ -36,6 +36,10 @@ import {
   buildBaladyAssistantBookmarklet, decodeBaladyAssistantHash,
   detectBaladyAssistantInstallSurface,
 } from "./balady-assistant-core.mjs";
+import {
+  BALADY_EXTENSION_BASE_PATH, BALADY_EXTENSION_DOWNLOAD_NAME,
+  BALADY_EXTENSION_FILES, BALADY_EXTENSION_FOLDER_NAME, buildStoreZip,
+} from "./balady-extension-core.mjs";
 import styles from "./government-transactions.module.css";
 
 type Tab = "board" | "mine" | "my-tasks";
@@ -86,6 +90,7 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   // Default "mobile" until detected so a phone never flashes the
   // drag button; desktop flips within the same frame's effect.
   const [installSurface, setInstallSurface] = useState<"mobile" | "desktop">("mobile");
+  const [downloadingExtension, setDownloadingExtension] = useState(false);
   const [assistantCodeCopied, setAssistantCodeCopied] = useState(false);
   const [showAssistantCode, setShowAssistantCode] = useState(false);
   const assistantCodeRef = useRef<HTMLTextAreaElement | null>(null);
@@ -166,6 +171,53 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
         assistantCodeRef.current?.focus();
         assistantCodeRef.current?.select();
       });
+    }
+  }, []);
+
+  // Primary flow: one press opens Balady in a new tab (the owner signs
+  // in there themselves) and shows the extension steps here. After
+  // login, one press on the extension popup sends the visible rows
+  // back to this tab's «ما تغيّر» review — no copy, no paste.
+  const openBaladySync = useCallback(() => {
+    if (syncOpen) {
+      setSyncOpen(false);
+      return;
+    }
+    setSyncOpen(true);
+    window.open(BALADY_PORTAL_URL, "_blank", "noopener,noreferrer");
+    setNotice(
+      "فتحنا بلدي في تبويب جديد — سجّل دخولك بنفسك وادخل «طلباتي»، ثم اضغط أيقونة إضافة «تحديث بلدي في OS» وزر القراءة فيها. أول مرة؟ خطوات التثبيت مرة واحدة بالأسفل.",
+    );
+  }, [syncOpen]);
+
+  // Bundle the extension package (same-origin files) into a .zip in
+  // the browser so it downloads from this tab itself.
+  const downloadExtensionPackage = useCallback(async () => {
+    setDownloadingExtension(true);
+    setError(null);
+    try {
+      const entries = await Promise.all(
+        BALADY_EXTENSION_FILES.map(async (name) => {
+          const response = await fetch(`${BALADY_EXTENSION_BASE_PATH}/${name}`);
+          if (!response.ok) throw new Error(name);
+          return {
+            name: `${BALADY_EXTENSION_FOLDER_NAME}/${name}`,
+            data: new Uint8Array(await response.arrayBuffer()),
+          };
+        }),
+      );
+      const blob = new Blob([buildStoreZip(entries) as BlobPart], { type: "application/zip" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = BALADY_EXTENSION_DOWNLOAD_NAME;
+      link.click();
+      URL.revokeObjectURL(url);
+      setNotice("نُزّلت حزمة الإضافة ✓ — فك ضغطها ثم أكمل خطوة التثبيت التالية.");
+    } catch {
+      setError("تعذر تنزيل حزمة الإضافة من هنا — حدّث الصفحة وحاول مرة أخرى، أو استخدم المساعد/اللصق بالأسفل.");
+    } finally {
+      setDownloadingExtension(false);
     }
   }, []);
 
@@ -326,7 +378,7 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
           <button
             type="button"
             className={styles.primaryButton}
-            onClick={() => setSyncOpen((open) => !open)}
+            onClick={openBaladySync}
             aria-expanded={syncOpen}
           >
             <RefreshCw size={16} /> تحديث من بلدي
@@ -485,8 +537,86 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
           {syncOpen && (
             <section className={styles.syncBox} aria-label="تحديث الحالات من بلدي">
               <strong><Landmark size={16} /> تحديث من بلدي — بجلسة دخولك أنت</strong>
+              <div className={styles.extensionBox}>
+                <strong>إضافة Chrome «تحديث بلدي في OS» — الطريقة الأساسية، تُثبَّت مرة واحدة</strong>
+                <p className={styles.muted}>
+                  بعد التثبيت تصبح الخطوات: «تحديث من بلدي» هنا يفتح بلدي ← تسجّل دخولك
+                  بنفسك وتدخل «طلباتي» ← تضغط أيقونة الإضافة وزر القراءة فيها ← تصل
+                  الطلبات إلى مراجعة «ما تغيّر» هنا. بلا نسخ ولا لصق، ولا يُحفظ شيء
+                  قبل تأكيدك.
+                </p>
+                <div className={styles.extensionVisual} aria-hidden="true">
+                  <div className={styles.extensionVisualCard}>
+                    <span className={styles.extensionVisualStep}>١</span>
+                    <Download size={22} />
+                    <span>نزّل الحزمة وفك ضغطها</span>
+                  </div>
+                  <div className={styles.extensionVisualCard}>
+                    <span className={styles.extensionVisualStep}>٢</span>
+                    <span dir="ltr" className={styles.extensionVisualCode}>chrome://extensions</span>
+                    <span>وضع المطور ← تحميل غير مضغوط</span>
+                  </div>
+                  <div className={styles.extensionVisualCard}>
+                    <span className={styles.extensionVisualStep}>٣</span>
+                    <ShieldCheck size={22} />
+                    <span>ثبّت الأيقونة، واضغطها داخل بلدي</span>
+                  </div>
+                </div>
+                {installSurface === "mobile" ? (
+                  <p className={styles.installWarning} role="note">
+                    <Smartphone size={16} /> إضافة Chrome تُثبَّت من متصفح كمبيوتر فقط.
+                    افتح هذه الصفحة على كمبيوترك مرة واحدة للتثبيت، ومن جوالك الآن
+                    استخدم اللصق بالأسفل أو مساعد الجوال داخل التطبيق.
+                  </p>
+                ) : (
+                  <ol className={styles.syncSteps}>
+                    <li>
+                      <button
+                        type="button"
+                        className={styles.primaryButton}
+                        onClick={() => void downloadExtensionPackage()}
+                        disabled={downloadingExtension}
+                      >
+                        <Download size={15} />
+                        {downloadingExtension ? "جارٍ تجهيز الحزمة…" : "١ — تنزيل حزمة الإضافة"}
+                      </button>{" "}
+                      ثم فك ضغطها في مجلد ثابت لا تحذفه لاحقاً (داخله مجلد
+                      <span dir="ltr"> basoul-balady-extension</span>).
+                    </li>
+                    <li>
+                      افتح في Chrome العنوان <span dir="ltr">chrome://extensions</span>،
+                      وفعّل «وضع المطور» (Developer mode) أعلى الصفحة، ثم اضغط
+                      «تحميل غير مضغوط» (Load unpacked) واختر مجلد الإضافة المفكوك
+                      (الذي فيه <span dir="ltr">manifest.json</span>).
+                    </li>
+                    <li>
+                      ثبّت أيقونة «تحديث بلدي في OS» في شريط الأدوات: أيقونة القطعة
+                      ثم الدبوس بجانب الإضافة — لتصل إليها بضغطة واحدة.
+                    </li>
+                    <li>
+                      الاستخدام كل مرة: اضغط «تحديث من بلدي» في OS فيفتح بلدي، سجّل
+                      دخولك بنفسك (نفاذ/رمز التحقق يبقيان في بلدي)، ادخل «طلباتي»،
+                      اضغط أيقونة الإضافة ثم «قراءة الطلبات الظاهرة وإرسالها إلى OS».
+                    </li>
+                    <li>
+                      راجع «ما تغيّر» هنا بنداً بنداً: أكّد أو ارفض كل تغيير. لا حفظ
+                      تلقائياً أبداً، والحالات غير المعروفة لا تُخمَّن.
+                    </li>
+                  </ol>
+                )}
+                <p className={styles.muted}>
+                  حدود صريحة: التثبيت يدوي بوضع المطور حتى نشر الإضافة في متجر
+                  Chrome. تعمل فقط بضغطتك داخل صفحة بلدي (نافذة منبثقة فقط — لا
+                  خلفية ولا جدولة)، بأذونات <span dir="ltr">activeTab</span> و
+                  <span dir="ltr"> scripting</span> فقط، وترسل رقم الطلب ونص الحالة
+                  فقط إلى OS هذا — لا كلمة مرور ولا بيانات مالك. تقرأ الصفوف الظاهرة
+                  في الصفحة الحالية فقط؛ إن كانت القائمة مقسّمة صفحات، كرر الضغطة
+                  في كل صفحة. لم تُجرَّب بعد على صفحة بلدي حقيقية وقد تختلف بنيتها —
+                  عندها استخدم البدائل بالأسفل وأخبرنا.
+                </p>
+              </div>
               <div className={styles.assistantBox}>
-                <strong>مساعد بلدي التلقائي — يُثبَّت مرة واحدة من الكمبيوتر</strong>
+                <strong>بديل بلا إضافة: مساعد بلدي التلقائي — يُثبَّت مرة واحدة من الكمبيوتر</strong>
                 <p className={styles.installWarning} role="note">
                   <Monitor size={16} /> التثبيت من متصفح كمبيوتر (Chrome) فقط — على الآيفون
                   والجوال لا يوجد شريط مفضلة للسحب إليه، لذلك لا يثبت المساعد من الجوال.
