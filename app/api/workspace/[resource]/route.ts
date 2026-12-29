@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authenticatedDatabase, isAuthorizedResource, trustedIdentityPayload } from "@/lib/auth/authorized-workspace";
+import { authenticatedDatabase, isAuthorizedResource, trustedIdentityPayload, trustedUpdatePayload } from "@/lib/auth/authorized-workspace";
 import { requestedOrganization } from "@/lib/organizations/context";
 
 function bearer(request: NextRequest) {
@@ -39,7 +39,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   if (!resolved.ok) return resolved.response;
   const body = await request.json() as Record<string, unknown>;
   if (typeof body.id !== "string") return NextResponse.json({ error: "Missing row id" }, { status: 400 });
-  const payload = trustedIdentityPayload(body, resolved.auth.user.id, resolved.auth.organizationId);
+  const payload = trustedUpdatePayload(body, resolved.auth.organizationId);
   const result = await resolved.auth.database.from(resolved.resource).update(payload).eq("id", body.id).eq("organization_id", resolved.auth.organizationId).select("*").single();
   return NextResponse.json(result.error ? { error: result.error.message } : { data: result.data }, { status: result.error ? 403 : 200 });
 }
