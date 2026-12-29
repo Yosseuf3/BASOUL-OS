@@ -191,6 +191,25 @@ test("migration keeps deny-by-default own-organization RLS and no anon grants", 
   assert.match(sql, /organization_id, user_id and created_at are immutable/);
   // No Balady credentials / scraping surface in the migration.
   assert.doesNotMatch(sql, /password|service_role|http_get|net\.http/i);
+  // Production-apply regression (2026-12-29): the schema has no profiles
+  // table and no migration ledger, so executable SQL must reference
+  // neither (comments documenting the failure are stripped first), every
+  // assignee FK targets auth.users, a preflight names missing baseline
+  // prerequisites before any DDL, and a pre-existing wrong-target FK is
+  // repaired instead of kept by ADD COLUMN IF NOT EXISTS.
+  const executableSql = sql.replace(/--[^\n]*/g, "");
+  assert.doesNotMatch(executableSql, /public\.profiles|supabase_migrations/);
+  assert.ok(
+    (executableSql.match(/assignee_id uuid references auth\.users\(id\)/g) ?? [])
+      .length >= 2,
+    "tasks and government_transactions assignee FKs target auth.users",
+  );
+  assert.match(sql, /government_transactions migration prerequisites missing/);
+  assert.match(sql, /govtx_ensure_fk\('public\.tasks', 'assignee_id', 'auth\.users'/);
+  assert.match(
+    sql,
+    /govtx_ensure_fk\('public\.government_transactions', 'assignee_id', 'auth\.users'/,
+  );
 });
 
 test("service scopes every query to the acting organization", async () => {

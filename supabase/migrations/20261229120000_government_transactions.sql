@@ -10,13 +10,160 @@
 --
 -- This migration is NOT applied to production by merging alone; it must be
 -- applied deliberately and verified afterwards (see PR description).
+--
+-- Production-apply correction (2026-12-29): the first production attempt
+-- failed with 42P01 on a profiles table and rolled back. That reference is
+-- NOT in the merged file (every user reference below is auth.users, as in
+-- the IAM baseline), so the artifact that was applied differed from the
+-- committed migration. This schema has no public.profiles table and no
+-- supabase_migrations.schema_migrations ledger in production; this file
+-- must never reference either. Apply this file exactly as committed, as
+-- one transaction, with no registration insert appended after commit (an
+-- appended ledger insert fails after the migration itself has committed
+-- and misreports a successful apply as a failure). The assignee foreign
+-- key targets auth.users; belonging to the same organization as an ACTIVE
+-- member is enforced separately by trigger against
+-- public.organization_memberships, the actual membership table.
 begin;
+
+-- ---------------------------------------------------------------------------
+-- Preflight: fail before any DDL, with every missing prerequisite named,
+-- instead of failing midway on the first absent reference. Prerequisites
+-- are exactly what the baseline migrations guarantee: organizations and
+-- organization_memberships and private.has_permission(uuid, text) from
+-- the IAM foundation, project_files(id, organization_id) from the
+-- project-files repair, and the pre-existing projects/tasks tables with
+-- the organization_id the IAM foundation adds to them. This migration
+-- deliberately does not invent substitutes (a home-grown has_permission
+-- or membership table would silently weaken tenant isolation); if
+-- anything below is missing, apply the baseline first.
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  missing text[] := '{}';
+  item text;
+begin
+  foreach item in array array[
+    'auth.users.id',
+    'public.organizations.id',
+    'public.organization_memberships.organization_id',
+    'public.organization_memberships.user_id',
+    'public.organization_memberships.status',
+    'public.projects.id',
+    'public.projects.organization_id',
+    'public.project_files.id',
+    'public.project_files.organization_id',
+    'public.tasks.organization_id',
+    'public.tasks.user_id',
+    'public.tasks.created_at'
+  ] loop
+    if not exists (
+      select 1
+      from pg_attribute attribute
+      join pg_class relation on relation.oid = attribute.attrelid
+      join pg_namespace namespace on namespace.oid = relation.relnamespace
+      where namespace.nspname = split_part(item, '.', 1)
+        and relation.relname = split_part(item, '.', 2)
+        and attribute.attname = split_part(item, '.', 3)
+        and attribute.attnum > 0
+        and not attribute.attisdropped
+    ) then
+      missing := missing || item;
+    end if;
+  end loop;
+  if to_regprocedure('auth.uid()') is null then
+    missing := array_append(missing, 'auth.uid()');
+  end if;
+  if to_regprocedure('private.has_permission(uuid,text)') is null then
+    missing := array_append(missing, 'private.has_permission(uuid,text)');
+  end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then
+    missing := array_append(missing, 'role authenticated');
+  end if;
+  if not exists (select 1 from pg_roles where rolname = 'anon') then
+    missing := array_append(missing, 'role anon');
+  end if;
+  -- A pre-existing assignee column of the wrong type cannot take the
+  -- auth.users foreign key; name it here instead of failing on the FK.
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'tasks'
+      and column_name = 'assignee_id' and data_type <> 'uuid'
+  ) then
+    missing := array_append(missing, 'public.tasks.assignee_id (must be uuid)');
+  end if;
+  if cardinality(missing) > 0 then
+    raise exception
+      'government_transactions migration prerequisites missing: %. Apply the IAM/baseline migrations first; nothing was changed.',
+      array_to_string(missing, ', ')
+      using errcode = '42P01';
+  end if;
+end $$;
+
+-- Repair helper for one foreign key, used only inside this transaction:
+-- a column that already exists (partial or transformed earlier attempt)
+-- keeps whatever foreign key it was created with, because
+-- ADD COLUMN IF NOT EXISTS is a no-op for it. Drop any single-column FK
+-- on the column that points at a different table, then add the intended
+-- FK if none points at the referenced table. Existing values that do not
+-- exist in the referenced table make the ADD fail and roll everything
+-- back, which is correct: an assignee identity must never be invented.
+create function pg_temp.govtx_ensure_fk(
+  target_table text,
+  target_column text,
+  referenced_table text,
+  delete_action text
+) returns void
+language plpgsql
+as $$
+declare
+  wrong record;
+  target_attnum smallint;
+begin
+  select attnum into target_attnum
+  from pg_attribute
+  where attrelid = target_table::regclass and attname = target_column;
+  if target_attnum is null then
+    raise exception 'column %.% does not exist', target_table, target_column
+      using errcode = '42703';
+  end if;
+  for wrong in
+    select conname
+    from pg_constraint
+    where conrelid = target_table::regclass
+      and contype = 'f'
+      and array_length(conkey, 1) = 1
+      and conkey[1] = target_attnum
+      and confrelid <> referenced_table::regclass
+  loop
+    execute format('alter table %s drop constraint %I', target_table, wrong.conname);
+  end loop;
+  if not exists (
+    select 1 from pg_constraint
+    where conrelid = target_table::regclass
+      and contype = 'f'
+      and array_length(conkey, 1) = 1
+      and conkey[1] = target_attnum
+      and confrelid = referenced_table::regclass
+  ) then
+    execute format(
+      'alter table %s add constraint %I foreign key (%I) references %s(id) on delete %s',
+      target_table,
+      split_part(target_table, '.', 2) || '_' || target_column || '_fkey_repair',
+      target_column,
+      referenced_table,
+      delete_action
+    );
+  end if;
+end;
+$$;
 
 -- ---------------------------------------------------------------------------
 -- Task assignment (also closes the general OS gap: tasks had no assignee).
 -- ---------------------------------------------------------------------------
 alter table public.tasks
   add column if not exists assignee_id uuid references auth.users(id) on delete set null;
+select pg_temp.govtx_ensure_fk('public.tasks', 'assignee_id', 'auth.users', 'set null');
 
 create index if not exists tasks_org_assignee_idx
   on public.tasks (organization_id, assignee_id)
@@ -166,6 +313,19 @@ create table if not exists public.government_transaction_attachments (
 );
 create index if not exists government_transaction_attachments_tx_idx
   on public.government_transaction_attachments (transaction_id, sort_order);
+
+-- Same repair for the government tables if any of them pre-existed from a
+-- partial or transformed attempt with foreign keys pointing elsewhere.
+select pg_temp.govtx_ensure_fk('public.government_transactions', 'organization_id', 'public.organizations', 'cascade');
+select pg_temp.govtx_ensure_fk('public.government_transactions', 'user_id', 'auth.users', 'set null');
+select pg_temp.govtx_ensure_fk('public.government_transactions', 'project_id', 'public.projects', 'set null');
+select pg_temp.govtx_ensure_fk('public.government_transactions', 'assignee_id', 'auth.users', 'set null');
+select pg_temp.govtx_ensure_fk('public.government_transaction_events', 'organization_id', 'public.organizations', 'cascade');
+select pg_temp.govtx_ensure_fk('public.government_transaction_events', 'transaction_id', 'public.government_transactions', 'cascade');
+select pg_temp.govtx_ensure_fk('public.government_transaction_events', 'user_id', 'auth.users', 'set null');
+select pg_temp.govtx_ensure_fk('public.government_transaction_attachments', 'organization_id', 'public.organizations', 'cascade');
+select pg_temp.govtx_ensure_fk('public.government_transaction_attachments', 'transaction_id', 'public.government_transactions', 'cascade');
+select pg_temp.govtx_ensure_fk('public.government_transaction_attachments', 'project_file_id', 'public.project_files', 'set null');
 
 -- ---------------------------------------------------------------------------
 -- Triggers: timestamps, assignee membership, identity freeze, event log.
@@ -446,5 +606,7 @@ revoke references, trigger, truncate on public.government_transaction_attachment
 grant select, insert, update, delete on public.government_transactions to authenticated;
 grant select, insert on public.government_transaction_events to authenticated;
 grant select, insert, update, delete on public.government_transaction_attachments to authenticated;
+
+drop function pg_temp.govtx_ensure_fk(text, text, text, text);
 
 commit;
