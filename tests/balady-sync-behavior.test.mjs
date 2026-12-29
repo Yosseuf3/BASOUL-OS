@@ -182,7 +182,7 @@ test("confirmed-save failures are reported per item, others still save", async (
 });
 
 test("sync surface asks for no credentials and fetches nothing", async () => {
-  assert.equal(BALADY_PORTAL_URL, "https://balady.gov.sa/");
+  assert.equal(BALADY_PORTAL_URL, "https://business.balady.gov.sa/");
   const core = await readFile(
     new URL("../features/government-transactions/balady-sync-core.mjs", import.meta.url),
     "utf8",
@@ -194,7 +194,9 @@ test("sync surface asks for no credentials and fetches nothing", async () => {
     "utf8",
   );
   assert.match(view, /تحديث من بلدي/);
-  assert.match(view, /Same-Origin/);
+  // Owner decision: the old bookmarklet/paste explanation block is gone
+  // from the web UI; the Chrome extension is the only displayed path.
+  assert.doesNotMatch(view, /Same-Origin|مساعد بلدي التلقائي|جسر اللصق|انسخ كود المساعد/);
   assert.match(view, /لا يُحفظ أي شيء قبل تأكيدك/);
   assert.match(view, /حفظ المؤكد فقط/);
   assert.doesNotMatch(view, /type="password"/);

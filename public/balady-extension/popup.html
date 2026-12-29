@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>تحديث بلدي في OS</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="eyebrow">BASOUL OS</span>
+      <h1>تحديث بلدي في OS</h1>
+    </header>
+
+    <section id="state-not-balady" hidden>
+      <p>
+        أنت لست في صفحة بلدي أعمال الآن. افتح بلدي أعمال وسجّل دخولك بنفسك
+        (نفاذ ورمز التحقق يبقيان في بلدي)، ثم ادخل قائمة «طلباتي»
+        واضغط أيقونة هذه الإضافة مرة أخرى.
+      </p>
+      <button id="open-balady" type="button" class="primary">
+        فتح بلدي أعمال في تبويب جديد
+      </button>
+    </section>
+
+    <section id="state-balady" hidden>
+      <p>
+        أنت في بلدي. تأكد أن قائمة «طلباتي» ظاهرة أمامك، ثم اضغط الزر:
+        ستقرأ الإضافة أرقام الطلبات وحالاتها الظاهرة في هذه الصفحة فقط،
+        وتفتح OS على شاشة مراجعة «ما تغيّر» — لا يُحفظ أي شيء قبل تأكيدك هناك.
+      </p>
+      <button id="read-rows" type="button" class="primary">
+        قراءة الطلبات الظاهرة وإرسالها إلى OS
+      </button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <footer>
+      تعمل فقط بضغطتك داخل بلدي — لا خلفية ولا جدولة ولا كلمة مرور.
+      تقرأ الصفوف الظاهرة في الصفحة الحالية فقط؛ إن كانت القائمة
+      مقسّمة صفحات، كرر الضغطة في كل صفحة.
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

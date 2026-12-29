@@ -1,0 +1,56 @@
+/* BASOUL identity: dark canvas, cream text, gold action. */
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px;
+  background: #111519;
+  color: #f7f3e8;
+  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.eyebrow {
+  color: #d7ad43;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+h1 {
+  margin: 2px 0 8px;
+  font-size: 18px;
+}
+p {
+  margin: 0 0 12px;
+}
+button.primary {
+  width: 100%;
+  border: 1px solid #d7ad43;
+  border-radius: 10px;
+  background: #d7ad43;
+  color: #171204;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+button.primary:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+#status {
+  min-height: 1.7em;
+  margin: 12px 0 0;
+  font-weight: 600;
+}
+#status.error {
+  color: #ef7777;
+}
+#status.success {
+  color: #54d39a;
+}
+footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #293036;
+  color: #9ba2a8;
+  font-size: 12px;
+}

@@ -1,0 +1,1 @@
+{"action":{"default_popup":"popup.html","default_title":"تحديث بلدي في OS"},"description":"بضغطتك داخل صفحة بلدي بعد تسجيل دخولك بنفسك: تقرأ أرقام الطلبات وحالاتها الظاهرة فقط وترسلها إلى BASOUL OS لمراجعة «ما تغيّر» قبل أي حفظ. لا كلمة مرور، لا عمل في الخلفية.","manifest_version":3,"name":"تحديث بلدي في BASOUL OS","permissions":["activeTab","scripting"],"version":"0.1.0"}
