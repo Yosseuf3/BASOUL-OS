@@ -127,6 +127,8 @@ test("manifest is MV3 with least-privilege permissions only", async () => {
     assert.equal(manifest[forbidden], undefined, forbidden);
   }
   assert.equal(manifest.action.default_popup, "popup.html");
+  // Card-aware extractor release: the owner can see he updated.
+  assert.equal(manifest.version, "0.2.0");
   assert.deepEqual(
     Object.keys(manifest).sort(),
     ["action", "description", "manifest_version", "name", "permissions", "version"],
@@ -155,6 +157,9 @@ test("popup reads only on explicit press, only Balady -> OS, nothing stored", as
     popup,
     /fetch\(|XMLHttpRequest|chrome\.storage|chrome\.cookies|chrome\.alarms|setInterval|password|localStorage/,
   );
+  // The paste bridge was deleted from the OS UI; popup errors must
+  // not promise it as a fallback.
+  assert.doesNotMatch(popup, /اللصق اليدوي/);
   const urls = popup.match(/https:\/\/[^\s"'`]+/g) ?? [];
   assert.deepEqual(urls, ["https://business.balady.gov.sa/"]);
 });

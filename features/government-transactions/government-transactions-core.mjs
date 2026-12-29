@@ -38,24 +38,36 @@ export const TRANSACTION_AUTHORITY_LABELS = {
   other: "أخرى",
 };
 
-// Balady pipeline order. "returned" (معادة) is a real working state, not an
-// archive: a returned transaction needs office action again.
+// Balady pipeline order (9 statuses since 2026-12-30, calibrated on the
+// owner's real Balady Business export: 48 distinct wordings, all mapped
+// in balady-sync-core). "returned" (معادة) is a real working state, not
+// an archive: a returned transaction needs office action again.
+// "cancelled"/"rejected"/"draft" were added at the owner's decision
+// («اضف كل الحالات الظاهرة بالملفات») so no observed Balady status is
+// left unmapped; the matching DB check constraint ships as a migration
+// in the same PR and must be applied before these values can save.
 export const TRANSACTION_STATUSES = [
+  "draft", // مسودة
   "sent_to_office", // مرسلة للمكتب
   "in_office", // داخل المكتب
   "at_municipality", // عند الأمانة
-  "approved_awaiting_payment", // معتمدة بانتظار السداد
+  "approved_awaiting_payment", // معتمدة بانتظار السداد/الإصدار
   "completed", // منجزة
   "returned", // معادة
+  "rejected", // مرفوضة
+  "cancelled", // ملغاة
 ];
 
 export const TRANSACTION_STATUS_LABELS = {
+  draft: "مسودة",
   sent_to_office: "مرسلة للمكتب",
   in_office: "داخل المكتب",
   at_municipality: "عند الأمانة",
-  approved_awaiting_payment: "معتمدة بانتظار السداد",
+  approved_awaiting_payment: "معتمدة بانتظار السداد/الإصدار",
   completed: "منجزة",
   returned: "معادة",
+  rejected: "مرفوضة",
+  cancelled: "ملغاة",
 };
 
 export const ATTACHMENT_STATUSES = ["uploaded", "missing", "returned"];
@@ -89,7 +101,10 @@ export function deadlineState(transaction, now = new Date(), soonHours = 48) {
   const deadline = new Date(transaction.deadline_at).getTime();
   if (!Number.isFinite(deadline)) return { kind: "none", hoursLeft: null };
   const hoursLeft = (deadline - now.getTime()) / HOUR_MS;
-  if (transaction.status === "completed") return { kind: "done", hoursLeft };
+  // Terminal states never alert on a deadline.
+  if (["completed", "cancelled", "rejected"].includes(transaction.status)) {
+    return { kind: "done", hoursLeft };
+  }
   if (hoursLeft < 0) return { kind: "overdue", hoursLeft };
   if (hoursLeft <= soonHours) return { kind: "due_soon", hoursLeft };
   return { kind: "ok", hoursLeft };

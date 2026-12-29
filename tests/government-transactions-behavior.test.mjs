@@ -47,12 +47,14 @@ test("kanban columns follow the Balady pipeline order including returned", () =>
   const rows = TRANSACTION_STATUSES.map((status, i) => tx({ id: `tx-${i}`, status }));
   const { columns, unplaced } = kanbanColumns(rows);
   assert.deepEqual(columns.map((c) => c.status), [
-    "sent_to_office", "in_office", "at_municipality",
+    "draft", "sent_to_office", "in_office", "at_municipality",
     "approved_awaiting_payment", "completed", "returned",
+    "rejected", "cancelled",
   ]);
   assert.deepEqual(columns.map((c) => c.label), [
-    "مرسلة للمكتب", "داخل المكتب", "عند الأمانة",
-    "معتمدة بانتظار السداد", "منجزة", "معادة",
+    "مسودة", "مرسلة للمكتب", "داخل المكتب", "عند الأمانة",
+    "معتمدة بانتظار السداد/الإصدار", "منجزة", "معادة",
+    "مرفوضة", "ملغاة",
   ]);
   assert.equal(unplaced, 0);
   assert.equal(kanbanColumns([tx({ status: "mystery" })]).unplaced, 1);
