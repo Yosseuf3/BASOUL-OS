@@ -15,12 +15,14 @@ const publicKey = forge.pki.publicKeyFromPem(keys.publicKey.export({ type: 'spki
 const digest = () => forge.md.sha256.create().update('BASOUL synthetic security regression');
 
 test('official forge is semver-compatible with both Expo parents; no local crypto patch', () => {
-  assert.equal(require('node-forge/package.json').version, '1.4.5');
-  assert.equal(lock.packages['node_modules/node-forge'].version, '1.4.5');
+  assert.equal(require('node-forge/package.json').version, '1.5.0');
+  assert.equal(lock.packages['node_modules/node-forge'].version, '1.5.0');
+  assert.equal(lock.packages['node_modules/minimatch'].version, '11.0.8');
   assert.equal(lock.packages['node_modules/expo/node_modules/@expo/cli'].dependencies['node-forge'], '^1.3.3');
   assert.equal(lock.packages['node_modules/@expo/code-signing-certificates'].dependencies['node-forge'], '^1.3.3');
   assert.equal(manifest.scripts.postinstall, undefined);
-  assert.equal(manifest.overrides['node-forge'], undefined);
+  assert.equal(manifest.overrides['node-forge'], '1.5.0');
+  assert.equal(manifest.overrides['minimatch@^10.2.6'], '11.0.8');
   assert.equal(lock.packages['node_modules/zod'], undefined);
 });
 
@@ -32,7 +34,7 @@ test('valid RSA signature verifies and altered message is rejected', () => {
 
 // Raw RSA private operation on hand-built DigestInfo encodings isolates the
 // real PKCS#1 parser, following upstream's canonical-DigestInfo regression
-// approach. forge 1.4.5 rejects the synthetic e=1 key used before.
+// approach. Official forge rejects the synthetic e=1 key used before.
 const parserKey = publicKey;
 const hash = '7509e5bda0c762d2bac7f90d758b5b2263fa01ccbc542ab5e3df163be08e6ca9';
 const oid = '0609608648016503040201';
