@@ -5,6 +5,7 @@ import {
   BALADY_ASSISTANT_HASH_PREFIX,
   buildBaladyAssistantBookmarklet,
   collectBaladyAssistantRows,
+  detectBaladyAssistantInstallSurface,
   decodeBaladyAssistantHash,
   encodeBaladyAssistantHash,
 } from "../features/government-transactions/balady-assistant-core.mjs";
@@ -250,6 +251,10 @@ test("government tab carries Arabic install steps and clears the fragment", asyn
     "utf8",
   );
   assert.match(view, /مساعد بلدي التلقائي/);
+  // Install is copy-first on desktop; drag is only a secondary shortcut.
+  assert.match(view, /انسخ كود المساعد بنقرة/);
+  assert.match(view, /Ctrl\+D/);
+  assert.match(view, /Ctrl\+Shift\+B/);
   assert.match(view, /اسحب هذا الزر إلى شريط المفضلة/);
   assert.match(view, /سجّل دخولك بنفسك/);
   assert.match(view, /لا يُحفظ أي شيء قبل تأكيدك/);
@@ -260,4 +265,47 @@ test("government tab carries Arabic install steps and clears the fragment", asyn
   const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
   assert.match(page, /BALADY_ASSISTANT_HASH_PREFIX/);
   assert.match(page, /setView\("government"\)/);
+});
+
+test("install surface: phones/tablets get guidance, never a drag button", () => {
+  const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/124.0 Mobile/15E148 Safari/604.1";
+  const android = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36";
+  const ipadDesktopUa = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15";
+  const windowsChrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36";
+  assert.equal(detectBaladyAssistantInstallSurface({ userAgent: iphone, maxTouchPoints: 5, coarsePointer: true, viewportWidth: 393 }), "mobile");
+  assert.equal(detectBaladyAssistantInstallSurface({ userAgent: android, maxTouchPoints: 5, coarsePointer: true, viewportWidth: 412 }), "mobile");
+  // iPadOS masquerading as a Mac is still touch-only: no bookmarks bar drag.
+  assert.equal(detectBaladyAssistantInstallSurface({ userAgent: ipadDesktopUa, maxTouchPoints: 5, coarsePointer: true, viewportWidth: 1024 }), "mobile");
+  // A real Mac (no touch) and a touch laptop (fine primary pointer) are desktop.
+  assert.equal(detectBaladyAssistantInstallSurface({ userAgent: ipadDesktopUa, maxTouchPoints: 0, coarsePointer: false, viewportWidth: 1440 }), "desktop");
+  assert.equal(detectBaladyAssistantInstallSurface({ userAgent: windowsChrome, maxTouchPoints: 10, coarsePointer: false, viewportWidth: 1440 }), "desktop");
+  assert.equal(detectBaladyAssistantInstallSurface(), "desktop");
+});
+
+test("bookmarklet stays pasteable: javascript: prefix and bounded length", () => {
+  const bookmarklet = buildBaladyAssistantBookmarklet("https://os.basoul.net");
+  assert.equal(new URL(bookmarklet).protocol, "javascript:");
+  // Whitespace-collapsed so pasting into Chrome's bookmark URL field is
+  // reliable; execution behaviour is covered by the tests above.
+  assert.ok(bookmarklet.length < 9000, `bookmarklet too long: ${bookmarklet.length}`);
+});
+
+test("government tab warns computer-only and branches install UI by surface", async () => {
+  const view = await readFile(
+    new URL("../features/government-transactions/government-transactions-view.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(view, /التثبيت من متصفح كمبيوتر \(Chrome\) فقط/);
+  assert.match(view, /لا يوجد شريط مفضلة للسحب/);
+  assert.match(view, /detectBaladyAssistantInstallSurface/);
+  assert.match(view, /installSurface === "mobile"/);
+  // Mobile path offers the paste bridge instead of install dead-ends.
+  assert.match(view, /من جوالك الآن/);
+  assert.match(view, /الصقها في خانة اللصق بالأسفل/);
+  // Copy failure must be honest: reveal selectable code, never fake success.
+  assert.match(view, /تعذّر النسخ التلقائي/);
+  assert.match(view, /assistantCodeBox/);
+  // Manual bookmark edit steps name the exact fields to replace.
+  assert.match(view, /بالزر الأيمن واختر «تعديل»/);
+  assert.match(view, /امسح خانة/);
 });
