@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.yosseufradwan.os",
-      "versionCode": 37,
+      "versionCode": 38,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#081020"
