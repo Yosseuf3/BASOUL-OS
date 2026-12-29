@@ -1,8 +1,14 @@
 # Sentry error monitoring (BASOUL OS)
 
-Status: **integrated but dormant**. No DSN is configured yet, so the SDKs are
-never initialised and nothing is sent anywhere. Activation is an environment
-change plus a redeploy/rebuild — no code change.
+Status: **active and verified** (updated 2026-12-21). Sentry was verified
+and cleaned on 2026-12-21, the privacy page names Sentry, and Android
+build 4.0.0 (36) shipped to Closed Alpha with source maps uploaded.
+Alert-rule configuration and test-alert delivery are **not** yet
+verified — the thresholds to apply are specified in
+`MONITORING_AND_ALERTS.md`, and stage D3 closes only on a delivered
+test alert recorded in `OPERATIONS_EVIDENCE.md`. The activation steps
+below are retained as the rebuild/recovery reference; the SDKs still
+stay fully dormant whenever no DSN is configured.
 
 ## What is wired
 
@@ -15,20 +21,27 @@ change plus a redeploy/rebuild — no code change.
   when `SENTRY_AUTH_TOKEN` is set.
 - Mobile (`@sentry/react-native`): initialised in `mobile/src/config/sentry.ts`,
   imported by `mobile/App.tsx`, which wraps the root component only when a
-  DSN is present. The `@sentry/react-native/expo` config plugin is
-  deliberately **not** declared in `mobile/app.json` yet: existing CI jobs
-  run `eas-cli` without installing mobile dependencies and cannot resolve
-  the plugin, which fails those checks. Add it at activation (below); at
-  prebuild/EAS build time it then configures the native Android/iOS projects
-  for native crash capture and source-map upload, reading `SENTRY_ORG` /
-  `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` from the build environment.
+  DSN is present. At prebuild/EAS build time the Sentry Expo config
+  plugin configures the native projects for native crash capture and
+  source-map upload, reading `SENTRY_ORG` / `SENTRY_PROJECT` /
+  `SENTRY_AUTH_TOKEN` from the build environment; build 36 (2026-12-21)
+  proved source-map upload end to end. Any change here must keep the
+  `eas-cli` CI jobs green.
 - Privacy defaults on both platforms: `sendDefaultPii: false` on mobile and, on web, the v11 `dataCollection` replacement with every category off (user info, cookies, headers, bodies, query params, stack-frame variables),
   `tracesSampleRate: 0` (errors only, no performance tracing), and a
   `beforeSend` scrubber that removes the user object, cookies,
   credential-bearing headers (Authorization, Cookie, API keys), request
   bodies, and query strings from event/breadcrumb URLs.
 
-## Activation
+## Alerts
+
+Thresholds, throttles, and the weekly crash-free review live in
+`MONITORING_AND_ALERTS.md`. Incident handling for a spike is Runbook F
+in `INCIDENT_RUNBOOKS.md`. Never widen data capture to make an alert
+work, and never silence noise by deleting issues without a dated
+change-log entry.
+
+## Activation (recovery reference)
 
 1. In the `basoul` Sentry organization, create a **new, separate project for
    BASOUL OS** (for example `basoul-os`). Never reuse another product's

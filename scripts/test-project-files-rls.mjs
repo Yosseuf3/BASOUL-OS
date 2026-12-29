@@ -45,4 +45,10 @@ try{
   }
   console.log(sql(read('tests/fixtures/project-files-rls-regression.sql')));
   console.log('PASS: actual PostgreSQL RLS and invitation owner regression; migrations reapplied safely');
+  const govtx=read('tests/fixtures/government-transactions-rls.sql');
+  const [govtxSetup,govtxAssert]=govtx.split('-- == ASSERT ==');
+  sql(govtxSetup.split('-- == SETUP ==')[1]);
+  for(let i=0;i<2;i++) sql(read('supabase/migrations/20261229120000_government_transactions.sql'));
+  console.log(sql(govtxAssert));
+  console.log('PASS: government transactions tenant isolation, assignee membership and event log; migration reapplied safely');
 }finally{if(started)docker(['stop','--time','5',name]);}

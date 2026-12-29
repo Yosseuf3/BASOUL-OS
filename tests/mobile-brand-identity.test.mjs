@@ -28,7 +28,7 @@ function load(relative, { states = [], config = appConfig, platform = "android" 
     if (name === "./tokens" && filename.includes("yvl-tokens")) return load("packages/yvl-tokens/generated/tokens.ts");
     if (name === "react") return { useState: (initial) => [states.length ? states.shift() : initial, () => {}], useCallback: (fn) => fn, useEffect: () => {}, useRef: (value) => ({ current: value }) };
     if (name === "react/jsx-runtime") return { jsx: element, jsxs: element, Fragment: "Fragment" };
-    if (name === "react-native") return { Image: "Image", View: "View", SafeAreaView: "SafeAreaView", ScrollView: "ScrollView", KeyboardAvoidingView: "KeyboardAvoidingView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", Platform: { OS: platform }, StatusBar: { currentHeight: 24 }, StyleSheet: { create: (styles) => styles } };
+    if (name === "react-native") return { Image: "Image", View: "View", SafeAreaView: "SafeAreaView", ScrollView: "ScrollView", KeyboardAvoidingView: "KeyboardAvoidingView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", I18nManager: { allowRTL() {}, forceRTL() {}, isRTL: true }, Platform: { OS: platform }, StatusBar: { currentHeight: 24 }, StyleSheet: { create: (styles) => styles } };
     if (name.endsWith("app.json")) return config;
     if (name.endsWith(".json")) return JSON.parse(readFileSync(resolve(dirname(filename), name)));
     if (name.endsWith(".png")) { const path = resolve(dirname(filename), name); readFileSync(path); return { path }; }
@@ -128,17 +128,17 @@ test("authenticated dashboard renders compact accessible original BASOUL OS lock
   assert.equal(image.props.accessibilityLabel, "BASOUL OS");
   assert.equal(image.props.resizeMode, "contain");
   assert.equal(image.props.accessible, true);
-  assert.ok(image.props.style.maxWidth <= 220 && image.props.style.height <= 48);
+  assert.ok(image.props.style.width <= 220 && image.props.style.height <= 48);
 });
 
 test("launcher resolves to the pinned approved artwork and protected Android identity", () => {
   const icon = resolve(root, "mobile", appConfig.expo.icon);
   assert.equal(hash(icon), hash(resolve(root, "brand/basoul/assets/app-icons/BASOUL_App_Icon_1024.png")));
-  assert.equal(hash(icon), "8e02fee509d0aebc42d5f0f6f27802fbb9f491c076631bc87bc694639dbfd50d");
+  assert.equal(hash(icon), "8db02824786fb09d8b029991df052d487f93b83adc4112527bbe8edac064acd6");
   assert.equal(appConfig.expo.android.package, "com.yosseufradwan.os");
   assert.equal(appConfig.expo.extra.eas.projectId, "6f770730-8c8e-49b0-81b9-f9773faf567a");
   assert.equal(appConfig.expo.version, "4.0.0");
-  assert.ok(appConfig.expo.android.versionCode >= 36, "versionCode must exceed published Play versionCode 35");
+  assert.ok(appConfig.expo.android.versionCode >= 37, "versionCode must exceed published Play versionCode 36");
 });
 
 test("footer renders version from configuration, not a stale release literal", () => {

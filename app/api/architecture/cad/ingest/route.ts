@@ -30,8 +30,11 @@ function isNormalizedCadDocument(value: unknown): value is NormalizedCadDocument
 
 export async function POST(request: NextRequest) {
   const token = bearer(request)
-  const organizationId = requestedOrganization(request.headers)
-  if (!token || !organizationId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  // x-yosseuf-organization is an optional selector (documented contract):
+  // the upload client sends only the bearer token, and authenticatedDatabase
+  // resolves/verifies the caller's active membership when it is omitted.
+  const organizationId = requestedOrganization(request.headers) ?? undefined
+  if (!token) return NextResponse.json({ error: 'architecture.cad.unauthorized' }, { status: 401 })
   let form: FormData
   try {
     form = await request.formData()
@@ -47,7 +50,7 @@ export async function POST(request: NextRequest) {
   if (upload.size <= 0 || upload.size > MAX_CAD_BYTES) return NextResponse.json({ error: 'architecture.cad.file_size_invalid' }, { status: 413 })
 
   const auth = await authenticatedDatabase(token, organizationId)
-  if (!auth) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!auth) return NextResponse.json({ error: 'architecture.cad.unauthorized' }, { status: 401 })
 
   const project = await auth.database
     .from('projects')

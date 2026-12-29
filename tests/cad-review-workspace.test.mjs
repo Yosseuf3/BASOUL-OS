@@ -9,7 +9,8 @@ const route = await readFile(new URL('../app/api/architecture/cad/ingest/route.t
 test('architecture workspace exposes CAD review before Pascal', () => {
   assert.match(page, /CadReviewPanel/)
   assert.match(page, /onSceneReady=\{applyCadScene\}/)
-  assert.match(page, /CAD SOURCE · SINGLE/)
+  assert.match(page, /DWG\/DXF · CAD/)
+  assert.match(page, /PDF · CONFIRMED → 3D/)
   assert.match(page, /2D → 3D · UNIFIED/)
 })
 

@@ -1,0 +1,201 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFile } from "node:fs/promises";
+import {
+  BALADY_PORTAL_URL,
+  applyConfirmedBaladyChanges,
+  buildBaladySyncReview,
+  mapBaladyStatusText,
+  parseBaladySessionPaste,
+} from "../features/government-transactions/balady-sync-core.mjs";
+
+// Synthetic data only — no real request numbers, owners or credentials.
+const tx = (overrides = {}) => ({
+  id: "tx-1",
+  organization_id: "org-a",
+  user_id: "user-1",
+  project_id: null,
+  assignee_id: null,
+  type: "building_license",
+  authority: "balady",
+  status: "in_office",
+  request_number: "900000101",
+  owner_name: "مالك تجريبي",
+  received_date: null,
+  status_changed_at: "2026-12-28T09:00:00+03:00",
+  deadline_at: null,
+  external_url: null,
+  notes: null,
+  created_at: "2026-12-20T09:00:00+03:00",
+  updated_at: "2026-12-28T09:00:00+03:00",
+  ...overrides,
+});
+
+test("common Balady wordings map to the six pipeline statuses", () => {
+  const cases = [
+    ["مرسلة للمكتب", "sent_to_office"],
+    ["بانتظار قبول المكتب", "sent_to_office"],
+    ["داخل المكتب", "in_office"],
+    ["قيد الدراسة لدى المكتب الهندسي", "in_office"],
+    ["عند الأمانة", "at_municipality"],
+    ["قيد الدراسة لدى الأمانة", "at_municipality"],
+    ["معتمدة بانتظار السداد", "approved_awaiting_payment"],
+    ["بانتظار سداد الفاتورة", "approved_awaiting_payment"],
+    ["منجزة", "completed"],
+    ["تم إصدار الرخصة", "completed"],
+    ["معادة للمكتب", "returned"],
+    ["أعيدت للمكتب", "returned"],
+  ];
+  for (const [text, status] of cases) {
+    assert.equal(mapBaladyStatusText(text)?.status, status, text);
+  }
+});
+
+test("ambiguous or unknown statuses are never guessed", () => {
+  for (const text of ["معتمد", "معتمدة", "قيد الدراسة", "قيد المراجعة", "مرفوض", "ملغي", "جديد", "حالة غريبة", ""]) {
+    assert.equal(mapBaladyStatusText(text), null, text);
+  }
+});
+
+test("parser reads pasted text rows, Arabic-Indic digits and labelled statuses", () => {
+  const paste = [
+    "طلباتي",
+    "900000101\tمعادة للمكتب",
+    "٩٠٠٠٠٠١٠٢  الحالة: عند الأمانة",
+    "رقم الطلب 900000103 — حالة الطلب: معتمدة بانتظار السداد",
+    "صفحة 1 من 3 · 2026",
+  ].join("\n");
+  const { entries, conflicts } = parseBaladySessionPaste(paste);
+  assert.deepEqual(conflicts, []);
+  assert.deepEqual(
+    entries.map((e) => [e.requestNumber, e.mappedStatus]),
+    [
+      ["900000101", "returned"],
+      ["900000102", "at_municipality"],
+      ["900000103", "approved_awaiting_payment"],
+    ],
+  );
+});
+
+test("parser reads pasted HTML tables and exported CSV by header", () => {
+  const html = `<table><tr><th>رقم الطلب</th><th>حالة الطلب</th></tr>
+    <tr><td>900000101</td><td>داخل المكتب</td></tr>
+    <tr><td>900000104</td><td>حالة غير مألوفة</td></tr></table>
+    <script>alert(1)</script>`;
+  const fromHtml = parseBaladySessionPaste(html);
+  assert.deepEqual(
+    fromHtml.entries.map((e) => [e.requestNumber, e.mappedStatus]),
+    [["900000101", "in_office"], ["900000104", null]],
+  );
+  assert.equal(fromHtml.entries[1].rawStatus, "حالة غير مألوفة");
+
+  const csv = "رقم الطلب,حالة الطلب,الأمانة\n900000105,منجزة,جدة\n900000106,قيد الدراسة,جدة";
+  const fromCsv = parseBaladySessionPaste(csv);
+  assert.deepEqual(
+    fromCsv.entries.map((e) => [e.requestNumber, e.mappedStatus]),
+    [["900000105", "completed"], ["900000106", null]],
+  );
+});
+
+test("conflicting statuses for one number are flagged, not resolved", () => {
+  const { entries, conflicts } = parseBaladySessionPaste(
+    "900000101\tداخل المكتب\n900000101\tمعادة للمكتب",
+  );
+  assert.equal(entries.length, 1);
+  assert.equal(conflicts.length, 1);
+  assert.equal(conflicts[0].requestNumber, "900000101");
+});
+
+test("review matches own-organization Balady transactions by number only", () => {
+  const transactions = [
+    tx(), // 900000101 in_office -> changed to returned
+    tx({ id: "tx-2", request_number: "900000102", status: "at_municipality" }), // unchanged
+    tx({ id: "tx-3", request_number: "900000103", status: "in_office" }), // unknown status
+    tx({ id: "tx-4", organization_id: "org-b", request_number: "900000104" }), // other org
+    tx({ id: "tx-5", authority: "chamber", request_number: "900000105" }), // not Balady
+  ];
+  const parsed = parseBaladySessionPaste([
+    "900000101\tمعادة للمكتب",
+    "900000102\tعند الأمانة",
+    "900000103\tقيد الدراسة",
+    "900000104\tمنجزة",
+    "900000105\tمنجزة",
+    "900000199\tمنجزة",
+  ].join("\n"));
+  const review = buildBaladySyncReview(parsed, transactions, "org-a");
+  const kindByNumber = Object.fromEntries(review.map((i) => [i.requestNumber, i.kind]));
+  assert.deepEqual(kindByNumber, {
+    "900000101": "changed",
+    "900000102": "unchanged",
+    "900000103": "unknown_status",
+    "900000104": "unmatched",
+    "900000105": "unmatched",
+    "900000199": "unmatched",
+  });
+  const changed = review.find((i) => i.kind === "changed");
+  assert.equal(changed.currentStatus, "in_office");
+  assert.equal(changed.mappedStatus, "returned");
+  assert.equal(changed.transactionId, "tx-1");
+  // No organization -> nothing matched, nothing shown.
+  assert.ok(buildBaladySyncReview(parsed, transactions, null).every((i) => i.kind === "unmatched"));
+});
+
+test("nothing saves before explicit per-item confirmation", async () => {
+  const transactions = [
+    tx(),
+    tx({ id: "tx-2", request_number: "900000102", status: "in_office" }),
+  ];
+  const parsed = parseBaladySessionPaste("900000101\tمعادة للمكتب\n900000102\tعند الأمانة");
+  const review = buildBaladySyncReview(parsed, transactions, "org-a");
+  assert.equal(review.filter((i) => i.kind === "changed").length, 2);
+
+  const saved = [];
+  const saver = async (item) => { saved.push(item.id); };
+
+  // Parsing/matching alone, no decisions, and reject-all: zero saves.
+  await applyConfirmedBaladyChanges(review, {}, saver);
+  await applyConfirmedBaladyChanges(review, { "900000101": "reject", "900000102": "reject" }, saver);
+  assert.deepEqual(saved, []);
+
+  // Confirming one item saves exactly that one.
+  const result = await applyConfirmedBaladyChanges(review, { "900000102": "confirm" }, saver);
+  assert.deepEqual(saved, ["900000102"]);
+  assert.deepEqual(result.saved, ["900000102"]);
+  assert.ok(result.skipped.includes("900000101"));
+});
+
+test("confirmed-save failures are reported per item, others still save", async () => {
+  const review = [
+    { id: "1", requestNumber: "900000101", kind: "changed" },
+    { id: "2", requestNumber: "900000102", kind: "changed" },
+    { id: "3", requestNumber: "900000103", kind: "unknown_status" },
+  ];
+  const result = await applyConfirmedBaladyChanges(
+    review,
+    { 1: "confirm", 2: "confirm", 3: "confirm" },
+    async (item) => { if (item.id === "1") throw new Error("رفض RLS"); },
+  );
+  assert.deepEqual(result.saved, ["2"]);
+  assert.equal(result.failures.length, 1);
+  assert.match(result.failures[0].message, /RLS/);
+  assert.ok(result.skipped.includes("3"), "unknown status never saves even if confirmed");
+});
+
+test("sync surface asks for no credentials and fetches nothing", async () => {
+  assert.equal(BALADY_PORTAL_URL, "https://balady.gov.sa/");
+  const core = await readFile(
+    new URL("../features/government-transactions/balady-sync-core.mjs", import.meta.url),
+    "utf8",
+  );
+  const executable = core.replace(/\/\/[^^\n]*/g, "");
+  assert.doesNotMatch(executable, /fetch\(|XMLHttpRequest|password|setInterval|cron/i);
+  const view = await readFile(
+    new URL("../features/government-transactions/government-transactions-view.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(view, /تحديث من بلدي/);
+  assert.match(view, /Same-Origin/);
+  assert.match(view, /لا يُحفظ أي شيء قبل تأكيدك/);
+  assert.match(view, /حفظ المؤكد فقط/);
+  assert.doesNotMatch(view, /type="password"/);
+});

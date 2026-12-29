@@ -9,10 +9,12 @@ export const maxDuration = 10
 export async function GET(request: NextRequest) {
   const authorization = request.headers.get('authorization') ?? ''
   const token = authorization.startsWith('Bearer ') ? authorization.slice(7).trim() : ''
-  const organizationId = requestedOrganization(request.headers)
-  if (!token || !organizationId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  // Optional organization selector, same contract as ingestion: membership
+  // is verified by authenticatedDatabase whether or not the header is sent.
+  const organizationId = requestedOrganization(request.headers) ?? undefined
+  if (!token) return NextResponse.json({ error: 'architecture.cad.unauthorized' }, { status: 401 })
   const auth = await authenticatedDatabase(token, organizationId)
-  if (!auth) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!auth) return NextResponse.json({ error: 'architecture.cad.unauthorized' }, { status: 401 })
 
   const gateway = process.env.CAD_GATEWAY_URL?.trim()
   if (!gateway) return NextResponse.json({ error: 'architecture.cad.gateway_not_configured' }, { status: 503 })

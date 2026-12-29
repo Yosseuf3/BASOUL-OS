@@ -8,6 +8,11 @@ const mobileRoot = join(repositoryRoot, "mobile");
 const loadJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const fail = (message, details) => {
   if (details) process.stderr.write(`${details}\n`);
+  // Surface the reason as a CI annotation so the blocker is diagnosable
+  // from the check page without log access.
+  const annotation = String(details ?? message).replace(/%/g, "%25")
+    .replace(/\r/g, "%0D").replace(/\n/g, "%0A").slice(0, 4000);
+  console.error(`::error title=Mobile security audit::${annotation}`);
   console.error(message);
   process.exit(1);
 };
@@ -15,21 +20,26 @@ const manifest = loadJson(join(mobileRoot, "package.json"));
 const packages = loadJson(join(mobileRoot, "package-lock.json")).packages ?? {};
 const app = loadJson(join(mobileRoot, "app.json")).expo ?? {};
 
-// Official node-forge 1.4.5 includes the canonical DigestInfo fix for
-// CVE-2026-85393 (also GHSA-2g46-22mc-6gwp). No local crypto patch.
+// Official node-forge 1.5.0 is the first release fixing the Dec 2026
+// certificate/TLS advisory batch affecting <=1.4.6; pinned by exact
+// override. minimatch 11.0.8 is the first release fixing the moderate
+// DoS/escape advisories affecting the 10.2.6 copy via @expo/fingerprint;
+// scoped override only for that range. No local crypto patch.
 // GHSA-vfj7-8cjw-p6xm was withdrawn on 2026-10-23. Every reported
 // HIGH/CRITICAL fails; there are no allowlists or expiry bypasses.
 const expectedVersions = {
   "node_modules/expo": "57.0.34",
   "node_modules/expo/node_modules/@expo/cli": "57.0.35",
   "node_modules/@expo/code-signing-certificates": "0.0.6",
-  "node_modules/node-forge": "1.4.5",
+  "node_modules/node-forge": "1.5.0",
+  "node_modules/minimatch": "11.0.8",
 };
 for (const [path, version] of Object.entries(expectedVersions)) {
   if (packages[path]?.version !== version) fail(`Unreviewed mobile dependency: ${path}.`);
 }
 if (manifest.dependencies?.expo !== "57.0.34" || manifest.overrides?.zod !== "4.6.6" ||
-    manifest.scripts?.postinstall || manifest.overrides?.["node-forge"]) {
+    manifest.scripts?.postinstall || manifest.overrides?.["node-forge"] !== "1.5.0" ||
+    manifest.overrides?.["minimatch@^10.2.6"] !== "11.0.8") {
   fail("Mobile security dependency or install policy changed.");
 }
 const parentsOf = (name) => Object.entries(packages)
@@ -89,6 +99,10 @@ if (audit.error || audit.status !== 0 || report.error || !counts ||
     Array.isArray(report.vulnerabilities) ||
     !Number.isInteger(counts.high) || !Number.isInteger(counts.critical) ||
     counts.high !== 0 || counts.critical !== 0 || reportedHigh) {
-  fail("Mobile security audit failed: HIGH/CRITICAL finding or incomplete scanner evidence.", audit.stdout);
+  const summary = Object.entries(report.vulnerabilities ?? {})
+    .map(([name, v]) => `${name}@${v.range ?? "?"} ${v.severity} fix=${JSON.stringify(v.fixAvailable)} via=${(v.via ?? []).map((x) => typeof x === "object" ? `${x.title} (${x.url})` : x).join("; ")}`)
+    .join("\n");
+  fail("Mobile security audit failed: HIGH/CRITICAL finding or incomplete scanner evidence.",
+    `counts=${JSON.stringify(counts)} status=${audit.status}\n${summary}\n${audit.stdout}`);
 }
 console.log(`Mobile production dependency audit: 0 HIGH/CRITICAL; ${counts.low ?? 0} LOW, ${counts.moderate ?? 0} MODERATE. No security exceptions.`);
