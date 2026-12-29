@@ -38,6 +38,12 @@ export function normalizeBaladyText(value) {
 // «قيد المراجعة» (office or municipality?), «تحت الإجراء» /
 // «جاري العمل» (where?), «مرفوض» / «ملغي» (final rejection or
 // cancellation is not the same as returned-to-office), «جديد».
+// The dictionary below is calibrated on the owner's real Balady
+// Business export (2026-12-30: 48 distinct statuses over 2,465
+// requests; statuses only, no request data in this repo). Cancelled
+// and rejected wordings (~570 of 2,465) have NO column in the current
+// six-status pipeline, so they deliberately stay unknown_status
+// until the owner decides on adding cancelled/rejected statuses.
 const BALADY_STATUS_PHRASES = [
   // approved, awaiting payment
   ["معتمدة بانتظار السداد", "approved_awaiting_payment"],
@@ -45,6 +51,7 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار سداد الفاتورة", "approved_awaiting_payment"],
   ["بانتظار السداد", "approved_awaiting_payment"],
   ["بانتظار الدفع", "approved_awaiting_payment"],
+  ["بانتظار اتمام عملية الدفع", "approved_awaiting_payment"],
   ["تم إصدار فاتورة السداد", "approved_awaiting_payment"],
   ["إصدار فاتورة", "approved_awaiting_payment"],
   // returned to the office (needs office action again)
@@ -52,6 +59,9 @@ const BALADY_STATUS_PHRASES = [
   ["أعيدت للمكتب", "returned"],
   ["تمت الإعادة للمكتب", "returned"],
   ["مرتجعة للمكتب", "returned"],
+  ["معاد للمكتب الهندسي", "returned"],
+  ["معاد للمكتب", "returned"],
+  ["معاد للتعديل", "returned"],
   ["معادة", "returned"],
   ["مرتجعة", "returned"],
   // at the municipality / authority
@@ -63,6 +73,11 @@ const BALADY_STATUS_PHRASES = [
   ["أرسلت للأمانة", "at_municipality"],
   ["بانتظار اعتماد الأمانة", "at_municipality"],
   ["لدى الجهة المختصة", "at_municipality"],
+  ["الطلب لدى مهندس", "at_municipality"],
+  ["الطلب لدى استقبال", "at_municipality"],
+  ["بانتظار اعتماد البلدية", "at_municipality"],
+  ["موافقة البلدية", "at_municipality"],
+  ["في انتظار الاعتماد", "at_municipality"],
   // inside the engineering office
   ["داخل المكتب", "in_office"],
   ["لدى المكتب الهندسي", "in_office"],
@@ -70,6 +85,10 @@ const BALADY_STATUS_PHRASES = [
   ["تحت الدراسة بالمكتب", "in_office"],
   ["بانتظار استكمال المكتب", "in_office"],
   ["قيد المعالجة بالمكتب", "in_office"],
+  ["مستلم من المكتب الهندسي", "in_office"],
+  ["بانتظار مراجعة المكتب الهندسي", "in_office"],
+  ["في انتظار مراجعة المكتب الهندسي", "in_office"],
+  ["المكتب الهندسي مرحلة التعاقدات", "in_office"],
   // sent to the office, not yet taken in
   ["تم إرسال الطلب إلى المكتب الهندسي", "sent_to_office"],
   ["تم إرسال الطلب للمكتب الهندسي", "sent_to_office"],
@@ -85,6 +104,8 @@ const BALADY_STATUS_PHRASES = [
   // finished, closed request (owner-confirmed 2026-12-30, not assumed)
   ["منتهي", "completed"],
   ["منتهية", "completed"],
+  ["مكتمل", "completed"],
+  ["تم الاستلام", "completed"],
   ["تم إنجاز الطلب", "completed"],
   ["اكتمل الطلب", "completed"],
   ["تم إصدار الرخصة", "completed"],
@@ -178,7 +199,7 @@ export function baladyPasteToText(input) {
     .join("\n");
 }
 
-const REQUEST_NUMBER_RE = /\d{6,15}/g;
+const REQUEST_NUMBER_RE = /(?:[A-Z]{2,4}-\d{4,}|\d{6,15})/gi;
 const STATUS_LABEL_RE = /(?:حالة الطلب|حالة المعاملة|الحالة)\s*[:：]?\s*([^|\t,;،]+)/;
 
 function rawStatusFromLine(line, mapped) {
@@ -205,8 +226,10 @@ function entriesFromDelimitedTable(text) {
   if (numberCol < 0 || statusCol < 0) return null;
   const entries = [];
   for (const row of table.slice(1)) {
-    const number = normalizeBaladyText(row[numberCol] ?? "").replace(/\D/g, "");
-    if (!/^\d{6,15}$/.test(number)) continue;
+    const number = normalizeBaladyText(row[numberCol] ?? "")
+      .replace(/[^0-9a-z-]/g, "")
+      .toUpperCase();
+    if (!/^(?:[A-Z]{2,4}-\d{4,}|\d{6,15})$/.test(number)) continue;
     const rawStatus = String(row[statusCol] ?? "").trim() || null;
     entries.push({
       requestNumber: number,
@@ -241,7 +264,11 @@ export function parseBaladySessionPaste(input) {
       if (!mapped && !rawStatus) continue;
       if (/رقم الطلب|حالة الطلب/.test(line) && !mapped) continue; // header row
       for (const requestNumber of numbers) {
-        found.push({ requestNumber, rawStatus, mappedStatus: mapped?.status ?? null });
+        found.push({
+          requestNumber: requestNumber.toUpperCase(),
+          rawStatus,
+          mappedStatus: mapped?.status ?? null,
+        });
       }
     }
   }
@@ -278,7 +305,7 @@ export function buildBaladySyncReview(parsed, transactions, organizationId) {
     .filter((t) => t.authority === "balady");
   const byNumber = new Map();
   for (const transaction of own) {
-    const key = normalizeBaladyText(transaction.request_number).replace(/\D/g, "");
+    const key = normalizeBaladyText(transaction.request_number).replace(/[^0-9a-z-]/g, "");
     const list = byNumber.get(key) ?? [];
     list.push(transaction);
     byNumber.set(key, list);
@@ -286,7 +313,9 @@ export function buildBaladySyncReview(parsed, transactions, organizationId) {
   const conflictNumbers = new Set((parsed?.conflicts ?? []).map((c) => c.requestNumber));
 
   return (parsed?.entries ?? []).map((entry) => {
-    const matches = byNumber.get(entry.requestNumber) ?? [];
+    const matches = byNumber.get(
+      normalizeBaladyText(entry.requestNumber).replace(/[^0-9a-z-]/g, ""),
+    ) ?? [];
     const base = {
       id: entry.requestNumber,
       requestNumber: entry.requestNumber,

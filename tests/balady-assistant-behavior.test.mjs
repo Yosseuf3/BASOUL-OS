@@ -208,6 +208,30 @@ test("div-card rows map known statuses and surface unknown ones in review", () =
   assert.equal(byNumber["90000000103"].rawStatus, "في مرحلة التدقيق الميداني");
 });
 
+test("div card with a prefixed LMS number and a cancelled badge", () => {
+  const html = `
+    <div>
+      <div><h3>خدمات دمج تجريبية</h3><span>ملغى</span></div>
+      <div>دمج قطع تجريبي LMS-0000001</div>
+      <div>طلب خدمة</div>
+      <div>شركة تجريبية للاستشارات الهندسية</div>
+      <div>أمانة منطقة تجريبية</div>
+      <div>04-01-2027</div>
+    </div>`;
+  const rows = collectBaladyAssistantRows(parseHtml(html));
+  assert.deepEqual(rows, [{ requestNumber: "LMS-0000001", rawStatus: "ملغى" }]);
+  // Cancelled has no pipeline column yet: review shows it unknown.
+  const parsed = parseBaladySessionPaste(
+    decodeBaladyAssistantHash(encodeBaladyAssistantHash(rows)),
+  );
+  const review = buildBaladySyncReview(parsed, [{
+    id: "tx-lms", organization_id: "org-a", authority: "balady",
+    status: "in_office", request_number: "LMS-0000001", owner_name: "مالك تجريبي",
+  }], "org-a");
+  assert.equal(review[0].kind, "unknown_status");
+  assert.equal(review[0].rawStatus, "ملغى");
+});
+
 test("extracted rows flow through the #253 parser, matcher and review unchanged", () => {
   const rows = [
     ...collectBaladyAssistantRows(parseHtml(SYNTHETIC_TABLE)),

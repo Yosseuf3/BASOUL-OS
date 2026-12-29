@@ -62,16 +62,18 @@ export function collectBaladyAssistantRows(doc) {
     cells.forEach(function (cell) {
       if (NOT_A_REQUEST.test(cell) && !NUMBER_LABEL.test(cell)) return;
       var normalized = westernDigits(cell);
-      var matches = normalized.match(/(?<!\d)\d{6,15}(?!\d)/g) || [];
-      matches.forEach(function (number) {
+      var matches = normalized.match(/(?<![0-9A-Za-z-])(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})(?![0-9A-Za-z-])/g) || [];
+      matches.forEach(function (rawNumber) {
+        var number = rawNumber.toUpperCase();
         var labelled = NUMBER_LABEL.test(cell);
         // Unlabelled short numbers are usually dates/codes, not requests.
         if (!labelled && number.length < 9) return;
         if (/^(19|20)\d{6}$/.test(number)) return; // YYYYMMDD date
         if (!labelled && /^05\d{8}$/.test(number)) return; // mobile, not a request
         var score = (labelled ? 100 : 0)
-          + (number.length === 11 ? 30 : number.length === 10 || number.length === 12 ? 20 : 10)
-          + (normalized === number ? 10 : 0);
+          + (number.indexOf("-") !== -1 || number.length === 11 ? 30
+            : number.length === 10 || number.length === 12 ? 20 : 10)
+          + (normalized.toUpperCase() === number ? 10 : 0);
         distinct[number] = true;
         if (!best || score > best.score) best = { number: number, cell: cell, score: score };
       });
@@ -227,16 +229,18 @@ export function collectBaladyRowsFromPage() {
     cells.forEach(function (cell) {
       if (NOT_A_REQUEST.test(cell) && !NUMBER_LABEL.test(cell)) return;
       var normalized = westernDigits(cell);
-      var matches = normalized.match(/(?<!\d)\d{6,15}(?!\d)/g) || [];
-      matches.forEach(function (number) {
+      var matches = normalized.match(/(?<![0-9A-Za-z-])(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})(?![0-9A-Za-z-])/g) || [];
+      matches.forEach(function (rawNumber) {
+        var number = rawNumber.toUpperCase();
         var labelled = NUMBER_LABEL.test(cell);
         // Unlabelled short numbers are usually dates/codes, not requests.
         if (!labelled && number.length < 9) return;
         if (/^(19|20)\d{6}$/.test(number)) return; // YYYYMMDD date
         if (!labelled && /^05\d{8}$/.test(number)) return; // mobile, not a request
         var score = (labelled ? 100 : 0)
-          + (number.length === 11 ? 30 : number.length === 10 || number.length === 12 ? 20 : 10)
-          + (normalized === number ? 10 : 0);
+          + (number.indexOf("-") !== -1 || number.length === 11 ? 30
+            : number.length === 10 || number.length === 12 ? 20 : 10)
+          + (normalized.toUpperCase() === number ? 10 : 0);
         distinct[number] = true;
         if (!best || score > best.score) best = { number: number, cell: cell, score: score };
       });
@@ -345,7 +349,7 @@ export function baladyAssistantRowsToText(rows) {
   return (rows ?? [])
     .slice(0, BALADY_ASSISTANT_MAX_ROWS)
     .map((row) => `${row.requestNumber}\t${String(row.rawStatus ?? "").replace(/[\t\r\n]+/g, " ").trim().slice(0, 80)}`)
-    .filter((line) => /^\d{6,15}\t.+/.test(line))
+    .filter((line) => /^(?:[A-Z]{2,4}-\d{4,}|\d{6,15})\t.+/.test(line))
     .join("\n");
 }
 

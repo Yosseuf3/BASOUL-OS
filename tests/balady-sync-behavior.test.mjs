@@ -55,6 +55,60 @@ test("common Balady wordings map to the six pipeline statuses", () => {
   }
 });
 
+test("real Balady Business wordings (48-status export) map only when clear", () => {
+  // Calibrated 2026-12-30 on the owner's export: 48 distinct statuses
+  // over 2,465 requests. Representative sample; statuses only.
+  const mapped = [
+    ["منتهى", "completed"], ["مكتمل", "completed"], ["الطلب مكتمل", "completed"],
+    ["تم انجاز الطلب", "completed"], ["تم الإستلام", "completed"],
+    ["معاد للمكتب الهندسي من الامانة", "returned"],
+    ["معاد للمكتب الهندسي من شركة الفحص", "returned"],
+    ["معاد للتعديل-المكتب الهندسي", "returned"],
+    ["مستلم من المكتب الهندسي", "in_office"],
+    ["بانتظار مراجعة المكتب الهندسي", "in_office"],
+    ["فى انتظار مراجعة المكتب الهندسى", "in_office"],
+    ["المكتب الهندسي مرحلة التعاقدات", "in_office"],
+    ["الطلب لدى مهندس الرخص الإنشائية", "at_municipality"],
+    ["الطلب لدى مهندس شهادات الاشغال", "at_municipality"],
+    ["الطلب لدى استقبال شهادات الاشغال", "at_municipality"],
+    ["بانتظار اعتماد البلدية", "at_municipality"],
+    ["بانتظار موافقة البلدية/الامانة", "at_municipality"],
+    ["في انتظار الاعتماد", "at_municipality"],
+    ["بانتظار اتمام عملية الدفع", "approved_awaiting_payment"],
+    ["بإنتظار الدفع", "approved_awaiting_payment"],
+  ];
+  for (const [text, status] of mapped) {
+    assert.equal(mapBaladyStatusText(text)?.status, status, text);
+  }
+  // No pipeline column / ambiguous: extracted, shown unknown, never guessed.
+  const unmapped = [
+    "ملغى", "ملغي من الدفاع المدني", "تم رفض الطلب", "تم رفض الطلب من المكتب الهندسي",
+    "الطلب مرفوض", "تم الرفض", "تعذر انجاز الطلب", "مسودة", "تحت الاجراء",
+    "المستفيد", "تم الحل-مسحوب", "تمت الموافقة", "الموافقة المبدئية سارية",
+    "بانتظار اصدار الصكوك", "بانتظار اصدار الهوية العقارية", "بانتظار اصدار وثيقة التأمين",
+    "بانتظار نتائج التفتيش", "في إنتظار الإستلام", "اعادة اختيار المكتب الهندسي",
+    "مهلة تصحيحية", "مشرف إدخال بيانات رخصة قديمة",
+    "رفض أولي - يرجى الإطلاع على التفاصيل في بوابة سلامة",
+    "في إنتظار الكشف - يرجى الإطلاع على التفاصيل في بوابة سلامة",
+  ];
+  for (const text of unmapped) {
+    assert.equal(mapBaladyStatusText(text), null, text);
+  }
+});
+
+test("prefixed request numbers (LMS/LSS merge-split) parse and match", () => {
+  const parsed = parseBaladySessionPaste("LMS-0000001\tمنتهى\nLSS-0000002\tملغى");
+  assert.deepEqual(
+    parsed.entries.map((e) => [e.requestNumber, e.mappedStatus]),
+    [["LMS-0000001", "completed"], ["LSS-0000002", null]],
+  );
+  const review = buildBaladySyncReview(parsed, [
+    tx({ id: "tx-lms", request_number: "LMS-0000001", status: "in_office" }),
+    tx({ id: "tx-lss", request_number: "lss-0000002", status: "in_office" }),
+  ], "org-a");
+  assert.deepEqual(review.map((i) => i.kind), ["changed", "unknown_status"]);
+});
+
 test("ambiguous or unknown statuses are never guessed", () => {
   for (const text of ["معتمد", "معتمدة", "قيد الدراسة", "قيد المراجعة", "تحت الإجراء", "جاري العمل", "مرفوض", "ملغي", "جديد", "في مرحلة التدقيق الميداني", "حالة غريبة", ""]) {
     assert.equal(mapBaladyStatusText(text), null, text);
