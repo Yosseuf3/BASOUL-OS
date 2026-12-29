@@ -25,7 +25,7 @@ export function ProjectsScreen({ projects, onBack }: { projects: Project[]; onBa
 }
 
 function Header({ title, onBack }: { title: string; onBack: () => void }) {
-  return <View style={styles.header}><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity><Text style={styles.title}>{title}</Text></View>;
+  return <View style={styles.header}><Text style={styles.title}>{title}</Text><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity></View>;
 }
 
 const styles = StyleSheet.create({
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   summary: { color: tokens.colors.muted, textAlign: "right", marginTop: tokens.space.sm, marginBottom: tokens.space.lg },
   empty: { color: tokens.colors.muted, textAlign: "center", marginTop: tokens.space.xl },
   card: { backgroundColor: tokens.colors.surface, borderColor: tokens.colors.border, borderWidth: 1, borderRadius: tokens.radius.lg, padding: tokens.space.lg, marginBottom: tokens.space.md },
-  cardTop: { flexDirection: "row-reverse", justifyContent: "space-between", alignItems: "center" },
+  cardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   status: { color: tokens.colors.success, fontWeight: "800" },
   number: { color: tokens.colors.muted, fontSize: 12 },
   name: { color: tokens.colors.text, fontSize: 22, fontWeight: "900", textAlign: "right", marginTop: tokens.space.md },
