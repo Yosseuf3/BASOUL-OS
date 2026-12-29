@@ -1,0 +1,307 @@
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
+import { Screen } from "../../components/Screen";
+import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";
+import type { OrganizationContext } from "../../organizations/context";
+import { hasMobilePermission } from "../../permissions/organization";
+import {
+  applyMobileBaladyDecisions,
+  listMobileGovernmentTransactions,
+} from "../../services/governmentTransactions";
+import { BaladyWebViewScreen } from "./BaladyWebViewScreen";
+// Shared pure cores with the web app (Metro watches the repository root):
+// same labels, status mapping, matching and review gate as PR 253/254.
+import {
+  TRANSACTION_AUTHORITY_LABELS,
+  TRANSACTION_STATUS_LABELS,
+  TRANSACTION_TYPE_LABELS,
+  type GovernmentTransaction,
+} from "../../../../features/government-transactions/government-transactions-core.mjs";
+import type {
+  BaladySyncDecision,
+  BaladySyncReviewItem,
+} from "../../../../features/government-transactions/balady-sync-core.mjs";
+import type { BaladyAssistantRow } from "../../../../features/government-transactions/balady-assistant-core.mjs";
+import { buildBaladyMobileReview } from "../../../../features/government-transactions/balady-mobile-core.mjs";
+
+type Mode = "list" | "balady" | "review";
+
+const KIND_LABELS: Record<BaladySyncReviewItem["kind"], string> = {
+  changed: "تغيّرت",
+  unchanged: "بلا تغيير",
+  unknown_status: "حالة غير معروفة — لن تُحفظ",
+  unmatched: "غير موجودة في معاملاتك — لن تُحفظ",
+  conflict: "تعارض — لن يُحفظ",
+};
+
+export function GovernmentTransactionsScreen({
+  context,
+  onBack,
+}: {
+  context: OrganizationContext;
+  onBack: () => void;
+}) {
+  const [mode, setMode] = useState<Mode>("list");
+  const [transactions, setTransactions] = useState<GovernmentTransaction[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [review, setReview] = useState<BaladySyncReviewItem[] | null>(null);
+  const [decisions, setDecisions] = useState<Record<string, BaladySyncDecision>>({});
+  const [saving, setSaving] = useState(false);
+  const canUpdate = hasMobilePermission(context.role, "update");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setTransactions(await listMobileGovernmentTransactions(context));
+    } catch {
+      setError("تعذر تحميل المعاملات. تحقق من الاتصال ثم حاول مرة أخرى.");
+    } finally {
+      setLoading(false);
+    }
+  }, [context]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  // Rows arrive only from the explicit «قراءة الطلبات» tap inside Balady.
+  // Matching is pure: nothing is saved here — the owner reviews first.
+  function handleRows(rows: BaladyAssistantRow[]) {
+    setReview(buildBaladyMobileReview(rows, transactions, context.organizationId));
+    setDecisions({});
+    setNotice(null);
+    setMode("review");
+  }
+
+  async function saveConfirmed() {
+    if (!review || saving || !canUpdate) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const result = await applyMobileBaladyDecisions(context, transactions, review, decisions);
+      const parts = [`حُفظت ${result.saved.length} حالة مؤكدة.`];
+      if (result.failures.length) {
+        parts.push(
+          `تعذر حفظ: ${result.failures.map((f) => `${f.requestNumber} (${f.message})`).join("، ")}`,
+        );
+      }
+      setNotice(parts.join(" "));
+      setReview(null);
+      setDecisions({});
+      setMode("list");
+      await load();
+    } catch {
+      setError("تعذر الحفظ. لم يُحفظ شيء من هذه المراجعة — حاول مرة أخرى.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (mode === "balady") {
+    return <BaladyWebViewScreen onBack={() => setMode("list")} onRows={handleRows} />;
+  }
+
+  const confirmedCount = review
+    ? review.filter((item) => item.kind === "changed" && decisions[item.id] === "confirm").length
+    : 0;
+
+  return (
+    <Screen>
+      <View style={styles.headerRow}>
+        <View style={{ flex: 1, marginEnd: tokens.space.md }}>
+          {/* Approved lockup artwork unchanged; lighten blend drops its
+              near-black backdrop so the logo melts into the screen. */}
+          <View style={{ alignSelf: "flex-start", mixBlendMode: "lighten" }}>
+            <Image
+              source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup.png")}
+              style={{ width: 220, height: 42 }}
+              resizeMode="contain"
+              accessible
+              accessibilityLabel="BASOUL OS"
+            />
+          </View>
+          <Text style={styles.title}>المعاملات الحكومية</Text>
+          <Text style={styles.subtitle}>{context.name}</Text>
+        </View>
+        <TouchableOpacity
+          accessibilityRole="button"
+          accessibilityLabel="رجوع"
+          onPress={onBack}
+          style={styles.backButton}
+        >
+          <Text style={styles.backText}>‹ رجوع</Text>
+        </TouchableOpacity>
+      </View>
+
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {notice ? <Text style={styles.notice}>{notice}</Text> : null}
+
+      {mode === "review" && review ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>ما تغيّر — راجع قبل الحفظ</Text>
+          <Text style={styles.body}>
+            هذه الحالات قُرئت من صفحة بلدي بضغطتك. لم يُحفظ شيء بعد: أكّد كل تغيير تريده،
+            وما لم تؤكده أو رفضته لن يُحفظ. الحالات غير المعروفة لا تُخمّن ولا تُحفظ.
+          </Text>
+          {review.map((item) => (
+            <YvlCard key={item.id} style={styles.card}>
+              <View style={styles.cardTop}>
+                <Text style={styles.requestNumber}>{item.requestNumber}</Text>
+                <YvlBadge
+                  tone={
+                    item.kind === "changed"
+                      ? "warning"
+                      : item.kind === "unchanged"
+                        ? "success"
+                        : "danger"
+                  }
+                >
+                  {KIND_LABELS[item.kind]}
+                </YvlBadge>
+              </View>
+              {item.ownerName ? <Text style={styles.body}>{item.ownerName}</Text> : null}
+              {item.kind === "changed" && item.currentStatus && item.mappedStatus ? (
+                <Text style={styles.change}>
+                  {TRANSACTION_STATUS_LABELS[item.currentStatus]} ←{" "}
+                  {TRANSACTION_STATUS_LABELS[item.mappedStatus]}
+                </Text>
+              ) : null}
+              {item.kind === "unchanged" && item.currentStatus ? (
+                <Text style={styles.body}>
+                  بلا تغيير — {TRANSACTION_STATUS_LABELS[item.currentStatus]}
+                </Text>
+              ) : null}
+              {item.rawStatus ? (
+                <Text style={styles.raw}>نص بلدي: «{item.rawStatus}»</Text>
+              ) : null}
+              {item.kind === "changed" ? (
+                <View style={styles.decisionRow}>
+                  <YvlButton
+                    tone={decisions[item.id] === "confirm" ? "accent" : "neutral"}
+                    onPress={() =>
+                      setDecisions((prev) => ({ ...prev, [item.id]: "confirm" }))
+                    }
+                    accessibilityLabel={`تأكيد تغيير الطلب ${item.requestNumber}`}
+                    style={styles.decisionButton}
+                  >
+                    <Text style={styles.decisionText}>تأكيد</Text>
+                  </YvlButton>
+                  <YvlButton
+                    tone={decisions[item.id] === "reject" ? "danger" : "neutral"}
+                    onPress={() =>
+                      setDecisions((prev) => ({ ...prev, [item.id]: "reject" }))
+                    }
+                    accessibilityLabel={`رفض تغيير الطلب ${item.requestNumber}`}
+                    style={styles.decisionButton}
+                  >
+                    <Text style={styles.decisionText}>رفض</Text>
+                  </YvlButton>
+                </View>
+              ) : null}
+            </YvlCard>
+          ))}
+          {!canUpdate ? (
+            <Text style={styles.body}>دورك الحالي للاطّلاع فقط — الحفظ غير متاح.</Text>
+          ) : null}
+          <YvlButton
+            onPress={() => void saveConfirmed()}
+            disabled={confirmedCount === 0 || !canUpdate}
+            loading={saving}
+            accessibilityLabel="حفظ الحالات المؤكدة فقط"
+            style={styles.primaryButton}
+          >
+            <Text style={styles.primaryText}>حفظ المؤكد ({confirmedCount})</Text>
+          </YvlButton>
+          <YvlButton
+            tone="neutral"
+            onPress={() => {
+              setReview(null);
+              setDecisions({});
+              setMode("list");
+            }}
+            accessibilityLabel="إلغاء المراجعة دون حفظ"
+          >
+            <Text style={styles.decisionText}>إلغاء دون حفظ</Text>
+          </YvlButton>
+        </View>
+      ) : (
+        <View style={styles.section}>
+          <YvlButton
+            onPress={() => setMode("balady")}
+            accessibilityLabel="تحديث من بلدي"
+            style={styles.primaryButton}
+          >
+            <Text style={styles.primaryText}>تحديث من بلدي</Text>
+          </YvlButton>
+          <Text style={styles.body}>
+            يفتح بلدي داخل التطبيق لتسجّل دخولك بنفسك، ثم تقرأ حالات طلباتك بضغطة صريحة
+            وتراجع «ما تغيّر» قبل أي حفظ.
+          </Text>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitleInline}>معاملاتك</Text>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="تحديث القائمة"
+              onPress={() => void load()}
+              style={styles.refreshButton}
+            >
+              <Text style={styles.refreshText}>{loading ? "…" : "تحديث"}</Text>
+            </TouchableOpacity>
+          </View>
+          {loading ? (
+            <ActivityIndicator color={tokens.colors.accentText} size="large" />
+          ) : transactions.length === 0 ? (
+            <Text style={styles.body}>لا توجد معاملات حكومية في هذه المنظمة بعد.</Text>
+          ) : (
+            transactions.map((transaction) => (
+              <YvlCard key={transaction.id} style={styles.card}>
+                <View style={styles.cardTop}>
+                  <Text style={styles.requestNumber}>{transaction.request_number}</Text>
+                  <YvlBadge tone={transaction.status === "returned" ? "danger" : "neutral"}>
+                    {TRANSACTION_STATUS_LABELS[transaction.status]}
+                  </YvlBadge>
+                </View>
+                <Text style={styles.body}>
+                  {TRANSACTION_AUTHORITY_LABELS[transaction.authority]} ·{" "}
+                  {TRANSACTION_TYPE_LABELS[transaction.type]}
+                  {transaction.owner_name ? ` · ${transaction.owner_name}` : ""}
+                </Text>
+              </YvlCard>
+            ))
+          )}
+        </View>
+      )}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  headerRow: { flexDirection: "row", alignItems: "flex-start", marginTop: tokens.space.md },
+  title: { color: tokens.colors.textPrimary, fontSize: 28, fontWeight: "900", textAlign: "right", marginTop: 6 },
+  subtitle: { color: tokens.colors.muted, textAlign: "right", marginTop: 4 },
+  backButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: tokens.space.sm },
+  backText: { color: tokens.colors.accentText, fontWeight: "800", fontSize: 16 },
+  section: { gap: tokens.space.md, marginTop: tokens.space.lg },
+  sectionTitle: { color: tokens.colors.textPrimary, fontSize: 21, fontWeight: "900", textAlign: "right" },
+  sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: tokens.space.md },
+  sectionTitleInline: { color: tokens.colors.textPrimary, fontSize: 19, fontWeight: "900", textAlign: "right" },
+  refreshButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: tokens.space.sm },
+  refreshText: { color: tokens.colors.accentText, fontWeight: "800" },
+  body: { color: tokens.colors.textSecondary, textAlign: "right", lineHeight: 22 },
+  error: { color: tokens.colors.danger, textAlign: "right", lineHeight: 22, marginTop: tokens.space.md },
+  notice: { color: tokens.colors.success, textAlign: "right", lineHeight: 22, marginTop: tokens.space.md },
+  card: { gap: tokens.space.sm },
+  cardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  requestNumber: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 17, writingDirection: "ltr" },
+  change: { color: tokens.colors.textPrimary, fontWeight: "800", textAlign: "right", fontSize: 16, lineHeight: 24 },
+  raw: { color: tokens.colors.muted, textAlign: "right", lineHeight: 21 },
+  decisionRow: { flexDirection: "row", gap: tokens.space.md },
+  decisionButton: { flex: 1, minHeight: 48 },
+  decisionText: { color: tokens.colors.textPrimary, fontWeight: "800" },
+  primaryButton: { minHeight: 54 },
+  primaryText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 17 },
+});
