@@ -65,7 +65,7 @@ type CadDoorSwingRecord = {
 
 export function isCadPascalScene(scene: ArchitectureScene | null | undefined) {
   const source = scene?.metadata?.source
-  return typeof source === 'string' && source.startsWith('cad-pascal-') && scene?.metadata?.cadGeometryReady === true
+  return typeof source === 'string' && (source.startsWith('cad-pascal-') || source.startsWith('pdf-pascal-')) && scene?.metadata?.cadGeometryReady === true
 }
 
 export function PascalRuntimeViewer({
@@ -102,7 +102,9 @@ export function PascalRuntimeViewer({
           <h3>3D Runtime</h3>
         </div>
         <div className="bx-hero-tags">
-          <span className="bx-chip">CAD PROVENANCE · VERIFIED</span>
+          {String(activeScene.metadata?.source ?? '').startsWith('pdf-pascal-')
+            ? <span className="bx-chip">PDF CONFIRMED ELEMENTS · GATE VERIFIED</span>
+            : <span className="bx-chip">CAD PROVENANCE · VERIFIED</span>}
           <span className="bx-chip">DIRECT SELECT · LIVE</span>
           <span className="bx-chip">{ready ? 'SCENE · READY' : 'SCENE · LOADING'}</span>
         </div>

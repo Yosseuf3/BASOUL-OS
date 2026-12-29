@@ -17,7 +17,10 @@ import type { ArchitectureScene } from "@/packages/architecture-engine/src";
  */
 export function isCadPascalScene(scene: ArchitectureScene | null | undefined) {
   const source = scene?.metadata?.source;
-  return typeof source === "string" && source.startsWith("cad-pascal-") && scene?.metadata?.cadGeometryReady === true;
+  // cad-pascal-*: DWG/DXF path. pdf-pascal-*: human-confirmed PDF
+  // elements materialized through the same Floor Graph gate; both must
+  // carry cadGeometryReady from that gate, nothing else renders.
+  return typeof source === "string" && (source.startsWith("cad-pascal-") || source.startsWith("pdf-pascal-")) && scene?.metadata?.cadGeometryReady === true;
 }
 
 export const PascalRuntimeViewer = dynamic(
