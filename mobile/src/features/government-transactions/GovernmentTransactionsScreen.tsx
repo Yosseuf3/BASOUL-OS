@@ -11,7 +11,7 @@ import {
 } from "../../services/governmentTransactions";
 import { BaladyWebViewScreen } from "./BaladyWebViewScreen";
 // Shared pure cores with the web app (Metro watches the repository root):
-// same labels, status mapping, matching and review gate as #253/#254.
+// same labels, status mapping, matching and review gate as PR 253/254.
 import {
   TRANSACTION_AUTHORITY_LABELS,
   TRANSACTION_STATUS_LABELS,

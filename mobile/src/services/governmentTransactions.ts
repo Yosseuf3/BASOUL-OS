@@ -1,7 +1,7 @@
 import { supabase } from "../config/supabase";
 import type { OrganizationContext } from "../organizations/context";
 // Shared pure cores with the web app (Metro watches the repository root):
-// the same status mapping, matching and human-review gate as #253/#254 —
+// the same status mapping, matching and human-review gate as PR 253/254 —
 // no second implementation to drift.
 import {
   onlyOwnOrganization,
@@ -42,7 +42,7 @@ export async function listMobileGovernmentTransactions(
  * Persist ONLY the Balady changes the owner explicitly confirmed in the
  * «ما تغيّر» review. Extraction/matching never reach this function, and
  * undecided, rejected, unknown-status, unmatched and conflict items are
- * skipped by applyConfirmedBaladyChanges (the single #253 gate). Each
+ * skipped by applyConfirmedBaladyChanges (the single PR 253 gate). Each
  * save is a status-only, organization-scoped update; the existing
  * database triggers log the event, exactly as on the web.
  */
