@@ -11,6 +11,12 @@ import {
   type GovernmentTransactionEvent,
   type GovernmentTransactionInput,
 } from "./government-transactions-core.mjs";
+import {
+  applyConfirmedBaladyChanges,
+  type BaladySyncDecision,
+  type BaladySyncReviewItem,
+} from "./balady-sync-core.mjs";
+
 
 export type OrganizationMember = {
   organization_id: string;
@@ -263,4 +269,35 @@ export function memberLabel(context: GovernmentWorkspaceContext, userId: string 
     owner: "مالك", admin: "مدير", member: "مهندس", viewer: "مشاهد",
   };
   return member ? `${roleLabels[member.role]} · ${userId.slice(0, 6)}` : `عضو سابق · ${userId.slice(0, 6)}`;
+}
+/**
+ * Persist ONLY the Balady-sync changes the owner explicitly confirmed in
+ * the review screen. Parsing/matching never reach this function, and
+ * undecided or rejected items are skipped by applyConfirmedBaladyChanges.
+ * Each save goes through updateGovernmentTransaction (organization-scoped,
+ * validated, event-logged by the existing triggers).
+ */
+export async function applyBaladySyncDecisions(
+  context: GovernmentWorkspaceContext,
+  transactions: GovernmentTransaction[],
+  review: BaladySyncReviewItem[],
+  decisions: Record<string, BaladySyncDecision>,
+  projectIds: string[],
+): Promise<{ saved: string[]; skipped: string[]; failures: { id: string; requestNumber: string; message: string }[] }> {
+  const byId = new Map(transactions.map((t) => [t.id, t]));
+  return applyConfirmedBaladyChanges(review, decisions, async (item) => {
+    const transaction = item.transactionId ? byId.get(item.transactionId) : undefined;
+    if (!transaction || !item.mappedStatus) {
+      throw new Error("المعاملة غير موجودة في هذه المنظمة.");
+    }
+    if (transaction.organization_id !== context.organizationId) {
+      throw new Error("المعاملة ليست في منظمتك.");
+    }
+    await updateGovernmentTransaction(
+      context,
+      transaction.id,
+      { ...transaction, status: item.mappedStatus },
+      projectIds,
+    );
+  });
 }

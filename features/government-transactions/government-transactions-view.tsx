@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle, Building2, CheckCircle2, ClipboardList, Clock3, ExternalLink,
-  FileText, History, Landmark, Paperclip, Plus, RefreshCw, Search, Trash2, Upload, Users, X,
+  Check, FileText, History, Landmark, Paperclip, Plus, RefreshCw, Search, Trash2, Upload, Users, X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { Project } from "@/lib/types";
@@ -22,12 +22,16 @@ import {
   type GovernmentTransactionInput, type GovernmentTransactionStatus,
 } from "./government-transactions-core.mjs";
 import {
-  createGovernmentTransaction, deleteGovernmentTransaction, deleteTransactionAttachment,
+  applyBaladySyncDecisions, createGovernmentTransaction, deleteGovernmentTransaction, deleteTransactionAttachment,
   importGovernmentTransactions, listGovernmentTransactions, listMyTasks,
   listTransactionAttachments, listTransactionEvents, loadGovernmentContext, memberLabel,
   saveTransactionAttachment, updateGovernmentTransaction,
   type GovernmentWorkspaceContext, type MyTask,
 } from "./government-transaction-service";
+import {
+  BALADY_PORTAL_URL, buildBaladySyncReview, parseBaladySessionPaste,
+  type BaladySyncDecision, type BaladySyncReviewItem,
+} from "./balady-sync-core.mjs";
 import styles from "./government-transactions.module.css";
 
 type Tab = "board" | "mine" | "my-tasks";
@@ -66,6 +70,10 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   const [csvText, setCsvText] = useState("");
   const [csvResult, setCsvResult] = useState<{ rows: GovernmentTransactionInput[]; errors: { line: number; message: string }[] } | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
+  const [syncOpen, setSyncOpen] = useState(false);
+  const [syncText, setSyncText] = useState("");
+  const [syncReview, setSyncReview] = useState<BaladySyncReviewItem[] | null>(null);
+  const [syncDecisions, setSyncDecisions] = useState<Record<string, BaladySyncDecision>>({});
 
   const projectIds = useMemo(() => projects.map((p) => p.id), [projects]);
   const selected = transactions.find((t) => t.id === selectedId) ?? null;
@@ -184,6 +192,38 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
     }, "اكتمل استيراد المعاملات.");
   }
 
+  // Balady session sync: parse + match only. Nothing is saved here; the
+  // owner confirms or rejects each changed item in the review list, and
+  // only confirmed items are persisted by saveConfirmedSync below.
+  function analyzeSync(text: string) {
+    setSyncText(text);
+    if (!context) { setSyncReview(null); return; }
+    const parsed = parseBaladySessionPaste(text);
+    setSyncReview(buildBaladySyncReview(parsed, transactions, context.organizationId));
+    setSyncDecisions({});
+  }
+
+  const confirmedSyncCount = (syncReview ?? [])
+    .filter((item) => item.kind === "changed" && syncDecisions[item.id] === "confirm").length;
+
+  async function saveConfirmedSync() {
+    if (!context || !syncReview || confirmedSyncCount === 0) return;
+    await run(async () => {
+      const result = await applyBaladySyncDecisions(
+        context, transactions, syncReview, syncDecisions, projectIds,
+      );
+      if (result.failures.length) {
+        throw new Error(
+          `حُفظت ${result.saved.length} حالة مؤكدة، وفشلت ${result.failures.length}: `
+          + result.failures.map((f) => `${f.requestNumber} (${f.message})`).join("؛ "),
+        );
+      }
+      setSyncText("");
+      setSyncReview(null);
+      setSyncDecisions({});
+    }, `حُفظت ${confirmedSyncCount} حالة مؤكدة من بلدي.`);
+  }
+
   if (loading && !context) {
     return <section className={styles.panel}><p className={styles.muted}>جارٍ تحميل المعاملات الحكومية…</p></section>;
   }
@@ -198,9 +238,19 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
             متابعة يدوية لمعاملات بلدي والجهات داخل منظمتك فقط — بلا تكامل رسمي وبلا بيانات دخول.
           </p>
         </div>
-        <button type="button" className={styles.ghostButton} onClick={() => void load()} disabled={loading}>
-          <RefreshCw size={16} /> تحديث
-        </button>
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.primaryButton}
+            onClick={() => setSyncOpen((open) => !open)}
+            aria-expanded={syncOpen}
+          >
+            <RefreshCw size={16} /> تحديث من بلدي
+          </button>
+          <button type="button" className={styles.ghostButton} onClick={() => void load()} disabled={loading}>
+            <RefreshCw size={16} /> تحديث القائمة
+          </button>
+        </div>
       </header>
 
       {error && <div className={styles.error} role="alert"><AlertTriangle size={17} /> {error}</div>}
@@ -347,6 +397,115 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
               </div>
             )}
           </details>
+
+          {syncOpen && (
+            <section className={styles.syncBox} aria-label="تحديث الحالات من بلدي">
+              <strong><Landmark size={16} /> تحديث من بلدي — بجلسة دخولك أنت</strong>
+              <ol className={styles.syncSteps}>
+                <li>
+                  افتح بلدي في تبويب جديد وسجّل دخولك بنفسك إن طُلب (نفاذ/رمز التحقق يبقيان في بلدي،
+                  ولا يطلبهما هذا النظام ولا يخزّنهما أبداً):{" "}
+                  <a href={BALADY_PORTAL_URL} target="_blank" rel="noreferrer noopener" className={styles.baladyLink}>
+                    <ExternalLink size={14} /> فتح بلدي في تبويب جديد
+                  </a>
+                </li>
+                <li>في صفحة «طلباتي» ببلدي، انسخ قائمة الطلبات (أو صدّر ملفاً إن أتاح بلدي ذلك)، ثم الصقها هنا أو ارفع الملف.</li>
+                <li>راجع «ما تغيّر» بنداً بنداً: أكّد أو ارفض كل تغيير. لا يُحفظ أي شيء قبل تأكيدك، ولا حفظ تلقائياً أبداً.</li>
+              </ol>
+              <p className={styles.muted}>
+                بصراحة تقنية: المتصفح لا يستطيع قراءة تبويب بلدي مباشرة (سياسة نفس الأصل Same-Origin)،
+                لذلك اللصق/الرفع هو جسر جلستك الحالية؛ ومساعد متصفح أو إضافة خطوة لاحقة إن أردتها.
+                لا سحب خلفي ولا تحديث مجدول: القراءة من جلستك الحاضرة وبفعلك الصريح فقط،
+                والمحتوى الملصق لا يُخزَّن — يُحلَّل في متصفحك لمطابقة الأرقام فقط.
+              </p>
+              <input
+                type="file"
+                accept=".html,.htm,.txt,.csv,.tsv,text/html,text/plain,text/csv"
+                aria-label="ملف مُصدّر من بلدي"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void file.text().then(analyzeSync);
+                }}
+              />
+              <textarea
+                value={syncText}
+                onChange={(e) => analyzeSync(e.target.value)}
+                placeholder={"الصق هنا محتوى صفحة قائمة الطلبات من بلدي (نص أو HTML)…\nمثال: 900000101\tمعادة للمكتب"}
+                rows={5}
+                aria-label="محتوى قائمة طلبات بلدي"
+              />
+              {syncReview && (
+                <div className={styles.syncReview} aria-label="مراجعة ما تغيّر من بلدي">
+                  <p>
+                    متغيّرة: <strong>{syncReview.filter((i) => i.kind === "changed").length}</strong>
+                    {" · "}بلا تغيير: {syncReview.filter((i) => i.kind === "unchanged").length}
+                    {" · "}حالة غير معروفة: {syncReview.filter((i) => i.kind === "unknown_status").length}
+                    {" · "}غير موجودة عندنا: {syncReview.filter((i) => i.kind === "unmatched").length}
+                    {" · "}متعارضة: {syncReview.filter((i) => i.kind === "conflict").length}
+                  </p>
+                  {syncReview.length === 0 && (
+                    <p className={styles.muted}>لم يُستخرج أي رقم طلب بحالة من المحتوى الملصق. تأكد أنك نسخت قائمة الطلبات نفسها.</p>
+                  )}
+                  <ul className={styles.syncList}>
+                    {syncReview.map((item) => (
+                      <li key={item.id} className={styles.syncItem}>
+                        <div>
+                          <strong>{item.requestNumber}</strong>
+                          {item.ownerName ? <small> · {item.ownerName}</small> : null}
+                          <small className={styles.muted}> نص بلدي: «{item.rawStatus ?? "—"}»</small>
+                          <div>
+                            {item.kind === "changed" && item.currentStatus && item.mappedStatus && (
+                              <span>{TRANSACTION_STATUS_LABELS[item.currentStatus]} ← {TRANSACTION_STATUS_LABELS[item.mappedStatus]}</span>
+                            )}
+                            {item.kind === "unchanged" && item.currentStatus && (
+                              <span className={styles.muted}>بلا تغيير — {TRANSACTION_STATUS_LABELS[item.currentStatus]}</span>
+                            )}
+                            {item.kind === "unknown_status" && (
+                              <span className={styles.deadlineWarn}>حالة غير معروفة — لن تُخمَّن ولن تُحفظ؛ حدّثها يدوياً إن لزم.</span>
+                            )}
+                            {item.kind === "unmatched" && (
+                              <span className={styles.muted}>غير موجودة في معاملات منظمتك — لن تُنشأ تلقائياً.</span>
+                            )}
+                            {item.kind === "conflict" && (
+                              <span className={styles.deadlineWarn}>تعارض (حالتان لنفس الرقم أو رقم مكرر عندنا) — لن تُحفظ.</span>
+                            )}
+                          </div>
+                        </div>
+                        {item.kind === "changed" && (
+                          <div className={styles.syncDecision}>
+                            <button
+                              type="button"
+                              className={syncDecisions[item.id] === "confirm" ? styles.primaryButton : styles.ghostButton}
+                              aria-pressed={syncDecisions[item.id] === "confirm"}
+                              onClick={() => setSyncDecisions({ ...syncDecisions, [item.id]: "confirm" })}
+                            >
+                              <Check size={15} /> تأكيد
+                            </button>
+                            <button
+                              type="button"
+                              className={syncDecisions[item.id] === "reject" ? styles.dangerButton : styles.ghostButton}
+                              aria-pressed={syncDecisions[item.id] === "reject"}
+                              onClick={() => setSyncDecisions({ ...syncDecisions, [item.id]: "reject" })}
+                            >
+                              <X size={15} /> رفض
+                            </button>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className={styles.primaryButton}
+                    disabled={saving || confirmedSyncCount === 0}
+                    onClick={() => void saveConfirmedSync()}
+                  >
+                    حفظ المؤكد فقط ({confirmedSyncCount})
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
 
           {unplaced > 0 && <div className={styles.error} role="alert">توجد {unplaced} معاملة بحالة غير معروفة لم تظهر في اللوحة.</div>}
 
