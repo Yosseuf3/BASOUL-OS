@@ -500,8 +500,8 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                 <p className={styles.muted}>
                   بعد التثبيت تصبح الخطوات: «تحديث من بلدي» هنا يفتح بلدي أعمال ← تسجّل دخولك
                   بنفسك وتدخل «طلباتي» ← تضغط أيقونة الإضافة وزر القراءة فيها ← تصل
-                  الطلبات إلى مراجعة «ما تغيّر» هنا. بلا نسخ ولا لصق، ولا يُحفظ شيء
-                  قبل تأكيدك.
+                  الطلبات إلى مراجعة «ما تغيّر» هنا. بلا نسخ ولا لصق،
+                  ولا يُحفظ أي شيء قبل تأكيدك.
                 </p>
                 <div className={styles.extensionVisual} aria-hidden="true">
                   <div className={styles.extensionVisualCard}>
