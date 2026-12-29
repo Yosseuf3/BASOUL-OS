@@ -11,8 +11,8 @@
 
 import { onlyOwnOrganization, parseCsv } from "./government-transactions-core.mjs";
 
-/** Official Balady portal home; opened in a new tab in the owner's session. */
-export const BALADY_PORTAL_URL = "https://balady.gov.sa/";
+/** Balady Business (بلدي أعمال) login, as provided by the owner; opened in his session. */
+export const BALADY_PORTAL_URL = "https://ssoapp.balady.gov.sa/Account/Login";
 
 /** Convert Arabic-Indic / Eastern digits and unify Arabic letter forms. */
 export function normalizeBaladyText(value) {

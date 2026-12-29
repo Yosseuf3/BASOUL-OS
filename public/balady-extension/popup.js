@@ -9,7 +9,7 @@ import {
   isBaladyHostname,
 } from "./extractor.mjs";
 
-const BALADY_PORTAL_URL = "https://balady.gov.sa/";
+const BALADY_PORTAL_URL = "https://ssoapp.balady.gov.sa/Account/Login";
 
 const statusEl = document.getElementById("status");
 const notBaladyEl = document.getElementById("state-not-balady");

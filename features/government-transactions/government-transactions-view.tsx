@@ -702,7 +702,7 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                       افتح بلدي وسجّل دخولك بنفسك إن طُلب (نفاذ/رمز التحقق يبقيان في بلدي،
                       ولا يطلبهما هذا النظام ولا يخزّنهما أبداً):{" "}
                       <a href={BALADY_PORTAL_URL} target="_blank" rel="noreferrer noopener" className={styles.baladyLink}>
-                        <ExternalLink size={14} /> فتح بلدي في تبويب جديد
+                        <ExternalLink size={14} /> فتح بلدي أعمال في تبويب جديد
                       </a>
                     </li>
                     <li>في صفحة «طلباتي» ببلدي، اضغط «تحديث بلدي في OS» في شريط المفضلة. سيقرأ المساعد أرقام الطلبات وحالاتها الظاهرة فقط، ويفتح OS هنا على شاشة مراجعة «ما تغيّر» — بلا نسخ ولا لصق.</li>
