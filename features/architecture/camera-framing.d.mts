@@ -12,6 +12,8 @@ export interface CameraFraming {
   fill: { x: number; y: number }
 }
 
+export const FRAME_FOV_DEGREES: number
+
 export function computeCameraFraming(
   bounds: CameraFramingBounds,
   aspect: number,

@@ -12,7 +12,7 @@ import { CameraControls, Text, TransformControls, type CameraControlsImpl } from
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useThree } from '@react-three/fiber'
 import type { Group } from 'three'
-import { computeCameraFraming } from './camera-framing.mjs'
+import { computeCameraFraming, FRAME_FOV_DEGREES } from './camera-framing.mjs'
 import type { ArchitectureScene } from '../../packages/architecture-engine/src/index'
 import { editableElementAnchor, translateEditableElement } from './pascal-scene-editing'
 import { ensurePascalBuiltins } from './pascal-bootstrap'
@@ -292,33 +292,64 @@ function BasoulCamera({ sceneKey, scene, ready }: { sceneKey: string; scene: Arc
   const controls = useRef<CameraControlsImpl>(null)
   const inputDragging = useViewer((state) => state.inputDragging)
   const bounds = useMemo(() => scenePlanBounds(scene), [scene])
-  // The Pascal Viewer owns the default camera (PerspectiveCamera at
-  // [10, 10, 10]); if that camera instance is replaced, drei recreates
-  // CameraControls bound to the new camera and any earlier framing is
-  // lost, leaving the building (centred ~2944 m from the origin in
-  // TEST.dwg) as a speck. Depend on the camera identity and viewport
-  // size so framing re-applies whenever either changes, not only on
-  // scene/ready changes.
+  // The Pascal Viewer owns the default camera; if that camera instance
+  // is replaced, drei recreates CameraControls bound to the new camera
+  // and any earlier framing is lost. Depend on the camera identity and
+  // viewport size so framing re-applies whenever either changes.
   const camera = useThree((state) => state.camera)
   const size = useThree((state) => state.size)
+  const getThree = useThree((state) => state.get)
+  // Once the user grabs the camera, scheduled reframing must stop
+  // fighting them for this scene.
+  const userMoved = useRef(false)
 
   useEffect(() => {
-    let cancelled = false
-    const frame = requestAnimationFrame(() => {
-      if (cancelled || !controls.current) return
+    userMoved.current = false
+  }, [sceneKey])
+
+  useEffect(() => {
+    const element = getThree().gl.domElement
+    const markMoved = () => { userMoved.current = true }
+    element.addEventListener('pointerdown', markMoved)
+    element.addEventListener('wheel', markMoved, { passive: true })
+    return () => {
+      element.removeEventListener('pointerdown', markMoved)
+      element.removeEventListener('wheel', markMoved)
+    }
+  }, [getThree])
+
+  useEffect(() => {
+    // Live v2 check: a fresh upload framed at ~40% width / ~74% height,
+    // but the same scene loaded from save framed at ~28% / ~52%
+    // (ratio ~0.70 in both axes). The saved scene JSON is stored and
+    // returned verbatim by the API, so bounds are identical; the gap
+    // is camera timing/state on first mount (saved load) versus an
+    // already-mounted viewer (fresh upload): framing computed for one
+    // fov/aspect, then rendered by a camera with another, or
+    // overridden after our single rAF application. Two defences:
+    // 1. Pin the rendering camera fov to FRAME_FOV_DEGREES, the exact
+    //    value framing is computed for (a 50->75 degree mismatch alone
+    //    shrinks fill to 0.61, matching the saved-load observation).
+    // 2. Re-apply on a settle schedule, reading the latest camera and
+    //    viewport size at apply time instead of effect-closure values,
+    //    so a late camera swap, layout settle or viewer opening pose
+    //    cannot leave the smaller framing in place.
+    const applyFraming = () => {
+      if (userMoved.current || !controls.current) return
+      const state = getThree()
+      const activeCamera = state.camera as typeof state.camera & { fov?: number; updateProjectionMatrix?: () => void }
+      if (typeof activeCamera.fov === 'number' && activeCamera.fov !== FRAME_FOV_DEGREES) {
+        activeCamera.fov = FRAME_FOV_DEGREES
+        activeCamera.updateProjectionMatrix?.()
+      }
       if (!bounds) {
         void controls.current.setLookAt(12, 9, 12, 4, 1.4, 3, false)
         return
       }
       // Do NOT use camera-controls fitToBox here: its padding is in
-      // world units (24 = +48 m of fit box) and it rounds the camera
-      // angles to the nearest axis, collapsing the isometric view into
-      // a side elevation. That combination rendered the 25.8 x 32.8 m
-      // TEST.dwg building at ~15-20% width and ~5% height in
-      // production. computeCameraFraming fits the plan box directly.
-      const aspect = size.height > 0 ? size.width / size.height : 1
-      const fov = 'fov' in camera && typeof camera.fov === 'number' ? camera.fov : 50
-      const framing = computeCameraFraming(bounds, aspect, fov)
+      // world units and it rounds camera angles to the nearest axis.
+      const aspect = state.size.height > 0 ? state.size.width / state.size.height : 1
+      const framing = computeCameraFraming(bounds, aspect, FRAME_FOV_DEGREES)
       void controls.current.setLookAt(
         framing.position.x,
         framing.position.y,
@@ -328,12 +359,14 @@ function BasoulCamera({ sceneKey, scene, ready }: { sceneKey: string; scene: Arc
         framing.target.z,
         false,
       )
-    })
-    return () => {
-      cancelled = true
-      cancelAnimationFrame(frame)
     }
-  }, [bounds, sceneKey, ready, camera, size.width, size.height])
+    const frame = requestAnimationFrame(applyFraming)
+    const timers = [200, 600, 1200].map((delay) => setTimeout(applyFraming, delay))
+    return () => {
+      cancelAnimationFrame(frame)
+      for (const timer of timers) clearTimeout(timer)
+    }
+  }, [bounds, sceneKey, ready, camera, size.width, size.height, getThree])
 
   return <CameraControls ref={controls} makeDefault enabled={!inputDragging} />
 }
