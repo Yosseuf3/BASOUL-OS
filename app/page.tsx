@@ -23,6 +23,7 @@ import { WorkspaceSwitcher } from "@/components/shell/workspace-switcher";
 import { AdministrationView } from "@/features/administration/administration-view";
 import { GovernmentTransactionsView } from "@/features/government-transactions/government-transactions-view";
 import { loadGovernmentContext, type OrganizationMember } from "@/features/government-transactions/government-transaction-service";
+import { BALADY_ASSISTANT_HASH_PREFIX } from "@/features/government-transactions/balady-assistant-core.mjs";
 import { acceptPendingInvitations } from "@/lib/organizations/administration";
 import { QuickCreate } from "@/components/commands/quick-create";
 import type { QuickCreateTarget, WorkspaceId } from "@/packages/types/src";
@@ -124,6 +125,19 @@ export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [workspace, setWorkspace] = useState<WorkspaceId>(DEFAULT_WORKSPACE);
   const [quickCreateOpen, setQuickCreateOpen] = useState(false);
+
+  // Balady assistant handoff: rows arrive in the URL fragment; land on
+  // the government tab, whose view reads and clears the fragment.
+  useEffect(() => {
+    const routeAssistant = () => {
+      if (window.location.hash.startsWith(BALADY_ASSISTANT_HASH_PREFIX)) {
+        setView("government");
+      }
+    };
+    routeAssistant();
+    window.addEventListener("hashchange", routeAssistant);
+    return () => window.removeEventListener("hashchange", routeAssistant);
+  }, []);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthLoading(false); });

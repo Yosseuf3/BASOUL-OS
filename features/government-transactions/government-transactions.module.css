@@ -251,3 +251,26 @@
   background: var(--ys-surface-raised, #1d2227);
 }
 .syncDecision { display: flex; gap: 0.45rem; }
+.assistantBox {
+  border: 1px dashed var(--ys-action-primary, #d7ad43);
+  border-radius: 0.75rem;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: var(--ys-surface-base, #111519);
+}
+.bookmarkletButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--ys-action-primary, #d7ad43);
+  background: var(--ys-action-primary, #d7ad43);
+  color: #171204;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  text-decoration: none;
+  cursor: grab;
+}
+.bookmarkletButton:active { cursor: grabbing; }
