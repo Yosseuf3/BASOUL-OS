@@ -274,3 +274,19 @@
   cursor: grab;
 }
 .bookmarkletButton:active { cursor: grabbing; }
+
+.installWarning {
+  display: flex; align-items: flex-start; gap: 0.45rem;
+  border: 1px solid var(--ys-action-primary, #d7ad43);
+  border-radius: 0.6rem; padding: 0.6rem 0.75rem; margin: 0;
+  background: var(--ys-surface-subtle, #181d21); font-weight: 600;
+}
+.installWarning svg { flex: none; margin-top: 0.15rem; }
+.mobileInstallGuide { display: flex; flex-direction: column; gap: 0.5rem; }
+.mobileInstallGuide p { margin: 0; display: flex; align-items: flex-start; gap: 0.45rem; }
+.mobileInstallGuide svg { flex: none; margin-top: 0.15rem; }
+.assistantCodeBox {
+  display: block; width: 100%; margin-top: 0.5rem;
+  font-family: ui-monospace, monospace; font-size: 0.72rem;
+  text-align: left; word-break: break-all;
+}

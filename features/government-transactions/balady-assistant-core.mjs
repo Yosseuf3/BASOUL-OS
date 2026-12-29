@@ -1,6 +1,12 @@
 // Balady browser assistant — one-click, owner-present extraction.
 //
-// The owner installs the bookmarklet ONCE (drag to the bookmarks bar),
+// The owner installs the bookmarklet ONCE from a DESKTOP browser —
+// phones have no bookmarks bar to drag to (the owner's iPhone attempt
+// proved drag-only install is a dead end there), so the UI detects
+// mobile/touch and shows computer-install guidance + the paste bridge
+// instead of a drag button that cannot work. Desktop install is
+// copy-the-code + manual bookmark edit (Ctrl+D, edit URL, paste),
+// with drag as a secondary shortcut.
 // signs in to Balady themselves (Nafath/OTP/CAPTCHA stay in Balady and
 // are never read, asked for, or bypassed), opens the requests list, and
 // clicks the bookmark. Only then — never in the background, never on a
@@ -197,5 +203,33 @@ export function buildBaladyAssistantBookmarklet(origin) {
     `window.open(${JSON.stringify(osOrigin)}+'/'+${JSON.stringify(BALADY_ASSISTANT_HASH_PREFIX)}+encodeURIComponent(text),'_blank');`,
     "})();",
   ].join("");
-  return "javascript:" + encodeURIComponent(code);
+  // Collapse whitespace runs: the embedded extractor source is heavily
+  // indented, and a shorter bookmarklet (~7.7k vs ~9.6k chars) pastes
+  // into Chrome's bookmark URL field more reliably. String literals in
+  // the extractor contain only single spaces, so this is lossless for
+  // behaviour (covered by the bookmarklet execution tests).
+  // Line comments must go first: collapsing newlines would let a
+  // "// ..." comment swallow the rest of the bookmarklet. The pattern
+  // requires whitespace/start before "//" so "https://os.basoul.net"
+  // inside the code is untouched.
+  const compact = code.replace(/(^|\s)\/\/[^\n]*/gm, "$1").replace(/\s+/g, " ");
+  return "javascript:" + encodeURIComponent(compact);
+}
+
+/**
+ * Which install guidance to show. "mobile" = phone/tablet where there
+ * is no bookmarks bar and drag-to-install is impossible (iPhone
+ * Safari/Chrome, Android Chrome); the UI must not offer a drag button
+ * there. Pure and injectable so it is unit-testable without a browser.
+ * A touch laptop (fine primary pointer, desktop UA) stays "desktop":
+ * it has a bookmarks bar and Ctrl+D.
+ */
+export function detectBaladyAssistantInstallSurface({ userAgent, maxTouchPoints, coarsePointer, viewportWidth } = {}) {
+  const ua = String(userAgent ?? "");
+  if (/iPhone|iPod|Android.*Mobile|Mobile.*Android|Windows Phone/i.test(ua)) return "mobile";
+  if (/iPad|Android/i.test(ua)) return "mobile";
+  // iPadOS Safari reports a Macintosh UA; touch points give it away.
+  if (/Macintosh/i.test(ua) && Number(maxTouchPoints ?? 0) > 1) return "mobile";
+  if (coarsePointer && Number(viewportWidth ?? 9999) <= 820) return "mobile";
+  return "desktop";
 }

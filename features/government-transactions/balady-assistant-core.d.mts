@@ -12,3 +12,9 @@ export function baladyAssistantRowsToText(rows: BaladyAssistantRow[]): string;
 export function encodeBaladyAssistantHash(rows: BaladyAssistantRow[]): string;
 export function decodeBaladyAssistantHash(hash: string): string | null;
 export function buildBaladyAssistantBookmarklet(origin?: string): string;
+export function detectBaladyAssistantInstallSurface(input?: {
+  userAgent?: string;
+  maxTouchPoints?: number;
+  coarsePointer?: boolean;
+  viewportWidth?: number;
+}): "mobile" | "desktop";

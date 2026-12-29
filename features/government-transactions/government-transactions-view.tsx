@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle, Building2, CheckCircle2, ClipboardList, Clock3, ExternalLink,
-  Check, FileText, History, Landmark, Paperclip, Plus, RefreshCw, Search, Trash2, Upload, Users, X,
+  Check, Copy, FileText, History, Landmark, Monitor, Paperclip, Plus, RefreshCw, Search, Smartphone, Trash2, Upload, Users, X,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { Project } from "@/lib/types";
@@ -34,6 +34,7 @@ import {
 } from "./balady-sync-core.mjs";
 import {
   buildBaladyAssistantBookmarklet, decodeBaladyAssistantHash,
+  detectBaladyAssistantInstallSurface,
 } from "./balady-assistant-core.mjs";
 import styles from "./government-transactions.module.css";
 
@@ -79,6 +80,15 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   const [syncDecisions, setSyncDecisions] = useState<Record<string, BaladySyncDecision>>({});
   const [pendingAssistantText, setPendingAssistantText] = useState<string | null>(null);
   const bookmarkletRef = useRef<HTMLAnchorElement | null>(null);
+  // Phones have no bookmarks bar: drag-to-install cannot work there
+  // (owner's iPhone attempt). Detect once and show computer-install
+  // guidance + the paste bridge instead of a dead drag button.
+  // Default "mobile" until detected so a phone never flashes the
+  // drag button; desktop flips within the same frame's effect.
+  const [installSurface, setInstallSurface] = useState<"mobile" | "desktop">("mobile");
+  const [assistantCodeCopied, setAssistantCodeCopied] = useState(false);
+  const [showAssistantCode, setShowAssistantCode] = useState(false);
+  const assistantCodeRef = useRef<HTMLTextAreaElement | null>(null);
 
   const projectIds = useMemo(() => projects.map((p) => p.id), [projects]);
   const selected = transactions.find((t) => t.id === selectedId) ?? null;
@@ -129,16 +139,46 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
     return () => window.removeEventListener("hashchange", intake);
   }, []);
 
+  useEffect(() => {
+    setInstallSurface(detectBaladyAssistantInstallSurface({
+      userAgent: navigator.userAgent,
+      maxTouchPoints: navigator.maxTouchPoints,
+      coarsePointer: window.matchMedia("(pointer: coarse)").matches,
+      viewportWidth: window.innerWidth,
+    }));
+  }, []);
+
+  // Copy-first install: clipboard can be denied (permissions, focus),
+  // so on failure reveal the code in a selectable box instead of
+  // claiming success. Never report "copied" without confirmation.
+  const copyAssistantCode = useCallback(async () => {
+    const code = buildBaladyAssistantBookmarklet(window.location.origin);
+    try {
+      await navigator.clipboard.writeText(code);
+      setAssistantCodeCopied(true);
+      setNotice("نُسخ كود المساعد ✓ — أكمل الخطوة ٢: أنشئ مفضلة والصق الكود في خانة الرابط.");
+      return;
+    } catch {
+      setShowAssistantCode(true);
+      setAssistantCodeCopied(false);
+      setNotice("تعذّر النسخ التلقائي — ظهر الكود بالأسفل محدَّداً، انسخه يدوياً (Ctrl+C) ثم أكمل الخطوة ٢.");
+      requestAnimationFrame(() => {
+        assistantCodeRef.current?.focus();
+        assistantCodeRef.current?.select();
+      });
+    }
+  }, []);
+
   // The bookmarklet href is set on the DOM node directly because React
   // blocks javascript: URLs in JSX. It is built for this OS origin only.
   useEffect(() => {
-    if (syncOpen && bookmarkletRef.current) {
+    if (syncOpen && installSurface === "desktop" && bookmarkletRef.current) {
       bookmarkletRef.current.setAttribute(
         "href",
         buildBaladyAssistantBookmarklet(window.location.origin),
       );
     }
-  }, [syncOpen]);
+  }, [syncOpen, installSurface]);
 
   useEffect(() => {
     if (!context || !selected) { setEvents([]); setAttachments([]); setProjectFiles([]); return; }
@@ -446,41 +486,99 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
             <section className={styles.syncBox} aria-label="تحديث الحالات من بلدي">
               <strong><Landmark size={16} /> تحديث من بلدي — بجلسة دخولك أنت</strong>
               <div className={styles.assistantBox}>
-                <strong>مساعد بلدي التلقائي — يُثبَّت مرة واحدة</strong>
-                <ol className={styles.syncSteps}>
-                  <li>
-                    اسحب هذا الزر إلى شريط المفضلة في متصفحك (إن لم يظهر الشريط: Ctrl+Shift+B):{" "}
-                    <a
-                      ref={bookmarkletRef}
-                      href="#"
-                      className={styles.bookmarkletButton}
-                      onClick={(e) => e.preventDefault()}
-                      title="اسحبني إلى شريط المفضلة — لا تنقرني هنا"
-                    >
-                      <RefreshCw size={14} /> تحديث بلدي في OS
-                    </a>{" "}
-                    <button
-                      type="button"
-                      className={styles.ghostButton}
-                      onClick={() => {
-                        void navigator.clipboard
-                          ?.writeText(buildBaladyAssistantBookmarklet(window.location.origin))
-                          .then(() => setNotice("نُسخ كود المساعد — الصقه في عنوان مفضلة جديدة إن تعذّر السحب."));
-                      }}
-                    >
-                      نسخ الكود بدلاً من السحب
-                    </button>
-                  </li>
-                  <li>
-                    افتح بلدي وسجّل دخولك بنفسك إن طُلب (نفاذ/رمز التحقق يبقيان في بلدي،
-                    ولا يطلبهما هذا النظام ولا يخزّنهما أبداً):{" "}
-                    <a href={BALADY_PORTAL_URL} target="_blank" rel="noreferrer noopener" className={styles.baladyLink}>
-                      <ExternalLink size={14} /> فتح بلدي في تبويب جديد
-                    </a>
-                  </li>
-                  <li>في صفحة «طلباتي» ببلدي، اضغط «تحديث بلدي في OS» في شريط المفضلة. سيقرأ المساعد أرقام الطلبات وحالاتها الظاهرة فقط، ويفتح OS هنا على شاشة مراجعة «ما تغيّر» — بلا نسخ ولا لصق.</li>
-                  <li>راجع «ما تغيّر» بنداً بنداً: أكّد أو ارفض كل تغيير. لا يُحفظ أي شيء قبل تأكيدك، ولا حفظ تلقائياً أبداً، والحالات غير المعروفة لا تُخمَّن.</li>
-                </ol>
+                <strong>مساعد بلدي التلقائي — يُثبَّت مرة واحدة من الكمبيوتر</strong>
+                <p className={styles.installWarning} role="note">
+                  <Monitor size={16} /> التثبيت من متصفح كمبيوتر (Chrome) فقط — على الآيفون
+                  والجوال لا يوجد شريط مفضلة للسحب إليه، لذلك لا يثبت المساعد من الجوال.
+                  ثبّته مرة واحدة على الكمبيوتر، واستخدمه هناك داخل صفحة بلدي.
+                </p>
+                {installSurface === "mobile" ? (
+                  <div className={styles.mobileInstallGuide}>
+                    <p>
+                      <Smartphone size={16} /> أنت على جوال الآن، فلا يوجد زر سحب هنا لأنه
+                      لن يعمل. اختر أحد الطريقين:
+                    </p>
+                    <ol className={styles.syncSteps}>
+                      <li>
+                        <strong>التثبيت الصحيح:</strong> افتح <span dir="ltr">os.basoul.net</span> على
+                        كمبيوترك في Chrome، وادخل «المعاملات الحكومية» ← «تحديث من بلدي»،
+                        واتبع خطوات النسخ وإنشاء المفضلة التي ستظهر هناك (دقيقة واحدة، مرة واحدة).
+                      </li>
+                      <li>
+                        <strong>من جوالك الآن:</strong> افتح بلدي وسجّل دخولك بنفسك، انسخ قائمة
+                        «طلباتي» (الأرقام والحالات)، ثم الصقها في خانة اللصق بالأسفل هنا —
+                        وستصل إلى شاشة مراجعة «ما تغيّر» نفسها دون تثبيت أي شيء.
+                      </li>
+                    </ol>
+                  </div>
+                ) : (
+                  <ol className={styles.syncSteps}>
+                    <li>
+                      <button
+                        type="button"
+                        className={styles.primaryButton}
+                        onClick={() => void copyAssistantCode()}
+                      >
+                        {assistantCodeCopied ? <Check size={15} /> : <Copy size={15} />}
+                        {assistantCodeCopied ? "نُسخ كود المساعد ✓" : "١ — انسخ كود المساعد بنقرة"}
+                      </button>{" "}
+                      <button
+                        type="button"
+                        className={styles.ghostButton}
+                        onClick={() => setShowAssistantCode((v) => !v)}
+                      >
+                        {showAssistantCode ? "إخفاء الكود" : "إظهار الكود للنسخ اليدوي"}
+                      </button>
+                      {showAssistantCode && (
+                        <textarea
+                          ref={assistantCodeRef}
+                          readOnly
+                          dir="ltr"
+                          rows={4}
+                          className={styles.assistantCodeBox}
+                          aria-label="كود مساعد بلدي — حدّده وانسخه كاملاً"
+                          value={buildBaladyAssistantBookmarklet(
+                            typeof window === "undefined" ? undefined : window.location.origin,
+                          )}
+                          onFocus={(e) => e.currentTarget.select()}
+                        />
+                      )}
+                    </li>
+                    <li>
+                      أظهر شريط المفضلة إن كان مخفياً: <span dir="ltr">Ctrl+Shift+B</span>،
+                      ثم أنشئ مفضلة لهذه الصفحة: <span dir="ltr">Ctrl+D</span>، وسمّها
+                      «تحديث بلدي في OS» واختر مجلد «شريط المفضلة» (Bookmarks bar)، ثم «تم».
+                    </li>
+                    <li>
+                      انقر المفضلة الجديدة بالزر الأيمن واختر «تعديل» (Edit)، وامسح خانة
+                      «الرابط/URL» كاملة والصق الكود المنسوخ مكانها (يبدأ بـ
+                      <span dir="ltr"> javascript:</span>)، ثم «حفظ». هكذا ثُبّت المساعد —
+                      ظهر في شريط المفضلة باسم «تحديث بلدي في OS».
+                      <br />
+                      <span className={styles.muted}>
+                        اختصار بديل إن نجح معك السحب: اسحب هذا الزر إلى شريط المفضلة:{" "}
+                      </span>
+                      <a
+                        ref={bookmarkletRef}
+                        href="#"
+                        className={styles.bookmarkletButton}
+                        onClick={(e) => e.preventDefault()}
+                        title="اسحبني إلى شريط المفضلة — لا تنقرني هنا"
+                      >
+                        <RefreshCw size={14} /> تحديث بلدي في OS
+                      </a>
+                    </li>
+                    <li>
+                      افتح بلدي وسجّل دخولك بنفسك إن طُلب (نفاذ/رمز التحقق يبقيان في بلدي،
+                      ولا يطلبهما هذا النظام ولا يخزّنهما أبداً):{" "}
+                      <a href={BALADY_PORTAL_URL} target="_blank" rel="noreferrer noopener" className={styles.baladyLink}>
+                        <ExternalLink size={14} /> فتح بلدي في تبويب جديد
+                      </a>
+                    </li>
+                    <li>في صفحة «طلباتي» ببلدي، اضغط «تحديث بلدي في OS» في شريط المفضلة. سيقرأ المساعد أرقام الطلبات وحالاتها الظاهرة فقط، ويفتح OS هنا على شاشة مراجعة «ما تغيّر» — بلا نسخ ولا لصق.</li>
+                    <li>راجع «ما تغيّر» بنداً بنداً: أكّد أو ارفض كل تغيير. لا يُحفظ أي شيء قبل تأكيدك، ولا حفظ تلقائياً أبداً، والحالات غير المعروفة لا تُخمَّن.</li>
+                  </ol>
+                )}
                 <p className={styles.muted}>
                   حدود صريحة: المساعد يعمل فقط بضغطتك داخل صفحة بلدي (يرفض أي موقع آخر)،
                   ولا يعمل في الخلفية ولا بجدولة، ويرسل رقم الطلب ونص الحالة فقط إلى OS هذا —
