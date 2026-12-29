@@ -12,6 +12,7 @@ import {
 } from '@/packages/cad-ingestion/src'
 import type { ArchitectureScene } from '@/packages/architecture-engine/src'
 import { buildPascalSceneFromCad } from './pascal-cad-scene'
+import { validateArchitectureUpload } from './upload-routing.mjs'
 import type { PascalSemanticCadDiagnostics } from './pascal-cad-semantic-scene'
 
 type TextFn = (ar: string, en: string) => string
@@ -81,15 +82,26 @@ export function CadReviewPanel({ projectId, text, onSceneReady }: Props) {
 
   async function uploadCad(file: File) {
     if (!projectId) return
+    // Refuse PDF/image/other files locally with directions to the PDF
+    // section on this page; never send them to the CAD gateway to fail
+    // there with a raw error.
+    const validation = validateArchitectureUpload(file, 'cad')
+    if (!validation.ok) {
+      setDocument(null)
+      setPascalDiagnostics(null)
+      setStage('idle')
+      setMessage(text(validation.messageAr, validation.messageEn))
+      return
+    }
     setStage('uploaded')
     setMessage(text('تم استلام الملف محليًا.', 'File received locally.'))
     setPascalDiagnostics(null)
     try {
       let parsed: NormalizedCadDocument
-      if (file.name.toLowerCase().endsWith('.json')) {
+      if (validation.kind === 'cad-json') {
         setStage('parsing')
         parsed = JSON.parse(await file.text()) as NormalizedCadDocument
-        if (parsed.schema !== 'basoul.cad.v1' || !Array.isArray(parsed.entities)) throw new Error('architecture.cad.invalid_normalized_document')
+        if (parsed.schema !== 'basoul.cad.v1' || !Array.isArray(parsed.entities)) throw new Error(text('ملف JSON هذا ليس مستند CAD مطبّعًا بصيغة basoul.cad.v1. ارفع DWG/DXF هنا، أو PDF من قسم «رفع PDF ومراجعته».', 'This JSON file is not a normalized basoul.cad.v1 CAD document. Upload DWG/DXF here, or a PDF in the PDF upload & review section.'))
       } else {
         setStage('parsing')
         const { data, error } = await supabase.auth.getSession()
@@ -124,7 +136,10 @@ export function CadReviewPanel({ projectId, text, onSceneReady }: Props) {
       setDocument(null)
       setPascalDiagnostics(null)
       setStage('error')
-      setMessage(error instanceof Error ? error.message : 'architecture.cad.ingest_failed')
+      const detail = error instanceof Error ? error.message : ''
+      setMessage(/^[a-z0-9_.]+$/i.test(detail)
+        ? text(`تعذر تحليل ملف CAD. تحقق أن الملف DWG/DXF صالح ثم أعد المحاولة. (${detail})`, `CAD analysis failed. Check that the DWG/DXF file is valid, then retry. (${detail})`)
+        : detail || text('تعذر تحليل ملف CAD. تحقق أن الملف DWG/DXF صالح ثم أعد المحاولة.', 'CAD analysis failed. Check that the DWG/DXF file is valid, then retry.'))
     }
   }
 
@@ -143,8 +158,8 @@ export function CadReviewPanel({ projectId, text, onSceneReady }: Props) {
       <div style={{ display: 'grid', gap: 14 }}>
         <label style={{ display: 'grid', gap: 8, border: '1px dashed rgba(120,160,255,.35)', borderRadius: 14, padding: 16, cursor: projectId ? 'pointer' : 'not-allowed' }}>
           <span style={{ display: 'flex', gap: 10, alignItems: 'center' }}><FileUp size={18} /> {text('رفع DWG أو DXF', 'Upload DWG or DXF')}</span>
-          <small>{text('يتم التحليل عبر BASOUL CAD Gateway المعزول، ثم يبنى 2D و3D من نفس المستند المطبّع.', 'Analysis runs through the isolated BASOUL CAD Gateway, then 2D and 3D are built from the same normalized document.')}</small>
-          <input type="file" accept=".dwg,.dxf,.json,application/json" disabled={!projectId || stage === 'parsing' || stage === 'materializing'} onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadCad(file) }} />
+          <small>{text('هذا المدخل لملفات DWG/DXF فقط؛ مخططات PDF لها قسم «رفع PDF ومراجعته» في هذه الصفحة. يتم التحليل عبر BASOUL CAD Gateway المعزول، ثم يبنى 2D و3D من نفس المستند المطبّع.', 'This entry is for DWG/DXF only; PDF plans belong in the PDF upload & review section on this page. Analysis runs through the isolated BASOUL CAD Gateway, then 2D and 3D are built from the same normalized document.')}</small>
+          <input type="file" accept=".dwg,.dxf,.json,application/json" disabled={!projectId || stage === 'parsing' || stage === 'materializing'} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void uploadCad(file) }} />
         </label>
 
         {message && <p aria-live="polite">{message}</p>}
