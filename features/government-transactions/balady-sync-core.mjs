@@ -35,9 +35,10 @@ export function normalizeBaladyText(value) {
 // decision «اضف كل الحالات الظاهرة بالملفات»: every observed wording
 // maps, with Balady's raw text kept in the «ما تغيّر» review. Three
 // mappings are declared assumptions for the owner to confirm:
-// «المستفيد» -> returned (awaiting beneficiary action), «تحت الاجراء»
-// -> in_office, «في إنتظار الإستلام» -> approved_awaiting_payment
-// (approved, awaiting issuance/receipt). A NEW wording not in this
+// «المستفيد» -> returned (awaiting beneficiary action) and
+// «تحت الاجراء» -> in_office. («في إنتظار الإستلام» -> sent_to_office
+// is owner-confirmed: transferred from the beneficiary, awaiting the
+// office receiving the transaction.) A NEW wording not in this
 // dictionary still surfaces as unknown_status, never guessed.
 const BALADY_STATUS_PHRASES = [
   // approved, awaiting payment
@@ -52,7 +53,6 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار اصدار الصكوك", "approved_awaiting_payment"],
   ["بانتظار اصدار الهوية العقارية", "approved_awaiting_payment"],
   ["بانتظار اصدار وثيقة التأمين", "approved_awaiting_payment"],
-  ["في انتظار الاستلام", "approved_awaiting_payment"], // assumption, see header
   ["معتمد", "approved_awaiting_payment"],
   ["تم إصدار فاتورة السداد", "approved_awaiting_payment"],
   ["إصدار فاتورة", "approved_awaiting_payment"],
@@ -111,6 +111,9 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار قبول المكتب", "sent_to_office"],
   ["محالة للمكتب", "sent_to_office"],
   ["اعادة اختيار المكتب الهندسي", "sent_to_office"],
+  // Owner-confirmed: transferred from the beneficiary, awaiting the
+  // office receiving the transaction.
+  ["في انتظار الاستلام", "sent_to_office"],
   // completed / issued — «منتهي/منتهية» in Balady Business means a
   // finished, closed request (owner-confirmed 2026-12-30, not assumed)
   ["منتهي", "completed"],
