@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle, Building2, CheckCircle2, ClipboardList, Clock3, ExternalLink,
   Check, FileText, History, Landmark, Paperclip, Plus, RefreshCw, Search, Trash2, Upload, Users, X,
@@ -32,6 +32,9 @@ import {
   BALADY_PORTAL_URL, buildBaladySyncReview, parseBaladySessionPaste,
   type BaladySyncDecision, type BaladySyncReviewItem,
 } from "./balady-sync-core.mjs";
+import {
+  buildBaladyAssistantBookmarklet, decodeBaladyAssistantHash,
+} from "./balady-assistant-core.mjs";
 import styles from "./government-transactions.module.css";
 
 type Tab = "board" | "mine" | "my-tasks";
@@ -74,6 +77,8 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   const [syncText, setSyncText] = useState("");
   const [syncReview, setSyncReview] = useState<BaladySyncReviewItem[] | null>(null);
   const [syncDecisions, setSyncDecisions] = useState<Record<string, BaladySyncDecision>>({});
+  const [pendingAssistantText, setPendingAssistantText] = useState<string | null>(null);
+  const bookmarkletRef = useRef<HTMLAnchorElement | null>(null);
 
   const projectIds = useMemo(() => projects.map((p) => p.id), [projects]);
   const selected = transactions.find((t) => t.id === selectedId) ?? null;
@@ -105,6 +110,35 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  // Balady assistant intake: the bookmarklet opens OS with extracted rows
+  // in the URL fragment. Read them once, wipe the fragment from the
+  // address bar/history immediately, and hold the rows until the
+  // organization context and transactions are loaded for matching.
+  useEffect(() => {
+    const intake = () => {
+      const text = decodeBaladyAssistantHash(window.location.hash);
+      if (!text) return;
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      setSyncOpen(true);
+      setPendingAssistantText(text);
+      setNotice("وصلت قائمة بلدي من المساعد — راجع «ما تغيّر» قبل أي حفظ.");
+    };
+    intake();
+    window.addEventListener("hashchange", intake);
+    return () => window.removeEventListener("hashchange", intake);
+  }, []);
+
+  // The bookmarklet href is set on the DOM node directly because React
+  // blocks javascript: URLs in JSX. It is built for this OS origin only.
+  useEffect(() => {
+    if (syncOpen && bookmarkletRef.current) {
+      bookmarkletRef.current.setAttribute(
+        "href",
+        buildBaladyAssistantBookmarklet(window.location.origin),
+      );
+    }
+  }, [syncOpen]);
 
   useEffect(() => {
     if (!context || !selected) { setEvents([]); setAttachments([]); setProjectFiles([]); return; }
@@ -205,6 +239,16 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
 
   const confirmedSyncCount = (syncReview ?? [])
     .filter((item) => item.kind === "changed" && syncDecisions[item.id] === "confirm").length;
+
+  // Assistant rows go through the exact same parser/matcher/review as
+  // pasted content — one analysis path, one human gate before saving.
+  useEffect(() => {
+    if (!pendingAssistantText || !context || loading) return;
+    analyzeSync(pendingAssistantText);
+    setPendingAssistantText(null);
+    // analyzeSync reads current transactions; run once when ready.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingAssistantText, context, loading]);
 
   async function saveConfirmedSync() {
     if (!context || !syncReview || confirmedSyncCount === 0) return;
@@ -401,22 +445,55 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
           {syncOpen && (
             <section className={styles.syncBox} aria-label="تحديث الحالات من بلدي">
               <strong><Landmark size={16} /> تحديث من بلدي — بجلسة دخولك أنت</strong>
-              <ol className={styles.syncSteps}>
-                <li>
-                  افتح بلدي في تبويب جديد وسجّل دخولك بنفسك إن طُلب (نفاذ/رمز التحقق يبقيان في بلدي،
-                  ولا يطلبهما هذا النظام ولا يخزّنهما أبداً):{" "}
-                  <a href={BALADY_PORTAL_URL} target="_blank" rel="noreferrer noopener" className={styles.baladyLink}>
-                    <ExternalLink size={14} /> فتح بلدي في تبويب جديد
-                  </a>
-                </li>
-                <li>في صفحة «طلباتي» ببلدي، انسخ قائمة الطلبات (أو صدّر ملفاً إن أتاح بلدي ذلك)، ثم الصقها هنا أو ارفع الملف.</li>
-                <li>راجع «ما تغيّر» بنداً بنداً: أكّد أو ارفض كل تغيير. لا يُحفظ أي شيء قبل تأكيدك، ولا حفظ تلقائياً أبداً.</li>
-              </ol>
+              <div className={styles.assistantBox}>
+                <strong>مساعد بلدي التلقائي — يُثبَّت مرة واحدة</strong>
+                <ol className={styles.syncSteps}>
+                  <li>
+                    اسحب هذا الزر إلى شريط المفضلة في متصفحك (إن لم يظهر الشريط: Ctrl+Shift+B):{" "}
+                    <a
+                      ref={bookmarkletRef}
+                      href="#"
+                      className={styles.bookmarkletButton}
+                      onClick={(e) => e.preventDefault()}
+                      title="اسحبني إلى شريط المفضلة — لا تنقرني هنا"
+                    >
+                      <RefreshCw size={14} /> تحديث بلدي في OS
+                    </a>{" "}
+                    <button
+                      type="button"
+                      className={styles.ghostButton}
+                      onClick={() => {
+                        void navigator.clipboard
+                          ?.writeText(buildBaladyAssistantBookmarklet(window.location.origin))
+                          .then(() => setNotice("نُسخ كود المساعد — الصقه في عنوان مفضلة جديدة إن تعذّر السحب."));
+                      }}
+                    >
+                      نسخ الكود بدلاً من السحب
+                    </button>
+                  </li>
+                  <li>
+                    افتح بلدي وسجّل دخولك بنفسك إن طُلب (نفاذ/رمز التحقق يبقيان في بلدي،
+                    ولا يطلبهما هذا النظام ولا يخزّنهما أبداً):{" "}
+                    <a href={BALADY_PORTAL_URL} target="_blank" rel="noreferrer noopener" className={styles.baladyLink}>
+                      <ExternalLink size={14} /> فتح بلدي في تبويب جديد
+                    </a>
+                  </li>
+                  <li>في صفحة «طلباتي» ببلدي، اضغط «تحديث بلدي في OS» في شريط المفضلة. سيقرأ المساعد أرقام الطلبات وحالاتها الظاهرة فقط، ويفتح OS هنا على شاشة مراجعة «ما تغيّر» — بلا نسخ ولا لصق.</li>
+                  <li>راجع «ما تغيّر» بنداً بنداً: أكّد أو ارفض كل تغيير. لا يُحفظ أي شيء قبل تأكيدك، ولا حفظ تلقائياً أبداً، والحالات غير المعروفة لا تُخمَّن.</li>
+                </ol>
+                <p className={styles.muted}>
+                  حدود صريحة: المساعد يعمل فقط بضغطتك داخل صفحة بلدي (يرفض أي موقع آخر)،
+                  ولا يعمل في الخلفية ولا بجدولة، ويرسل رقم الطلب ونص الحالة فقط إلى OS هذا —
+                  لا كلمة مرور ولا بيانات مالك. يقرأ الصفوف الظاهرة في الصفحة الحالية فقط؛
+                  إن كانت القائمة مقسّمة صفحات، اضغطه في كل صفحة. لم يُجرَّب بعد على صفحة بلدي
+                  حقيقية وقد تختلف بنيتها — عندها استخدم اللصق بالأسفل وأخبرنا.
+                </p>
+              </div>
               <p className={styles.muted}>
-                بصراحة تقنية: المتصفح لا يستطيع قراءة تبويب بلدي مباشرة (سياسة نفس الأصل Same-Origin)،
-                لذلك اللصق/الرفع هو جسر جلستك الحالية؛ ومساعد متصفح أو إضافة خطوة لاحقة إن أردتها.
-                لا سحب خلفي ولا تحديث مجدول: القراءة من جلستك الحاضرة وبفعلك الصريح فقط،
-                والمحتوى الملصق لا يُخزَّن — يُحلَّل في متصفحك لمطابقة الأرقام فقط.
+                بديل يدوي (جسر اللصق): بصراحة تقنية، المتصفح لا يستطيع قراءة تبويب بلدي مباشرة
+                (سياسة نفس الأصل Same-Origin) من داخل OS، لذلك إما المساعد بضغطتك داخل بلدي،
+                أو انسخ قائمة «طلباتي» والصقها هنا أو ارفع ملفاً مُصدَّراً.
+                المحتوى الواصل لا يُخزَّن — يُحلَّل في متصفحك لمطابقة الأرقام فقط.
               </p>
               <input
                 type="file"
@@ -444,7 +521,7 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                     {" · "}متعارضة: {syncReview.filter((i) => i.kind === "conflict").length}
                   </p>
                   {syncReview.length === 0 && (
-                    <p className={styles.muted}>لم يُستخرج أي رقم طلب بحالة من المحتوى الملصق. تأكد أنك نسخت قائمة الطلبات نفسها.</p>
+                    <p className={styles.muted}>لم يُستخرج أي رقم طلب بحالة من المحتوى الواصل. تأكد أنك في قائمة الطلبات نفسها.</p>
                   )}
                   <ul className={styles.syncList}>
                     {syncReview.map((item) => (
