@@ -245,17 +245,16 @@ test("bookmarklet origin is pinned to https OS (or localhost for development)", 
   );
 });
 
-test("government tab carries Arabic install steps and clears the fragment", async () => {
+test("government tab carries the extension flow and clears the fragment", async () => {
   const view = await readFile(
     new URL("../features/government-transactions/government-transactions-view.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(view, /مساعد بلدي التلقائي/);
-  // Install is copy-first on desktop; drag is only a secondary shortcut.
-  assert.match(view, /انسخ كود المساعد بنقرة/);
-  assert.match(view, /Ctrl\+D/);
-  assert.match(view, /Ctrl\+Shift\+B/);
-  assert.match(view, /اسحب هذا الزر إلى شريط المفضلة/);
+  // Owner decision: the bookmarklet install explanation was deleted from
+  // the web UI; only the Chrome extension path is displayed. The shared
+  // extractor/intake logic below stays (the extension depends on it).
+  assert.doesNotMatch(view, /مساعد بلدي التلقائي|انسخ كود المساعد|Ctrl\+D|شريط المفضلة/);
+  assert.match(view, /تنزيل حزمة الإضافة/);
   assert.match(view, /سجّل دخولك بنفسك/);
   assert.match(view, /لا يُحفظ أي شيء قبل تأكيدك/);
   assert.match(view, /decodeBaladyAssistantHash/);
@@ -290,22 +289,15 @@ test("bookmarklet stays pasteable: javascript: prefix and bounded length", () =>
   assert.ok(bookmarklet.length < 9000, `bookmarklet too long: ${bookmarklet.length}`);
 });
 
-test("government tab warns computer-only and branches install UI by surface", async () => {
+test("government tab warns extension installs from a computer and branches by surface", async () => {
   const view = await readFile(
     new URL("../features/government-transactions/government-transactions-view.tsx", import.meta.url),
     "utf8",
   );
-  assert.match(view, /التثبيت من متصفح كمبيوتر \(Chrome\) فقط/);
-  assert.match(view, /لا يوجد شريط مفضلة للسحب/);
+  assert.match(view, /إضافة Chrome تُثبَّت من متصفح كمبيوتر فقط/);
   assert.match(view, /detectBaladyAssistantInstallSurface/);
   assert.match(view, /installSurface === "mobile"/);
-  // Mobile path offers the paste bridge instead of install dead-ends.
-  assert.match(view, /من جوالك الآن/);
-  assert.match(view, /الصقها في خانة اللصق بالأسفل/);
-  // Copy failure must be honest: reveal selectable code, never fake success.
-  assert.match(view, /تعذّر النسخ التلقائي/);
-  assert.match(view, /assistantCodeBox/);
-  // Manual bookmark edit steps name the exact fields to replace.
-  assert.match(view, /بالزر الأيمن واختر «تعديل»/);
-  assert.match(view, /امسح خانة/);
+  assert.match(view, /مساعد الجوال داخل تطبيق OS/);
+  // Deleted with the old explanation: paste bridge and bookmark editing.
+  assert.doesNotMatch(view, /خانة اللصق|assistantCodeBox|بالزر الأيمن واختر «تعديل»|جسر اللصق/);
 });
