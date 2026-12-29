@@ -113,8 +113,8 @@ export function ArchitectureReviewScreen({
   return (
     <Screen>
       <View style={styles.header}>
-        <TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>رجوع</Text></TouchableOpacity>
         <View><Text style={styles.kicker}>YAI · MOBILE REVIEW</Text><Text selectable style={styles.title}>المراجعة المعمارية</Text></View>
+        <TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>رجوع</Text></TouchableOpacity>
       </View>
 
       <View style={styles.metrics}>
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   uploadCard: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.primary, borderRadius: tokens.radius.lg, padding: tokens.space.md, marginTop: tokens.space.lg, gap: 10 },
   sectionTitleInline: { color: tokens.colors.text, fontSize: 19, fontWeight: "900", textAlign: "right" },
   uploadHint: { color: tokens.colors.muted, fontSize: 12, textAlign: "right" },
-  projectChoices: { flexDirection: "row-reverse", gap: 8 },
+  projectChoices: { flexDirection: "row", gap: 8 },
   projectChoice: { borderWidth: 1, borderColor: tokens.colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   projectChoiceActive: { borderColor: tokens.colors.primary, backgroundColor: tokens.colors.primarySubtle },
   projectChoiceText: { color: tokens.colors.muted, fontSize: 11, fontWeight: "700" },
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
   uploadButtonText: { color: tokens.colors.textPrimary, fontWeight: "900" },
   uploadMessage: { color: tokens.colors.success, lineHeight: 20, textAlign: "right" },
   elementSummary: { flexDirection: "row", gap: 8, marginBottom: 10 },
-  elementFilters: { flexDirection: "row-reverse", gap: 7, paddingBottom: 10 },
+  elementFilters: { flexDirection: "row", gap: 7, paddingBottom: 10 },
   elementFilter: { borderWidth: 1, borderColor: tokens.colors.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
   elementFilterActive: { borderColor: tokens.colors.primary, backgroundColor: tokens.colors.primarySubtle },
   elementFilterText: { color: tokens.colors.muted, fontSize: 11, fontWeight: "800" },
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   commentBody: { color: tokens.colors.text, lineHeight: 21, textAlign: "right", marginTop: 10 },
   commentLocation: { color: tokens.colors.accentText, fontSize: 11, textAlign: "right", marginTop: 8 },
   commentDate: { color: tokens.colors.muted, fontSize: 10, textAlign: "right", marginTop: 5 },
-  commentAction: { alignSelf: "flex-end", borderWidth: 1, borderColor: tokens.colors.primary, borderRadius: tokens.radius.sm, paddingHorizontal: 12, paddingVertical: 9, marginTop: 10 },
+  commentAction: { alignSelf: "flex-start", borderWidth: 1, borderColor: tokens.colors.primary, borderRadius: tokens.radius.sm, paddingHorizontal: 12, paddingVertical: 9, marginTop: 10 },
   commentActionText: { color: tokens.colors.accentText, fontWeight: "900", fontSize: 11 },
   sectionTitle: { color: tokens.colors.text, fontSize: 20, fontWeight: "900", textAlign: "right", marginTop: tokens.space.xl, marginBottom: tokens.space.md },
   empty: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.lg, padding: tokens.space.lg },
@@ -416,7 +416,7 @@ const styles = StyleSheet.create({
   emptyText: { color: tokens.colors.muted, lineHeight: 22, textAlign: "right", marginTop: 6 },
   reviewCard: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.lg, padding: tokens.space.md, marginBottom: tokens.space.md },
   reviewTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  reviewInfo: { flex: 1, marginLeft: 12 },
+  reviewInfo: { flex: 1, marginStart: 12 },
   health: { color: tokens.colors.success, fontSize: 27, fontWeight: "900", fontVariant: ["tabular-nums"] },
   healthLabel: { color: tokens.colors.muted, fontSize: 10 },
   reviewTitle: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "right" },
@@ -431,12 +431,12 @@ const styles = StyleSheet.create({
   recommendation: { color: tokens.colors.text, lineHeight: 20, textAlign: "right", marginTop: 7 },
   evidence: { color: tokens.colors.accentText, fontSize: 11, lineHeight: 18, textAlign: "right", marginTop: 7 },
   statusLabel: { color: tokens.colors.muted, fontSize: 10, textAlign: "right", marginTop: 8 },
-  decisionRow: { flexDirection: "row-reverse", gap: 8, marginTop: 10 },
+  decisionRow: { flexDirection: "row", gap: 8, marginTop: 10 },
   decisionButton: { borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.sm, paddingHorizontal: 12, paddingVertical: 8 },
   acceptButton: { borderColor: tokens.colors.success },
   resolveButton: { borderColor: tokens.colors.primary },
   decisionText: { color: tokens.colors.text, fontWeight: "800", fontSize: 11 },
-  taskButton: { alignSelf: "flex-end", borderWidth: 1, borderColor: tokens.colors.primary, borderRadius: tokens.radius.sm, paddingHorizontal: 12, paddingVertical: 9, marginTop: 10 },
+  taskButton: { alignSelf: "flex-start", borderWidth: 1, borderColor: tokens.colors.primary, borderRadius: tokens.radius.sm, paddingHorizontal: 12, paddingVertical: 9, marginTop: 10 },
   taskButtonDone: { borderColor: tokens.colors.success, opacity: .7 },
   taskButtonText: { color: tokens.colors.accentText, fontWeight: "900", fontSize: 11 },
 });

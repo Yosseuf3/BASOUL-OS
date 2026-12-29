@@ -54,7 +54,7 @@ function harness(client, workspace = async () => fixture, memberships = async (u
     const require = (name) => {
       if (name === "react") return react;
       if (name === "react/jsx-runtime") return { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }), Fragment: "Fragment" };
-      if (name === "react-native") return { View: "View", SafeAreaView: "SafeAreaView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", Pressable: "Pressable", StyleSheet: { create: (styles) => styles }, Platform: { OS: "android" }, StatusBar: { currentHeight: 24 }, Linking: { addEventListener: () => ({ remove() {} }) }, AppState: { addEventListener: () => ({ remove() {} }) } };
+      if (name === "react-native") return { View: "View", SafeAreaView: "SafeAreaView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", Pressable: "Pressable", StyleSheet: { create: (styles) => styles }, I18nManager: { allowRTL() {}, forceRTL() {}, isRTL: true }, Platform: { OS: "android" }, StatusBar: { currentHeight: 24 }, Linking: { addEventListener: () => ({ remove() {} }) }, AppState: { addEventListener: () => ({ remove() {} }) } };
       if (name === "@react-native-async-storage/async-storage") return { getItem: async (key) => selectionValues.get(key) ?? null, setItem: async (key, value) => { selectionValues.set(key, value); }, removeItem: async (key) => { selectionValues.delete(key); } };
       if (name === "@basoul/yvl-adapter/native") return load("packages/basoul-yvl-adapter/src/native.ts");
       if (name === "@yosseuf/yvl-tokens/react-native") return load("packages/yvl-tokens/generated/react-native.ts");
