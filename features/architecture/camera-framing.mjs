@@ -17,10 +17,20 @@
 
 const AZIMUTH = Math.PI / 4
 const ELEVATION = Math.PI / 5 // 36 degrees above the plan
+// The one vertical fov framing is computed for. The viewer must pin the
+// rendering camera to this exact value: if framing assumes 50 degrees
+// but the camera that actually renders uses 60 or 75, the building
+// shrinks by tan(25)/tan(30) = 0.81 or tan(25)/tan(37.5) = 0.61 with
+// no change in distance. Those two scales match the live v2 check
+// (fresh upload ~0.82 of model fill, saved-scene load ~0.58), where
+// the saved scene JSON and therefore the bounds are identical to the
+// fresh scene (the API stores and returns the scene verbatim), so the
+// difference cannot come from bounds.
+export const FRAME_FOV_DEGREES = 50
 // Fraction of the half-frame the building may occupy (8% margin).
 const FILL = 0.92
 
-export function computeCameraFraming(bounds, aspect, fovDegrees = 50, height = 3.2) {
+export function computeCameraFraming(bounds, aspect, fovDegrees = FRAME_FOV_DEGREES, height = 3.2) {
   const width = Math.max(bounds.maxX - bounds.minX, 1)
   const depth = Math.max(bounds.maxY - bounds.minY, 1)
   const center = {

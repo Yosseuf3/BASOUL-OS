@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { computeCameraFraming } from '../features/architecture/camera-framing.mjs'
+import { computeCameraFraming, FRAME_FOV_DEGREES } from '../features/architecture/camera-framing.mjs'
 
 const viewer = await readFile(new URL('../features/architecture/pascal-runtime-viewer.tsx', import.meta.url), 'utf8')
 
@@ -39,16 +39,43 @@ test('framing fill is unit-agnostic (millimetre bounds fill identically)', () =>
 test('viewer does not use fitToBox (world-unit padding + axis rounding)', () => {
   const cameraBlock = viewer.slice(viewer.indexOf('function BasoulCamera'), viewer.indexOf('function BasoulDirectSelection'))
   assert.doesNotMatch(cameraBlock, /\.fitToBox\(/)
-  assert.match(cameraBlock, /computeCameraFraming\(bounds, aspect, fov\)/)
+  assert.match(cameraBlock, /computeCameraFraming\(bounds, aspect, FRAME_FOV_DEGREES\)/)
 })
 
 test('framing re-applies when the default camera or viewport changes', () => {
   const cameraBlock = viewer.slice(viewer.indexOf('function BasoulCamera'), viewer.indexOf('function BasoulDirectSelection'))
   assert.match(cameraBlock, /useThree\(\(state\) => state\.camera\)/)
-  assert.match(cameraBlock, /\}, \[bounds, sceneKey, ready, camera, size\.width, size\.height\]\)/)
+  assert.match(cameraBlock, /\}, \[bounds, sceneKey, ready, camera, size\.width, size\.height, getThree\]\)/)
 })
 
 test('scene bounds still trim stray CAD outliers', () => {
   assert.match(viewer, /1\.5 \* iqr/)
   assert.match(viewer, /points\.length >= 20/)
+})
+
+test('fov mismatch explains saved-vs-fresh shrink; framing fov is pinned', () => {
+  // Live v2: fresh ~40% x ~74%, saved load ~28% x ~52% (ratio ~0.70),
+  // with identical scene JSON/bounds. Rendering at a wider fov than
+  // framing assumed shrinks fill by tan(framed/2)/tan(rendered/2):
+  const tan = (deg) => Math.tan((deg * Math.PI) / 360)
+  assert.ok(Math.abs(tan(50) / tan(60) - 0.81) < 0.01)
+  assert.ok(Math.abs(tan(50) / tan(75) - 0.61) < 0.01)
+  // Model fill at a wide viewport vs the live observations:
+  const framing = computeCameraFraming(TEST_BOUNDS, 2.1, FRAME_FOV_DEGREES)
+  assert.ok(framing.fill.y > 0.9, `model height fill ${framing.fill.y}`)
+  assert.ok(Math.abs(framing.fill.y * (tan(50) / tan(60)) - 0.74) < 0.03)
+  assert.ok(Math.abs(framing.fill.y * (tan(50) / tan(75)) - 0.56) < 0.04)
+  // The viewer pins the rendering camera to the framing fov.
+  const cameraBlock = viewer.slice(viewer.indexOf('function BasoulCamera'), viewer.indexOf('function BasoulDirectSelection'))
+  assert.match(cameraBlock, /activeCamera\.fov = FRAME_FOV_DEGREES/)
+  assert.match(cameraBlock, /updateProjectionMatrix/)
+})
+
+test('framing re-applies on a settle schedule with latest state, until user moves', () => {
+  const cameraBlock = viewer.slice(viewer.indexOf('function BasoulCamera'), viewer.indexOf('function BasoulDirectSelection'))
+  assert.match(cameraBlock, /\[200, 600, 1200\]/)
+  assert.match(cameraBlock, /const state = getThree\(\)/)
+  assert.match(cameraBlock, /state\.size\.width \/ state\.size\.height/)
+  assert.match(cameraBlock, /userMoved\.current/)
+  assert.match(cameraBlock, /pointerdown/)
 })
