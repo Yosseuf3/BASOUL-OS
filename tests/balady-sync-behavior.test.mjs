@@ -182,7 +182,7 @@ test("confirmed-save failures are reported per item, others still save", async (
 });
 
 test("sync surface asks for no credentials and fetches nothing", async () => {
-  assert.equal(BALADY_PORTAL_URL, "https://ssoapp.balady.gov.sa/Account/Login");
+  assert.equal(BALADY_PORTAL_URL, "https://business.balady.gov.sa/");
   const core = await readFile(
     new URL("../features/government-transactions/balady-sync-core.mjs", import.meta.url),
     "utf8",

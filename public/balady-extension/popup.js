@@ -9,7 +9,9 @@ import {
   isBaladyHostname,
 } from "./extractor.mjs";
 
-const BALADY_PORTAL_URL = "https://ssoapp.balady.gov.sa/Account/Login";
+// Balady Business (بلدي أعمال) portal; it redirects to the unified SSO
+// login. Never hardcode a one-time SSO authorize URL (nonce/state).
+const BALADY_PORTAL_URL = "https://business.balady.gov.sa/";
 
 const statusEl = document.getElementById("status");
 const notBaladyEl = document.getElementById("state-not-balady");
@@ -80,5 +82,5 @@ readButton.addEventListener("click", async () => {
 
 init().catch(() => {
   notBaladyEl.hidden = false;
-  setStatus("تعذر فحص التبويب الحالي — افتح بلدي ثم اضغط أيقونة الإضافة.", "error");
+  setStatus("تعذر فحص التبويب الحالي — افتح بلدي أعمال ثم اضغط أيقونة الإضافة.", "error");
 });

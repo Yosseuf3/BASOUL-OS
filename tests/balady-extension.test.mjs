@@ -156,7 +156,7 @@ test("popup reads only on explicit press, only Balady -> OS, nothing stored", as
     /fetch\(|XMLHttpRequest|chrome\.storage|chrome\.cookies|chrome\.alarms|setInterval|password|localStorage/,
   );
   const urls = popup.match(/https:\/\/[^\s"'`]+/g) ?? [];
-  assert.deepEqual(urls, ["https://ssoapp.balady.gov.sa/Account/Login"]);
+  assert.deepEqual(urls, ["https://business.balady.gov.sa/"]);
 });
 
 test("hostname gate accepts Balady only", () => {
