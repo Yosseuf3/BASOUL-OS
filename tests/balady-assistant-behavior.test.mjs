@@ -284,7 +284,7 @@ test("install surface: phones/tablets get guidance, never a drag button", () => 
 
 test("bookmarklet stays pasteable: javascript: prefix and bounded length", () => {
   const bookmarklet = buildBaladyAssistantBookmarklet("https://os.basoul.net");
-  assert.ok(bookmarklet.startsWith("javascript:"));
+  assert.equal(new URL(bookmarklet).protocol, "javascript:");
   // Whitespace-collapsed so pasting into Chrome's bookmark URL field is
   // reliable; execution behaviour is covered by the tests above.
   assert.ok(bookmarklet.length < 9000, `bookmarklet too long: ${bookmarklet.length}`);
