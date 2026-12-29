@@ -278,12 +278,18 @@ export function buildCadFloorGraph(document: NormalizedCadDocument): CadFloorGra
         if (halfKey(from, to) === startKey) {
           const points = cycle.map((id) => verticesById.get(id)!).map((v) => ({ x: v.x, y: v.y }))
           const area = signedArea(points)
-          if (area > scale.minRoomArea && points.length >= 3) {
+          // Interior faces are walked clockwise (negative signed area);
+          // only the outer face is counter-clockwise. Comparing the
+          // signed value rejected every real room face in clean
+          // centreline plans (PDF-confirmed walls) while the envelope
+          // filter below already excludes the outer face. Thresholds
+          // are unchanged; centroid keeps the signed area.
+          if (Math.abs(area) > scale.minRoomArea && points.length >= 3) {
             const metrics = polygonMetrics(points, area)
             roomCandidates.push({
               id: `candidate:${roomCandidates.length}`,
               vertexIds: [...cycle],
-              area,
+              area: Math.abs(area),
               centroid: centroid(points, area),
               ...metrics,
               labelEntityId: null,
