@@ -28,22 +28,17 @@ export function normalizeBaladyText(value) {
     .toLowerCase();
 }
 
-// Common Balady status wordings mapped to our six pipeline statuses.
-// Ordered longest/most-specific first at match time. Balady has MANY
-// statuses («الحالات كثيرة على بلدي» — owner, 2026-12-30), so only
-// clear wordings are mapped here; everything else reaches the review
-// as unknown_status with Balady's original text. Deliberately NOT
-// mapped (shown for human review instead of guessed): bare «معتمد» /
-// «معتمدة» (awaiting payment or completed?), bare «قيد الدراسة» /
-// «قيد المراجعة» (office or municipality?), «تحت الإجراء» /
-// «جاري العمل» (where?), «مرفوض» / «ملغي» (final rejection or
-// cancellation is not the same as returned-to-office), «جديد».
-// The dictionary below is calibrated on the owner's real Balady
-// Business export (2026-12-30: 48 distinct statuses over 2,465
-// requests; statuses only, no request data in this repo). Cancelled
-// and rejected wordings (~570 of 2,465) have NO column in the current
-// six-status pipeline, so they deliberately stay unknown_status
-// until the owner decides on adding cancelled/rejected statuses.
+// Balady status wordings mapped to our nine pipeline statuses, ordered
+// longest/most-specific first at match time. Calibrated on the owner's
+// real Balady Business export (2026-12-30: 48 distinct statuses over
+// 2,465 requests; statuses only, no request data in this repo) at his
+// decision «اضف كل الحالات الظاهرة بالملفات»: every observed wording
+// maps, with Balady's raw text kept in the «ما تغيّر» review. Three
+// mappings are declared assumptions for the owner to confirm:
+// «المستفيد» -> returned (awaiting beneficiary action), «تحت الاجراء»
+// -> in_office, «في إنتظار الإستلام» -> approved_awaiting_payment
+// (approved, awaiting issuance/receipt). A NEW wording not in this
+// dictionary still surfaces as unknown_status, never guessed.
 const BALADY_STATUS_PHRASES = [
   // approved, awaiting payment
   ["معتمدة بانتظار السداد", "approved_awaiting_payment"],
@@ -52,6 +47,13 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار السداد", "approved_awaiting_payment"],
   ["بانتظار الدفع", "approved_awaiting_payment"],
   ["بانتظار اتمام عملية الدفع", "approved_awaiting_payment"],
+  ["تمت الموافقة", "approved_awaiting_payment"],
+  ["الموافقة المبدئية سارية", "approved_awaiting_payment"],
+  ["بانتظار اصدار الصكوك", "approved_awaiting_payment"],
+  ["بانتظار اصدار الهوية العقارية", "approved_awaiting_payment"],
+  ["بانتظار اصدار وثيقة التأمين", "approved_awaiting_payment"],
+  ["في انتظار الاستلام", "approved_awaiting_payment"], // assumption, see header
+  ["معتمد", "approved_awaiting_payment"],
   ["تم إصدار فاتورة السداد", "approved_awaiting_payment"],
   ["إصدار فاتورة", "approved_awaiting_payment"],
   // returned to the office (needs office action again)
@@ -62,6 +64,9 @@ const BALADY_STATUS_PHRASES = [
   ["معاد للمكتب الهندسي", "returned"],
   ["معاد للمكتب", "returned"],
   ["معاد للتعديل", "returned"],
+  ["رفض أولي", "returned"], // Salama preliminary rejection: back for correction
+  ["مهلة تصحيحية", "returned"],
+  ["المستفيد", "returned"], // assumption: awaiting beneficiary action
   ["معادة", "returned"],
   ["مرتجعة", "returned"],
   // at the municipality / authority
@@ -78,6 +83,8 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار اعتماد البلدية", "at_municipality"],
   ["موافقة البلدية", "at_municipality"],
   ["في انتظار الاعتماد", "at_municipality"],
+  ["بانتظار نتائج التفتيش", "at_municipality"],
+  ["انتظار الكشف", "at_municipality"], // Salama inspection, at the authority
   // inside the engineering office
   ["داخل المكتب", "in_office"],
   ["لدى المكتب الهندسي", "in_office"],
@@ -89,6 +96,9 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار مراجعة المكتب الهندسي", "in_office"],
   ["في انتظار مراجعة المكتب الهندسي", "in_office"],
   ["المكتب الهندسي مرحلة التعاقدات", "in_office"],
+  ["مشرف إضافة وتعديل مكونات", "in_office"],
+  ["مشرف إدخال بيانات رخصة قديمة", "in_office"],
+  ["تحت الاجراء", "in_office"], // assumption, see header
   // sent to the office, not yet taken in
   ["تم إرسال الطلب إلى المكتب الهندسي", "sent_to_office"],
   ["تم إرسال الطلب للمكتب الهندسي", "sent_to_office"],
@@ -100,6 +110,7 @@ const BALADY_STATUS_PHRASES = [
   ["تم الإرسال للمكتب", "sent_to_office"],
   ["بانتظار قبول المكتب", "sent_to_office"],
   ["محالة للمكتب", "sent_to_office"],
+  ["اعادة اختيار المكتب الهندسي", "sent_to_office"],
   // completed / issued — «منتهي/منتهية» in Balady Business means a
   // finished, closed request (owner-confirmed 2026-12-30, not assumed)
   ["منتهي", "completed"],
@@ -115,6 +126,16 @@ const BALADY_STATUS_PHRASES = [
   ["مكتملة", "completed"],
   ["صادرة", "completed"],
   ["معتمدة نهائياً", "completed"],
+  // rejected (no office action can revive it as-is)
+  ["تم رفض الطلب", "rejected"],
+  ["تعذر انجاز الطلب", "rejected"],
+  ["تم الرفض", "rejected"],
+  ["مرفوض", "rejected"],
+  // cancelled / withdrawn
+  ["مسحوب", "cancelled"],
+  ["ملغي", "cancelled"], // covers «ملغى» and «ملغي من الدفاع المدني»
+  // draft, not yet sent
+  ["مسودة", "draft"],
 ];
 
 const NORMALIZED_PHRASES = BALADY_STATUS_PHRASES
@@ -205,13 +226,18 @@ const STATUS_LABEL_RE = /(?:حالة الطلب|حالة المعاملة|الح
 function rawStatusFromLine(line, mapped) {
   const labelled = line.match(STATUS_LABEL_RE);
   if (labelled) return labelled[1].trim().slice(0, 80);
-  if (mapped) return mapped.matchedPhrase;
-  // Last Arabic cell that is not the number itself (tab/pipe/comma rows).
+  // Balady's ORIGINAL wording stays in the review, not the dictionary
+  // phrase it matched: prefer the actual Arabic cell (tab/pipe/comma
+  // rows) when it is status-sized; fall back to the matched phrase
+  // only for long free-text lines.
   const cells = line.split(/[\t|,;،]/).map((c) => c.trim()).filter(Boolean);
   if (cells.length >= 2) {
     const arabic = cells.filter((c) => /[\u0600-\u06FF]/.test(c) && !/^\d+$/.test(c));
-    if (arabic.length) return arabic[arabic.length - 1].slice(0, 80);
+    if (arabic.length && arabic[arabic.length - 1].length <= 80) {
+      return arabic[arabic.length - 1];
+    }
   }
+  if (mapped) return mapped.matchedPhrase;
   return null;
 }
 

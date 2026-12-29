@@ -4,8 +4,9 @@ export type GovernmentTransactionType =
 export type GovernmentTransactionAuthority =
   | "balady" | "municipality" | "chamber" | "engineers_authority" | "other";
 export type GovernmentTransactionStatus =
-  | "sent_to_office" | "in_office" | "at_municipality"
-  | "approved_awaiting_payment" | "completed" | "returned";
+  | "draft" | "sent_to_office" | "in_office" | "at_municipality"
+  | "approved_awaiting_payment" | "completed" | "returned"
+  | "rejected" | "cancelled";
 export type GovernmentAttachmentStatus = "uploaded" | "missing" | "returned";
 
 export type GovernmentTransaction = {

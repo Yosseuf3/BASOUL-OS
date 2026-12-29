@@ -220,7 +220,7 @@ test("div card with a prefixed LMS number and a cancelled badge", () => {
     </div>`;
   const rows = collectBaladyAssistantRows(parseHtml(html));
   assert.deepEqual(rows, [{ requestNumber: "LMS-0000001", rawStatus: "ملغى" }]);
-  // Cancelled has no pipeline column yet: review shows it unknown.
+  // Cancelled is its own pipeline column since 2026-12-30.
   const parsed = parseBaladySessionPaste(
     decodeBaladyAssistantHash(encodeBaladyAssistantHash(rows)),
   );
@@ -228,8 +228,9 @@ test("div card with a prefixed LMS number and a cancelled badge", () => {
     id: "tx-lms", organization_id: "org-a", authority: "balady",
     status: "in_office", request_number: "LMS-0000001", owner_name: "مالك تجريبي",
   }], "org-a");
-  assert.equal(review[0].kind, "unknown_status");
-  assert.equal(review[0].rawStatus, "ملغى");
+  assert.equal(review[0].kind, "changed");
+  assert.equal(review[0].mappedStatus, "cancelled");
+  assert.equal(review[0].rawStatus, "ملغى"); // raw Balady text kept
 });
 
 test("extracted rows flow through the #253 parser, matcher and review unchanged", () => {
