@@ -23,6 +23,7 @@ import { TimelineScreen } from "./src/features/timeline/TimelineScreen";
 import { GlobalSearchScreen } from "./src/features/search/GlobalSearchScreen";
 import { ArchitectureReviewScreen } from "./src/features/architecture/architecture-review-screen";
 import { AdministrationScreen } from "./src/features/administration/AdministrationScreen";
+import { GovernmentTransactionsScreen } from "./src/features/government-transactions/GovernmentTransactionsScreen";
 import { AccountScreen } from "./src/features/account/AccountScreen";
 import { OrganizationContextStore, type OrganizationContext, type OrganizationSnapshot } from "./src/organizations/context";
 import { OrganizationBar } from "./src/organizations/OrganizationBar";
@@ -46,7 +47,7 @@ import {
 import type { ArchitecturalFinding, ArchitecturalReviewComment, MobileWorkspaceData, Task } from "./src/types/domain";
 
 const emptyData: MobileWorkspaceData = { projects: [], tasks: [], notifications: [], drawings: [], reviews: [], planElements: [], reviewComments: [] };
-type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "account";
+type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "governmentTransactions" | "account";
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -242,6 +243,7 @@ function App() {
     {screen === "timeline" ? <TimelineScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "search" ? <GlobalSearchScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "administration" ? <AdministrationScreen role={organization!.selected!.role} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
     </> : null}
     {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} /> : null}
     <View style={styles.footer}><Text style={styles.version}>v{appConfig.expo.version}</Text></View>
