@@ -29,11 +29,15 @@ export function normalizeBaladyText(value) {
 }
 
 // Common Balady status wordings mapped to our six pipeline statuses.
-// Ordered longest/most-specific first at match time. Deliberately NOT
+// Ordered longest/most-specific first at match time. Balady has MANY
+// statuses («الحالات كثيرة على بلدي» — owner, 2026-12-30), so only
+// clear wordings are mapped here; everything else reaches the review
+// as unknown_status with Balady's original text. Deliberately NOT
 // mapped (shown for human review instead of guessed): bare «معتمد» /
 // «معتمدة» (awaiting payment or completed?), bare «قيد الدراسة» /
-// «قيد المراجعة» (office or municipality?), «مرفوض» / «ملغي» (final
-// rejection/cancellation is not the same as returned-to-office), «جديد».
+// «قيد المراجعة» (office or municipality?), «تحت الإجراء» /
+// «جاري العمل» (where?), «مرفوض» / «ملغي» (final rejection or
+// cancellation is not the same as returned-to-office), «جديد».
 const BALADY_STATUS_PHRASES = [
   // approved, awaiting payment
   ["معتمدة بانتظار السداد", "approved_awaiting_payment"],
@@ -67,11 +71,22 @@ const BALADY_STATUS_PHRASES = [
   ["بانتظار استكمال المكتب", "in_office"],
   ["قيد المعالجة بالمكتب", "in_office"],
   // sent to the office, not yet taken in
+  ["تم إرسال الطلب إلى المكتب الهندسي", "sent_to_office"],
+  ["تم إرسال الطلب للمكتب الهندسي", "sent_to_office"],
+  ["أرسل الطلب إلى المكتب الهندسي", "sent_to_office"],
+  ["تم الإرسال إلى المكتب الهندسي", "sent_to_office"],
+  ["مرسلة إلى المكتب الهندسي", "sent_to_office"],
+  ["محالة إلى المكتب الهندسي", "sent_to_office"],
   ["مرسلة للمكتب", "sent_to_office"],
   ["تم الإرسال للمكتب", "sent_to_office"],
   ["بانتظار قبول المكتب", "sent_to_office"],
   ["محالة للمكتب", "sent_to_office"],
-  // completed / issued
+  // completed / issued — «منتهي/منتهية» in Balady Business means a
+  // finished, closed request (owner-confirmed 2026-12-30, not assumed)
+  ["منتهي", "completed"],
+  ["منتهية", "completed"],
+  ["تم إنجاز الطلب", "completed"],
+  ["اكتمل الطلب", "completed"],
   ["تم إصدار الرخصة", "completed"],
   ["تم الإصدار", "completed"],
   ["تم الإنجاز", "completed"],

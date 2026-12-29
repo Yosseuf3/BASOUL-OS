@@ -15,8 +15,10 @@ import {
 } from "../features/government-transactions/balady-sync-core.mjs";
 
 // Synthetic data only — no real request numbers, owners or credentials.
-// The HTML below IMAGINES a Balady requests list (table + card layouts);
-// the real Balady DOM has not been observed and may differ.
+// Table/list layouts are imagined; the div-card layout mirrors the
+// STRUCTURE the owner observed in Balady Business's unified inbox on
+// 2026-12-30 (service title, status badge, 11-digit number, service
+// type, company, municipality, date) with invented values throughout.
 
 // --- Minimal DOM stand-in: just the surface the extractor uses. ---
 class FakeElement {
@@ -135,6 +137,75 @@ test("extractor reads synthetic cards, ignores phone cells, keeps conflicts", ()
     { requestNumber: "900000106", rawStatus: "داخل المكتب" },
     { requestNumber: "900000106", rawStatus: "مرسلة للمكتب" }, // conflict kept for review
   ]);
+});
+
+
+// Balady Business unified-inbox cards (structure observed 2026-12-30,
+// every value invented): title + badge, number line, service type,
+// company, municipality, date — all div/span, no table rows.
+const SYNTHETIC_DIV_CARDS = `
+  <div>
+    <div>
+      <div><h3>خدمات ترخيص تجريبية</h3><span>منتهي</span></div>
+      <div>إصدار ترخيص تجريبي للأفراد 90000000101</div>
+      <div>طلب خدمة</div>
+      <div>شركة تجريبية للاستشارات الهندسية</div>
+      <div>أمانة منطقة تجريبية</div>
+      <div>01-01-2027</div>
+    </div>
+    <div>
+      <div><h3>خدمات التقارير التجريبية</h3><span>تم إرسال الطلب إلى المكتب الهندسي</span></div>
+      <div>إصدار تقرير تجريبي 90000000102</div>
+      <div>طلب خدمة</div>
+      <div>مكتب تجريبي للهندسة</div>
+      <div>أمانة مدينة تجريبية</div>
+      <div>02-01-2027</div>
+    </div>
+    <div>
+      <div><h3>خدمات مساحية تجريبية</h3><span>في مرحلة التدقيق الميداني</span></div>
+      <div>إصدار تقرير مساحي تجريبي 90000000103</div>
+      <div>طلب خدمة</div>
+      <div>شركة مساحية تجريبية</div>
+      <div>أمانة محافظة تجريبية</div>
+      <div>03-01-2027</div>
+    </div>
+  </div>`;
+
+test("extractor reads Balady Business div cards: badge statuses, no ancestor duplicates", () => {
+  const rows = collectBaladyAssistantRows(parseHtml(SYNTHETIC_DIV_CARDS));
+  // Exactly one row per card: the wrapping div (three numbers) and the
+  // card ancestors never produce rows, and the service title, company
+  // and municipality lines are never taken as the status.
+  assert.deepEqual(rows, [
+    { requestNumber: "90000000101", rawStatus: "منتهي" },
+    { requestNumber: "90000000102", rawStatus: "تم إرسال الطلب إلى المكتب الهندسي" },
+    // Unknown wording: extracted raw, not dropped and not guessed.
+    { requestNumber: "90000000103", rawStatus: "في مرحلة التدقيق الميداني" },
+  ]);
+  assert.doesNotMatch(JSON.stringify(rows), /شركة|أمانة|خدمات|2027/);
+});
+
+test("div-card rows map known statuses and surface unknown ones in review", () => {
+  const rows = collectBaladyAssistantRows(parseHtml(SYNTHETIC_DIV_CARDS));
+  const text = decodeBaladyAssistantHash(encodeBaladyAssistantHash(rows));
+  const parsed = parseBaladySessionPaste(text);
+  const tx = (overrides = {}) => ({
+    id: "tx-1", organization_id: "org-a", authority: "balady",
+    status: "in_office", request_number: "90000000101", owner_name: "مالك تجريبي",
+    ...overrides,
+  });
+  const review = buildBaladySyncReview(parsed, [
+    tx(),
+    tx({ id: "tx-2", request_number: "90000000102", status: "in_office" }),
+    tx({ id: "tx-3", request_number: "90000000103", status: "in_office" }),
+  ], "org-a");
+  const byNumber = Object.fromEntries(review.map((i) => [i.requestNumber, i]));
+  assert.equal(byNumber["90000000101"].kind, "changed");
+  assert.equal(byNumber["90000000101"].mappedStatus, "completed"); // «منتهي» owner-confirmed
+  assert.equal(byNumber["90000000102"].kind, "changed");
+  assert.equal(byNumber["90000000102"].mappedStatus, "sent_to_office");
+  assert.equal(byNumber["90000000103"].kind, "unknown_status");
+  assert.equal(byNumber["90000000103"].rawStatus, "في مرحلة التدقيق الميداني");
 });
 
 test("extracted rows flow through the #253 parser, matcher and review unchanged", () => {
@@ -284,9 +355,12 @@ test("install surface: phones/tablets get guidance, never a drag button", () => 
 test("bookmarklet stays pasteable: javascript: prefix and bounded length", () => {
   const bookmarklet = buildBaladyAssistantBookmarklet("https://os.basoul.net");
   assert.equal(new URL(bookmarklet).protocol, "javascript:");
-  // Whitespace-collapsed so pasting into Chrome's bookmark URL field is
-  // reliable; execution behaviour is covered by the tests above.
-  assert.ok(bookmarklet.length < 9000, `bookmarklet too long: ${bookmarklet.length}`);
+  // Whitespace-collapsed for Chrome's bookmark URL field; execution
+  // behaviour is covered above. The bound grew with the card-aware
+  // extractor (2026-12-30): the bookmarklet is no longer shown in the
+  // UI (the Chrome extension is the displayed path), and Chrome
+  // accepts bookmark URLs far beyond this length.
+  assert.ok(bookmarklet.length < 13000, `bookmarklet too long: ${bookmarklet.length}`);
 });
 
 test("government tab warns extension installs from a computer and branches by surface", async () => {

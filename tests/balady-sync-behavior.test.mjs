@@ -42,6 +42,10 @@ test("common Balady wordings map to the six pipeline statuses", () => {
     ["معتمدة بانتظار السداد", "approved_awaiting_payment"],
     ["بانتظار سداد الفاتورة", "approved_awaiting_payment"],
     ["منجزة", "completed"],
+    ["منتهي", "completed"], // Balady Business badge, owner-confirmed 2026-12-30
+    ["منتهية", "completed"],
+    ["تم إنجاز الطلب", "completed"],
+    ["تم إرسال الطلب إلى المكتب الهندسي", "sent_to_office"], // observed badge wording
     ["تم إصدار الرخصة", "completed"],
     ["معادة للمكتب", "returned"],
     ["أعيدت للمكتب", "returned"],
@@ -52,7 +56,7 @@ test("common Balady wordings map to the six pipeline statuses", () => {
 });
 
 test("ambiguous or unknown statuses are never guessed", () => {
-  for (const text of ["معتمد", "معتمدة", "قيد الدراسة", "قيد المراجعة", "مرفوض", "ملغي", "جديد", "حالة غريبة", ""]) {
+  for (const text of ["معتمد", "معتمدة", "قيد الدراسة", "قيد المراجعة", "تحت الإجراء", "جاري العمل", "مرفوض", "ملغي", "جديد", "في مرحلة التدقيق الميداني", "حالة غريبة", ""]) {
     assert.equal(mapBaladyStatusText(text), null, text);
   }
 });
