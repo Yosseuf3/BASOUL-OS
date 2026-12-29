@@ -21,7 +21,7 @@ export function TimelineScreen({ data, onBack }: { data: MobileWorkspaceData; on
   }, [data]);
 
   return <Screen>
-    <View style={styles.header}><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity><View><Text style={styles.kicker}>EXECUTIVE TIMELINE</Text><Text style={styles.title}>الخط الزمني</Text></View></View>
+    <View style={styles.header}><View><Text style={styles.kicker}>EXECUTIVE TIMELINE</Text><Text style={styles.title}>الخط الزمني</Text></View><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity></View>
     <Text style={styles.summary}>المواعيد والتسليمات والتنبيهات في مسار واحد.</Text>
     {items.length === 0 ? <View style={styles.emptyCard}><Text style={styles.emptyTitle}>لا توجد أحداث قادمة</Text><Text style={styles.empty}>أضف مواعيد للمهام والمشاريع لتظهر هنا.</Text></View> : items.map((item, index) => <View key={item.id} style={styles.row}>
       <View style={styles.rail}><View style={[styles.dot, item.urgent && styles.dotUrgent]} />{index < items.length - 1 ? <View style={styles.line} /> : null}</View>

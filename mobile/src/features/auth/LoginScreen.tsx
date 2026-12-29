@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: tokens.colors.background },
   content: { flexGrow: 1, padding: tokens.space.lg, direction: "rtl" },
   hero: { marginTop: tokens.space.xl, marginBottom: tokens.space.xl },
-  logo: { width: "100%", maxWidth: 320, height: 100, alignSelf: "flex-end" },
+  logo: { width: "100%", maxWidth: 320, height: 100, alignSelf: "flex-start" },
   title: { color: tokens.colors.text, fontSize: 34, fontWeight: "900", textAlign: "right", marginTop: tokens.space.sm, lineHeight: 46 },
   subtitle: { color: tokens.colors.muted, fontSize: 16, lineHeight: 26, textAlign: "right", marginTop: tokens.space.sm },
   card: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.lg, padding: tokens.space.lg },

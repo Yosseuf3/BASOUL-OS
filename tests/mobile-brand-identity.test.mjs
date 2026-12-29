@@ -28,7 +28,7 @@ function load(relative, { states = [], config = appConfig, platform = "android" 
     if (name === "./tokens" && filename.includes("yvl-tokens")) return load("packages/yvl-tokens/generated/tokens.ts");
     if (name === "react") return { useState: (initial) => [states.length ? states.shift() : initial, () => {}], useCallback: (fn) => fn, useEffect: () => {}, useRef: (value) => ({ current: value }) };
     if (name === "react/jsx-runtime") return { jsx: element, jsxs: element, Fragment: "Fragment" };
-    if (name === "react-native") return { Image: "Image", View: "View", SafeAreaView: "SafeAreaView", ScrollView: "ScrollView", KeyboardAvoidingView: "KeyboardAvoidingView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", Platform: { OS: platform }, StatusBar: { currentHeight: 24 }, StyleSheet: { create: (styles) => styles } };
+    if (name === "react-native") return { Image: "Image", View: "View", SafeAreaView: "SafeAreaView", ScrollView: "ScrollView", KeyboardAvoidingView: "KeyboardAvoidingView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", I18nManager: { allowRTL() {}, forceRTL() {}, isRTL: true }, Platform: { OS: platform }, StatusBar: { currentHeight: 24 }, StyleSheet: { create: (styles) => styles } };
     if (name.endsWith("app.json")) return config;
     if (name.endsWith(".json")) return JSON.parse(readFileSync(resolve(dirname(filename), name)));
     if (name.endsWith(".png")) { const path = resolve(dirname(filename), name); readFileSync(path); return { path }; }
@@ -128,7 +128,7 @@ test("authenticated dashboard renders compact accessible original BASOUL OS lock
   assert.equal(image.props.accessibilityLabel, "BASOUL OS");
   assert.equal(image.props.resizeMode, "contain");
   assert.equal(image.props.accessible, true);
-  assert.ok(image.props.style.maxWidth <= 220 && image.props.style.height <= 48);
+  assert.ok(image.props.style.width <= 220 && image.props.style.height <= 48);
 });
 
 test("launcher resolves to the pinned approved artwork and protected Android identity", () => {

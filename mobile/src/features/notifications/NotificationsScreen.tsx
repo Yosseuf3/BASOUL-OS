@@ -6,7 +6,7 @@ import type { Notification } from "../../types/domain";
 export function NotificationsScreen({ notifications, onBack, onRead }: { notifications: Notification[]; onBack: () => void; onRead: (id: string) => void }) {
   return (
     <Screen>
-      <View style={styles.header}><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity><Text style={styles.title}>الإشعارات</Text></View>
+      <View style={styles.header}><Text style={styles.title}>الإشعارات</Text><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity></View>
       <Text style={styles.summary}>{notifications.filter((item) => !item.is_read).length} غير مقروء</Text>
       {notifications.length === 0 ? <Text style={styles.empty}>لا توجد إشعارات حاليًا.</Text> : notifications.map((item) => (
         <TouchableOpacity key={item.id} style={[styles.card, !item.is_read && styles.unread]} onPress={() => !item.is_read && onRead(item.id)}>
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   empty: { color: tokens.colors.muted, textAlign: "center", marginTop: tokens.space.xl },
   card: { backgroundColor: tokens.colors.surface, borderColor: tokens.colors.border, borderWidth: 1, borderRadius: tokens.radius.md, padding: tokens.space.lg, marginBottom: tokens.space.sm },
   unread: { borderColor: tokens.colors.primary },
-  cardTop: { flexDirection: "row-reverse", justifyContent: "space-between" },
+  cardTop: { flexDirection: "row", justifyContent: "space-between" },
   priority: { color: tokens.colors.accentText, fontWeight: "900" },
   date: { color: tokens.colors.muted, fontSize: 12 },
   name: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "right", marginTop: tokens.space.sm },
