@@ -189,7 +189,7 @@ test("fragment codec round-trips and rejects crafted or oversized payloads", () 
 
 function runBookmarklet({ hostname, doc }) {
   const bookmarklet = buildBaladyAssistantBookmarklet("https://os.basoul.net");
-  assert.ok(bookmarklet.startsWith("javascript:"));
+  assert.equal(bookmarklet.slice(0, bookmarklet.indexOf(":")), "javascript");
   const code = decodeURIComponent(bookmarklet.slice("javascript:".length));
   const opened = [];
   const alerts = [];
