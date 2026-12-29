@@ -12,7 +12,11 @@
 // the paste bridge. Nothing is saved before the human confirms, and
 // unknown statuses are surfaced, never guessed.
 //
-// Honest limits: NOT tried on a real Balady page yet. Until the
+// Honest limits: first real try (2026-12-30, Balady Business unified
+// inbox) read zero — requests are div cards with a status badge, not
+// table rows. The extractor is now card-aware and structural (raw
+// status travels whatever its wording; unknown wordings surface in
+// review), awaiting the owner's re-try on the real page. Until the
 // extension is published in the Chrome Web Store it installs manually
 // in developer mode (load unpacked). It reads only the rows visible on
 // the current page — paginated lists need one click per page.
