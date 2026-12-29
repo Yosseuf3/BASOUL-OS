@@ -5,7 +5,8 @@ import { readFile } from 'node:fs/promises'
 const source = await readFile(new URL('../app/architecture/page.tsx', import.meta.url), 'utf8')
 
 test('architecture workspace exposes the adopted engine boundaries', () => {
-  assert.match(source, /CAD SOURCE · SINGLE/)
+  assert.match(source, /DWG\/DXF · CAD/)
+  assert.match(source, /PDF · CONFIRMED → 3D/)
   assert.match(source, /FLOOR GRAPH · LIVE/)
   assert.match(source, /2D → 3D · UNIFIED/)
 })

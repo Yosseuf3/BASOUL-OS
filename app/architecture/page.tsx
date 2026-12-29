@@ -14,6 +14,13 @@ const CadReviewPanel = dynamic(
   () => import("@/features/architecture/cad-review-panel").then((m) => m.CadReviewPanel),
   { ssr: false },
 );
+// PDF upload + human review + confirmed-elements 3D live on this same page,
+// beside the DWG/DXF entry — not only on the unlinked /architecture/pdf-image
+// fallback route.
+const PdfImageReviewView = dynamic(
+  () => import("@/features/architecture/pdf-image-review-view").then((m) => m.PdfImageReviewView),
+  { ssr: false },
+);
 import {
   loadArchitectureProjects,
   loadArchitectureScene,
@@ -78,8 +85,8 @@ export default function ArchitectureWorkspacePage() {
         setSceneName(selectedProject ? `${selectedProject.name} · Architecture` : "Architecture scene");
         setStatus("idle");
         setStatusMessage(record
-          ? text("المشهد المحفوظ قديم وغير مشتق من CAD؛ ارفع DWG/DXF لإعادة بناء المصدر الحقيقي.", "The saved scene is legacy/non-CAD; upload DWG/DXF to rebuild the verified source.")
-          : text("لا يوجد مشهد CAD محفوظ. ارفع DWG/DXF لبدء المسار الموحد 2D → 3D.", "No saved CAD scene exists. Upload DWG/DXF to start the unified 2D → 3D flow."));
+          ? text("المشهد المحفوظ قديم وغير مشتق من CAD؛ ارفع DWG/DXF من مدخل CAD أو PDF من قسم «رفع PDF ومراجعته» أدناه.", "The saved scene is legacy/non-CAD; upload DWG/DXF in the CAD entry or a PDF in the PDF upload & review section below.")
+          : text("لا يوجد مشهد CAD محفوظ. ارفع DWG/DXF من مدخل CAD، أو PDF من قسم «رفع PDF ومراجعته» في هذه الصفحة.", "No saved CAD scene exists. Upload DWG/DXF in the CAD entry, or a PDF in the PDF upload & review section on this page."));
       }
       setSceneRevision((value) => value + 1);
     }).catch((error: unknown) => {
@@ -140,9 +147,10 @@ export default function ArchitectureWorkspacePage() {
         <div>
           <span className="bx-kicker">BASOUL · ARCHITECTURE</span>
           <h2>{text("مساحة العمل الهندسية", "Architecture workspace")}</h2>
-          <p>{text("مسار واحد من DWG/DXF: قراءة 2D، بناء Floor Graph، ثم إنشاء Pascal 3D من نفس المصدر دون مشاهد بديلة.", "One DWG/DXF pipeline: 2D parsing, Floor Graph construction, then Pascal 3D from the same source with no substitute scenes.")}</p>
+          <p>{text("مدخلان في صفحة واحدة: DWG/DXF لقراءة 2D وبناء Floor Graph ثم Pascal 3D من نفس المصدر، وPDF لمراجعة العناصر وتأكيدها بشريًا قبل بناء 3D عبر بوابة الجودة نفسها دون تخفيف.", "Two entries on one page: DWG/DXF for 2D parsing, Floor Graph and Pascal 3D from the same source, and PDF for human review and confirmation of elements before 3D through the same quality gate, unrelaxed.")}</p>
           <div className="bx-hero-tags">
-            <span className="bx-chip">CAD SOURCE · SINGLE</span>
+            <span className="bx-chip">DWG/DXF · CAD</span>
+            <span className="bx-chip">PDF · CONFIRMED → 3D</span>
             <span className="bx-chip">FLOOR GRAPH · LIVE</span>
             <span className="bx-chip">2D → 3D · UNIFIED</span>
             <span className="bx-chip">PERSISTENCE · PRODUCTION</span>
@@ -160,10 +168,35 @@ export default function ArchitectureWorkspacePage() {
         <p aria-live="polite">{statusMessage}</p>
       </section>
 
-      <CadReviewPanel projectId={selectedProjectId} text={text} onSceneReady={applyCadScene} />
+      <section className="bx-panel" aria-label={text("اختيار مدخل الرفع", "Choose an upload entry")}>
+        <header className="bx-panel-head"><div><span className="bx-kicker">UPLOAD · TWO ENTRIES</span><h3>{text("من أين ترفع المخطط؟", "Where do you upload the plan?")}</h3></div></header>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+          <a href="#architecture-cad-upload" style={{ display: "grid", gap: 8, border: "1px dashed rgba(120,160,255,.35)", borderRadius: 14, padding: 16, color: "inherit", textDecoration: "none" }}>
+            <strong>{text("رفع DWG أو DXF", "Upload DWG or DXF")}</strong>
+            <small>{text("لملفات CAD الأصلية: تحليل مباشر، Floor Graph، ثم Pascal 3D من نفس الهندسة.", "For native CAD files: direct parsing, Floor Graph, then Pascal 3D from the same geometry.")}</small>
+          </a>
+          <a href="#architecture-pdf-upload" style={{ display: "grid", gap: 8, border: "1px dashed rgba(120,160,255,.35)", borderRadius: 14, padding: 16, color: "inherit", textDecoration: "none" }}>
+            <strong>{text("رفع PDF ومراجعته", "PDF upload & review")}</strong>
+            <small>{text("لمخططات PDF وصورها: مراجعة العناصر وتأكيدها بشريًا ومعايرة المقياس، ثم بناء 3D من المؤكد فقط عبر بوابة الجودة نفسها.", "For PDF plans and plan images: review and human-confirm elements, calibrate scale, then build 3D from confirmed elements only through the same quality gate.")}</small>
+          </a>
+        </div>
+        <p>{text("كل مدخل يقبل صيغه فقط؛ إن رفعت ملفًا في المدخل الخطأ ستظهر رسالة واضحة توجّهك إلى المدخل الصحيح دون أي معالجة.", "Each entry accepts only its own formats; a file in the wrong entry gets a clear message pointing to the right entry, with no processing.")}</p>
+      </section>
+
+      <div id="architecture-cad-upload">
+        <CadReviewPanel projectId={selectedProjectId} text={text} onSceneReady={applyCadScene} />
+      </div>
 
       {cadSceneReady && scene && <ArchitectureEditorPanel scene={scene} selectedId={selectedElementId} onSelectionChange={setSelectedElementId} onSceneChange={applyEditedScene} text={text} />}
       {cadSceneReady && scene && <div id="architecture-3d-runtime"><PascalRuntimeViewer scene={scene} sceneKey={`${selectedProjectId}:${sceneRevision}`} selectedId={selectedElementId} onSelectionChange={setSelectedElementId} onSceneChange={applyDirectManipulation} /></div>}
+
+      <div id="architecture-pdf-upload">
+        <section className="bx-panel" aria-label={text("رفع PDF ومراجعته", "PDF upload and review")}>
+          <header className="bx-panel-head"><div><span className="bx-kicker">PDF REVIEW · CONFIRMED → 3D</span><h3>{text("رفع PDF ومراجعته", "PDF upload & review")}</h3></div></header>
+          <p>{text("ارفع مخطط PDF أو صورة مخطط هنا، راجع العناصر المكتشفة وأكّدها أو صحّحها، عايِر المقياس، ثم ابنِ مشهد Pascal من العناصر المؤكدة فقط عبر Floor Graph وبوابة الجودة نفسها لمسار DWG/DXF دون تخفيف.", "Upload a PDF plan or plan image here, review and confirm or correct the detected elements, calibrate the scale, then build a Pascal scene from confirmed elements only through Floor Graph and the same quality gate as DWG/DXF, unrelaxed.")}</p>
+        </section>
+        <PdfImageReviewView projects={projects} />
+      </div>
 
       <section className="bx-panel"><header className="bx-panel-head"><div><span className="bx-kicker">PRODUCTION STATUS</span><h3>{text("حالة قاعدة البيانات", "Database status")}</h3></div><span className="bx-chip">PERSISTENCE · LIVE</span></header><p>{text("لا يتم حفظ أي مشهد بديل؛ الحفظ مخصص فقط لمشهد CAD/Pascal المشتق من الملف المرفوع.", "No substitute scene is persisted; saving is restricted to the CAD/Pascal scene derived from the uploaded file.")}</p><div className="bx-actions"><button type="button" onClick={() => router.push("/")}>{text("العودة إلى لوحة القيادة", "Back to dashboard")}</button></div></section>
     </main>
