@@ -1,9 +1,8 @@
 "use client";
 
 import { AlertTriangle, CheckCircle2, CloudUpload, FileSearch, FileUp, ListChecks, MessageSquare, PencilRuler, RotateCcw, ShieldCheck, Sparkles, Trash2, XCircle } from "lucide-react";
-import { ChangeEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createArchitecturalReview, type ArchitecturalReviewReport, type DrawingAsset, type FindingDraft } from "@yosseuf/architectural-intelligence";
-import type { Project } from "@/lib/types";
 import { deleteProjectDrawing, listProjectDrawings, uploadProjectDrawing, type CloudDrawing } from "@/lib/architecture/drawing-service";
 import {
   analyzeProjectDrawing,
@@ -26,6 +25,7 @@ import {
   type PlanElementType,
 } from "@/lib/architecture/plan-understanding-service";
 import { PlanOverlayViewer } from "@/features/architecture/plan-overlay-viewer";
+import { classifyArchitectureUpload, validateArchitectureUpload } from "@/features/architecture/upload-routing.mjs";
 import { PascalRuntimeViewer } from "@/features/architecture/pascal-adapter";
 import type { PdfPascalSceneResult } from "@/features/architecture/pdf-pascal-scene";
 import {
@@ -36,7 +36,7 @@ import {
   type ReviewComment,
 } from "@/lib/architecture/review-comment-service";
 
-type Props = { projects: Project[] };
+type Props = { projects: Array<{ id: string; name: string }> };
 type AnalysisState = "idle" | "reading" | "ready" | "error";
 const formatBytes = (bytes: number) => bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
@@ -80,8 +80,7 @@ function cloudReviewToReport(review: CloudReview): ArchitecturalReviewReport {
 }
 
 async function inspectDrawing(file: File, projectId: string): Promise<{ report: ArchitecturalReviewReport; pages: number | null }> {
-  const extension = file.name.split(".").pop()?.toLowerCase();
-  const format = extension === "pdf" ? "pdf" : "image";
+  const format = classifyArchitectureUpload(file).kind === "pdf" ? "pdf" : "image";
   const drawing: DrawingAsset = { id: `drawing-${crypto.randomUUID()}`, projectId, name: file.name, format, revision: "A", storagePath: `local-preflight/${file.name}`, uploadedAt: new Date().toISOString() };
   let pages: number | null = null;
   if (format === "pdf") {
@@ -161,13 +160,25 @@ export function ArchitectureReviewView({ projects }: Props) {
     }
     catch (loadError) { setCloudState("error"); setCloudMessage(loadError instanceof Error ? loadError.message : "تعذر تحميل سجل المراجعات."); }
   }, [projectId]);
+  const projectAutoSelected = useRef(Boolean(projects[0]?.id));
+  useEffect(() => {
+    if (projectAutoSelected.current || !projects.length) return;
+    projectAutoSelected.current = true;
+    setProjectId((current) => current || projects[0].id);
+  }, [projects]);
   useEffect(() => { void loadDrawings(); }, [loadDrawings]);
   const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const selected = event.target.files?.[0];
+    event.target.value = "";
     if (!selected) return;
-    setError(""); setReport(null); setSavedReview(null); setFile(selected);
+    setError(""); setReport(null); setSavedReview(null);
+    // Refuse DWG/DXF locally with directions to the CAD entry on this
+    // page; classification uses the extension first because browsers
+    // report empty/generic MIME types for CAD and sometimes PDF files.
+    const validation = validateArchitectureUpload(selected, "pdf-image");
+    if (!validation.ok) { setFile(null); setState("error"); setError(validation.messageAr); return; }
+    setFile(selected);
     if (!projectId) { setState("error"); setError("اختر المشروع قبل رفع المخطط."); return; }
-    if (!["application/pdf", "image/png", "image/jpeg", "image/webp"].includes(selected.type)) { setState("error"); setError("الصيغ المدعومة: PDF وPNG وJPG وWebP."); return; }
     setState("reading");
     try { const result = await inspectDrawing(selected, projectId); setReport(result.report); setPages(result.pages); setState("ready"); }
     catch { setState("error"); setError("تعذر فحص الملف. جرّب ملفًا صالحًا أو نسخة PDF أخرى."); }
@@ -430,7 +441,7 @@ export function ArchitectureReviewView({ projects }: Props) {
     <section className="architecture-grid">
       <article className="panel drawing-upload-card"><div className="panel-head"><div><span className="section-kicker">01 · الإدخال</span><h2>رفع المخطط</h2></div><FileUp size={22}/></div>
         <label className="field"><span>المشروع</span><select value={projectId} onChange={(event) => setProjectId(event.target.value)}><option value="">اختر المشروع</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select></label>
-        <label className={`drawing-dropzone ${state === "reading" ? "reading" : ""}`}><input type="file" accept=".pdf,image/png,image/jpeg,image/webp" onChange={(event) => void onFile(event)} /><FileSearch size={34}/><strong>{state === "reading" ? "جارٍ فحص المخطط" : "اختر PDF أو صورة مخطط"}</strong><span>يُجرى فحص محلي أولي قبل الحفظ والتحليل الآمن في السحابة.</span></label>
+        <label className={`drawing-dropzone ${state === "reading" ? "reading" : ""}`}><input type="file" accept=".pdf,image/png,image/jpeg,image/webp" onChange={(event) => void onFile(event)} /><FileSearch size={34}/><strong>{state === "reading" ? "جارٍ فحص المخطط" : "اختر PDF أو صورة مخطط"}</strong><span>هذا القسم لملفات PDF وصور المخططات فقط؛ ملفات DWG/DXF لها مدخل «رفع DWG أو DXF» في هذه الصفحة. يُجرى فحص محلي أولي قبل الحفظ والتحليل الآمن في السحابة.</span></label>
         {file && <div className="drawing-file-meta"><b>{file.name}</b><span>{formatBytes(file.size)}{pages ? ` · ${pages} صفحة` : ""}</span></div>}
         {report && <div className="cloud-save-row"><label className="field"><span>رمز الإصدار</span><input value={revision} onChange={(event) => setRevision(event.target.value)} maxLength={12}/></label><button className="primary" disabled={cloudState === "saving"} onClick={() => void saveToCloud()}><CloudUpload size={16}/>{cloudState === "saving" ? "جارٍ التحليل" : "حفظ وتحليل"}</button></div>}
         {error && <div className="architecture-error"><AlertTriangle size={16}/>{error}</div>}{cloudMessage && <div className={cloudState === "error" ? "architecture-error" : "architecture-success"}>{cloudState === "error" ? <AlertTriangle size={16}/> : <CheckCircle2 size={16}/>} {cloudMessage}</div>}
