@@ -117,25 +117,24 @@ const SYNTHETIC_CARDS = `
     </li>
   </ul>`;
 
-test("extractor reads a synthetic Balady table: numbers + raw statuses only", () => {
+test("extractor reads a synthetic Balady table: number, status and card fields", () => {
   const rows = collectBaladyAssistantRows(parseHtml(SYNTHETIC_TABLE));
   assert.deepEqual(rows, [
-    { requestNumber: "900000101", rawStatus: "معادة للمكتب" },
-    { requestNumber: "900000102", rawStatus: "عند الأمانة" }, // Arabic-Indic digits
-    { requestNumber: "900000103", rawStatus: "قيد الدراسة" }, // unknown later, not guessed here
+    { requestNumber: "900000101", rawStatus: "معادة للمكتب", serviceName: "رخصة بناء", beneficiaryName: "مالك تجريبي", requestDate: "2026-12-20" },
+    { requestNumber: "900000102", rawStatus: "عند الأمانة", serviceName: "رخصة بناء", beneficiaryName: "مالك آخر", requestDate: "2026-12-21" },
+    { requestNumber: "900000103", rawStatus: "قيد الدراسة", serviceName: "تعديل رخصة", beneficiaryName: "مالك ثالث", requestDate: "2026-12-22" },
   ]);
-  // No owner names, dates or page chrome ride along.
-  const serialized = JSON.stringify(rows);
-  assert.doesNotMatch(serialized, /مالك|20261220|صفحة/);
+  // Page chrome never rides along.
+  assert.doesNotMatch(JSON.stringify(rows), /صفحة/);
 });
 
-test("extractor reads synthetic cards, ignores phone cells, keeps conflicts", () => {
+test("extractor reads synthetic cards, ignores phone cells, keeps both statuses", () => {
   const rows = collectBaladyAssistantRows(parseHtml(SYNTHETIC_CARDS));
   assert.deepEqual(rows, [
-    { requestNumber: "900000104", rawStatus: "معتمدة بانتظار السداد" },
+    { requestNumber: "900000104", rawStatus: "معتمدة بانتظار السداد", serviceName: "رخصة بناء سكني" },
     { requestNumber: "900000105", rawStatus: "منجزة" },
     { requestNumber: "900000106", rawStatus: "داخل المكتب" },
-    { requestNumber: "900000106", rawStatus: "مرسلة للمكتب" }, // conflict kept for review
+    { requestNumber: "900000106", rawStatus: "مرسلة للمكتب" }, // both kept: recorded together
   ]);
 });
 
@@ -177,12 +176,11 @@ test("extractor reads Balady Business div cards: badge statuses, no ancestor dup
   // card ancestors never produce rows, and the service title, company
   // and municipality lines are never taken as the status.
   assert.deepEqual(rows, [
-    { requestNumber: "90000000101", rawStatus: "منتهي" },
-    { requestNumber: "90000000102", rawStatus: "تم إرسال الطلب إلى المكتب الهندسي" },
+    { requestNumber: "90000000101", rawStatus: "منتهي", serviceName: "إصدار ترخيص تجريبي للأفراد", city: "تجريبية", requestDate: "2027-01-01" },
+    { requestNumber: "90000000102", rawStatus: "تم إرسال الطلب إلى المكتب الهندسي", serviceName: "إصدار تقرير تجريبي", city: "مدينة تجريبية", requestDate: "2027-01-02" },
     // Unknown wording: extracted raw, not dropped and not guessed.
-    { requestNumber: "90000000103", rawStatus: "في مرحلة التدقيق الميداني" },
+    { requestNumber: "90000000103", rawStatus: "في مرحلة التدقيق الميداني", serviceName: "إصدار تقرير مساحي تجريبي", beneficiaryName: "شركة مساحية تجريبية", city: "تجريبية", requestDate: "2027-01-03" },
   ]);
-  assert.doesNotMatch(JSON.stringify(rows), /شركة|أمانة|خدمات|2027/);
 });
 
 test("div-card rows map known statuses and surface unknown ones in review", () => {
@@ -219,7 +217,9 @@ test("div card with a prefixed LMS number and a cancelled badge", () => {
       <div>04-01-2027</div>
     </div>`;
   const rows = collectBaladyAssistantRows(parseHtml(html));
-  assert.deepEqual(rows, [{ requestNumber: "LMS-0000001", rawStatus: "ملغى" }]);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].requestNumber, "LMS-0000001");
+  assert.equal(rows[0].rawStatus, "ملغى");
   // Cancelled is its own pipeline column since 2026-12-30.
   const parsed = parseBaladySessionPaste(
     decodeBaladyAssistantHash(encodeBaladyAssistantHash(rows)),
@@ -251,7 +251,7 @@ test("extracted rows flow through the #253 parser, matcher and review unchanged"
   });
   const review = buildBaladySyncReview(parsed, [
     tx(),
-    tx({ id: "tx-2", request_number: "900000102", status: "at_municipality" }),
+    tx({ id: "tx-2", request_number: "900000102", status: "at_municipality", owner_name: "مالك آخر", service_name: "رخصة بناء", type: "building_license", received_date: "2026-12-21", last_movement_text: "عند الأمانة" }),
     tx({ id: "tx-3", request_number: "900000103" }),
     tx({ id: "tx-4", organization_id: "org-b", request_number: "900000104" }),
   ], "org-a");
@@ -260,9 +260,9 @@ test("extracted rows flow through the #253 parser, matcher and review unchanged"
     "900000101": "changed", // in_office -> returned, awaits human confirm
     "900000102": "unchanged",
     "900000103": "unknown_status", // «قيد الدراسة» never guessed
-    "900000104": "unmatched", // other organization: never shown/matched
-    "900000105": "unmatched",
-    "900000106": "conflict",
+    "900000104": "new_transaction", // other organization: never matched, proposed as new in ours
+    "900000105": "new_transaction",
+    "900000106": "dual_status", // both statuses recorded, never rejected
   });
 });
 
@@ -276,7 +276,7 @@ test("fragment codec round-trips and rejects crafted or oversized payloads", () 
   assert.equal(decodeBaladyAssistantHash(BALADY_ASSISTANT_HASH_PREFIX + "%E0%A4%A"), null);
   // Crafted lines that are not number+status are dropped, valid ones kept.
   const crafted = BALADY_ASSISTANT_HASH_PREFIX + encodeURIComponent(
-    "900000101\tمعادة للمكتب\n<script>alert(1)</script>\n123\tقصير\n900000102\tمنجزة\tزائد",
+    "900000101\tمعادة للمكتب\n<script>alert(1)</script>\n123\tقصير\n900000102\tمنجزة\ta\tb\tc\td\te\tf\tg\th",
   );
   assert.equal(decodeBaladyAssistantHash(crafted), "900000101\tمعادة للمكتب");
   const oversized = BALADY_ASSISTANT_HASH_PREFIX
@@ -310,7 +310,9 @@ test("bookmarklet sends visible rows only to OS, only from Balady, only on click
   assert.ok(url.startsWith("https://os.basoul.net/#balady-assistant="), url);
   assert.equal(
     decodeBaladyAssistantHash(new URL(url).hash),
-    "900000101\tمعادة للمكتب\n900000102\tعند الأمانة\n900000103\tقيد الدراسة",
+    "900000101\tمعادة للمكتب\tرخصة بناء\tمالك تجريبي\t\t2026-12-20\n"
+    + "900000102\tعند الأمانة\tرخصة بناء\tمالك آخر\t\t2026-12-21\n"
+    + "900000103\tقيد الدراسة\tتعديل رخصة\tمالك ثالث\t\t2026-12-22",
   );
   // Hard boundaries inside the shipped code itself.
   assert.doesNotMatch(code, /fetch\(|XMLHttpRequest|localStorage|sessionStorage|setInterval|setTimeout|password|cookie/i);
@@ -385,7 +387,7 @@ test("bookmarklet stays pasteable: javascript: prefix and bounded length", () =>
   // extractor (2026-12-30): the bookmarklet is no longer shown in the
   // UI (the Chrome extension is the displayed path), and Chrome
   // accepts bookmark URLs far beyond this length.
-  assert.ok(bookmarklet.length < 13000, `bookmarklet too long: ${bookmarklet.length}`);
+  assert.ok(bookmarklet.length < 22000, `bookmarklet too long: ${bookmarklet.length}`);
 });
 
 test("government tab warns extension installs from a computer and branches by surface", async () => {
@@ -399,4 +401,23 @@ test("government tab warns extension installs from a computer and branches by su
   assert.match(view, /مساعد الجوال داخل تطبيق OS/);
   // Deleted with the old explanation: paste bridge and bookmark editing.
   assert.doesNotMatch(view, /خانة اللصق|assistantCodeBox|بالزر الأيمن واختر «تعديل»|جسر اللصق/);
+});
+
+test("card with status badge + «لا يوجد إجراءات» extracts once, with its fields", () => {
+  const html = `
+    <div>
+      <div><h3>خدمات ترخيص تجريبية</h3><span>منتهي</span></div>
+      <div>إصدار ترخيص تجريبي للأفراد 90000000111</div>
+      <div>المستفيد: شركة تجريبية للمقاولات</div>
+      <div>المدينة: جازان</div>
+      <div>تاريخ الطلب: 2026-12-29</div>
+      <div><span>90000000111</span><span>لا يوجد إجراءات</span></div>
+    </div>`;
+  const rows = collectBaladyAssistantRows(parseHtml(html));
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].rawStatus, "منتهي");
+  assert.equal(rows[0].beneficiaryName, "شركة تجريبية للمقاولات");
+  assert.equal(rows[0].city, "جازان");
+  assert.equal(rows[0].requestDate, "2026-12-29");
+  assert.doesNotMatch(JSON.stringify(rows), /لا يوجد إجراءات/);
 });

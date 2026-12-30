@@ -1,6 +1,12 @@
 export type BaladyAssistantRow = {
   requestNumber: string;
   rawStatus: string;
+  serviceName?: string | null;
+  beneficiaryName?: string | null;
+  city?: string | null;
+  requestDate?: string | null;
+  lastMovementText?: string | null;
+  lastMovementDate?: string | null;
 };
 
 export const BALADY_ASSISTANT_OS_ORIGIN: string;

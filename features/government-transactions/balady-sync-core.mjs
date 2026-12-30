@@ -7,7 +7,13 @@
 // file here. Nothing in this module stores or asks for Balady credentials,
 // bypasses Nafath/OTP/CAPTCHA, fetches Balady, or runs on a schedule.
 // Parsing and matching NEVER save: a human confirms or rejects every
-// changed item first, and only confirmed changes reach the saver callback.
+// item first, and only confirmed items reach the saver callback.
+// Owner decisions 2026-12-30: «تسجل بالحالتين ولا تتجاهل» (two Balady
+// statuses for one number are shown and recorded both, never rejected
+// as a conflict) and full card fields (service, beneficiary, city,
+// request date, last movement) travel into the review; a confirmed
+// item not yet in our transactions is CREATED (reversing the earlier
+// «غير الموجودة لا تُنشأ»), an existing one is updated field by field.
 
 import { onlyOwnOrganization, parseCsv } from "./government-transactions-core.mjs";
 
@@ -160,6 +166,42 @@ export function mapBaladyStatusText(text) {
   return null;
 }
 
+/** «لا يوجد إجراءات» is Balady's actions column, never a status. */
+export function isBaladyNonStatusText(text) {
+  const normalized = normalizeBaladyText(text);
+  return /^لا (يوجد|توجد) (اي )?(اجراءات|اجراء)$/.test(normalized)
+    || /^(الاجراءات|اجراءات)$/.test(normalized);
+}
+
+/** Derive our transaction type from Balady's raw service wording. */
+export function deriveTransactionTypeFromService(serviceName) {
+  const text = normalizeBaladyText(serviceName);
+  if (!text) return "other";
+  if (/اشراف/.test(text)) return "supervision";
+  if (/تجزئه|دمج/.test(text)) return "subdivision";
+  if (/تاهيل|تصنيف/.test(text)) return "qualification";
+  if (/قرار مساحي|مساحي/.test(text)) return "survey_decision";
+  if (/انشائي|هيكل/.test(text)) return "structural_license";
+  if (/رخصه بناء|ترخيص بناء|اصدار ترخيص|تجديد ترخيص|سكن جماعي|شهاده اشغال|رخصه/.test(text)) {
+    return "building_license";
+  }
+  return "other";
+}
+
+/** Parse Balady dates (ISO, d/m/Y, export «29/12/2026 2:37:18 م»). */
+export function parseBaladyDate(value) {
+  const text = normalizeBaladyText(value).replace(/[‎‏]/g, "");
+  let m = text.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = text.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) {
+    let [, d, mo, y] = m;
+    if (Number(mo) > 12 && Number(d) <= 12) [d, mo] = [mo, d];
+    return `${y}-${mo.padStart(2, "0")}-${d.padStart(2, "0")}`;
+  }
+  return null;
+}
+
 const HTML_ENTITIES = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
 function decodeEntities(text) {
@@ -252,6 +294,10 @@ function entriesFromDelimitedTable(text) {
   const header = table[0].map((h) => normalizeBaladyText(h));
   const numberCol = header.findIndex((h) => /رقم (الطلب|المعامله|الرخصه)/.test(h) || h === "request_number");
   const statusCol = header.findIndex((h) => /حال/.test(h) || h === "status");
+  const serviceCol = header.findIndex((h) => /خدم/.test(h) || h === "service");
+  const cityCol = header.findIndex((h) => /مدين|امانه/.test(h) || h === "city");
+  const beneficiaryCol = header.findIndex((h) => /مستفيد|عميل|مالك/.test(h) || h === "beneficiary");
+  const dateCol = header.findIndex((h) => /تاريخ/.test(h) || h === "date");
   if (numberCol < 0 || statusCol < 0) return null;
   const entries = [];
   for (const row of table.slice(1)) {
@@ -260,10 +306,18 @@ function entriesFromDelimitedTable(text) {
       .toUpperCase();
     if (!/^(?:[A-Z]{2,4}-\d{4,}|\d{6,15})$/.test(number)) continue;
     const rawStatus = String(row[statusCol] ?? "").trim() || null;
+    if (rawStatus && isBaladyNonStatusText(rawStatus)) continue;
+    const cell = (col) => (col >= 0 ? String(row[col] ?? "").trim() || null : null);
     entries.push({
       requestNumber: number,
       rawStatus,
       mappedStatus: rawStatus ? (mapBaladyStatusText(rawStatus)?.status ?? null) : null,
+      serviceName: cell(serviceCol),
+      beneficiaryName: cell(beneficiaryCol),
+      city: cell(cityCol),
+      requestDate: parseBaladyDate(cell(dateCol)),
+      lastMovementText: rawStatus,
+      lastMovementDate: null,
     });
   }
   return entries.length ? entries : null;
@@ -271,9 +325,9 @@ function entriesFromDelimitedTable(text) {
 
 /**
  * Parse pasted/uploaded Balady requests-list content.
- * Returns { entries, conflicts } — entries are { requestNumber, rawStatus,
- * mappedStatus|null }; a number seen with two different statuses is a
- * conflict (kept once, flagged), never silently resolved.
+ * Returns { entries, conflicts } — entries carry the card fields and
+ * `statuses` (every distinct Balady status read for the number, in
+ * order); `conflicts` lists dual-status numbers for compatibility.
  */
 export function parseBaladySessionPaste(input) {
   const text = baladyPasteToText(input);
@@ -283,6 +337,23 @@ export function parseBaladySessionPaste(input) {
   if (!found) {
     found = [];
     for (const line of text.split("\n")) {
+      const tsv = line.split("\t").map((c) => c.trim());
+      if (tsv.length >= 2 && /^(?:[A-Z]{2,4}-\d{4,}|\d{6,15})$/i.test(tsv[0])) {
+        const rawStatus = tsv[1] || null;
+        if (!rawStatus || isBaladyNonStatusText(rawStatus)) continue;
+        found.push({
+          requestNumber: tsv[0].toUpperCase(),
+          rawStatus,
+          mappedStatus: mapBaladyStatusText(rawStatus)?.status ?? null,
+          serviceName: tsv[2] || null,
+          beneficiaryName: tsv[3] || null,
+          city: tsv[4] || null,
+          requestDate: parseBaladyDate(tsv[5]),
+          lastMovementText: tsv[6] || rawStatus,
+          lastMovementDate: parseBaladyDate(tsv[7]),
+        });
+        continue;
+      }
       const normalizedLine = normalizeBaladyText(line);
       const numbers = normalizedLine.match(REQUEST_NUMBER_RE) ?? [];
       if (!numbers.length) continue;
@@ -291,6 +362,7 @@ export function parseBaladySessionPaste(input) {
       // A bare number with no status context (dates, invoices, page
       // chrome) is not a request row: skip it rather than invent a status.
       if (!mapped && !rawStatus) continue;
+      if (rawStatus && isBaladyNonStatusText(rawStatus)) continue;
       if (/رقم الطلب|حالة الطلب/.test(line) && !mapped) continue; // header row
       for (const requestNumber of numbers) {
         found.push({
@@ -302,32 +374,70 @@ export function parseBaladySessionPaste(input) {
     }
   }
 
+  // Merge duplicate rows for one number (successive page reads, card +
+  // sub-element, export repeats): non-status rows never reach here;
+  // identical statuses collapse; DIFFERENT statuses are kept together
+  // in `statuses` in read order — «تسجل بالحالتين ولا تتجاهل». The
+  // last known mapped status is the current one; field values take
+  // the last non-empty read.
   const byNumber = new Map();
-  const conflicts = [];
   for (const entry of found) {
+    if (entry.rawStatus && isBaladyNonStatusText(entry.rawStatus)) continue;
     const existing = byNumber.get(entry.requestNumber);
     if (!existing) {
-      byNumber.set(entry.requestNumber, entry);
-    } else if (
-      existing.mappedStatus !== entry.mappedStatus
-      || normalizeBaladyText(existing.rawStatus) !== normalizeBaladyText(entry.rawStatus)
-    ) {
-      if (!conflicts.some((c) => c.requestNumber === entry.requestNumber)) {
-        conflicts.push({
-          requestNumber: entry.requestNumber,
-          statuses: [existing.rawStatus, entry.rawStatus],
-        });
-      }
+      byNumber.set(entry.requestNumber, {
+        ...entry,
+        statuses: entry.rawStatus
+          ? [{ rawStatus: entry.rawStatus, mappedStatus: entry.mappedStatus ?? null }]
+          : [],
+      });
+      continue;
+    }
+    for (const field of ["serviceName", "beneficiaryName", "city",
+      "requestDate", "lastMovementText", "lastMovementDate"]) {
+      if (entry[field]) existing[field] = entry[field];
+    }
+    if (entry.rawStatus
+      && !existing.statuses.some(
+        (st) => normalizeBaladyText(st.rawStatus) === normalizeBaladyText(entry.rawStatus),
+      )) {
+      existing.statuses.push({
+        rawStatus: entry.rawStatus,
+        mappedStatus: entry.mappedStatus ?? null,
+      });
     }
   }
-  return { entries: [...byNumber.values()], conflicts };
+  const entries = [...byNumber.values()].map((entry) => {
+    const lastKnown = [...entry.statuses].reverse().find((st) => st.mappedStatus);
+    return {
+      ...entry,
+      rawStatus: entry.statuses.length
+        ? entry.statuses[entry.statuses.length - 1].rawStatus
+        : entry.rawStatus ?? null,
+      mappedStatus: lastKnown?.mappedStatus ?? null,
+    };
+  });
+  // `conflicts` kept for shape compatibility: it now lists dual-status
+  // numbers (recorded both), not rejections.
+  const conflicts = entries
+    .filter((entry) => entry.statuses.length > 1)
+    .map((entry) => ({
+      requestNumber: entry.requestNumber,
+      statuses: entry.statuses.map((st) => st.rawStatus),
+    }));
+  return { entries, conflicts };
 }
 
 /**
  * Match parsed Balady entries against the acting organization's own
  * transactions (Balady authority only) by request number. Pure: mutates
- * nothing, saves nothing. Kinds: changed | unchanged | unknown_status |
- * unmatched | conflict. Unknown statuses are surfaced, never guessed.
+ * nothing, saves nothing. Kinds: changed | unchanged | dual_status |
+ * new_transaction | unknown_status | duplicate_ours. Two Balady
+ * statuses for one number are shown and recorded BOTH (owner:
+ * «تسجل بالحالتين ولا تتجاهل»); a number duplicated in OUR data is a
+ * distinct kind needing the owner's resolution, never conflated.
+ * Unknown statuses are surfaced, never guessed. Every captured card
+ * field rides along, with fieldChanges marking new vs modified.
  */
 export function buildBaladySyncReview(parsed, transactions, organizationId) {
   const own = onlyOwnOrganization(transactions ?? [], organizationId)
@@ -339,42 +449,110 @@ export function buildBaladySyncReview(parsed, transactions, organizationId) {
     list.push(transaction);
     byNumber.set(key, list);
   }
-  const conflictNumbers = new Set((parsed?.conflicts ?? []).map((c) => c.requestNumber));
 
   return (parsed?.entries ?? []).map((entry) => {
     const matches = byNumber.get(
       normalizeBaladyText(entry.requestNumber).replace(/[^0-9a-z-]/g, ""),
     ) ?? [];
+    const match = matches.length === 1 ? matches[0] : null;
+    const statuses = entry.statuses?.length
+      ? entry.statuses
+      : entry.rawStatus
+        ? [{ rawStatus: entry.rawStatus, mappedStatus: entry.mappedStatus ?? null }]
+        : [];
+    const derivedType = deriveTransactionTypeFromService(entry.serviceName);
+    const fields = {
+      serviceName: entry.serviceName ?? null,
+      beneficiaryName: entry.beneficiaryName ?? null,
+      city: entry.city ?? null,
+      requestDate: entry.requestDate ?? null,
+      lastMovementText: entry.lastMovementText ?? entry.rawStatus ?? null,
+      lastMovementDate: entry.lastMovementDate ?? null,
+      derivedType,
+    };
+    const fieldChanges = [];
+    const compare = (field, label, before, after) => {
+      if (!after) return;
+      if ((before ?? null) === after) return;
+      fieldChanges.push({ field, label, before: before ?? null, after, isNew: !before });
+    };
+    compare("serviceName", "نوع/خدمة المعاملة", match?.service_name, fields.serviceName);
+    compare("beneficiaryName", "اسم العميل/المستفيد", match?.owner_name, fields.beneficiaryName);
+    compare("city", "المدينة/الأمانة", match?.city, fields.city);
+    compare("requestDate", "تاريخ إنشاء الطلب", match?.received_date, fields.requestDate);
+    compare("lastMovementText", "آخر حركة", match?.last_movement_text, fields.lastMovementText);
+    compare("lastMovementDate", "تاريخ آخر حركة",
+      match?.last_movement_at ? String(match.last_movement_at).slice(0, 10) : null,
+      fields.lastMovementDate);
+    if (derivedType !== "other" && match && match.type !== derivedType) {
+      fieldChanges.push({
+        field: "derivedType", label: "النوع عندنا",
+        before: match.type, after: derivedType, isNew: false,
+      });
+    }
     const base = {
       id: entry.requestNumber,
       requestNumber: entry.requestNumber,
       rawStatus: entry.rawStatus ?? null,
       mappedStatus: entry.mappedStatus ?? null,
-      transactionId: matches.length === 1 ? matches[0].id : null,
-      currentStatus: matches.length === 1 ? matches[0].status : null,
-      ownerName: matches.length === 1 ? (matches[0].owner_name ?? null) : null,
+      statuses,
+      ...fields,
+      fieldChanges,
+      transactionId: match?.id ?? null,
+      currentStatus: match?.status ?? null,
+      ownerName: match?.owner_name ?? fields.beneficiaryName ?? null,
+      duplicateCount: matches.length > 1 ? matches.length : 0,
+      isNew: matches.length === 0,
     };
-    if (conflictNumbers.has(entry.requestNumber) || matches.length > 1) {
-      return { ...base, kind: "conflict" };
-    }
-    if (matches.length === 0) return { ...base, kind: "unmatched" };
+    if (matches.length > 1) return { ...base, kind: "duplicate_ours" };
     if (!entry.mappedStatus) return { ...base, kind: "unknown_status" };
-    if (entry.mappedStatus === matches[0].status) return { ...base, kind: "unchanged" };
+    if (statuses.length > 1) return { ...base, kind: "dual_status" };
+    if (matches.length === 0) return { ...base, kind: "new_transaction" };
+    if (entry.mappedStatus === match.status && fieldChanges.length === 0) {
+      return { ...base, kind: "unchanged" };
+    }
     return { ...base, kind: "changed" };
   });
 }
 
+/** Event-log payload recording BOTH Balady statuses + last movement. */
+export function baladySyncEventPayload(item) {
+  const statuses = item?.statuses ?? [];
+  const parts = statuses.map((st) => `«${st.rawStatus}»`);
+  const summary = statuses.length > 1
+    ? `حالتا بلدي لنفس الرقم: ${parts.join(" ثم ")} — الأخيرة هي الحالة الحالية`
+    : `آخر حركة من بلدي: ${parts[0] ?? `«${item?.rawStatus ?? ""}»`}`
+      + (item?.lastMovementDate ? ` بتاريخ ${item.lastMovementDate}` : "");
+  return {
+    summary: summary.slice(0, 500),
+    metadata: {
+      source: "balady_sync",
+      balady_statuses: statuses.map((st) => ({
+        raw_status: st.rawStatus,
+        mapped_status: st.mappedStatus ?? null,
+      })),
+      service_name: item?.serviceName ?? null,
+      beneficiary_name: item?.beneficiaryName ?? null,
+      city: item?.city ?? null,
+      request_date: item?.requestDate ?? null,
+      last_movement_text: item?.lastMovementText ?? null,
+      last_movement_date: item?.lastMovementDate ?? null,
+    },
+  };
+}
+
 /**
- * Apply ONLY human-confirmed changes. `decisions` maps review item id to
- * "confirm" | "reject"; undecided/rejected/non-changed items never reach
- * the saver. This is the single gate between review and persistence.
+ * Apply ONLY human-confirmed items. `decisions` maps review item id to
+ * "confirm" | "reject"; undecided/rejected/unknown/duplicate items
+ * never reach the saver. Changed, dual-status and new items save.
  */
 export async function applyConfirmedBaladyChanges(review, decisions, saveChange) {
   const saved = [];
   const skipped = [];
   const failures = [];
   for (const item of review ?? []) {
-    if (item.kind !== "changed" || decisions?.[item.id] !== "confirm") {
+    const confirmable = ["changed", "dual_status", "new_transaction"].includes(item.kind);
+    if (!confirmable || decisions?.[item.id] !== "confirm") {
       skipped.push(item.id);
       continue;
     }

@@ -128,7 +128,7 @@ test("manifest is MV3 with least-privilege permissions only", async () => {
   }
   assert.equal(manifest.action.default_popup, "popup.html");
   // Card-aware extractor release: the owner can see he updated.
-  assert.equal(manifest.version, "0.2.0");
+  assert.equal(manifest.version, "0.2.1");
   assert.deepEqual(
     Object.keys(manifest).sort(),
     ["action", "description", "manifest_version", "name", "permissions", "version"],
@@ -183,12 +183,12 @@ test("serialized page function extracts synthetic list rows only", () => {
   );
   const rows = revived(parseHtml(SYNTHETIC_LIST));
   assert.deepEqual(rows, [
-    { requestNumber: "900000201", rawStatus: "معادة للمكتب" },
-    { requestNumber: "900000202", rawStatus: "عند الأمانة" },
-    { requestNumber: "900000203", rawStatus: "قيد الدراسة" },
+    { requestNumber: "900000201", rawStatus: "معادة للمكتب", serviceName: "رخصة بناء", beneficiaryName: "مالك تجريبي" },
+    { requestNumber: "900000202", rawStatus: "عند الأمانة", serviceName: "رخصة بناء", beneficiaryName: "مالك آخر" },
+    { requestNumber: "900000203", rawStatus: "قيد الدراسة", serviceName: "تعديل رخصة", beneficiaryName: "مالك ثالث" },
     { requestNumber: "900000204", rawStatus: "معتمدة بانتظار السداد" },
   ]);
-  assert.doesNotMatch(JSON.stringify(rows), /مالك|0500000000/);
+  assert.doesNotMatch(JSON.stringify(rows), /0500000000/);
 });
 
 test("extension rows flow through the same parser, matcher and review", () => {
@@ -208,7 +208,7 @@ test("extension rows flow through the same parser, matcher and review", () => {
   const byNumber = Object.fromEntries(review.map((item) => [item.requestNumber, item.kind]));
   assert.equal(byNumber["900000201"], "changed");
   assert.equal(byNumber["900000203"], "unknown_status"); // never guessed
-  assert.equal(byNumber["900000202"], "unmatched");
+  assert.equal(byNumber["900000202"], "new_transaction");
 });
 
 test("store zip bundles the package deterministically and safely", () => {
@@ -243,6 +243,7 @@ test("OS tab offers the download, illustrated install and honest limits", async 
   assert.match(view, /تحميل غير مضغوط/);
   assert.match(view, /downloadExtensionPackage/);
   assert.match(view, /window\.open\(BALADY_PORTAL_URL/);
-  assert.match(view, /لم تُجرَّب بعد على صفحة بلدي حقيقية/);
-  assert.match(view, /تقرأ الصفوف الظاهرة/);
+  assert.match(view, /اسم العميل\/المستفيد/);
+  assert.match(view, /تندمج القراءات في/);
+  assert.match(view, /استورد ملف تصدير بلدي/);
 });

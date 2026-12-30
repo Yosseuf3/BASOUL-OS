@@ -20,6 +20,10 @@ export type GovernmentTransaction = {
   status: GovernmentTransactionStatus;
   request_number: string;
   owner_name: string | null;
+  service_name?: string | null;
+  city?: string | null;
+  last_movement_text?: string | null;
+  last_movement_at?: string | null;
   received_date: string | null;
   status_changed_at: string;
   deadline_at: string | null;
@@ -35,6 +39,10 @@ export type GovernmentTransactionInput = {
   status: GovernmentTransactionStatus;
   request_number: string;
   owner_name: string | null;
+  service_name?: string | null;
+  city?: string | null;
+  last_movement_text?: string | null;
+  last_movement_at?: string | null;
   project_id: string | null;
   assignee_id: string | null;
   received_date: string | null;

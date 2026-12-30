@@ -30,10 +30,13 @@ type Mode = "list" | "balady" | "review";
 const KIND_LABELS: Record<BaladySyncReviewItem["kind"], string> = {
   changed: "تغيّرت",
   unchanged: "بلا تغيير",
+  dual_status: "حالتان — تُسجلان معاً",
+  new_transaction: "جديدة — ستُنشأ عند التأكيد",
   unknown_status: "حالة غير معروفة — لن تُحفظ",
-  unmatched: "غير موجودة في معاملاتك — لن تُحفظ",
-  conflict: "تعارض — لن يُحفظ",
+  duplicate_ours: "مكررة عندنا — تحتاج حسماً",
 };
+
+const CONFIRMABLE = ["changed", "dual_status", "new_transaction"];
 
 export function GovernmentTransactionsScreen({
   context,
@@ -106,7 +109,7 @@ export function GovernmentTransactionsScreen({
   }
 
   const confirmedCount = review
-    ? review.filter((item) => item.kind === "changed" && decisions[item.id] === "confirm").length
+    ? review.filter((item) => CONFIRMABLE.includes(item.kind) && decisions[item.id] === "confirm").length
     : 0;
 
   return (
@@ -153,7 +156,7 @@ export function GovernmentTransactionsScreen({
                 <Text style={styles.requestNumber}>{item.requestNumber}</Text>
                 <YvlBadge
                   tone={
-                    item.kind === "changed"
+                    CONFIRMABLE.includes(item.kind)
                       ? "warning"
                       : item.kind === "unchanged"
                         ? "success"
@@ -164,21 +167,41 @@ export function GovernmentTransactionsScreen({
                 </YvlBadge>
               </View>
               {item.ownerName ? <Text style={styles.body}>{item.ownerName}</Text> : null}
-              {item.kind === "changed" && item.currentStatus && item.mappedStatus ? (
+              {CONFIRMABLE.includes(item.kind) && item.mappedStatus ? (
                 <Text style={styles.change}>
-                  {TRANSACTION_STATUS_LABELS[item.currentStatus]} ←{" "}
+                  {item.currentStatus
+                    ? `${TRANSACTION_STATUS_LABELS[item.currentStatus]} ← `
+                    : "جديدة ← "}
                   {TRANSACTION_STATUS_LABELS[item.mappedStatus]}
                 </Text>
               ) : null}
+              <Text style={styles.body}>
+                نوع/خدمة المعاملة: {item.serviceName ?? "غير مقروءة"} · العميل:{" "}
+                {item.beneficiaryName ?? "غير مقروء"} · المدينة: {item.city ?? "غير مقروءة"} ·
+                تاريخ الإنشاء: {item.requestDate ?? "غير مقروء"} · آخر حركة:{" "}
+                {item.lastMovementText ?? "غير مقروءة"}
+                {item.lastMovementDate ? ` (${item.lastMovementDate})` : ""}
+              </Text>
+              {item.fieldChanges.map((change) => (
+                <Text key={change.field} style={styles.body}>
+                  {change.isNew ? "جديد" : "معدّل"} — {change.label}:{" "}
+                  {change.before ? `${change.before} ← ` : ""}{change.after}
+                </Text>
+              ))}
               {item.kind === "unchanged" && item.currentStatus ? (
                 <Text style={styles.body}>
                   بلا تغيير — {TRANSACTION_STATUS_LABELS[item.currentStatus]}
                 </Text>
               ) : null}
-              {item.rawStatus ? (
-                <Text style={styles.raw}>نص بلدي: «{item.rawStatus}»</Text>
+              <Text style={styles.raw}>
+                حالة بلدي: {item.statuses.map((st) => `«${st.rawStatus}»`).join(" ثم ") || "—"}
+              </Text>
+              {item.kind === "duplicate_ours" ? (
+                <Text style={styles.body}>
+                  {item.duplicateCount} معاملات بنفس الرقم عندنا — احسم التكرار يدوياً قبل الحفظ.
+                </Text>
               ) : null}
-              {item.kind === "changed" ? (
+              {CONFIRMABLE.includes(item.kind) ? (
                 <View style={styles.decisionRow}>
                   <YvlButton
                     tone={decisions[item.id] === "confirm" ? "accent" : "neutral"}

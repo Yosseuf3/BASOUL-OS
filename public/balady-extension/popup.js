@@ -69,8 +69,17 @@ readButton.addEventListener("click", async () => {
     await chrome.tabs.create({
       url: `${BALADY_ASSISTANT_OS_ORIGIN}/${encodeBaladyAssistantHash(rows)}`,
     });
-    setStatus(`أُرسلت ${rows.length} طلباً إلى OS — راجع «ما تغيّر» هناك قبل أي حفظ.`, "success");
-    window.close();
+    // Keep the popup open with the count + pagination guidance: only
+    // the visible page was read; scrolling/paging then pressing read
+    // again merges into the same OS review without duplicates.
+    setStatus(
+      `قُرئ ${rows.length} طلباً من هذه الصفحة وأُرسل إلى OS للمراجعة. `
+      + "إن بقيت طلبات: مرّر القائمة أو قلّب للصفحة التالية ثم اضغط القراءة "
+      + "مرة أخرى — تندمج القراءات في مراجعة واحدة دون تكرار. "
+      + "لا يُحفظ أي شيء قبل تأكيدك في OS.",
+      "success",
+    );
+    readButton.disabled = false;
   } catch {
     setStatus(
       "تعذرت القراءة من هذه الصفحة. تأكد أنك داخل بلدي أعمال بعد تسجيل الدخول وفي قائمة «طلباتي»، ثم اضغط مرة أخرى.",

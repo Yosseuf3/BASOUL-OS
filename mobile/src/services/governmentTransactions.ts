@@ -10,6 +10,7 @@ import {
 } from "../../../features/government-transactions/government-transactions-core.mjs";
 import {
   applyConfirmedBaladyChanges,
+  baladySyncEventPayload,
   type BaladySyncDecision,
   type BaladySyncReviewItem,
 } from "../../../features/government-transactions/balady-sync-core.mjs";
@@ -39,12 +40,11 @@ export async function listMobileGovernmentTransactions(
 }
 
 /**
- * Persist ONLY the Balady changes the owner explicitly confirmed in the
- * «ما تغيّر» review. Extraction/matching never reach this function, and
- * undecided, rejected, unknown-status, unmatched and conflict items are
- * skipped by applyConfirmedBaladyChanges (the single PR 253 gate). Each
- * save is a status-only, organization-scoped update; the existing
- * database triggers log the event, exactly as on the web.
+ * Persist ONLY the Balady items the owner explicitly confirmed in the
+ * «ما تغيّر» review. Existing transactions update captured fields;
+ * confirmed new items are created (owner decision 2026-12-30); every
+ * save appends an event recording both Balady statuses when two were
+ * read. Requires the balady-fields migration.
  */
 export async function applyMobileBaladyDecisions(
   context: OrganizationContext,
@@ -58,21 +58,65 @@ export async function applyMobileBaladyDecisions(
 }> {
   const byId = new Map(transactions.map((t) => [t.id, t]));
   return applyConfirmedBaladyChanges(review, decisions, async (item) => {
-    const transaction = item.transactionId ? byId.get(item.transactionId) : undefined;
-    if (!transaction || !item.mappedStatus) {
-      throw new Error("المعاملة غير موجودة في هذه المنظمة.");
-    }
-    if (transaction.organization_id !== context.organizationId) {
-      throw new Error("المعاملة ليست في منظمتك.");
-    }
-    if (!TRANSACTION_STATUSES.includes(item.mappedStatus)) {
+    if (!item.mappedStatus || !TRANSACTION_STATUSES.includes(item.mappedStatus)) {
       throw new Error("حالة غير معروفة — لن تُحفظ.");
     }
-    const { error } = await client()
-      .from("government_transactions")
-      .update({ status: item.mappedStatus })
-      .eq("id", transaction.id)
-      .eq("organization_id", context.organizationId);
-    if (error) throw error;
+    const captured = {
+      status: item.mappedStatus,
+      ...(item.derivedType !== "other" ? { type: item.derivedType } : {}),
+      ...(item.beneficiaryName ? { owner_name: item.beneficiaryName } : {}),
+      ...(item.serviceName ? { service_name: item.serviceName } : {}),
+      ...(item.city ? { city: item.city } : {}),
+      ...(item.requestDate ? { received_date: item.requestDate } : {}),
+      ...(item.lastMovementText ? { last_movement_text: item.lastMovementText } : {}),
+      ...(item.lastMovementDate
+        ? { last_movement_at: `${item.lastMovementDate}T00:00:00+03:00` }
+        : {}),
+    };
+    let transactionId = item.transactionId;
+    if (transactionId) {
+      const transaction = byId.get(transactionId);
+      if (!transaction) throw new Error("المعاملة غير موجودة في هذه المنظمة.");
+      if (transaction.organization_id !== context.organizationId) {
+        throw new Error("المعاملة ليست في منظمتك.");
+      }
+      const { error } = await client()
+        .from("government_transactions")
+        .update(captured)
+        .eq("id", transaction.id)
+        .eq("organization_id", context.organizationId);
+      if (error) throw error;
+    } else {
+      const { data, error } = await client()
+        .from("government_transactions")
+        .insert({
+          organization_id: context.organizationId,
+          user_id: context.userId,
+          authority: "balady",
+          request_number: item.requestNumber,
+          type: item.derivedType,
+          owner_name: item.beneficiaryName,
+          received_date: item.requestDate,
+          ...captured,
+        })
+        .select("id")
+        .single();
+      if (error) throw error;
+      transactionId = (data as { id: string }).id;
+    }
+    const payload = baladySyncEventPayload(item);
+    const { error } = await client().from("government_transaction_events").insert({
+      organization_id: context.organizationId,
+      transaction_id: transactionId,
+      user_id: context.userId,
+      event_type: "updated",
+      from_status: item.currentStatus,
+      to_status: item.mappedStatus,
+      summary: payload.summary,
+      metadata: payload.metadata,
+    });
+    if (error) {
+      throw new Error(`حُفظت الحالة لكن تعذر تسجيل حدث بلدي في السجل: ${error.message}`);
+    }
   });
 }
