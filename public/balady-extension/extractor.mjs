@@ -14,8 +14,8 @@ export function collectBaladyAssistantRows(doc) {
   var STATUS_KEYWORDS = [
     "حالة", "معادة", "مرتجعة", "أعيدت", "بانتظار", "قيد", "لدى", "عند الأمانة",
     "مرسلة", "محالة", "مكتملة", "منجزة", "صادرة", "معتمدة", "معتمد", "مرفوض",
-    "ملغي", "جديد", "دراسة", "اعتماد", "سداد", "إصدار", "داخل المكتب",
-    "تحت المعالجة", "قيد المعالجة", "منتهي", "إرسال", "المكتب الهندسي",
+    "ملغي", "جديد", "دراسة", "اعتماد", "سداد", "داخل المكتب",
+    "تحت المعالجة", "قيد المعالجة", "منتهي", "منتهى", "إرسال", "المكتب الهندسي",
   ];
   var NUMBER_LABEL = /رقم\s*(الطلب|المعاملة|الرخصة)/;
   var NOT_A_REQUEST = /تاريخ|مهلة|انتهاء|جوال|هاتف|هوية|سجل|فاتورة|مبلغ|رسوم/;
@@ -27,6 +27,48 @@ export function collectBaladyAssistantRows(doc) {
     var text = clean(cell).replace(/[\u064B-\u0652\u0640]/g, "");
     return NOT_A_STATUS.test(text)
       || /لا\s+(يوجد|توجد)\s+(أي\s+)?(إجراءات|اجراءات|إجراء|اجراء)/.test(text);
+  }
+
+  // A service wording («إصدار شهادة…», «تجديد ترخيص…») is the card's
+  // service title, never a status — 0.2.1 read it as a second status
+  // beside the badge. «تم إصدار…» starts with تم and stays a status.
+  var SERVICE_LIKE = /^(إصدار|اصدار|تجديد|ترخيص|شهادة|دمج|تجزئة|إشراف|اشراف|تأهيل|تاهيل|نقل ملكية|طلب خدمة|خدمات)\b/;
+  function isServiceLike(cell) {
+    var text = clean(cell);
+    if (/^إصدار فاتورة/.test(text)) return false;
+    return SERVICE_LIKE.test(text);
+  }
+  // Split a merged card line («<service> طلب خدمة <beneficiary>
+  // بلدية <city> <date>») down to the service alone: cut at the first
+  // field marker, strip numbers/dates, and reject anything still
+  // carrying another field or implausibly long — empty beats polluted.
+  function cleanServiceName(value, beneficiary, city) {
+    var text = clean(value)
+      .replace(/(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})/g, " ")
+      .replace(/\s+/g, " ").trim();
+    var cuts = [
+      /\sطلب خدمة(\s|$)/, /\s(?:شركة|مؤسسة|مجموعة)\s/,
+      /\s(?:بلدية|أمانة|امانة)\s/, /\s[·|]\s/,
+      /\s\d{4}[-/]\d{1,2}[-/]\d{1,2}/, /\s\d{1,2}[-/]\d{1,2}[-/]\d{4}/,
+    ];
+    var cutAt = text.length;
+    cuts.forEach(function (re) {
+      var m = text.match(re);
+      if (m && m.index > 0 && m.index < cutAt) cutAt = m.index;
+    });
+    [beneficiary, city].forEach(function (known) {
+      if (!known) return;
+      var at = text.indexOf(clean(known));
+      if (at > 0 && at < cutAt) cutAt = at;
+    });
+    text = clean(text.slice(0, cutAt))
+      .replace(/\s+(طلب|خدمة|بلدية|أمانة|امانة|في|من)$/, "")
+      .replace(/[·|،,:：-]+$/, "").trim();
+    if (text.length < 3 || text.length > 80) return null;
+    if (text.split(" ").length > 10) return null;
+    if (/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}/.test(westernDigits(text))) return null;
+    if (/(شركة|مؤسسة|مجموعة|بلدية|أمانة|امانة)/.test(text)) return null;
+    return text;
   }
 
   function clean(value) {
@@ -92,7 +134,7 @@ export function collectBaladyAssistantRows(doc) {
   function pickStatus(cells, numberCell) {
     for (var i = 0; i < cells.length; i += 1) {
       var labelled = cells[i].match(STATUS_LABEL);
-      if (labelled && clean(labelled[1]) && !isNotStatus(labelled[1])) {
+      if (labelled && clean(labelled[1]) && !isNotStatus(labelled[1]) && !isServiceLike(labelled[1])) {
         return clean(labelled[1]).slice(0, 80);
       }
     }
@@ -102,6 +144,7 @@ export function collectBaladyAssistantRows(doc) {
         && cell.length <= 80
         && !NUMBER_LABEL.test(cell)
         && !isNotStatus(cell)
+        && !isServiceLike(cell)
         && !/^(رقم الطلب|حالة الطلب|الطلبات|طلباتي)$/.test(cell);
     });
     var keyworded = candidates
@@ -172,28 +215,45 @@ export function collectBaladyAssistantRows(doc) {
     return null;
   }
   function pickFields(cells, numberCell, status) {
-    var service = labelledValue(cells, /^(?:الخدمة|نوع الخدمة|خدمة الطلب|نوع المعاملة)\s*[:：]\s*(.+)/);
-    if (!service) {
-      var serviceCells = cells.filter(function (cell) {
-        return cell !== status && cell.length <= 120
-          && /(إصدار|تجديد|ترخيص|رخصة|شهادة|دمج|تجزئة|إشراف|تأهيل|قرار مساحي|نقل ملكية|سكن جماعي|إشغال)/.test(cell)
-          && !/^(طلب خدمة|خدمات)/.test(cell);
-      }).sort(function (a, b) { return b.length - a.length; });
-      // The service+number line carries the number too: strip it.
-      if (serviceCells.length) {
-        service = clean(serviceCells[0].replace(/(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})/g, "")).slice(0, 160) || null;
-      }
-    }
     var beneficiary = labelledValue(cells,
       /^(?:اسم المستفيد|المستفيد|اسم العميل|العميل|اسم المالك|المالك)\s*[:：]\s*(.+)/);
     if (!beneficiary) {
       var companyCells = cells.filter(function (cell) {
-        return cell !== numberCell && cell !== status && cell !== service
+        return cell !== numberCell && cell !== status
           && cell.length >= 4 && cell.length <= 120 && !/\d/.test(westernDigits(cell))
           && /(شركة|مؤسسة|مجموعة|للمقاولات|للتطوير|للاستثمار)/.test(cell)
-          && !/(استشارات هندسية|للهندسة|الهندسي)/.test(cell);
+          && !/(استشارات هندسية|للهندسة|الهندسي)/.test(cell)
+          && !/(طلب خدمة|بلدية|أمانة|امانة)/.test(cell);
+      }).sort(function (a, b) { return a.length - b.length; });
+      if (companyCells.length) beneficiary = companyCells[0].slice(0, 160);
+    }
+    var city = labelledValue(cells, /^(?:المدينة|الأمانة|الامانة|البلدية)\s*[:：]\s*(.+)/);
+    if (!city) {
+      var cityCell = cells.find(function (cell) {
+        return /^(أمانة|امانة|بلدية)\s/.test(cell) && cell.length <= 80;
       });
-      if (companyCells.length === 1) beneficiary = companyCells[0].slice(0, 160);
+      if (cityCell) city = clean(cityCell.replace(/^(أمانة|امانة|بلدية)\s+(منطقة\s+|محافظة\s+)?/, "")).slice(0, 80);
+    }
+    if (city) {
+      city = clean(city.replace(/\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}.*$/, "")
+        .replace(/\s*\d{1,2}[-/]\d{1,2}[-/]\d{4}.*$/, "")).slice(0, 80) || null;
+    }
+    var service = labelledValue(cells, /^(?:الخدمة|نوع الخدمة|خدمة الطلب|نوع المعاملة)\s*[:：]\s*(.+)/);
+    service = service ? cleanServiceName(service, beneficiary, city) : null;
+    if (!service) {
+      // Shortest clean service cell wins: leaf cells carry the bare
+      // service title, while the merged card line cleans down to the
+      // same words — never the longest (polluted) line.
+      var cleaned = cells
+        .filter(function (cell) {
+          return cell !== status && cell.length <= 200
+            && /(إصدار|تجديد|ترخيص|رخصة|شهادة|دمج|تجزئة|إشراف|تأهيل|قرار مساحي|نقل ملكية|سكن جماعي|إشغال)/.test(cell)
+            && !/^(طلب خدمة|خدمات)/.test(cell);
+        })
+        .map(function (cell) { return cleanServiceName(cell, beneficiary, city); })
+        .filter(Boolean)
+        .sort(function (a, b) { return a.length - b.length; });
+      if (cleaned.length) service = cleaned[0];
     }
     if (!beneficiary) {
       // Table layout: exactly one leftover Arabic cell that is not the
@@ -204,22 +264,25 @@ export function collectBaladyAssistantRows(doc) {
           && !/\d/.test(westernDigits(cell))
           && !/^(طلب خدمة|خدمات|طلباتي|الطلبات)/.test(cell)
           && !/(أمانة|امانة|بلدية|استشارات هندسية|للهندسة|الهندسي|تاريخ|حالة|رقم)/.test(cell)
-          && !isNotStatus(cell);
+          && !isNotStatus(cell) && !isServiceLike(cell);
       });
       if (leftover.length === 1) beneficiary = leftover[0].slice(0, 160);
-    }
-    var city = labelledValue(cells, /^(?:المدينة|الأمانة|الامانة|البلدية)\s*[:：]\s*(.+)/);
-    if (!city) {
-      var cityCell = cells.find(function (cell) {
-        return /^(أمانة|امانة|بلدية)\s/.test(cell) && cell.length <= 80;
-      });
-      if (cityCell) city = clean(cityCell.replace(/^(أمانة|امانة|بلدية)\s+(منطقة\s+|محافظة\s+)?/, "")).slice(0, 80);
     }
     var requestDate = pickDate(cells, /^(?:تاريخ الطلب|تاريخ الإنشاء|تاريخ الانشاء|تاريخ التقديم)\s*[:：]\s*(.+)/);
     if (!requestDate) requestDate = pickDate(cells, /^$^/, true);
     var movementDate = pickDate(cells, /^(?:آخر حركة|اخر حركة|آخر تحديث|اخر تحديث|تاريخ آخر حركة)\s*[:：]\s*(.+)/);
     var movementText = labelledValue(cells, /^(?:آخر حركة|اخر حركة|آخر تحديث|اخر تحديث)\s*[:：]\s*(.+)/);
-    if (movementText && DATE_RE.test(westernDigits(movementText))) movementText = null;
+    if (movementText) {
+      // «آخر حركة: منتهى 2026-12-30» keeps the wording, drops the date
+      // (the date travels separately); a service wording is not a
+      // movement — empty (declared) beats the service title.
+      movementText = clean(movementText
+        .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g, " ")
+        .replace(/\d{1,2}[-/]\d{1,2}[-/]\d{4}/g, " ")) || null;
+      if (movementText && (isServiceLike(movementText) || movementText === service)) {
+        movementText = null;
+      }
+    }
     return {
       serviceName: service || null,
       beneficiaryName: beneficiary || null,
@@ -289,8 +352,8 @@ export function collectBaladyRowsFromPage() {
   var STATUS_KEYWORDS = [
     "حالة", "معادة", "مرتجعة", "أعيدت", "بانتظار", "قيد", "لدى", "عند الأمانة",
     "مرسلة", "محالة", "مكتملة", "منجزة", "صادرة", "معتمدة", "معتمد", "مرفوض",
-    "ملغي", "جديد", "دراسة", "اعتماد", "سداد", "إصدار", "داخل المكتب",
-    "تحت المعالجة", "قيد المعالجة", "منتهي", "إرسال", "المكتب الهندسي",
+    "ملغي", "جديد", "دراسة", "اعتماد", "سداد", "داخل المكتب",
+    "تحت المعالجة", "قيد المعالجة", "منتهي", "منتهى", "إرسال", "المكتب الهندسي",
   ];
   var NUMBER_LABEL = /رقم\s*(الطلب|المعاملة|الرخصة)/;
   var NOT_A_REQUEST = /تاريخ|مهلة|انتهاء|جوال|هاتف|هوية|سجل|فاتورة|مبلغ|رسوم/;
@@ -302,6 +365,48 @@ export function collectBaladyRowsFromPage() {
     var text = clean(cell).replace(/[\u064B-\u0652\u0640]/g, "");
     return NOT_A_STATUS.test(text)
       || /لا\s+(يوجد|توجد)\s+(أي\s+)?(إجراءات|اجراءات|إجراء|اجراء)/.test(text);
+  }
+
+  // A service wording («إصدار شهادة…», «تجديد ترخيص…») is the card's
+  // service title, never a status — 0.2.1 read it as a second status
+  // beside the badge. «تم إصدار…» starts with تم and stays a status.
+  var SERVICE_LIKE = /^(إصدار|اصدار|تجديد|ترخيص|شهادة|دمج|تجزئة|إشراف|اشراف|تأهيل|تاهيل|نقل ملكية|طلب خدمة|خدمات)\b/;
+  function isServiceLike(cell) {
+    var text = clean(cell);
+    if (/^إصدار فاتورة/.test(text)) return false;
+    return SERVICE_LIKE.test(text);
+  }
+  // Split a merged card line («<service> طلب خدمة <beneficiary>
+  // بلدية <city> <date>») down to the service alone: cut at the first
+  // field marker, strip numbers/dates, and reject anything still
+  // carrying another field or implausibly long — empty beats polluted.
+  function cleanServiceName(value, beneficiary, city) {
+    var text = clean(value)
+      .replace(/(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})/g, " ")
+      .replace(/\s+/g, " ").trim();
+    var cuts = [
+      /\sطلب خدمة(\s|$)/, /\s(?:شركة|مؤسسة|مجموعة)\s/,
+      /\s(?:بلدية|أمانة|امانة)\s/, /\s[·|]\s/,
+      /\s\d{4}[-/]\d{1,2}[-/]\d{1,2}/, /\s\d{1,2}[-/]\d{1,2}[-/]\d{4}/,
+    ];
+    var cutAt = text.length;
+    cuts.forEach(function (re) {
+      var m = text.match(re);
+      if (m && m.index > 0 && m.index < cutAt) cutAt = m.index;
+    });
+    [beneficiary, city].forEach(function (known) {
+      if (!known) return;
+      var at = text.indexOf(clean(known));
+      if (at > 0 && at < cutAt) cutAt = at;
+    });
+    text = clean(text.slice(0, cutAt))
+      .replace(/\s+(طلب|خدمة|بلدية|أمانة|امانة|في|من)$/, "")
+      .replace(/[·|،,:：-]+$/, "").trim();
+    if (text.length < 3 || text.length > 80) return null;
+    if (text.split(" ").length > 10) return null;
+    if (/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}/.test(westernDigits(text))) return null;
+    if (/(شركة|مؤسسة|مجموعة|بلدية|أمانة|امانة)/.test(text)) return null;
+    return text;
   }
 
   function clean(value) {
@@ -367,7 +472,7 @@ export function collectBaladyRowsFromPage() {
   function pickStatus(cells, numberCell) {
     for (var i = 0; i < cells.length; i += 1) {
       var labelled = cells[i].match(STATUS_LABEL);
-      if (labelled && clean(labelled[1]) && !isNotStatus(labelled[1])) {
+      if (labelled && clean(labelled[1]) && !isNotStatus(labelled[1]) && !isServiceLike(labelled[1])) {
         return clean(labelled[1]).slice(0, 80);
       }
     }
@@ -377,6 +482,7 @@ export function collectBaladyRowsFromPage() {
         && cell.length <= 80
         && !NUMBER_LABEL.test(cell)
         && !isNotStatus(cell)
+        && !isServiceLike(cell)
         && !/^(رقم الطلب|حالة الطلب|الطلبات|طلباتي)$/.test(cell);
     });
     var keyworded = candidates
@@ -447,28 +553,45 @@ export function collectBaladyRowsFromPage() {
     return null;
   }
   function pickFields(cells, numberCell, status) {
-    var service = labelledValue(cells, /^(?:الخدمة|نوع الخدمة|خدمة الطلب|نوع المعاملة)\s*[:：]\s*(.+)/);
-    if (!service) {
-      var serviceCells = cells.filter(function (cell) {
-        return cell !== status && cell.length <= 120
-          && /(إصدار|تجديد|ترخيص|رخصة|شهادة|دمج|تجزئة|إشراف|تأهيل|قرار مساحي|نقل ملكية|سكن جماعي|إشغال)/.test(cell)
-          && !/^(طلب خدمة|خدمات)/.test(cell);
-      }).sort(function (a, b) { return b.length - a.length; });
-      // The service+number line carries the number too: strip it.
-      if (serviceCells.length) {
-        service = clean(serviceCells[0].replace(/(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})/g, "")).slice(0, 160) || null;
-      }
-    }
     var beneficiary = labelledValue(cells,
       /^(?:اسم المستفيد|المستفيد|اسم العميل|العميل|اسم المالك|المالك)\s*[:：]\s*(.+)/);
     if (!beneficiary) {
       var companyCells = cells.filter(function (cell) {
-        return cell !== numberCell && cell !== status && cell !== service
+        return cell !== numberCell && cell !== status
           && cell.length >= 4 && cell.length <= 120 && !/\d/.test(westernDigits(cell))
           && /(شركة|مؤسسة|مجموعة|للمقاولات|للتطوير|للاستثمار)/.test(cell)
-          && !/(استشارات هندسية|للهندسة|الهندسي)/.test(cell);
+          && !/(استشارات هندسية|للهندسة|الهندسي)/.test(cell)
+          && !/(طلب خدمة|بلدية|أمانة|امانة)/.test(cell);
+      }).sort(function (a, b) { return a.length - b.length; });
+      if (companyCells.length) beneficiary = companyCells[0].slice(0, 160);
+    }
+    var city = labelledValue(cells, /^(?:المدينة|الأمانة|الامانة|البلدية)\s*[:：]\s*(.+)/);
+    if (!city) {
+      var cityCell = cells.find(function (cell) {
+        return /^(أمانة|امانة|بلدية)\s/.test(cell) && cell.length <= 80;
       });
-      if (companyCells.length === 1) beneficiary = companyCells[0].slice(0, 160);
+      if (cityCell) city = clean(cityCell.replace(/^(أمانة|امانة|بلدية)\s+(منطقة\s+|محافظة\s+)?/, "")).slice(0, 80);
+    }
+    if (city) {
+      city = clean(city.replace(/\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}.*$/, "")
+        .replace(/\s*\d{1,2}[-/]\d{1,2}[-/]\d{4}.*$/, "")).slice(0, 80) || null;
+    }
+    var service = labelledValue(cells, /^(?:الخدمة|نوع الخدمة|خدمة الطلب|نوع المعاملة)\s*[:：]\s*(.+)/);
+    service = service ? cleanServiceName(service, beneficiary, city) : null;
+    if (!service) {
+      // Shortest clean service cell wins: leaf cells carry the bare
+      // service title, while the merged card line cleans down to the
+      // same words — never the longest (polluted) line.
+      var cleaned = cells
+        .filter(function (cell) {
+          return cell !== status && cell.length <= 200
+            && /(إصدار|تجديد|ترخيص|رخصة|شهادة|دمج|تجزئة|إشراف|تأهيل|قرار مساحي|نقل ملكية|سكن جماعي|إشغال)/.test(cell)
+            && !/^(طلب خدمة|خدمات)/.test(cell);
+        })
+        .map(function (cell) { return cleanServiceName(cell, beneficiary, city); })
+        .filter(Boolean)
+        .sort(function (a, b) { return a.length - b.length; });
+      if (cleaned.length) service = cleaned[0];
     }
     if (!beneficiary) {
       // Table layout: exactly one leftover Arabic cell that is not the
@@ -479,22 +602,25 @@ export function collectBaladyRowsFromPage() {
           && !/\d/.test(westernDigits(cell))
           && !/^(طلب خدمة|خدمات|طلباتي|الطلبات)/.test(cell)
           && !/(أمانة|امانة|بلدية|استشارات هندسية|للهندسة|الهندسي|تاريخ|حالة|رقم)/.test(cell)
-          && !isNotStatus(cell);
+          && !isNotStatus(cell) && !isServiceLike(cell);
       });
       if (leftover.length === 1) beneficiary = leftover[0].slice(0, 160);
-    }
-    var city = labelledValue(cells, /^(?:المدينة|الأمانة|الامانة|البلدية)\s*[:：]\s*(.+)/);
-    if (!city) {
-      var cityCell = cells.find(function (cell) {
-        return /^(أمانة|امانة|بلدية)\s/.test(cell) && cell.length <= 80;
-      });
-      if (cityCell) city = clean(cityCell.replace(/^(أمانة|امانة|بلدية)\s+(منطقة\s+|محافظة\s+)?/, "")).slice(0, 80);
     }
     var requestDate = pickDate(cells, /^(?:تاريخ الطلب|تاريخ الإنشاء|تاريخ الانشاء|تاريخ التقديم)\s*[:：]\s*(.+)/);
     if (!requestDate) requestDate = pickDate(cells, /^$^/, true);
     var movementDate = pickDate(cells, /^(?:آخر حركة|اخر حركة|آخر تحديث|اخر تحديث|تاريخ آخر حركة)\s*[:：]\s*(.+)/);
     var movementText = labelledValue(cells, /^(?:آخر حركة|اخر حركة|آخر تحديث|اخر تحديث)\s*[:：]\s*(.+)/);
-    if (movementText && DATE_RE.test(westernDigits(movementText))) movementText = null;
+    if (movementText) {
+      // «آخر حركة: منتهى 2026-12-30» keeps the wording, drops the date
+      // (the date travels separately); a service wording is not a
+      // movement — empty (declared) beats the service title.
+      movementText = clean(movementText
+        .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g, " ")
+        .replace(/\d{1,2}[-/]\d{1,2}[-/]\d{4}/g, " ")) || null;
+      if (movementText && (isServiceLike(movementText) || movementText === service)) {
+        movementText = null;
+      }
+    }
     return {
       serviceName: service || null,
       beneficiaryName: beneficiary || null,

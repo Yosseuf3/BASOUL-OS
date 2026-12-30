@@ -6,8 +6,10 @@ import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";
 import type { OrganizationContext } from "../../organizations/context";
 import { hasMobilePermission } from "../../permissions/organization";
 import {
+  applyMobileBaladyAutoSync,
   applyMobileBaladyDecisions,
   listMobileGovernmentTransactions,
+  undoMobileBaladySyncBatch,
 } from "../../services/governmentTransactions";
 import { BaladyWebViewScreen } from "./BaladyWebViewScreen";
 // Shared pure cores with the web app (Metro watches the repository root):
@@ -19,8 +21,10 @@ import {
   type GovernmentTransaction,
 } from "../../../../features/government-transactions/government-transactions-core.mjs";
 import type {
+  BaladyAutoSyncSummary,
   BaladySyncDecision,
   BaladySyncReviewItem,
+  BaladySyncUndoRecord,
 } from "../../../../features/government-transactions/balady-sync-core.mjs";
 import type { BaladyAssistantRow } from "../../../../features/government-transactions/balady-assistant-core.mjs";
 import { buildBaladyMobileReview } from "../../../../features/government-transactions/balady-mobile-core.mjs";
@@ -31,7 +35,7 @@ const KIND_LABELS: Record<BaladySyncReviewItem["kind"], string> = {
   changed: "تغيّرت",
   unchanged: "بلا تغيير",
   dual_status: "حالتان — تُسجلان معاً",
-  new_transaction: "جديدة — ستُنشأ عند التأكيد",
+  new_transaction: "جديدة — تُنشأ تلقائياً",
   unknown_status: "حالة غير معروفة — لن تُحفظ",
   duplicate_ours: "مكررة عندنا — تحتاج حسماً",
 };
@@ -53,6 +57,10 @@ export function GovernmentTransactionsScreen({
   const [review, setReview] = useState<BaladySyncReviewItem[] | null>(null);
   const [decisions, setDecisions] = useState<Record<string, BaladySyncDecision>>({});
   const [saving, setSaving] = useState(false);
+  // Auto-sync ON by default (owner decision 2026-12-30).
+  const [autoSync, setAutoSync] = useState(true);
+  const [syncSummary, setSyncSummary] = useState<BaladyAutoSyncSummary | null>(null);
+  const [lastBatch, setLastBatch] = useState<BaladySyncUndoRecord[]>([]);
   const canUpdate = hasMobilePermission(context.role, "update");
 
   const load = useCallback(async () => {
@@ -71,13 +79,60 @@ export function GovernmentTransactionsScreen({
     void load();
   }, [load]);
 
-  // Rows arrive only from the explicit «قراءة الطلبات» tap inside Balady.
-  // Matching is pure: nothing is saved here — the owner reviews first.
-  function handleRows(rows: BaladyAssistantRow[]) {
-    setReview(buildBaladyMobileReview(rows, transactions, context.organizationId));
+  // Rows arrive only from the explicit «قراءة الطلبات» tap inside
+  // Balady. Auto-sync ON (default): clean items save immediately and
+  // only exceptions wait; OFF restores the manual per-item review.
+  async function handleRows(rows: BaladyAssistantRow[]) {
+    const built = buildBaladyMobileReview(rows, transactions, context.organizationId);
     setDecisions({});
     setNotice(null);
-    setMode("review");
+    if (!autoSync || !canUpdate) {
+      setReview(built);
+      setMode("review");
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      const result = await applyMobileBaladyAutoSync(context, transactions, built);
+      setSyncSummary(result.summary);
+      setLastBatch(result.saved);
+      setReview(result.exceptions.length ? result.exceptions : null);
+      setNotice(
+        `اكتملت المزامنة التلقائية: أُنشئت ${result.summary.created}، حُدّثت ${result.summary.updated}، `
+        + `بلا تغيير ${result.summary.unchanged}، استثناءات ${result.summary.exceptions}.`,
+      );
+      if (result.failures.length) {
+        setError(`تعذر حفظ: ${result.failures.map((f) => `${f.requestNumber} (${f.message})`).join("، ")}`);
+      }
+      setMode(result.exceptions.length ? "review" : "list");
+      await load();
+    } catch {
+      setError("تعذرت المزامنة التلقائية — البنود معروضة للمراجعة اليدوية.");
+      setReview(built);
+      setMode("review");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function undoLastSync() {
+    if (!lastBatch.length || saving) return;
+    setSaving(true);
+    try {
+      const result = await undoMobileBaladySyncBatch(context, lastBatch);
+      setLastBatch([]);
+      setSyncSummary(null);
+      setNotice(`تُراجع عن آخر مزامنة (${result.undone}).`);
+      if (result.failures.length) {
+        setError(`تعذر التراجع عن: ${result.failures.map((f) => f.requestNumber).join("، ")}`);
+      }
+      await load();
+    } catch {
+      setError("تعذر التراجع عن آخر مزامنة.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   async function saveConfirmed() {
@@ -145,11 +200,20 @@ export function GovernmentTransactionsScreen({
 
       {mode === "review" && review ? (
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>ما تغيّر — راجع قبل الحفظ</Text>
-          <Text style={styles.body}>
-            هذه الحالات قُرئت من صفحة بلدي بضغطتك. لم يُحفظ شيء بعد: أكّد كل تغيير تريده،
-            وما لم تؤكده أو رفضته لن يُحفظ. الحالات غير المعروفة لا تُخمّن ولا تُحفظ.
+          <Text style={styles.sectionTitle}>
+            {autoSync ? "استثناءات تنتظر قرارك" : "ما تغيّر — راجع قبل الحفظ"}
           </Text>
+          <Text style={styles.body}>
+            {autoSync
+              ? "زُومنت البنود النظيفة تلقائياً؛ هذه الاستثناءات وحدها تنتظر قرارك. الحالات غير المعروفة لا تُخمّن ولا تُحفظ."
+              : "المزامنة التلقائية موقوفة: لم يُحفظ شيء بعد، أكّد كل تغيير تريده. الحالات غير المعروفة لا تُخمّن ولا تُحفظ."}
+          </Text>
+          {syncSummary ? (
+            <Text style={styles.body}>
+              آخر مزامنة: أُنشئت {syncSummary.created} · حُدّثت {syncSummary.updated} ·
+              بلا تغيير {syncSummary.unchanged} · استثناءات {syncSummary.exceptions}
+            </Text>
+          ) : null}
           {review.map((item) => (
             <YvlCard key={item.id} style={styles.card}>
               <View style={styles.cardTop}>
@@ -253,6 +317,37 @@ export function GovernmentTransactionsScreen({
         </View>
       ) : (
         <View style={styles.section}>
+          <YvlButton
+            tone={autoSync ? "accent" : "neutral"}
+            onPress={() => setAutoSync((v) => !v)}
+            accessibilityLabel="مزامنة تلقائية"
+            style={styles.primaryButton}
+          >
+            <Text style={styles.primaryText}>
+              مزامنة تلقائية: {autoSync ? "مفعّلة" : "موقوفة"}
+            </Text>
+          </YvlButton>
+          <Text style={styles.body}>
+            {autoSync
+              ? "عند قراءة بلدي تُنشأ الجديدة وتُحدّث الموجودة فوراً دون تأكيد لكل بند، والاستثناءات وحدها تنتظر قرارك. لا حذف تلقائياً أبداً."
+              : "موقوفة: كل قراءة تدخل مراجعة يدوية ولا يُحفظ شيء قبل تأكيدك."}
+          </Text>
+          {syncSummary ? (
+            <Text style={styles.body}>
+              آخر مزامنة: أُنشئت {syncSummary.created} · حُدّثت {syncSummary.updated} ·
+              بلا تغيير {syncSummary.unchanged} · استثناءات {syncSummary.exceptions}
+            </Text>
+          ) : null}
+          {lastBatch.length > 0 ? (
+            <YvlButton
+              tone="neutral"
+              onPress={() => void undoLastSync()}
+              disabled={saving}
+              accessibilityLabel="تراجع عن آخر مزامنة"
+            >
+              <Text style={styles.decisionText}>تراجع عن آخر مزامنة ({lastBatch.length})</Text>
+            </YvlButton>
+          ) : null}
           <YvlButton
             onPress={() => setMode("balady")}
             accessibilityLabel="تحديث من بلدي"

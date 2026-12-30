@@ -387,7 +387,7 @@ test("bookmarklet stays pasteable: javascript: prefix and bounded length", () =>
   // extractor (2026-12-30): the bookmarklet is no longer shown in the
   // UI (the Chrome extension is the displayed path), and Chrome
   // accepts bookmark URLs far beyond this length.
-  assert.ok(bookmarklet.length < 22000, `bookmarklet too long: ${bookmarklet.length}`);
+  assert.ok(bookmarklet.length < 28000, `bookmarklet too long: ${bookmarklet.length}`);
 });
 
 test("government tab warns extension installs from a computer and branches by surface", async () => {
@@ -420,4 +420,34 @@ test("card with status badge + «لا يوجد إجراءات» extracts once, w
   assert.equal(rows[0].city, "جازان");
   assert.equal(rows[0].requestDate, "2026-12-29");
   assert.doesNotMatch(JSON.stringify(rows), /لا يوجد إجراءات/);
+});
+
+test("merged card line splits into clean fields, badge is the only status (0.2.1 pollution)", () => {
+  // Structure of the owner's 0.2.1 real try, every value invented:
+  // badge «منتهى», service title leaf, and ONE merged line carrying
+  // service + «طلب خدمة» + beneficiary + municipality + date.
+  const html = `
+    <div>
+      <div><span>منتهى</span><span>إصدار شهادة تجريبية لمبنى</span></div>
+      <div>إصدار شهادة تجريبية لمبنى طلب خدمة مؤسسة تجريبية للتطوير العقاري بلدية حي تجريبي-مدينة تجريبية 2027-01-05</div>
+      <div>مؤسسة تجريبية للتطوير العقاري</div>
+      <div>بلدية حي تجريبي-مدينة تجريبية</div>
+      <div>90000000121</div>
+    </div>`;
+  const rows = collectBaladyAssistantRows(parseHtml(html));
+  assert.equal(rows.length, 1); // no fake second status from the service title
+  assert.equal(rows[0].rawStatus, "منتهى");
+  assert.equal(rows[0].serviceName, "إصدار شهادة تجريبية لمبنى");
+  assert.equal(rows[0].beneficiaryName, "مؤسسة تجريبية للتطوير العقاري");
+  assert.equal(rows[0].requestDate, "2027-01-05");
+  assert.equal(rows[0].lastMovementText, undefined); // never the service
+  const parsed = parseBaladySessionPaste(
+    decodeBaladyAssistantHash(encodeBaladyAssistantHash(rows)),
+  );
+  const review = buildBaladySyncReview(parsed, [], "org-a");
+  assert.equal(review[0].kind, "new_transaction"); // not dual_status
+  assert.equal(review[0].mappedStatus, "completed");
+  assert.equal(review[0].serviceName, "إصدار شهادة تجريبية لمبنى");
+  assert.equal(review[0].lastMovementText, "منتهى"); // raw status wording
+  assert.equal(review[0].lastMovementDate, null); // not filled from creation date
 });
