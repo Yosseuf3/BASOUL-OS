@@ -66,6 +66,10 @@ export function mapBaladyStatusText(
   text: string,
 ): { status: GovernmentTransactionStatus; matchedPhrase: string } | null;
 export function isBaladyNonStatusText(text: unknown): boolean;
+export function isBaladyServiceLikeText(text: unknown): boolean;
+export function cleanBaladyServiceName(
+  value: unknown, beneficiary?: unknown, city?: unknown,
+): string | null;
 export function deriveTransactionTypeFromService(
   serviceName: unknown,
 ): GovernmentTransactionType;
@@ -92,3 +96,43 @@ export function applyConfirmedBaladyChanges(
   skipped: string[];
   failures: { id: string; requestNumber: string; message: string }[];
 }>;
+
+export type BaladySyncClassification = {
+  action: "auto" | "unchanged" | "exception";
+  reason: string | null;
+};
+export type BaladyAutoSyncSummary = {
+  created: number; updated: number; unchanged: number; exceptions: number;
+};
+export type BaladySyncUndoRecord = {
+  id: string;
+  requestNumber: string;
+  kind: BaladySyncReviewKind;
+  transactionId: string | null;
+  created: boolean;
+  before: Record<string, unknown> | null;
+};
+export function classifyBaladySyncItem(
+  item: BaladySyncReviewItem,
+): BaladySyncClassification;
+export function planBaladyAutoSync(review: BaladySyncReviewItem[]): {
+  auto: BaladySyncReviewItem[];
+  unchanged: BaladySyncReviewItem[];
+  exceptions: (BaladySyncReviewItem & { exceptionReason: string })[];
+  summary: BaladyAutoSyncSummary;
+};
+export function applyBaladyAutoSync(
+  review: BaladySyncReviewItem[],
+  saveChange: (item: BaladySyncReviewItem) => Promise<
+    { transactionId: string; created: boolean; before: Record<string, unknown> | null } | undefined
+  >,
+): Promise<{
+  saved: BaladySyncUndoRecord[];
+  failures: { id: string; requestNumber: string; message: string }[];
+  exceptions: (BaladySyncReviewItem & { exceptionReason: string })[];
+  summary: BaladyAutoSyncSummary;
+}>;
+export function planBaladySyncUndo(saved: BaladySyncUndoRecord[]): {
+  actions: (BaladySyncUndoRecord & { type: "delete_created" | "restore" })[];
+  unrecoverable: (string | null)[];
+};

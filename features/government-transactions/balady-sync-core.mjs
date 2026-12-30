@@ -173,6 +173,52 @@ export function isBaladyNonStatusText(text) {
     || /^(الاجراءات|اجراءات)$/.test(normalized);
 }
 
+/** A service wording («إصدار شهادة…») is a title, never a status.
+ * «تم إصدار…» starts with تم and stays a status (0.2.1 real try: the
+ * service title was read as a second status beside «منتهى»). */
+export function isBaladyServiceLikeText(text) {
+  const normalized = normalizeBaladyText(text);
+  if (/^اصدار فاتوره/.test(normalized)) return false;
+  return /^(اصدار|تجديد|ترخيص|شهاده|دمج|تجزئه|اشراف|تاهيل|نقل ملكيه|طلب خدمه|خدمات)\b/.test(normalized);
+}
+
+/**
+ * Split a merged card line («<service> طلب خدمة <beneficiary> بلدية
+ * <city> <date>») down to the service alone. Cuts at the first field
+ * marker (طلب خدمة / company / municipality / date / known
+ * beneficiary or city), and rejects anything still carrying another
+ * field or implausibly long — empty (declared) beats polluted.
+ */
+export function cleanBaladyServiceName(value, beneficiary, city) {
+  let text = String(value ?? "").replace(/\s+/g, " ").trim()
+    .replace(/(?:[A-Za-z]{2,4}-\d{4,}|\d{6,15})/g, " ")
+    .replace(/\s+/g, " ").trim();
+  if (!text) return null;
+  const cuts = [
+    /\sطلب خدمة(\s|$)/, /\s(?:شركة|مؤسسة|مجموعة)\s/,
+    /\s(?:بلدية|أمانة|امانة)\s/, /\s[·|]\s/,
+    /\s\d{4}[-/]\d{1,2}[-/]\d{1,2}/, /\s\d{1,2}[-/]\d{1,2}[-/]\d{4}/,
+  ];
+  let cutAt = text.length;
+  for (const re of cuts) {
+    const m = text.match(re);
+    if (m && m.index > 0 && m.index < cutAt) cutAt = m.index;
+  }
+  for (const known of [beneficiary, city]) {
+    if (!known) continue;
+    const at = text.indexOf(String(known).trim());
+    if (at > 0 && at < cutAt) cutAt = at;
+  }
+  text = text.slice(0, cutAt).trim()
+    .replace(/\s+(طلب|خدمة|بلدية|أمانة|امانة|في|من)$/, "")
+    .replace(/[·|،,:：-]+$/, "").trim();
+  if (text.length < 3 || text.length > 80) return null;
+  if (text.split(" ").length > 10) return null;
+  if (/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}/.test(text)) return null;
+  if (/(شركة|مؤسسة|مجموعة|بلدية|أمانة|امانة)/.test(text)) return null;
+  return text;
+}
+
 /** Derive our transaction type from Balady's raw service wording. */
 export function deriveTransactionTypeFromService(serviceName) {
   const text = normalizeBaladyText(serviceName);
@@ -312,7 +358,7 @@ function entriesFromDelimitedTable(text) {
       requestNumber: number,
       rawStatus,
       mappedStatus: rawStatus ? (mapBaladyStatusText(rawStatus)?.status ?? null) : null,
-      serviceName: cell(serviceCol),
+      serviceName: cleanBaladyServiceName(cell(serviceCol), cell(beneficiaryCol), cell(cityCol)),
       beneficiaryName: cell(beneficiaryCol),
       city: cell(cityCol),
       requestDate: parseBaladyDate(cell(dateCol)),
@@ -345,11 +391,14 @@ export function parseBaladySessionPaste(input) {
           requestNumber: tsv[0].toUpperCase(),
           rawStatus,
           mappedStatus: mapBaladyStatusText(rawStatus)?.status ?? null,
-          serviceName: tsv[2] || null,
+          serviceName: cleanBaladyServiceName(tsv[2], tsv[3], tsv[4]),
           beneficiaryName: tsv[3] || null,
           city: tsv[4] || null,
           requestDate: parseBaladyDate(tsv[5]),
-          lastMovementText: tsv[6] || rawStatus,
+          // Last movement is the raw status wording; a service title
+          // in that column is pollution, not a movement.
+          lastMovementText: tsv[6] && !isBaladyServiceLikeText(tsv[6])
+            && tsv[6] !== tsv[2] ? tsv[6] : null,
           lastMovementDate: parseBaladyDate(tsv[7]),
         });
         continue;
@@ -383,6 +432,20 @@ export function parseBaladySessionPaste(input) {
   const byNumber = new Map();
   for (const entry of found) {
     if (entry.rawStatus && isBaladyNonStatusText(entry.rawStatus)) continue;
+    // A service wording arriving as a "status" (0.2.1) is not one:
+    // keep the row's fields, drop only the fake status.
+    if (entry.rawStatus && isBaladyServiceLikeText(entry.rawStatus)) {
+      entry.rawStatus = null;
+      entry.mappedStatus = null;
+    }
+    entry.serviceName = cleanBaladyServiceName(
+      entry.serviceName, entry.beneficiaryName, entry.city,
+    );
+    if (entry.lastMovementText
+      && (isBaladyServiceLikeText(entry.lastMovementText)
+        || entry.lastMovementText === entry.serviceName)) {
+      entry.lastMovementText = null;
+    }
     const existing = byNumber.get(entry.requestNumber);
     if (!existing) {
       byNumber.set(entry.requestNumber, {
@@ -408,19 +471,36 @@ export function parseBaladySessionPaste(input) {
     }
   }
   const entries = [...byNumber.values()].map((entry) => {
-    const lastKnown = [...entry.statuses].reverse().find((st) => st.mappedStatus);
+    // Statuses mapping to the SAME pipeline value are one status, not
+    // a dual («منتهى» + «تم الإنجاز»): keep the last wording per
+    // value. Unknown wordings stay listed for the record, but only
+    // two DIFFERENT mapped values make a true dual_status.
+    const byValue = new Map();
+    const unknown = [];
+    for (const st of entry.statuses) {
+      if (st.mappedStatus) byValue.set(st.mappedStatus, st);
+      else unknown.push(st);
+    }
+    const statuses = [...byValue.values(), ...(byValue.size ? [] : unknown)];
+    const lastKnown = [...statuses].reverse().find((st) => st.mappedStatus);
     return {
       ...entry,
-      rawStatus: entry.statuses.length
-        ? entry.statuses[entry.statuses.length - 1].rawStatus
-        : entry.rawStatus ?? null,
+      statuses,
+      rawStatus: lastKnown?.rawStatus
+        ?? (statuses.length ? statuses[statuses.length - 1].rawStatus : entry.rawStatus ?? null),
       mappedStatus: lastKnown?.mappedStatus ?? null,
+      // Last movement: raw status wording; its date only when read —
+      // never filled from the service or the request date.
+      lastMovementText: entry.lastMovementText
+        ?? lastKnown?.rawStatus ?? entry.rawStatus ?? null,
     };
   });
   // `conflicts` kept for shape compatibility: it now lists dual-status
   // numbers (recorded both), not rejections.
   const conflicts = entries
-    .filter((entry) => entry.statuses.length > 1)
+    .filter((entry) => new Set(
+      entry.statuses.map((st) => st.mappedStatus).filter(Boolean),
+    ).size > 1)
     .map((entry) => ({
       requestNumber: entry.requestNumber,
       statuses: entry.statuses.map((st) => st.rawStatus),
@@ -460,13 +540,20 @@ export function buildBaladySyncReview(parsed, transactions, organizationId) {
       : entry.rawStatus
         ? [{ rawStatus: entry.rawStatus, mappedStatus: entry.mappedStatus ?? null }]
         : [];
-    const derivedType = deriveTransactionTypeFromService(entry.serviceName);
+    const cleanService = cleanBaladyServiceName(
+      entry.serviceName, entry.beneficiaryName, entry.city,
+    );
+    const derivedType = deriveTransactionTypeFromService(cleanService);
     const fields = {
-      serviceName: entry.serviceName ?? null,
+      serviceName: cleanService,
       beneficiaryName: entry.beneficiaryName ?? null,
       city: entry.city ?? null,
       requestDate: entry.requestDate ?? null,
-      lastMovementText: entry.lastMovementText ?? entry.rawStatus ?? null,
+      lastMovementText: entry.lastMovementText
+        && !isBaladyServiceLikeText(entry.lastMovementText)
+        && entry.lastMovementText !== cleanService
+        ? entry.lastMovementText
+        : entry.rawStatus ?? null,
       lastMovementDate: entry.lastMovementDate ?? null,
       derivedType,
     };
@@ -506,7 +593,9 @@ export function buildBaladySyncReview(parsed, transactions, organizationId) {
     };
     if (matches.length > 1) return { ...base, kind: "duplicate_ours" };
     if (!entry.mappedStatus) return { ...base, kind: "unknown_status" };
-    if (statuses.length > 1) return { ...base, kind: "dual_status" };
+    if (new Set(statuses.map((st) => st.mappedStatus).filter(Boolean)).size > 1) {
+      return { ...base, kind: "dual_status" };
+    }
     if (matches.length === 0) return { ...base, kind: "new_transaction" };
     if (entry.mappedStatus === match.status && fieldChanges.length === 0) {
       return { ...base, kind: "unchanged" };
@@ -519,7 +608,7 @@ export function buildBaladySyncReview(parsed, transactions, organizationId) {
 export function baladySyncEventPayload(item) {
   const statuses = item?.statuses ?? [];
   const parts = statuses.map((st) => `«${st.rawStatus}»`);
-  const summary = statuses.length > 1
+  const summary = new Set(statuses.map((st) => st.mapped_status ?? st.mappedStatus).filter(Boolean)).size > 1
     ? `حالتا بلدي لنفس الرقم: ${parts.join(" ثم ")} — الأخيرة هي الحالة الحالية`
     : `آخر حركة من بلدي: ${parts[0] ?? `«${item?.rawStatus ?? ""}»`}`
       + (item?.lastMovementDate ? ` بتاريخ ${item.lastMovementDate}` : "");
@@ -568,4 +657,130 @@ export async function applyConfirmedBaladyChanges(review, decisions, saveChange)
     }
   }
   return { saved, skipped, failures };
+}
+
+/**
+ * Auto-sync classification (owner decision 2026-12-30: «ولا يجب ان
+ * يتحقق العمل و يأكد كل عملية يدويا ما الفائدة اذا من اتممة العملية»).
+ * A clean changed/new item saves automatically; ONLY exceptions wait
+ * for a human decision: unknown status, two truly different mapped
+ * statuses, a number duplicated in OUR data, or an essentially
+ * polluted/missing field. Nothing is ever auto-deleted, and matching
+ * is already organization-scoped in buildBaladySyncReview.
+ */
+export function classifyBaladySyncItem(item) {
+  if (!item) return { action: "exception", reason: "بند غير صالح" };
+  if (item.kind === "unchanged") return { action: "unchanged", reason: null };
+  if (item.kind === "unknown_status" || !item.mappedStatus) {
+    return { action: "exception", reason: "حالة غير معروفة — لا تُخمَّن" };
+  }
+  if (item.kind === "duplicate_ours") {
+    return { action: "exception", reason: "رقم مكرر عندنا — يحتاج حسماً" };
+  }
+  if (item.kind === "dual_status") {
+    return { action: "exception", reason: "حالتان مختلفتان حقيقيتان — تُسجلان بقرارك" };
+  }
+  const polluted = (value, markers) => Boolean(value)
+    && (String(value).length > 120 || markers.test(String(value)));
+  if (polluted(item.serviceName, /\d{4}[-/]\d{1,2}[-/]\d{1,2}|شركة|مؤسسة|بلدية|أمانة/)
+    || polluted(item.beneficiaryName, /\d{4}[-/]\d{1,2}[-/]\d{1,2}|طلب خدمة|بلدية|أمانة/)
+    || polluted(item.city, /\d{4}[-/]\d{1,2}[-/]\d{1,2}/)) {
+    return { action: "exception", reason: "حقل ملوث يحتاج مراجعة" };
+  }
+  if (item.kind === "new_transaction" && !item.beneficiaryName && !item.serviceName) {
+    return { action: "exception", reason: "بيانات ناقصة جوهرياً: لا عميل ولا خدمة" };
+  }
+  if (item.kind === "changed" || item.kind === "new_transaction") {
+    return { action: "auto", reason: null };
+  }
+  return { action: "exception", reason: "يحتاج قراراً" };
+}
+
+/** Split a review into auto-save, unchanged and exception items. */
+export function planBaladyAutoSync(review) {
+  const auto = [];
+  const unchanged = [];
+  const exceptions = [];
+  for (const item of review ?? []) {
+    const { action, reason } = classifyBaladySyncItem(item);
+    if (action === "auto") auto.push(item);
+    else if (action === "unchanged") unchanged.push(item);
+    else exceptions.push({ ...item, exceptionReason: reason });
+  }
+  return {
+    auto,
+    unchanged,
+    exceptions,
+    summary: {
+      created: auto.filter((i) => i.kind === "new_transaction").length,
+      updated: auto.filter((i) => i.kind === "changed").length,
+      unchanged: unchanged.length,
+      exceptions: exceptions.length,
+    },
+  };
+}
+
+/**
+ * Run auto-sync: save every clean item through `saveChange` (which
+ * returns an undo record { transactionId, created, before } or
+ * undefined), never touch exceptions/unchanged, never delete.
+ * Returns the result summary the UI shows after saving.
+ */
+export async function applyBaladyAutoSync(review, saveChange) {
+  const plan = planBaladyAutoSync(review);
+  const saved = [];
+  const failures = [];
+  for (const item of plan.auto) {
+    try {
+      const record = await saveChange(item);
+      saved.push({
+        id: item.id,
+        requestNumber: item.requestNumber,
+        kind: item.kind,
+        transactionId: record?.transactionId ?? item.transactionId ?? null,
+        created: record?.created ?? item.kind === "new_transaction",
+        before: record?.before ?? null,
+      });
+    } catch (error) {
+      failures.push({
+        id: item.id,
+        requestNumber: item.requestNumber,
+        message: error instanceof Error ? error.message : "تعذر الحفظ",
+      });
+    }
+  }
+  return {
+    saved,
+    failures,
+    exceptions: plan.exceptions,
+    summary: {
+      created: saved.filter((s) => s.created).length,
+      updated: saved.filter((s) => !s.created).length,
+      unchanged: plan.unchanged.length,
+      exceptions: plan.exceptions.length + failures.length,
+    },
+  };
+}
+
+/**
+ * Undo plan for the last auto-sync batch, newest first: created items
+ * are deleted (only those this batch created), updated items restore
+ * their before-snapshot. Items without a snapshot cannot be undone
+ * and are reported, never guessed.
+ */
+export function planBaladySyncUndo(saved) {
+  const actions = [];
+  const unrecoverable = [];
+  for (const record of [...(saved ?? [])].reverse()) {
+    if (!record?.transactionId) {
+      unrecoverable.push(record?.requestNumber ?? record?.id ?? null);
+    } else if (record.created) {
+      actions.push({ type: "delete_created", ...record });
+    } else if (record.before) {
+      actions.push({ type: "restore", ...record });
+    } else {
+      unrecoverable.push(record.requestNumber ?? record.id);
+    }
+  }
+  return { actions, unrecoverable };
 }

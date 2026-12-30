@@ -365,3 +365,60 @@ test("Balady export XLSX flattens to the same review fields", async () => {
   assert.equal(entries[0].beneficiaryName, "شركة تجريبية للمقاولات");
   assert.equal(entries[0].requestDate, "2026-12-29");
 });
+
+test("same mapped value collapses; service wording is not a second status", () => {
+  const parsed = parseBaladySessionPaste([
+    "900000401\tمنتهى\tإصدار شهادة تجريبية لمبنى طلب خدمة مؤسسة تجريبية بلدية حي تجريبي 2027-01-05\tمؤسسة تجريبية\tحي تجريبي\t2027-01-05\tإصدار شهادة تجريبية لمبنى",
+    "900000401\tتم الإنجاز",
+    "900000401\tإصدار شهادة تجريبية لمبنى",
+  ].join("\n"));
+  assert.equal(parsed.entries.length, 1);
+  assert.equal(parsed.conflicts.length, 0);
+  const review = buildBaladySyncReview(parsed, [], "org-a");
+  assert.equal(review[0].kind, "new_transaction");
+  assert.equal(review[0].serviceName, "إصدار شهادة تجريبية لمبنى");
+  assert.equal(review[0].lastMovementText, "تم الإنجاز");
+  assert.equal(review[0].lastMovementDate, null);
+});
+
+test("auto-sync saves the clean batch, exceptions wait, summary counts", async () => {
+  const { applyBaladyAutoSync, planBaladySyncUndo } = await import(
+    "../features/government-transactions/balady-sync-core.mjs"
+  );
+  const parsed = parseBaladySessionPaste([
+    "900000411\tمنتهى\tإصدار ترخيص تجريبي\tشركة تجريبية للمقاولات\tجازان\t2027-01-01", // new -> auto create
+    "900000412\tمعادة للمكتب", // existing changed -> auto update
+    "900000413\tداخل المكتب", // unchanged
+    "900000414\tحالة مخترعة جديدة", // unknown -> exception
+    "900000415\tداخل المكتب",
+    "900000415\tمعادة للمكتب", // true dual -> exception
+    "900000416\tمنتهى", // duplicate ours -> exception
+    "900000417\tمنتهى", // new, no beneficiary/service -> exception
+  ].join("\n"));
+  const review = buildBaladySyncReview(parsed, [
+    tx({ id: "tx-412", request_number: "900000412", status: "in_office" }),
+    tx({ id: "tx-413", request_number: "900000413", status: "in_office", last_movement_text: "داخل المكتب" }),
+    tx({ id: "tx-415", request_number: "900000415", status: "in_office" }),
+    tx({ id: "tx-416a", request_number: "900000416", status: "in_office" }),
+    tx({ id: "tx-416b", request_number: "900000416", status: "in_office" }),
+  ], "org-a");
+  const savedItems = [];
+  const result = await applyBaladyAutoSync(review, async (item) => {
+    savedItems.push(item.requestNumber);
+    return {
+      transactionId: item.transactionId ?? `new-${item.requestNumber}`,
+      created: item.kind === "new_transaction",
+      before: item.kind === "changed" ? { status: item.currentStatus } : null,
+    };
+  });
+  assert.deepEqual(savedItems.sort(), ["900000411", "900000412"]);
+  assert.deepEqual(result.summary, { created: 1, updated: 1, unchanged: 1, exceptions: 4 });
+  assert.deepEqual(
+    result.exceptions.map((i) => i.requestNumber).sort(),
+    ["900000414", "900000415", "900000416", "900000417"],
+  );
+  assert.ok(result.exceptions.every((i) => i.exceptionReason));
+  const undo = planBaladySyncUndo(result.saved);
+  assert.deepEqual(undo.actions.map((a) => a.type), ["restore", "delete_created"]);
+  assert.equal(undo.unrecoverable.length, 0);
+});

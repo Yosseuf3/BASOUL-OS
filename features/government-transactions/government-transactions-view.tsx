@@ -22,15 +22,17 @@ import {
   type GovernmentTransactionInput, type GovernmentTransactionStatus,
 } from "./government-transactions-core.mjs";
 import {
-  applyBaladySyncDecisions, createGovernmentTransaction, deleteGovernmentTransaction, deleteTransactionAttachment,
+  applyBaladyAutoSyncBatch, applyBaladySyncDecisions, createGovernmentTransaction,
+  deleteGovernmentTransaction, deleteTransactionAttachment,
   importGovernmentTransactions, listGovernmentTransactions, listMyTasks,
   listTransactionAttachments, listTransactionEvents, loadGovernmentContext, memberLabel,
-  saveTransactionAttachment, updateGovernmentTransaction,
+  saveTransactionAttachment, undoBaladySyncBatch, updateGovernmentTransaction,
   type GovernmentWorkspaceContext, type MyTask,
 } from "./government-transaction-service";
 import {
   BALADY_PORTAL_URL, buildBaladySyncReview, parseBaladySessionPaste,
-  type BaladySyncDecision, type BaladySyncReviewItem,
+  type BaladyAutoSyncSummary, type BaladySyncDecision, type BaladySyncReviewItem,
+  type BaladySyncUndoRecord,
 } from "./balady-sync-core.mjs";
 import {
   decodeBaladyAssistantHash, detectBaladyAssistantInstallSurface,
@@ -81,6 +83,11 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   const [syncOpen, setSyncOpen] = useState(false);
   const [syncReview, setSyncReview] = useState<BaladySyncReviewItem[] | null>(null);
   const [syncDecisions, setSyncDecisions] = useState<Record<string, BaladySyncDecision>>({});
+  // Auto-sync ON by default (owner decision 2026-12-30: no per-item
+  // manual confirmation). Turning it off restores the manual review.
+  const [autoSync, setAutoSync] = useState(true);
+  const [syncSummary, setSyncSummary] = useState<BaladyAutoSyncSummary | null>(null);
+  const [lastSyncBatch, setLastSyncBatch] = useState<BaladySyncUndoRecord[]>([]);
   const [pendingAssistantText, setPendingAssistantText] = useState<string | null>(null);
   // Successive page reads merge into ONE review (dedupe by number in
   // the parser); decisions already taken survive the merge.
@@ -122,6 +129,18 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
 
   useEffect(() => { void load(); }, [load]);
 
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("basoul.baladyAutoSync");
+      if (saved !== null) setAutoSync(saved === "1");
+    } catch { /* default stays on */ }
+  }, []);
+
+  function toggleAutoSync(next: boolean) {
+    setAutoSync(next);
+    try { window.localStorage.setItem("basoul.baladyAutoSync", next ? "1" : "0"); } catch { /* ignore */ }
+  }
+
   // Balady extension intake: the popup opens OS with extracted rows
   // in the URL fragment. Read them once, wipe the fragment from the
   // address bar/history immediately, and hold the rows until the
@@ -133,7 +152,7 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
       setSyncOpen(true);
       setPendingAssistantText(text);
-      setNotice("وصلت قائمة بلدي أعمال من الإضافة — راجع «ما تغيّر» قبل أي حفظ.");
+      setNotice("وصلت قائمة بلدي أعمال من الإضافة — تُزامَن تلقائياً والاستثناءات وحدها تنتظر قرارك.");
     };
     intake();
     window.addEventListener("hashchange", intake);
@@ -282,11 +301,41 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
     }, "اكتمل استيراد المعاملات.");
   }
 
-  // Balady session sync: parse + match only. Nothing is saved here; the
-  // owner confirms or rejects each changed item in the review list, and
-  // only confirmed items are persisted by saveConfirmedSync below.
-  function analyzeSync(text: string, merge = true) {
+  // Balady session sync. Auto-sync ON (default): clean items
+  // create/update immediately, only exceptions wait for a decision,
+  // and a summary + undo are shown after saving. OFF: the old manual
+  // per-item review. Nothing is ever auto-deleted either way.
+  async function analyzeSync(text: string, merge = true) {
     if (!context) { setSyncReview(null); return; }
+    if (autoSync) {
+      const parsed = parseBaladySessionPaste(text);
+      const review = buildBaladySyncReview(parsed, transactions, context.organizationId);
+      setSyncDecisions({});
+      setSaving(true);
+      setError(null);
+      try {
+        const result = await applyBaladyAutoSyncBatch(context, transactions, review, projectIds);
+        setSyncSummary(result.summary);
+        setLastSyncBatch(result.saved);
+        // Only exceptions remain on screen, awaiting a decision.
+        setSyncReview(result.exceptions.length ? result.exceptions : null);
+        setNotice(
+          `اكتملت المزامنة التلقائية: أُنشئت ${result.summary.created}، حُدّثت ${result.summary.updated}، `
+          + `بلا تغيير ${result.summary.unchanged}، استثناءات ${result.summary.exceptions}. `
+          + "سجل «ما تغيّر» محفوظ في أحداث كل معاملة، ويمكنك التراجع عن هذه الدفعة.",
+        );
+        if (result.failures.length) {
+          setError(`تعذر حفظ: ${result.failures.map((f) => `${f.requestNumber} (${f.message})`).join("؛ ")}`);
+        }
+        await load();
+      } catch (syncError) {
+        setError(syncError instanceof Error ? syncError.message : "تعذرت المزامنة التلقائية.");
+        setSyncReview(review);
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
     const combined = merge && syncSourceText ? `${syncSourceText}\n${text}` : text;
     setSyncSourceText(combined);
     const parsed = parseBaladySessionPaste(combined);
@@ -300,11 +349,28 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
         ? await baladyXlsxToCsv(await file.arrayBuffer())
         : await file.text();
       setSyncOpen(true);
-      analyzeSync(text, false);
-      setNotice("قُرئ ملف تصدير بلدي إلى مراجعة «ما تغيّر» — راجع وأكّد قبل أي حفظ أو إنشاء.");
+      await analyzeSync(text, false);
+      if (!autoSync) {
+        setNotice("قُرئ ملف تصدير بلدي إلى مراجعة «ما تغيّر» — راجع وأكّد قبل أي حفظ أو إنشاء.");
+      }
     } catch (error) {
       setError(error instanceof Error ? error.message : "تعذر قراءة ملف التصدير.");
     }
+  }
+
+  async function undoLastSync() {
+    if (!context || !lastSyncBatch.length) return;
+    await run(async () => {
+      const result = await undoBaladySyncBatch(context, lastSyncBatch, projectIds);
+      setLastSyncBatch([]);
+      setSyncSummary(null);
+      if (result.failures.length) {
+        throw new Error(
+          `تُراجع عن ${result.undone}، وتعذر ${result.failures.length}: `
+          + result.failures.map((f) => `${f.requestNumber} (${f.message})`).join("؛ "),
+        );
+      }
+    }, "تُراجع عن آخر مزامنة: حُذف ما أُنشئ فيها واستُعيدت الحالات والحقول السابقة.");
   }
 
   const confirmedSyncCount = (syncReview ?? [])
@@ -315,7 +381,7 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   // path, one human gate before saving.
   useEffect(() => {
     if (!pendingAssistantText || !context || loading) return;
-    analyzeSync(pendingAssistantText);
+    void analyzeSync(pendingAssistantText);
     setPendingAssistantText(null);
     // analyzeSync reads current transactions; run once when ready.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -521,8 +587,8 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                 <p className={styles.muted}>
                   بعد التثبيت تصبح الخطوات: «تحديث من بلدي» هنا يفتح بلدي أعمال ← تسجّل دخولك
                   بنفسك وتدخل «طلباتي» ← تضغط أيقونة الإضافة وزر القراءة فيها ← تصل
-                  الطلبات إلى مراجعة «ما تغيّر» هنا. بلا نسخ ولا لصق،
-                  ولا يُحفظ أي شيء قبل تأكيدك.
+                  الطلبات إلى OS هنا وتُزامَن تلقائياً: تُنشأ الجديدة وتُحدّث
+                  الموجودة دون تأكيد لكل بند، والاستثناءات وحدها تنتظر قرارك.
                 </p>
                 <div className={styles.extensionVisual} aria-hidden="true">
                   <div className={styles.extensionVisualCard}>
@@ -578,8 +644,10 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                       اضغط أيقونة الإضافة ثم «قراءة الطلبات الظاهرة وإرسالها إلى OS».
                     </li>
                     <li>
-                      راجع «ما تغيّر» هنا بنداً بنداً: أكّد أو ارفض كل تغيير. لا حفظ
-                      تلقائياً أبداً، والحالات غير المعروفة لا تُخمَّن.
+                      تصل القراءة هنا فتُزامَن تلقائياً ويظهر ملخص (أُنشئت/حُدّثت/
+                      بلا تغيير/استثناءات) مع زر تراجع عن الدفعة. الاستثناءات
+                      وحدها — حالة غير معروفة، حالتان مختلفتان، تكرار عندنا —
+                      تنتظر قرارك، والحالات غير المعروفة لا تُخمَّن أبداً.
                     </li>
                   </ol>
                 )}
@@ -590,19 +658,21 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                   <span dir="ltr"> scripting</span> فقط. ترسل إلى OS هذا ما هو ظاهر
                   في بطاقة كل طلب: الرقم، نوع/خدمة المعاملة، اسم العميل/المستفيد،
                   المدينة/الأمانة، تاريخ الإنشاء، والحالة وآخر حركة — وهي بيانات
-                  منظمتك، لا تُحفظ إلا بتأكيدك بنداً بنداً، ولا كلمة مرور أبداً.
+                  منظمتك، وتُزامَن تلقائياً عند وصولها (يمكن إيقاف المزامنة
+                  التلقائية أدناه للعودة للمراجعة اليدوية)، ولا كلمة مرور أبداً.
                   تقرأ الظاهر في الصفحة الحالية فقط؛ إن كانت القائمة مقسّمة صفحات
-                  أو تمريراً، قلّب/مرّر ثم اضغط قراءة جديدة — تندمج القراءات في
-                  مراجعة واحدة دون تكرار. أو استورد ملف تصدير بلدي (XLSX/CSV)
-                  لبذر كامل إلى نفس المراجعة.
+                  أو تمريراً، قلّب/مرّر ثم اضغط قراءة جديدة — كل قراءة دفعة
+                  مزامنة مستقلة بملخصها وتراجعها. أو استورد ملف تصدير بلدي
+                  (XLSX/CSV) لبذر كامل بنفس المزامنة.
                 </p>
               </div>
               <div className={styles.extensionBox}>
                 <strong>أو استورد ملف تصدير بلدي (XLSX/CSV)</strong>
                 <p className={styles.muted}>
                   ملف «كل الطلبات» من بلدي أعمال بأعمدة رقم/خدمة/مدينة/مستفيد/حالة/تاريخ
-                  يدخل نفس مراجعة «ما تغيّر»: الموجود يُحدَّث والمؤكد الجديد يُنشأ.
-                  الملف يُقرأ في متصفحك فقط ولا يُرفع لأي جهة.
+                  يدخل نفس المزامنة: الموجود يُحدَّث والجديد يُنشأ تلقائياً،
+                  والاستثناءات وحدها تنتظر قرارك. الملف يُقرأ في متصفحك فقط
+                  ولا يُرفع لأي جهة.
                 </p>
                 <input
                   type="file"
@@ -615,13 +685,44 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                   }}
                 />
               </div>
+              <div className={styles.extensionBox}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={autoSync}
+                    onChange={(e) => toggleAutoSync(e.target.checked)}
+                  />{" "}
+                  <strong>مزامنة تلقائية</strong>
+                </label>
+                <p className={styles.muted}>
+                  {autoSync
+                    ? "مفعّلة: عند وصول قراءة الإضافة أو استيراد التصدير تُنشأ المعاملات الجديدة وتُحدّث الموجودة فوراً دون تأكيد لكل بند، ويظهر ملخص النتيجة. الاستثناءات وحدها (حالة غير معروفة، حالتان مختلفتان حقيقيتان، رقم مكرر عندنا، حقل ملوث/ناقص جوهرياً) تنتظر قرارك. لا حذف تلقائياً أبداً، ويمكن التراجع عن آخر دفعة."
+                    : "موقوفة: كل قراءة تدخل مراجعة «ما تغيّر» اليدوية، ولا يُحفظ أي شيء قبل تأكيدك بنداً بنداً."}
+                </p>
+                {syncSummary && (
+                  <p>
+                    آخر مزامنة: أُنشئت <strong>{syncSummary.created}</strong>
+                    {" · "}حُدّثت <strong>{syncSummary.updated}</strong>
+                    {" · "}بلا تغيير {syncSummary.unchanged}
+                    {" · "}استثناءات {syncSummary.exceptions}
+                    {lastSyncBatch.length > 0 && (
+                      <>
+                        {" "}
+                        <button type="button" className={styles.ghostButton} disabled={saving} onClick={() => void undoLastSync()}>
+                          تراجع عن آخر مزامنة ({lastSyncBatch.length})
+                        </button>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
               {syncReview && (
                 <div className={styles.syncReview} aria-label="مراجعة ما تغيّر من بلدي">
                   <p>
                     متغيّرة: <strong>{syncReview.filter((i) => i.kind === "changed").length}</strong>
                     {" · "}بلا تغيير: {syncReview.filter((i) => i.kind === "unchanged").length}
                     {" · "}حالة غير معروفة: {syncReview.filter((i) => i.kind === "unknown_status").length}
-                    {" · "}جديدة ستُنشأ عند التأكيد: {syncReview.filter((i) => i.kind === "new_transaction").length}
+                    {" · "}جديدة: {syncReview.filter((i) => i.kind === "new_transaction").length}
                     {" · "}بحالتين تُسجلان معاً: {syncReview.filter((i) => i.kind === "dual_status").length}
                     {" · "}مكررة عندنا تحتاج حسماً: {syncReview.filter((i) => i.kind === "duplicate_ours").length}
                   </p>
@@ -666,11 +767,14 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                               <span className={styles.deadlineWarn}>حالة غير معروفة — لن تُخمَّن ولن تُحفظ؛ حدّثها يدوياً إن لزم.</span>
                             )}
                             {item.kind === "new_transaction" && item.mappedStatus && (
-                              <span>غير موجودة عندنا — ستُنشأ عند التأكيد بحالة {TRANSACTION_STATUS_LABELS[item.mappedStatus]} ونوع {TRANSACTION_TYPE_LABELS[item.derivedType]}.</span>
+                              <span>غير موجودة عندنا — تُنشأ بحالة {TRANSACTION_STATUS_LABELS[item.mappedStatus]} ونوع {TRANSACTION_TYPE_LABELS[item.derivedType]}.</span>
                             )}
                             {item.kind === "dual_status" && item.mappedStatus && (
-                              <span>حالتان من بلدي لنفس الرقم — تُسجلان معاً في السجل، والأخيرة ({TRANSACTION_STATUS_LABELS[item.mappedStatus]}) هي الحالية{item.isNew ? "، وتُنشأ المعاملة عند التأكيد" : ""}.</span>
+                              <span>حالتان من بلدي لنفس الرقم — تُسجلان معاً في السجل، والأخيرة ({TRANSACTION_STATUS_LABELS[item.mappedStatus]}) هي الحالية{item.isNew ? "، وتُنشأ المعاملة" : ""}.</span>
                             )}
+                            {"exceptionReason" in item && item.exceptionReason ? (
+                              <span className={styles.deadlineWarn}>استثناء: {String(item.exceptionReason)} — ينتظر قرارك.</span>
+                            ) : null}
                             {item.kind === "duplicate_ours" && (
                               <span className={styles.deadlineWarn}>
                                 رقم مكرر عندنا ({item.duplicateCount} معاملات بنفس الرقم في منظمتك) — يحتاج حسمك يدوياً قبل أي حفظ، وهو غير تعارض حالتي بلدي.

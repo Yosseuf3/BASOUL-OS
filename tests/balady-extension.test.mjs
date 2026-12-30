@@ -128,7 +128,7 @@ test("manifest is MV3 with least-privilege permissions only", async () => {
   }
   assert.equal(manifest.action.default_popup, "popup.html");
   // Card-aware extractor release: the owner can see he updated.
-  assert.equal(manifest.version, "0.2.1");
+  assert.equal(manifest.version, "0.2.2");
   assert.deepEqual(
     Object.keys(manifest).sort(),
     ["action", "description", "manifest_version", "name", "permissions", "version"],
@@ -244,6 +244,6 @@ test("OS tab offers the download, illustrated install and honest limits", async 
   assert.match(view, /downloadExtensionPackage/);
   assert.match(view, /window\.open\(BALADY_PORTAL_URL/);
   assert.match(view, /اسم العميل\/المستفيد/);
-  assert.match(view, /تندمج القراءات في/);
+  assert.match(view, /دفعة\s+مزامنة مستقلة/);
   assert.match(view, /استورد ملف تصدير بلدي/);
 });

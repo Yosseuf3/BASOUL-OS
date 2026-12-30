@@ -73,10 +73,10 @@ readButton.addEventListener("click", async () => {
     // the visible page was read; scrolling/paging then pressing read
     // again merges into the same OS review without duplicates.
     setStatus(
-      `قُرئ ${rows.length} طلباً من هذه الصفحة وأُرسل إلى OS للمراجعة. `
+      `قُرئ ${rows.length} طلباً من هذه الصفحة وأُرسل إلى OS للمزامنة التلقائية. `
       + "إن بقيت طلبات: مرّر القائمة أو قلّب للصفحة التالية ثم اضغط القراءة "
-      + "مرة أخرى — تندمج القراءات في مراجعة واحدة دون تكرار. "
-      + "لا يُحفظ أي شيء قبل تأكيدك في OS.",
+      + "مرة أخرى — كل قراءة دفعة مزامنة مستقلة بملخصها. "
+      + "تُنشأ/تُحدّث البنود النظيفة تلقائياً في OS، والاستثناءات وحدها تنتظر قرارك، ويمكن التراجع عن الدفعة.",
       "success",
     );
     readButton.disabled = false;
