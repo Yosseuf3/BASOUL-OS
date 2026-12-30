@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import {
   BALADY_PORTAL_URL,
   applyConfirmedBaladyChanges,
+  baladySyncEventPayload,
   buildBaladySyncReview,
   mapBaladyStatusText,
   parseBaladySessionPaste,
@@ -167,7 +168,7 @@ test("parser reads pasted HTML tables and exported CSV by header", () => {
   );
 });
 
-test("conflicting statuses for one number are flagged, not resolved", () => {
+test("two statuses for one number merge into one dual entry, both kept", () => {
   const { entries, conflicts } = parseBaladySessionPaste(
     "900000101\tداخل المكتب\n900000101\tمعادة للمكتب",
   );
@@ -179,7 +180,7 @@ test("conflicting statuses for one number are flagged, not resolved", () => {
 test("review matches own-organization Balady transactions by number only", () => {
   const transactions = [
     tx(), // 900000101 in_office -> changed to returned
-    tx({ id: "tx-2", request_number: "900000102", status: "at_municipality" }), // unchanged
+    tx({ id: "tx-2", request_number: "900000102", status: "at_municipality", last_movement_text: "عند الأمانة" }), // unchanged
     tx({ id: "tx-3", request_number: "900000103", status: "in_office" }), // unknown status
     tx({ id: "tx-4", organization_id: "org-b", request_number: "900000104" }), // other org
     tx({ id: "tx-5", authority: "chamber", request_number: "900000105" }), // not Balady
@@ -198,16 +199,17 @@ test("review matches own-organization Balady transactions by number only", () =>
     "900000101": "changed",
     "900000102": "unchanged",
     "900000103": "unknown_status",
-    "900000104": "unmatched",
-    "900000105": "unmatched",
-    "900000199": "unmatched",
+    "900000104": "new_transaction", // other org: never matched
+    "900000105": "new_transaction",
+    "900000199": "new_transaction",
   });
   const changed = review.find((i) => i.kind === "changed");
   assert.equal(changed.currentStatus, "in_office");
   assert.equal(changed.mappedStatus, "returned");
   assert.equal(changed.transactionId, "tx-1");
   // No organization -> nothing matched, nothing shown.
-  assert.ok(buildBaladySyncReview(parsed, transactions, null).every((i) => i.kind === "unmatched"));
+  assert.ok(buildBaladySyncReview(parsed, transactions, null)
+    .every((i) => i.transactionId === null));
 });
 
 test("nothing saves before explicit per-item confirmation", async () => {
@@ -270,4 +272,96 @@ test("sync surface asks for no credentials and fetches nothing", async () => {
   assert.match(view, /لا يُحفظ أي شيء قبل تأكيدك/);
   assert.match(view, /حفظ المؤكد فقط/);
   assert.doesNotMatch(view, /type="password"/);
+});
+
+test("«لا يوجد إجراءات» is never a status; known + actions row merges to one saveable item", () => {
+  const parsed = parseBaladySessionPaste([
+    "900000301\tلا يوجد إجراءات",
+    "900000301\tمنتهي\tإصدار ترخيص سكن جماعي\tشركة تجريبية للمقاولات\tجازان\t2026-12-29",
+    "900000302\tلا توجد إجراءات",
+    "900000303\tلا يوجد إجراء",
+  ].join("\n"));
+  assert.equal(parsed.entries.length, 1);
+  assert.equal(parsed.entries[0].mappedStatus, "completed");
+  const review = buildBaladySyncReview(parsed, [], "org-a");
+  assert.equal(review[0].kind, "new_transaction");
+  assert.equal(review[0].serviceName, "إصدار ترخيص سكن جماعي");
+  assert.equal(review[0].beneficiaryName, "شركة تجريبية للمقاولات");
+  assert.equal(review[0].city, "جازان");
+  assert.equal(review[0].requestDate, "2026-12-29");
+  assert.equal(review[0].derivedType, "building_license");
+  assert.ok(review[0].fieldChanges.every((c) => c.isNew));
+});
+
+test("dual statuses show both, save on confirm, and record both in the event payload", async () => {
+  const parsed = parseBaladySessionPaste(
+    "900000304\tداخل المكتب\n900000304\tمعادة للمكتب",
+  );
+  const review = buildBaladySyncReview(parsed, [
+    tx({ id: "tx-dual", request_number: "900000304", status: "in_office" }),
+  ], "org-a");
+  assert.equal(review[0].kind, "dual_status");
+  assert.deepEqual(review[0].statuses.map((st) => st.rawStatus),
+    ["داخل المكتب", "معادة للمكتب"]);
+  assert.equal(review[0].mappedStatus, "returned"); // last is current
+  const saved = [];
+  await applyConfirmedBaladyChanges(review, { "900000304": "confirm" },
+    async (item) => { saved.push(item.id); });
+  assert.deepEqual(saved, ["900000304"]);
+  const payload = baladySyncEventPayload(review[0]);
+  assert.match(payload.summary, /داخل المكتب/);
+  assert.match(payload.summary, /معادة للمكتب/);
+  assert.equal(payload.metadata.balady_statuses.length, 2);
+});
+
+test("duplicate number in OUR data is its own kind, distinct from dual Balady statuses", () => {
+  const parsed = parseBaladySessionPaste("900000305\tمنتهي");
+  const review = buildBaladySyncReview(parsed, [
+    tx({ id: "tx-a", request_number: "900000305" }),
+    tx({ id: "tx-b", request_number: "900000305" }),
+  ], "org-a");
+  assert.equal(review[0].kind, "duplicate_ours");
+  assert.equal(review[0].duplicateCount, 2);
+});
+
+test("Balady export CSV columns parse into fields with export date format", () => {
+  const csv = "رقم الطلب,الخدمةالمرتبط بها الطلب,المدينة, اسم المستفيد,حالة الطلب,تاريخ الطلب\n"
+    + "900000306,إصدار ترخيص سكن جماعى للإفراد,جازان,شركة تجريبية للمقاولات,منتهى,29/12/2026 2:37:18 م";
+  const { entries } = parseBaladySessionPaste(csv);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].mappedStatus, "completed");
+  assert.equal(entries[0].city, "جازان");
+  assert.equal(entries[0].beneficiaryName, "شركة تجريبية للمقاولات");
+  assert.equal(entries[0].requestDate, "2026-12-29");
+});
+
+test("Balady export XLSX flattens to the same review fields", async () => {
+  const { baladyXlsxToCsv } = await import(
+    "../features/government-transactions/balady-xlsx-core.mjs"
+  );
+  const { buildStoreZip } = await import(
+    "../features/government-transactions/balady-extension-core.mjs"
+  );
+  const shared = `<?xml version="1.0"?><sst>`
+    + ["رقم الطلب", "الخدمةالمرتبط بها الطلب", "المدينة", "اسم المستفيد",
+      "حالة الطلب", "تاريخ الطلب", "900000307", "إصدار ترخيص تجريبي",
+      "جازان", "شركة تجريبية للمقاولات", "منتهى", "29/12/2026 2:37:18 م"]
+      .map((t) => `<si><t>${t}</t></si>`).join("") + "</sst>";
+  const sheet = `<?xml version="1.0"?><worksheet><sheetData>`
+    + `<row>${[0, 1, 2, 3, 4, 5].map((i) =>
+      `<c r="${"ABCDEF"[i]}1" t="s"><v>${i}</v></c>`).join("")}</row>`
+    + `<row>${[6, 7, 8, 9, 10, 11].map((i) =>
+      `<c r="${"ABCDEF"[i - 6]}2" t="s"><v>${i}</v></c>`).join("")}</row>`
+    + "</sheetData></worksheet>";
+  const zip = buildStoreZip([
+    { name: "xl/sharedStrings.xml", data: shared },
+    { name: "xl/worksheets/sheet1.xml", data: sheet },
+  ]);
+  const csv = await baladyXlsxToCsv(zip.buffer.slice(zip.byteOffset, zip.byteOffset + zip.byteLength));
+  const { entries } = parseBaladySessionPaste(csv);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].requestNumber, "900000307");
+  assert.equal(entries[0].mappedStatus, "completed");
+  assert.equal(entries[0].beneficiaryName, "شركة تجريبية للمقاولات");
+  assert.equal(entries[0].requestDate, "2026-12-29");
 });

@@ -122,9 +122,18 @@ export function parseBaladyMobileMessage(data) {
   const rows = [];
   for (const row of payload.rows.slice(0, BALADY_ASSISTANT_MAX_ROWS)) {
     const requestNumber = String(row?.requestNumber ?? "");
-    const rawStatus = String(row?.rawStatus ?? "").replace(/[\t\r\n]+/g, " ").trim().slice(0, 80);
-    if (!/^\d{6,15}$/.test(requestNumber) || !rawStatus) continue;
-    rows.push({ requestNumber, rawStatus });
+    const clean = (value, max = 160) =>
+      String(value ?? "").replace(/[\t\r\n]+/g, " ").trim().slice(0, max) || null;
+    const rawStatus = clean(row?.rawStatus, 80);
+    if (!/^(?:[A-Z]{2,4}-\d{4,}|\d{6,15})$/.test(requestNumber) || !rawStatus) continue;
+    const out = { requestNumber, rawStatus };
+    for (const [key, max] of [["serviceName", 160], ["beneficiaryName", 160],
+      ["city", 80], ["requestDate", 10], ["lastMovementText", 160],
+      ["lastMovementDate", 10]]) {
+      const value = clean(row?.[key], max);
+      if (value) out[key] = value;
+    }
+    rows.push(out);
   }
   return rows.length ? { rows } : { rows: [] };
 }

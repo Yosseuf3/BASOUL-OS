@@ -126,20 +126,18 @@ function transaction(overrides) {
   };
 }
 
-test("injected script extracts numbers + raw statuses only from a synthetic Balady list", () => {
+test("injected script extracts number, status and card fields from a synthetic Balady list", () => {
   const messages = runExtractScript({ hostname: "balady.gov.sa", html: SYNTHETIC_LIST });
   assert.equal(messages.length, 1);
   const parsed = parseBaladyMobileMessage(messages[0]);
   assert.deepEqual(parsed.rows, [
-    { requestNumber: "900000101", rawStatus: "معادة للمكتب" },
-    { requestNumber: "900000102", rawStatus: "عند الأمانة" },
-    { requestNumber: "900000103", rawStatus: "قيد الدراسة" },
-    { requestNumber: "900000104", rawStatus: "معتمدة بانتظار السداد" },
+    { requestNumber: "900000101", rawStatus: "معادة للمكتب", serviceName: "رخصة بناء", beneficiaryName: "مالك تجريبي", requestDate: "2026-12-20" },
+    { requestNumber: "900000102", rawStatus: "عند الأمانة", serviceName: "رخصة بناء", beneficiaryName: "مالك آخر", requestDate: "2026-12-21" },
+    { requestNumber: "900000103", rawStatus: "قيد الدراسة", serviceName: "تعديل رخصة", beneficiaryName: "مالك ثالث", requestDate: "2026-12-22" },
+    { requestNumber: "900000104", rawStatus: "معتمدة بانتظار السداد", serviceName: "رخصة بناء سكني" },
   ]);
-  // Owner names, phone numbers and dates never cross into the app.
-  assert.ok(!messages[0].includes("مالك"));
+  // Phone numbers never cross into the app.
   assert.ok(!messages[0].includes("0500000000"));
-  assert.ok(!messages[0].includes("20261220"));
 });
 
 test("injected script refuses to read outside balady.gov.sa", () => {
@@ -191,7 +189,7 @@ test("navigation policy: https only; extraction gate is balady.gov.sa only", () 
 test("review matches through the shared #253 logic; unknown statuses are never guessed", () => {
   const transactions = [
     transaction({ request_number: "900000101", status: "in_office" }),
-    transaction({ request_number: "900000102", status: "at_municipality" }),
+    transaction({ request_number: "900000102", status: "at_municipality", last_movement_text: "عند الأمانة", service_name: "رخصة بناء", received_date: "2026-12-21", owner_name: "مالك آخر", type: "building_license" }),
     transaction({ request_number: "900000103", status: "in_office" }),
     // Another organization's row must never match (tenant isolation).
     transaction({ request_number: "900000104", status: "in_office", organization_id: "org-2" }),
@@ -208,7 +206,7 @@ test("review matches through the shared #253 logic; unknown statuses are never g
   // Bare «قيد الدراسة» is ambiguous (office or municipality?) — surfaced.
   assert.equal(byNumber.get("900000103").kind, "unknown_status");
   assert.equal(byNumber.get("900000103").mappedStatus, null);
-  assert.equal(byNumber.get("900000104").kind, "unmatched");
+  assert.equal(byNumber.get("900000104").kind, "new_transaction");
 });
 
 test("nothing is saved before explicit confirmation; only confirmed changes save", async () => {

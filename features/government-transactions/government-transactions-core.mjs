@@ -191,6 +191,10 @@ export function validateTransactionInput(input, { memberIds = null, projectIds =
   if (!number) errors.push("رقم الطلب/الرخصة مطلوب.");
   if (number.length > 64) errors.push("رقم الطلب أطول من 64 حرفاً.");
   if (String(input?.owner_name ?? "").trim().length > 160) errors.push("اسم المالك أطول من 160 حرفاً.");
+  if (String(input?.service_name ?? "").trim().length > 240) errors.push("اسم الخدمة أطول من 240 حرفاً.");
+  if (String(input?.city ?? "").trim().length > 120) errors.push("المدينة أطول من 120 حرفاً.");
+  if (String(input?.last_movement_text ?? "").trim().length > 240) errors.push("نص آخر حركة أطول من 240 حرفاً.");
+  if (input?.last_movement_at && !Number.isFinite(new Date(input.last_movement_at).getTime())) errors.push("تاريخ آخر حركة غير صحيح.");
   if (!isValidExternalUrl(input?.external_url)) errors.push("رابط بلدي يجب أن يكون رابطاً صحيحاً يبدأ بـ https://");
   if (input?.deadline_at && !Number.isFinite(new Date(input.deadline_at).getTime())) errors.push("تاريخ المهلة غير صحيح.");
   if (input?.received_date && !/^\d{4}-\d{2}-\d{2}$/.test(input.received_date)) errors.push("تاريخ الاستلام يجب أن يكون بصيغة YYYY-MM-DD.");

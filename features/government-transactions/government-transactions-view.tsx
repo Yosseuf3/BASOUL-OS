@@ -35,6 +35,7 @@ import {
 import {
   decodeBaladyAssistantHash, detectBaladyAssistantInstallSurface,
 } from "./balady-assistant-core.mjs";
+import { baladyXlsxToCsv } from "./balady-xlsx-core.mjs";
 import {
   BALADY_EXTENSION_BASE_PATH, BALADY_EXTENSION_DOWNLOAD_NAME,
   BALADY_EXTENSION_FILES, BALADY_EXTENSION_FOLDER_NAME, buildStoreZip,
@@ -81,6 +82,9 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   const [syncReview, setSyncReview] = useState<BaladySyncReviewItem[] | null>(null);
   const [syncDecisions, setSyncDecisions] = useState<Record<string, BaladySyncDecision>>({});
   const [pendingAssistantText, setPendingAssistantText] = useState<string | null>(null);
+  // Successive page reads merge into ONE review (dedupe by number in
+  // the parser); decisions already taken survive the merge.
+  const [syncSourceText, setSyncSourceText] = useState("");
   // The Chrome extension installs from a computer browser only.
   // Detect once; default "mobile" until detected so a phone never
   // flashes the desktop install steps.
@@ -281,15 +285,31 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
   // Balady session sync: parse + match only. Nothing is saved here; the
   // owner confirms or rejects each changed item in the review list, and
   // only confirmed items are persisted by saveConfirmedSync below.
-  function analyzeSync(text: string) {
+  function analyzeSync(text: string, merge = true) {
     if (!context) { setSyncReview(null); return; }
-    const parsed = parseBaladySessionPaste(text);
+    const combined = merge && syncSourceText ? `${syncSourceText}\n${text}` : text;
+    setSyncSourceText(combined);
+    const parsed = parseBaladySessionPaste(combined);
     setSyncReview(buildBaladySyncReview(parsed, transactions, context.organizationId));
-    setSyncDecisions({});
+    if (!merge) setSyncDecisions({});
+  }
+
+  async function importBaladyExportFile(file: File) {
+    try {
+      const text = /\.xlsx$/i.test(file.name)
+        ? await baladyXlsxToCsv(await file.arrayBuffer())
+        : await file.text();
+      setSyncOpen(true);
+      analyzeSync(text, false);
+      setNotice("قُرئ ملف تصدير بلدي إلى مراجعة «ما تغيّر» — راجع وأكّد قبل أي حفظ أو إنشاء.");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "تعذر قراءة ملف التصدير.");
+    }
   }
 
   const confirmedSyncCount = (syncReview ?? [])
-    .filter((item) => item.kind === "changed" && syncDecisions[item.id] === "confirm").length;
+    .filter((item) => ["changed", "dual_status", "new_transaction"].includes(item.kind)
+      && syncDecisions[item.id] === "confirm").length;
 
   // Extension rows go through the parser/matcher/review — one analysis
   // path, one human gate before saving.
@@ -315,7 +335,8 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
       }
       setSyncReview(null);
       setSyncDecisions({});
-    }, `حُفظت ${confirmedSyncCount} حالة مؤكدة من بلدي.`);
+      setSyncSourceText("");
+    }, `حُفظت ${confirmedSyncCount} معاملة مؤكدة من بلدي (تحديثاً أو إنشاءً).`);
   }
 
   if (loading && !context) {
@@ -566,12 +587,33 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                   حدود صريحة: التثبيت يدوي بوضع المطور حتى نشر الإضافة في متجر
                   Chrome. تعمل فقط بضغطتك داخل صفحة بلدي (نافذة منبثقة فقط — لا
                   خلفية ولا جدولة)، بأذونات <span dir="ltr">activeTab</span> و
-                  <span dir="ltr"> scripting</span> فقط، وترسل رقم الطلب ونص الحالة
-                  فقط إلى OS هذا — لا كلمة مرور ولا بيانات مالك. تقرأ الصفوف الظاهرة
-                  في الصفحة الحالية فقط؛ إن كانت القائمة مقسّمة صفحات، كرر الضغطة
-                  في كل صفحة. لم تُجرَّب بعد على صفحة بلدي حقيقية وقد تختلف بنيتها —
-                  عندها أخبرنا.
+                  <span dir="ltr"> scripting</span> فقط. ترسل إلى OS هذا ما هو ظاهر
+                  في بطاقة كل طلب: الرقم، نوع/خدمة المعاملة، اسم العميل/المستفيد،
+                  المدينة/الأمانة، تاريخ الإنشاء، والحالة وآخر حركة — وهي بيانات
+                  منظمتك، لا تُحفظ إلا بتأكيدك بنداً بنداً، ولا كلمة مرور أبداً.
+                  تقرأ الظاهر في الصفحة الحالية فقط؛ إن كانت القائمة مقسّمة صفحات
+                  أو تمريراً، قلّب/مرّر ثم اضغط قراءة جديدة — تندمج القراءات في
+                  مراجعة واحدة دون تكرار. أو استورد ملف تصدير بلدي (XLSX/CSV)
+                  لبذر كامل إلى نفس المراجعة.
                 </p>
+              </div>
+              <div className={styles.extensionBox}>
+                <strong>أو استورد ملف تصدير بلدي (XLSX/CSV)</strong>
+                <p className={styles.muted}>
+                  ملف «كل الطلبات» من بلدي أعمال بأعمدة رقم/خدمة/مدينة/مستفيد/حالة/تاريخ
+                  يدخل نفس مراجعة «ما تغيّر»: الموجود يُحدَّث والمؤكد الجديد يُنشأ.
+                  الملف يُقرأ في متصفحك فقط ولا يُرفع لأي جهة.
+                </p>
+                <input
+                  type="file"
+                  accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                  aria-label="ملف تصدير بلدي"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) void importBaladyExportFile(file);
+                    e.target.value = "";
+                  }}
+                />
               </div>
               {syncReview && (
                 <div className={styles.syncReview} aria-label="مراجعة ما تغيّر من بلدي">
@@ -579,8 +621,9 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                     متغيّرة: <strong>{syncReview.filter((i) => i.kind === "changed").length}</strong>
                     {" · "}بلا تغيير: {syncReview.filter((i) => i.kind === "unchanged").length}
                     {" · "}حالة غير معروفة: {syncReview.filter((i) => i.kind === "unknown_status").length}
-                    {" · "}غير موجودة عندنا: {syncReview.filter((i) => i.kind === "unmatched").length}
-                    {" · "}متعارضة: {syncReview.filter((i) => i.kind === "conflict").length}
+                    {" · "}جديدة ستُنشأ عند التأكيد: {syncReview.filter((i) => i.kind === "new_transaction").length}
+                    {" · "}بحالتين تُسجلان معاً: {syncReview.filter((i) => i.kind === "dual_status").length}
+                    {" · "}مكررة عندنا تحتاج حسماً: {syncReview.filter((i) => i.kind === "duplicate_ours").length}
                   </p>
                   {syncReview.length === 0 && (
                     <p className={styles.muted}>لم يُستخرج أي رقم طلب بحالة من المحتوى الواصل. تأكد أنك في قائمة الطلبات نفسها.</p>
@@ -590,8 +633,28 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                       <li key={item.id} className={styles.syncItem}>
                         <div>
                           <strong>{item.requestNumber}</strong>
-                          {item.ownerName ? <small> · {item.ownerName}</small> : null}
-                          <small className={styles.muted}> نص بلدي: «{item.rawStatus ?? "—"}»</small>
+                          {item.isNew ? <small> · جديدة</small> : null}
+                          <small className={styles.muted}>
+                            {" "}حالة بلدي: {item.statuses.map((st) => `«${st.rawStatus}»`).join(" ثم ") || "—"}
+                          </small>
+                          <div className={styles.muted}>
+                            نوع/خدمة المعاملة: {item.serviceName ?? "غير مقروءة"}
+                            {" · "}اسم العميل/المستفيد: {item.beneficiaryName ?? "غير مقروء"}
+                            {" · "}المدينة/الأمانة: {item.city ?? "غير مقروءة"}
+                            {" · "}تاريخ الإنشاء: {item.requestDate ?? "غير مقروء"}
+                            {" · "}آخر حركة: {item.lastMovementText ?? "غير مقروءة"}
+                            {item.lastMovementDate ? ` (${item.lastMovementDate})` : ""}
+                          </div>
+                          {item.fieldChanges.length > 0 && (
+                            <div>
+                              {item.fieldChanges.map((change) => (
+                                <div key={change.field}>
+                                  {change.isNew ? "جديد" : "معدّل"} — {change.label}:{" "}
+                                  {change.before ? `${change.before} ← ` : ""}{change.after}
+                                </div>
+                              ))}
+                            </div>
+                          )}
                           <div>
                             {item.kind === "changed" && item.currentStatus && item.mappedStatus && (
                               <span>{TRANSACTION_STATUS_LABELS[item.currentStatus]} ← {TRANSACTION_STATUS_LABELS[item.mappedStatus]}</span>
@@ -602,15 +665,20 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                             {item.kind === "unknown_status" && (
                               <span className={styles.deadlineWarn}>حالة غير معروفة — لن تُخمَّن ولن تُحفظ؛ حدّثها يدوياً إن لزم.</span>
                             )}
-                            {item.kind === "unmatched" && (
-                              <span className={styles.muted}>غير موجودة في معاملات منظمتك — لن تُنشأ تلقائياً.</span>
+                            {item.kind === "new_transaction" && item.mappedStatus && (
+                              <span>غير موجودة عندنا — ستُنشأ عند التأكيد بحالة {TRANSACTION_STATUS_LABELS[item.mappedStatus]} ونوع {TRANSACTION_TYPE_LABELS[item.derivedType]}.</span>
                             )}
-                            {item.kind === "conflict" && (
-                              <span className={styles.deadlineWarn}>تعارض (حالتان لنفس الرقم أو رقم مكرر عندنا) — لن تُحفظ.</span>
+                            {item.kind === "dual_status" && item.mappedStatus && (
+                              <span>حالتان من بلدي لنفس الرقم — تُسجلان معاً في السجل، والأخيرة ({TRANSACTION_STATUS_LABELS[item.mappedStatus]}) هي الحالية{item.isNew ? "، وتُنشأ المعاملة عند التأكيد" : ""}.</span>
+                            )}
+                            {item.kind === "duplicate_ours" && (
+                              <span className={styles.deadlineWarn}>
+                                رقم مكرر عندنا ({item.duplicateCount} معاملات بنفس الرقم في منظمتك) — يحتاج حسمك يدوياً قبل أي حفظ، وهو غير تعارض حالتي بلدي.
+                              </span>
                             )}
                           </div>
                         </div>
-                        {item.kind === "changed" && (
+                        {["changed", "dual_status", "new_transaction"].includes(item.kind) && (
                           <div className={styles.syncDecision}>
                             <button
                               type="button"
@@ -640,7 +708,18 @@ export function GovernmentTransactionsView({ projects }: { projects: Project[] }
                     onClick={() => void saveConfirmedSync()}
                   >
                     حفظ المؤكد فقط ({confirmedSyncCount})
+                  </button>{" "}
+                  <button
+                    type="button"
+                    className={styles.ghostButton}
+                    onClick={() => { setSyncReview(null); setSyncDecisions({}); setSyncSourceText(""); }}
+                  >
+                    مسح المراجعة
                   </button>
+                  <p className={styles.muted}>
+                    قراءة صفحة أخرى من بلدي الآن تندمج في هذه المراجعة دون تكرار،
+                    وقراراتك السابقة تبقى.
+                  </p>
                 </div>
               )}
             </section>
