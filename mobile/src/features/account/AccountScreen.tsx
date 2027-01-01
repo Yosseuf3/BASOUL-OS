@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Linking, Share, StyleSheet, Text, View } from "react-native";
+import { Linking, Share, StyleSheet, Switch, Text, View } from "react-native";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlButton, YvlCard, YvlTextInput } from "../../components/yvl-primitives";
@@ -20,12 +20,16 @@ const EXPORT_TABLES = [
   "notifications",
 ] as const;
 
-export function AccountScreen({ email, onBack, onSignOut, signingOut, error }: {
+export function AccountScreen({ email, onBack, onSignOut, signingOut, error, biometricLockEnabled = false, biometricBusy = false, biometricError = null, onToggleBiometricLock }: {
   email?: string;
   onBack: () => void;
   onSignOut: () => void;
   signingOut: boolean;
   error: string | null;
+  biometricLockEnabled?: boolean;
+  biometricBusy?: boolean;
+  biometricError?: string | null;
+  onToggleBiometricLock?: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [confirmation, setConfirmation] = useState("");
@@ -110,6 +114,33 @@ export function AccountScreen({ email, onBack, onSignOut, signingOut, error }: {
     <YvlCard>
       <Text style={styles.text}>الجلسة الحالية</Text>
       {email ? <Text selectable style={styles.email}>{email}</Text> : null}
+      <Text style={styles.body}>تبقى جلستك نشطة حتى تسجّل الخروج بنفسك.</Text>
+    </YvlCard>
+    {/* Explicit account-settings section, placed before the sign-out
+        control so the optional biometric lock is findable, not buried
+        under it. Lock logic itself is unchanged (App.tsx owns it). */}
+    <YvlCard raised style={styles.biometricCard}>
+      <Text accessibilityRole="header" style={styles.sectionTitle}>إعدادات الحساب — الدخول بالخواص الحيوية</Text>
+      <Text style={styles.body}>
+        تبقى جلستك نشطة حتى تسجّل الخروج بنفسك. يمكنك اختيارياً قفل التطبيق بـFace ID أو البصمة عند فتحه أو عودته بعد غياب، دون أن يُفرض عليك.
+      </Text>
+      <View style={styles.biometricRow}>
+        <Text style={styles.text}>قفل Face ID / البصمة: {biometricLockEnabled ? "مفعّل" : "موقوف"}</Text>
+        <Switch
+          value={biometricLockEnabled}
+          onValueChange={() => onToggleBiometricLock?.()}
+          disabled={biometricBusy || !onToggleBiometricLock}
+          accessibilityRole="switch"
+          accessibilityLabel="قفل التطبيق بـFace ID أو البصمة"
+          accessibilityState={{ checked: biometricLockEnabled, disabled: biometricBusy || !onToggleBiometricLock, busy: biometricBusy }}
+          trackColor={{ false: tokens.colors.border, true: tokens.colors.accent }}
+          thumbColor={tokens.colors.textPrimary}
+        />
+      </View>
+      {biometricBusy ? <Text accessibilityLiveRegion="polite" style={styles.body}>جارٍ التحقق…</Text> : null}
+      {biometricError ? <Text accessibilityRole="alert" style={styles.error}>{biometricError}</Text> : null}
+    </YvlCard>
+    <YvlCard>
       <YvlButton tone="neutral" onPress={onSignOut} loading={signingOut} disabled={signingOut} accessibilityLabel="تسجيل الخروج"><Text style={styles.text}>تسجيل الخروج</Text></YvlButton>
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
     </YvlCard>
@@ -178,6 +209,9 @@ const styles = StyleSheet.create({
   title: { color: tokens.colors.textPrimary, fontSize: 24, fontWeight: "700" },
   text: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" },
   body: { color: tokens.colors.textSecondary, textAlign: "auto", writingDirection: "rtl", lineHeight: 24, marginBottom: tokens.space.md },
+  sectionTitle: { color: tokens.colors.textPrimary, fontSize: 17, fontWeight: "800", textAlign: "auto", writingDirection: "rtl", marginBottom: tokens.space.sm },
+  biometricCard: { borderColor: tokens.colors.accent, borderWidth: 1 },
+  biometricRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", minHeight: 48, gap: tokens.space.md },
   dangerTitle: { color: tokens.colors.danger, fontWeight: "700", textAlign: "auto", writingDirection: "rtl", marginBottom: tokens.space.md },
   notice: { color: tokens.colors.textSecondary, textAlign: "auto", writingDirection: "rtl", lineHeight: 24, marginTop: tokens.space.md },
   email: { color: tokens.colors.textSecondary, textAlign: "left", writingDirection: "ltr", marginBottom: tokens.space.md },

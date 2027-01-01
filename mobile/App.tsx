@@ -13,11 +13,14 @@ I18nManager?.allowRTL?.(true);
 I18nManager?.forceRTL?.(true);
 import type { Session } from "@supabase/supabase-js";
 import { StatusBar } from "expo-status-bar";
+import * as SplashScreen from "expo-splash-screen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import appConfig from "./app.json";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { LoginScreen } from "./src/features/auth/LoginScreen";
 import { completeMobileAuthUrl, getInitialAuthUrl } from "./src/features/auth/mobileAuth";
+import { BOOT_FAILED_MESSAGE, SESSION_EXPIRED_MESSAGE, isSessionExpiredError, withBootTimeout } from "./src/features/auth/bootSession";
+import { authenticateBiometric, isBiometricAvailable, loadBiometricLockEnabled, saveBiometricLockEnabled, shouldRelock } from "./src/features/auth/biometricLock";
 import { DashboardScreen } from "./src/features/dashboard/DashboardScreen";
 import { NotificationsScreen } from "./src/features/notifications/NotificationsScreen";
 import { ProjectsScreen } from "./src/features/projects/ProjectsScreen";
@@ -53,6 +56,13 @@ import {
 } from "./src/services/workspace";
 import type { ArchitecturalFinding, ArchitecturalReviewComment, MobileWorkspaceData, Task } from "./src/types/domain";
 
+// Keep the configured dark splash (approved transparent lockup, no white
+// flash) up until boot resolves to login, workspace, lock, or a visible
+// boot error with retry.
+if (typeof SplashScreen.preventAutoHideAsync === "function") {
+  void SplashScreen.preventAutoHideAsync().catch(() => undefined);
+}
+
 const emptyData: MobileWorkspaceData = { projects: [], tasks: [], notifications: [], drawings: [], reviews: [], planElements: [], reviewComments: [] };
 type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "governmentTransactions" | "account";
 
@@ -77,6 +87,17 @@ function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
   const sessionRevision = useRef(0);
+  const [bootError, setBootError] = useState<string | null>(null);
+  const [bootAttempt, setBootAttempt] = useState(0);
+  const [authLinkError, setAuthLinkError] = useState<string | null>(null);
+  const [biometricEnabled, setBiometricEnabled] = useState(false);
+  const [biometricLocked, setBiometricLocked] = useState(false);
+  const [biometricBusy, setBiometricBusy] = useState(false);
+  const [biometricError, setBiometricError] = useState<string | null>(null);
+  const manualSignOut = useRef(false);
+  const backgroundedAt = useRef<number | null>(null);
+  const biometricPromptedFor = useRef(0);
+  const lockEpisode = useRef(0);
 
   const refresh = useCallback(async (requestedOrganizationId?: string) => {
     if (!session?.user.id) return;
@@ -112,19 +133,147 @@ function App() {
   useEffect(() => {
     if (!supabase) { setBooting(false); return; }
     const client = supabase; let active = true;
-    async function handleAuthUrl(url: string | null) { if (!url) return; const result = await completeMobileAuthUrl(client, url); if (active && result.handled && result.error) setError(result.error); }
-    void (async () => { await handleAuthUrl(await getInitialAuthUrl()); const revision = sessionRevision.current; const { data: result } = await client.auth.getSession(); if (active && revision === sessionRevision.current) { authenticatedUser.current = result.session?.user.id ?? null; setSession(result.session); } if (active) setBooting(false); })();
+    async function handleAuthUrl(url: string | null) {
+      if (!url) return;
+      try {
+        const result = await withBootTimeout(completeMobileAuthUrl(client, url));
+        if (active && result.handled && result.error) setAuthLinkError(result.error);
+      } catch {
+        if (active) setAuthLinkError(BOOT_FAILED_MESSAGE);
+      }
+    }
+    void (async () => {
+      try {
+        await handleAuthUrl(await withBootTimeout(getInitialAuthUrl()));
+        const revision = sessionRevision.current;
+        const [{ data: result, error: sessionError }, lockEnabled] = await withBootTimeout(Promise.all([
+          client.auth.getSession(),
+          loadBiometricLockEnabled().catch(() => false),
+        ]));
+        if (!active) return;
+        if (sessionError) throw sessionError;
+        setBiometricEnabled(lockEnabled);
+        if (revision === sessionRevision.current) {
+          authenticatedUser.current = result.session?.user.id ?? null;
+          setSession(result.session);
+          // Existing session + opt-in lock: gate the workspace behind
+          // Face ID/fingerprint before any tenant UI is shown.
+          if (result.session && lockEnabled) { lockEpisode.current += 1; setBiometricLocked(true); }
+        }
+        setBootError(null);
+      } catch (cause) {
+        if (!active) return;
+        if (isSessionExpiredError(cause)) {
+          authenticatedUser.current = null;
+          setSession(null);
+          setAuthLinkError(SESSION_EXPIRED_MESSAGE);
+          setBootError(null);
+        } else {
+          // Visible failure with retry instead of an endless spinner.
+          setBootError(BOOT_FAILED_MESSAGE);
+        }
+      } finally {
+        if (active) setBooting(false);
+      }
+    })();
     const urlListener = Linking.addEventListener("url", ({ url }) => { void handleAuthUrl(url); });
-    const { data: authListener } = client.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: authListener } = client.auth.onAuthStateChange((event, nextSession) => {
       sessionRevision.current += 1;
       const changed = accountChanged(authenticatedUser.current, nextSession?.user.id ?? null);
       if (changed) organizationStore.current.clear();
       authenticatedUser.current = nextSession?.user.id ?? null;
       setSession(nextSession); setSignOutError(null);
+      if (nextSession) setAuthLinkError(null);
+      if (event === "SIGNED_OUT") {
+        setBiometricLocked(false);
+        if (!manualSignOut.current) setAuthLinkError(SESSION_EXPIRED_MESSAGE);
+        manualSignOut.current = false;
+      }
       if (changed) { setScreen("dashboard"); setOrganization(null); setData(emptyData); setError(null); setLoading(false); }
     });
     return () => { active = false; urlListener.remove(); authListener.subscription.unsubscribe(); };
-  }, []);
+  }, [bootAttempt]);
+
+  // Hide the splash only once boot has resolved to a real screen.
+  useEffect(() => {
+    if (!booting && typeof SplashScreen.hideAsync === "function") {
+      void SplashScreen.hideAsync().catch(() => undefined);
+    }
+  }, [booting]);
+
+  // Keep the session fresh while foregrounded; pause refresh timers in the
+  // background (Supabase React Native guidance) and resume on return.
+  useEffect(() => {
+    if (!supabase) return;
+    const client = supabase;
+    if (AppState.currentState === "active") void client.auth.startAutoRefresh?.();
+    const listener = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        void client.auth.startAutoRefresh?.();
+        if (shouldRelock(biometricEnabled, backgroundedAt.current)) {
+          lockEpisode.current += 1;
+          setBiometricLocked(true);
+        }
+        backgroundedAt.current = null;
+      } else {
+        void client.auth.stopAutoRefresh?.();
+        if (backgroundedAt.current === null) backgroundedAt.current = Date.now();
+      }
+    });
+    return () => listener.remove();
+  }, [biometricEnabled]);
+
+  async function unlockWithBiometric() {
+    if (biometricBusy) return;
+    setBiometricBusy(true); setBiometricError(null);
+    try {
+      const result = await authenticateBiometric();
+      if (result.success) {
+        setBiometricLocked(false);
+      } else if (result.unavailable) {
+        // Unavailable biometrics must never lock the user out of a valid
+        // session; the account screen explains and can disable the lock.
+        setBiometricLocked(false);
+        setBiometricError("القياسات الحيوية غير متاحة على هذا الجهاز حالياً، فلم يُقفل التطبيق.");
+      } else {
+        setBiometricError("لم يكتمل التحقق. حاول مرة أخرى أو استخدم رمز الجهاز.");
+      }
+    } catch {
+      setBiometricError("لم يكتمل التحقق. حاول مرة أخرى أو استخدم رمز الجهاز.");
+    } finally { setBiometricBusy(false); }
+  }
+
+  // Prompt once automatically per lock episode; retries stay manual.
+  useEffect(() => {
+    if (biometricLocked && session && !booting && biometricPromptedFor.current !== lockEpisode.current) {
+      biometricPromptedFor.current = lockEpisode.current;
+      void unlockWithBiometric();
+    }
+    // unlockWithBiometric is stable enough for this one-shot prompt.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [biometricLocked, session, booting]);
+
+  async function toggleBiometricLock() {
+    if (biometricBusy) return;
+    setBiometricBusy(true); setBiometricError(null);
+    try {
+      if (!biometricEnabled && !(await isBiometricAvailable())) {
+        setBiometricError("Face ID أو البصمة غير مفعّلة على هذا الجهاز. فعّلها من إعدادات الجهاز أولاً.");
+        return;
+      }
+      const result = await authenticateBiometric();
+      if (!result.success) {
+        setBiometricError("لم يكتمل التحقق، فلم يتغيّر إعداد القفل.");
+        return;
+      }
+      const next = !biometricEnabled;
+      await saveBiometricLockEnabled(next);
+      setBiometricEnabled(next);
+      if (!next) setBiometricLocked(false);
+    } catch {
+      setBiometricError("تعذر تغيير إعداد القفل. حاول مرة أخرى.");
+    } finally { setBiometricBusy(false); }
+  }
 
   useEffect(() => { if (session) void refresh(); }, [session, refresh]);
   useEffect(() => { let active = true; void AsyncStorage.getItem(MOBILE_LOCALE_STORAGE_KEY).then((value) => { if (active) setLocale(resolveMobileLocale(value)); }).catch(() => undefined); return () => { active = false; }; }, []);
@@ -137,11 +286,13 @@ function App() {
   async function signOut() {
     if (!supabase || signingOut) return;
     setSigningOut(true); setSignOutError(null);
+    manualSignOut.current = true;
     try {
       const { error: signOutFailure } = await supabase.auth.signOut();
       if (signOutFailure) throw signOutFailure;
       // The existing auth listener clears session/navigation/workspace state.
     } catch {
+      manualSignOut.current = false;
       setSignOutError("تعذر تسجيل الخروج. يرجى المحاولة مرة أخرى.");
     } finally { setSigningOut(false); }
   }
@@ -233,7 +384,9 @@ function App() {
   }
 
   if (booting) return <View style={styles.center}><StatusBar style="light" /><ActivityIndicator color={tokens.colors.primary} size="large" /></View>;
-  if (!isMobileConfigured || !session) return <><StatusBar style="light" /><LoginScreen /></>;
+  if (bootError) return <View style={styles.center}><StatusBar style="light" /><Text accessibilityRole="alert" style={styles.bootErrorText}>{bootError}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel="إعادة المحاولة" onPress={() => { setBootError(null); setBooting(true); setBootAttempt((attempt) => attempt + 1); }} style={styles.retryButton}><Text style={styles.retryText}>إعادة المحاولة</Text></TouchableOpacity></View>;
+  if (!isMobileConfigured || !session) return <><StatusBar style="light" /><LoginScreen initialError={authLinkError} /></>;
+  if (biometricLocked) return <View style={styles.center}><StatusBar style="light" /><Text style={styles.bootErrorText}>التطبيق مقفل بـFace ID أو البصمة</Text>{biometricError ? <Text accessibilityRole="alert" style={styles.lockErrorText}>{biometricError}</Text> : null}<TouchableOpacity accessibilityRole="button" accessibilityLabel="فتح بـFace ID أو البصمة" disabled={biometricBusy} onPress={() => void unlockWithBiometric()} style={styles.retryButton}><Text style={styles.retryText}>{biometricBusy ? "جارٍ التحقق…" : "فتح بـFace ID / البصمة"}</Text></TouchableOpacity><TouchableOpacity accessibilityRole="button" accessibilityLabel="تسجيل الخروج والدخول بكلمة المرور" disabled={signingOut} onPress={() => void signOut()} style={styles.lockSignOutButton}><Text style={styles.lockSignOutText}>تسجيل الخروج والدخول بكلمة المرور</Text></TouchableOpacity></View>;
 
   // Render no cached tenant data while validating membership or after user change.
   const organizationReady = organization?.userId === session.user.id && Boolean(organization.selected) && organizationStore.current.isCurrent(organization.revision);
@@ -264,12 +417,12 @@ function App() {
     {screen === "administration" ? <AdministrationScreen role={organization!.selected!.role} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
     </> : null}
-    {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} /> : null}
-    <View style={styles.footer}><Text style={styles.version}>v{appConfig.expo.version}</Text></View>
+    {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}
+    <View style={styles.footer}><Text style={styles.version}>{`v${appConfig.expo.version} (${Platform.OS === "ios" ? appConfig.expo.ios.buildNumber : appConfig.expo.android.versionCode})`}</Text></View>
     <AppDrawer open={drawerOpen} locale={locale} current={screen} organizationName={organization?.userId === session.user.id ? organization.selected?.name ?? null : null} onClose={() => setDrawerOpen(false)} onNavigate={setScreen} />
   </SafeAreaView>;
 }
 
 export default wrapWithSentry(App);
 
-const styles = StyleSheet.create({ app: { flex: 1, backgroundColor: tokens.colors.background }, brandRow: { alignItems: "flex-start", paddingHorizontal: tokens.space.lg, paddingTop: Platform.OS === "android" ? NativeStatusBar.currentHeight ?? 0 : tokens.space.sm }, brandLockup: { width: 220, height: 42 }, accountBar: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs, paddingHorizontal: tokens.space.lg, paddingTop: Platform.OS === "android" ? NativeStatusBar.currentHeight ?? 0 : 0 }, headerButton: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: tokens.space.sm }, menuIcon: { color: tokens.colors.textPrimary, fontSize: tokens.typography.size.xl, fontWeight: "900" }, languageText: { color: tokens.colors.accentText, fontSize: tokens.typography.size.sm, fontWeight: "900" }, headerSpacer: { flex: 1 }, accountButton: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: tokens.space.md }, accountText: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" }, center: { flex: 1, backgroundColor: tokens.colors.background, alignItems: "center", justifyContent: "center" }, errorBar: { backgroundColor: tokens.colors.dangerSubtle, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }, errorText: { color: tokens.colors.danger, flex: 1, textAlign: "auto", writingDirection: "rtl" }, dismiss: { color: tokens.colors.danger, fontSize: 24, marginStart: 12 }, footer: { borderTopWidth: 1, borderTopColor: tokens.colors.border, paddingHorizontal: 18, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", backgroundColor: tokens.colors.surface }, version: { color: tokens.colors.muted, fontSize: 11, writingDirection: "ltr" } });
+const styles = StyleSheet.create({ app: { flex: 1, backgroundColor: tokens.colors.background }, brandRow: { alignItems: "flex-start", paddingHorizontal: tokens.space.lg, paddingTop: Platform.OS === "android" ? NativeStatusBar.currentHeight ?? 0 : tokens.space.sm }, brandLockup: { width: 220, height: 42 }, accountBar: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs, paddingHorizontal: tokens.space.lg }, headerButton: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: tokens.space.sm }, menuIcon: { color: tokens.colors.textPrimary, fontSize: tokens.typography.size.xl, fontWeight: "900" }, languageText: { color: tokens.colors.accentText, fontSize: tokens.typography.size.sm, fontWeight: "900" }, headerSpacer: { flex: 1 }, accountButton: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: tokens.space.md }, accountText: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" }, center: { flex: 1, backgroundColor: tokens.colors.background, alignItems: "center", justifyContent: "center" }, errorBar: { backgroundColor: tokens.colors.dangerSubtle, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }, errorText: { color: tokens.colors.danger, flex: 1, textAlign: "auto", writingDirection: "rtl" }, dismiss: { color: tokens.colors.danger, fontSize: 24, marginStart: 12 }, footer: { borderTopWidth: 1, borderTopColor: tokens.colors.border, paddingHorizontal: 18, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", backgroundColor: tokens.colors.surface }, version: { color: tokens.colors.muted, fontSize: 11, writingDirection: "ltr" }, bootErrorText: { color: tokens.colors.textPrimary, fontSize: 18, fontWeight: "800", textAlign: "center", writingDirection: "rtl", lineHeight: 28, paddingHorizontal: 24 }, lockErrorText: { color: tokens.colors.danger, textAlign: "center", writingDirection: "rtl", lineHeight: 22, paddingHorizontal: 24, marginTop: 12 }, retryButton: { minHeight: 48, marginTop: 20, paddingHorizontal: 24, justifyContent: "center", borderRadius: 12, backgroundColor: tokens.colors.primary }, retryText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 16 }, lockSignOutButton: { minHeight: 48, marginTop: 12, paddingHorizontal: 24, justifyContent: "center" }, lockSignOutText: { color: tokens.colors.muted, fontWeight: "700" } });
