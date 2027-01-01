@@ -122,7 +122,7 @@ export default function OrganizationSettingsPage() {
     setLogoBusy(true); setMessage(""); setError("");
     try {
       const uploaded = await uploadOrganizationLogo(organizationId, file);
-      setLogoUrl(uploaded.url || URL.createObjectURL(file));
+      setLogoUrl(uploaded.url || null);
       setLogoPath(uploaded.path);
       setMessage(text("تم رفع لوجو المنشأة بنجاح.", "Organization logo uploaded successfully."));
     } catch (cause) {
