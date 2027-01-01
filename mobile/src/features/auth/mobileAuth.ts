@@ -1,5 +1,6 @@
 import { Linking } from "react-native";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { AUTH_LINK_FAILED_MESSAGE } from "./bootSession";
 
 export const MOBILE_AUTH_CALLBACK = "yosseufos://auth/callback";
 
@@ -24,12 +25,14 @@ export async function completeMobileAuthUrl(
   if (!url.startsWith(MOBILE_AUTH_CALLBACK)) return { handled: false };
 
   const authError = readUrlValue(url, "error_description") ?? readUrlValue(url, "error");
-  if (authError) return { handled: true, error: authError };
+  // Never surface the raw provider error: the login screen shows a clear
+  // Arabic explanation instead of silence or an English diagnostic.
+  if (authError) return { handled: true, error: AUTH_LINK_FAILED_MESSAGE };
 
   const code = readUrlValue(url, "code");
   if (code) {
     const { error } = await client.auth.exchangeCodeForSession(code);
-    return { handled: true, error: error?.message };
+    return { handled: true, error: error ? AUTH_LINK_FAILED_MESSAGE : undefined };
   }
 
   const accessToken = readUrlValue(url, "access_token");
@@ -39,12 +42,12 @@ export async function completeMobileAuthUrl(
       access_token: accessToken,
       refresh_token: refreshToken,
     });
-    return { handled: true, error: error?.message };
+    return { handled: true, error: error ? AUTH_LINK_FAILED_MESSAGE : undefined };
   }
 
   return {
     handled: true,
-    error: "رابط تسجيل الدخول غير مكتمل أو انتهت صلاحيته. اطلب رابطًا جديدًا.",
+    error: AUTH_LINK_FAILED_MESSAGE,
   };
 }
 

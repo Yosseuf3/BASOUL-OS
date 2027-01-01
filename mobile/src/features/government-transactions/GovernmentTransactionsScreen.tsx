@@ -12,6 +12,7 @@ import {
   undoMobileBaladySyncBatch,
 } from "../../services/governmentTransactions";
 import { BaladyWebViewScreen } from "./BaladyWebViewScreen";
+import { loadBaladySyncState, saveBaladySyncState } from "./baladySyncPersistence";
 // Shared pure cores with the web app (Metro watches the repository root):
 // same labels, status mapping, matching and review gate as PR 253/254.
 import {
@@ -62,6 +63,31 @@ export function GovernmentTransactionsScreen({
   const [syncSummary, setSyncSummary] = useState<BaladyAutoSyncSummary | null>(null);
   const [lastBatch, setLastBatch] = useState<BaladySyncUndoRecord[]>([]);
   const canUpdate = hasMobilePermission(context.role, "update");
+  const [syncStateRestored, setSyncStateRestored] = useState(false);
+
+  // Restore the persisted auto-sync preference and last undo batch so
+  // closing this screen no longer drops either (per user + organization).
+  useEffect(() => {
+    let active = true;
+    void loadBaladySyncState(context.userId, context.organizationId).then((saved) => {
+      if (!active) return;
+      if (saved) {
+        setAutoSync(saved.autoSync);
+        setLastBatch(saved.lastBatch);
+        setSyncSummary(saved.syncSummary);
+      }
+      setSyncStateRestored(true);
+    });
+    return () => { active = false; };
+  }, [context.userId, context.organizationId]);
+
+  function persistSyncState(next: {
+    autoSync: boolean;
+    lastBatch: BaladySyncUndoRecord[];
+    syncSummary: BaladyAutoSyncSummary | null;
+  }) {
+    void saveBaladySyncState(context.userId, context.organizationId, next);
+  }
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -97,6 +123,7 @@ export function GovernmentTransactionsScreen({
       const result = await applyMobileBaladyAutoSync(context, transactions, built);
       setSyncSummary(result.summary);
       setLastBatch(result.saved);
+      persistSyncState({ autoSync, lastBatch: result.saved, syncSummary: result.summary });
       setReview(result.exceptions.length ? result.exceptions : null);
       setNotice(
         `اكتملت المزامنة التلقائية: أُنشئت ${result.summary.created}، حُدّثت ${result.summary.updated}، `
@@ -123,6 +150,7 @@ export function GovernmentTransactionsScreen({
       const result = await undoMobileBaladySyncBatch(context, lastBatch);
       setLastBatch([]);
       setSyncSummary(null);
+      persistSyncState({ autoSync, lastBatch: [], syncSummary: null });
       setNotice(`تُراجع عن آخر مزامنة (${result.undone}).`);
       if (result.failures.length) {
         setError(`تعذر التراجع عن: ${result.failures.map((f) => f.requestNumber).join("، ")}`);
@@ -319,8 +347,13 @@ export function GovernmentTransactionsScreen({
         <View style={styles.section}>
           <YvlButton
             tone={autoSync ? "accent" : "neutral"}
-            onPress={() => setAutoSync((v) => !v)}
+            onPress={() => {
+                const next = !autoSync;
+                setAutoSync(next);
+                persistSyncState({ autoSync: next, lastBatch, syncSummary });
+              }}
             accessibilityLabel="مزامنة تلقائية"
+            disabled={!syncStateRestored}
             style={styles.primaryButton}
           >
             <Text style={styles.primaryText}>

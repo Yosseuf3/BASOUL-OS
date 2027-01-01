@@ -1,14 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { YvlButton, YvlTextInput } from "../../components/yvl-primitives";
 import { isMobileConfigured, supabase } from "../../config/supabase";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 
-export function LoginScreen() {
+export function LoginScreen({ initialError = null }: { initialError?: string | null } = {}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(initialError);
+
+  // An auth-link failure can arrive while this screen is already mounted;
+  // it must be visible here, not swallowed by the boot flow.
+  useEffect(() => {
+    if (initialError) setMessage(initialError);
+  }, [initialError]);
 
   async function signIn() {
     setMessage(null);
@@ -25,11 +31,17 @@ export function LoginScreen() {
     }
 
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: normalizedEmail,
-      password,
-    });
-    setLoading(false);
+    let error: { message: string } | null = null;
+    try {
+      ({ error } = await supabase.auth.signInWithPassword({
+        email: normalizedEmail,
+        password,
+      }));
+    } catch {
+      error = { message: "network" };
+    } finally {
+      setLoading(false);
+    }
 
     if (error) {
       const value = error.message.toLowerCase();
@@ -44,7 +56,7 @@ export function LoginScreen() {
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "ios" ? "padding" : "height"}>
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled">
       <View style={styles.hero}>
-        <Image source={require("../../../../brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png")} style={styles.logo} resizeMode="contain" accessible accessibilityLabel="BASOUL" />
+        <Image source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")} style={styles.logo} resizeMode="contain" accessible accessibilityLabel="BASOUL OS" />
         <Text style={styles.title}>مركز القيادة معك دائمًا</Text>
         <Text style={styles.subtitle}>استخدم البريد الإلكتروني وكلمة المرور للوصول إلى مساحة BASOUL.</Text>
       </View>
@@ -80,7 +92,7 @@ export function LoginScreen() {
           onSubmitEditing={() => void signIn()}
           returnKeyType="done"
         />
-        {message ? <Text style={styles.error}>{message}</Text> : null}
+        {message ? <Text accessibilityRole="alert" style={styles.error}>{message}</Text> : null}
         <YvlButton style={[styles.button, loading && styles.disabled]} onPress={() => void signIn()} disabled={loading}>
           {loading ? <ActivityIndicator color={tokens.colors.textPrimary} /> : <Text style={styles.buttonText}>تسجيل الدخول</Text>}
         </YvlButton>
@@ -96,7 +108,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: tokens.colors.background },
   content: { flexGrow: 1, padding: tokens.space.lg, direction: "rtl" },
   hero: { marginTop: tokens.space.xl, marginBottom: tokens.space.xl },
-  logo: { width: "100%", maxWidth: 320, height: 100, alignSelf: "flex-start" },
+  logo: { width: "100%", maxWidth: 320, height: 56, alignSelf: "flex-start" },
   title: { color: tokens.colors.text, fontSize: 34, fontWeight: "900", textAlign: "auto", writingDirection: "rtl", marginTop: tokens.space.sm, lineHeight: 46 },
   subtitle: { color: tokens.colors.muted, fontSize: 16, lineHeight: 26, textAlign: "auto", writingDirection: "rtl", marginTop: tokens.space.sm },
   card: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.lg, padding: tokens.space.lg },

@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Screen } from "../../components/Screen";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { Project, Task } from "../../types/domain";
+import { riyadhToday } from "../../dates/riyadh";
 
 type Filter = "Open" | "Overdue" | "All";
 const statusLabels: Record<Task["status"], string> = { "To Do": "للعمل", "In Progress": "قيد التنفيذ", Review: "مراجعة", Done: "مكتملة" };
@@ -10,7 +11,7 @@ const priorityLabels: Record<Task["priority"], string> = { Low: "منخفضة", 
 
 export function TasksScreen({ tasks, projects, onBack, onCreate, onAdvance }: { tasks: Task[]; projects: Project[]; onBack: () => void; onCreate: () => void; onAdvance: (task: Task) => void }) {
   const [filter, setFilter] = useState<Filter>("Open");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = riyadhToday();
   const filtered = useMemo(() => tasks.filter((task) => filter === "All" || (filter === "Open" ? task.status !== "Done" : task.status !== "Done" && Boolean(task.due_date && task.due_date < today))).sort((a, b) => (a.due_date || "9999").localeCompare(b.due_date || "9999")), [tasks, filter, today]);
   const projectName = (id: string) => projects.find((project) => project.id === id)?.name || "مشروع غير متاح";
 

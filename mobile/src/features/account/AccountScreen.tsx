@@ -20,12 +20,16 @@ const EXPORT_TABLES = [
   "notifications",
 ] as const;
 
-export function AccountScreen({ email, onBack, onSignOut, signingOut, error }: {
+export function AccountScreen({ email, onBack, onSignOut, signingOut, error, biometricLockEnabled = false, biometricBusy = false, biometricError = null, onToggleBiometricLock }: {
   email?: string;
   onBack: () => void;
   onSignOut: () => void;
   signingOut: boolean;
   error: string | null;
+  biometricLockEnabled?: boolean;
+  biometricBusy?: boolean;
+  biometricError?: string | null;
+  onToggleBiometricLock?: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [confirmation, setConfirmation] = useState("");
@@ -112,6 +116,19 @@ export function AccountScreen({ email, onBack, onSignOut, signingOut, error }: {
       {email ? <Text selectable style={styles.email}>{email}</Text> : null}
       <YvlButton tone="neutral" onPress={onSignOut} loading={signingOut} disabled={signingOut} accessibilityLabel="تسجيل الخروج"><Text style={styles.text}>تسجيل الخروج</Text></YvlButton>
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+      <Text style={styles.body}>
+        تبقى جلستك نشطة حتى تسجّل الخروج بنفسك. يمكنك اختيارياً قفل التطبيق بـFace ID أو البصمة عند فتحه أو عودته بعد غياب، دون أن يُفرض عليك.
+      </Text>
+      <YvlButton
+        tone={biometricLockEnabled ? "accent" : "neutral"}
+        onPress={onToggleBiometricLock}
+        loading={biometricBusy}
+        disabled={biometricBusy || !onToggleBiometricLock}
+        accessibilityLabel="قفل التطبيق بـFace ID أو البصمة"
+      >
+        <Text style={styles.text}>قفل Face ID / البصمة: {biometricLockEnabled ? "مفعّل" : "موقوف"}</Text>
+      </YvlButton>
+      {biometricError ? <Text accessibilityRole="alert" style={styles.error}>{biometricError}</Text> : null}
     </YvlCard>
     <YvlCard>
       <Text style={styles.text}>بياناتك ودعمك</Text>
