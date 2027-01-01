@@ -2,6 +2,9 @@ name: iOS unsigned IPA (AresSign)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ci/ios-unsigned-ipa-aressign
 
 permissions:
   contents: read
@@ -13,6 +16,8 @@ jobs:
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       CI: "1"
+      SENTRY_DISABLE_AUTO_UPLOAD: "true"
+      SENTRY_ALLOW_FAILURE: "true"
     steps:
       - uses: actions/checkout@v4
       - name: Select latest stable Xcode (Swift 6.2+)
