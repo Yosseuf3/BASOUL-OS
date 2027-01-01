@@ -22,7 +22,7 @@ const app = loadJson(join(mobileRoot, "app.json")).expo ?? {};
 
 // Official node-forge 1.5.0 is the first release fixing the Dec 2026
 // certificate/TLS advisory batch affecting <=1.4.6; pinned by exact
-// override. minimatch 11.0.8 is the first release fixing the moderate
+// override. minimatch 11.0.33 is the first release fixing the moderate
 // DoS/escape advisories affecting the 10.2.6 copy via @expo/fingerprint;
 // scoped override only for that range. No local crypto patch.
 // GHSA-vfj7-8cjw-p6xm was withdrawn on 2026-10-23. Every reported
@@ -32,14 +32,14 @@ const expectedVersions = {
   "node_modules/expo/node_modules/@expo/cli": "57.0.35",
   "node_modules/@expo/code-signing-certificates": "0.0.6",
   "node_modules/node-forge": "1.5.0",
-  "node_modules/minimatch": "11.0.8",
+  "node_modules/minimatch": "11.0.33",
 };
 for (const [path, version] of Object.entries(expectedVersions)) {
   if (packages[path]?.version !== version) fail(`Unreviewed mobile dependency: ${path}.`);
 }
 if (manifest.dependencies?.expo !== "57.0.34" || manifest.overrides?.zod !== "4.6.6" ||
     manifest.scripts?.postinstall || manifest.overrides?.["node-forge"] !== "1.5.0" ||
-    manifest.overrides?.["minimatch@^10.2.6"] !== "11.0.8") {
+    manifest.overrides?.["minimatch@^10.2.6"] !== "11.0.33") {
   fail("Mobile security dependency or install policy changed.");
 }
 const parentsOf = (name) => Object.entries(packages)
