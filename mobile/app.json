@@ -11,7 +11,8 @@
       "bundleIdentifier": "com.yosseufradwan.os",
       "buildNumber": "32",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSFaceIDUsageDescription": "يستخدم BASOUL Face ID لقفل التطبيق اختيارياً وحماية جلستك عند فتحه."
       }
     },
     "android": {
@@ -29,6 +30,26 @@
           "organization": "basoul",
           "project": "basoul-os"
         }
+      ],
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "يستخدم BASOUL Face ID لقفل التطبيق اختيارياً وحماية جلستك عند فتحه."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png",
+          "imageWidth": 280,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B1020",
+          "dark": {
+            "image": "../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png",
+            "backgroundColor": "#0B1020"
+          }
+        }
       ]
     ],
     "extra": {
@@ -39,6 +60,7 @@
       }
     },
     "description": "Unified organization-aware platform for business and architectural work.",
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#0B1020"
   }
 }
