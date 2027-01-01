@@ -54,7 +54,7 @@ function harness(client, workspace = async () => fixture, memberships = async (u
     const require = (name) => {
       if (name === "react") return react;
       if (name === "react/jsx-runtime") return { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }), Fragment: "Fragment" };
-      if (name === "react-native") return { View: "View", SafeAreaView: "SafeAreaView", Text: "Text", TouchableOpacity: "TouchableOpacity", ActivityIndicator: "ActivityIndicator", Pressable: "Pressable", StyleSheet: { create: (styles) => styles }, I18nManager: { allowRTL() {}, forceRTL() {}, isRTL: true }, Platform: { OS: "android" }, StatusBar: { currentHeight: 24 }, Linking: { addEventListener: () => ({ remove() {} }) }, AppState: { currentState: "active", addEventListener: () => ({ remove() {} }) } };
+      if (name === "react-native") return { View: "View", SafeAreaView: "SafeAreaView", Text: "Text", TouchableOpacity: "TouchableOpacity", Image: "Image", ScrollView: "ScrollView", Switch: "Switch", ActivityIndicator: "ActivityIndicator", Pressable: "Pressable", StyleSheet: { create: (styles) => styles }, I18nManager: { allowRTL() {}, forceRTL() {}, isRTL: true }, Platform: { OS: "android" }, StatusBar: { currentHeight: 24 }, Linking: { addEventListener: () => ({ remove() {} }) }, AppState: { currentState: "active", addEventListener: () => ({ remove() {} }) } };
       if (name === "@react-native-async-storage/async-storage") return { getItem: async (key) => selectionValues.get(key) ?? null, setItem: async (key, value) => { selectionValues.set(key, value); }, removeItem: async (key) => { selectionValues.delete(key); } };
       if (name === "@basoul/yvl-adapter/native") return load("packages/basoul-yvl-adapter/src/native.ts");
       if (name === "@yosseuf/yvl-tokens/react-native") return load("packages/yvl-tokens/generated/react-native.ts");
@@ -71,6 +71,9 @@ function harness(client, workspace = async () => fixture, memberships = async (u
       if (name.endsWith("/organizations/operation")) return load("mobile/src/organizations/operation.ts");
       if (name.endsWith("/services/organizations")) return { loadMobileOrganizations: memberships };
       if (name.endsWith("/OrganizationBar")) return load("mobile/src/organizations/OrganizationBar.tsx");
+      if (name.endsWith("/AppDrawer")) return load("mobile/src/components/AppDrawer.tsx");
+      if (name.endsWith("/i18n/language")) return load("mobile/src/i18n/language.ts");
+      if (name.endsWith("/navigation/sections")) return load("mobile/src/navigation/sections.ts");
       if (name.endsWith("/AccountScreen")) return load("mobile/src/features/account/AccountScreen.tsx");
       if (name.endsWith("/yvl-primitives")) return load("mobile/src/components/yvl-primitives.tsx");
       return new Proxy({}, { get: (_, key) => String(key) });
