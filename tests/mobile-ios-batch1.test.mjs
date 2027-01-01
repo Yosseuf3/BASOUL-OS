@@ -102,9 +102,9 @@ test("Saudi calendar day is Asia/Riyadh, not UTC", () => {
 });
 
 test("boot timeout bounds startup and expired sessions are classified", async () => {
-  const { withBootTimeout, BootTimeoutError, isSessionExpiredError } = load("mobile/src/features/auth/bootSession.ts");
+  const { withBootTimeout, isSessionExpiredError } = load("mobile/src/features/auth/bootSession.ts");
   assert.equal(await withBootTimeout(Promise.resolve("ok"), 1000), "ok");
-  await assert.rejects(withBootTimeout(new Promise(() => {}), 10), BootTimeoutError);
+  await assert.rejects(withBootTimeout(new Promise(() => {}), 10), (error) => error?.name === "BootTimeoutError");
   assert.equal(isSessionExpiredError(new Error("Invalid Refresh Token: Refresh Token Not Found")), true);
   assert.equal(isSessionExpiredError(new Error("Network request failed")), false);
   const app = readFileSync(resolve(root, "mobile/App.tsx"), "utf8");
