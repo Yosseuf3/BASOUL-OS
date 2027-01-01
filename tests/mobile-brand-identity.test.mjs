@@ -123,8 +123,8 @@ test("authenticated dashboard renders compact accessible original BASOUL OS lock
   const tree = load("mobile/src/features/dashboard/DashboardScreen.tsx").DashboardScreen({ data: { projects: [], drawings: [], reviews: [] }, onNavigate() {}, onRefresh() {}, refreshing: false });
   const image = nodes(tree).find((node) => node.type === "Image");
   assert.ok(image);
-  assert.equal(image.props.source.path, resolve(root, "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup.png"));
-  assert.equal(hash(image.props.source.path), "f6b5487910e395cdab7a6796873f97116615269ce702c393270742f14b287308");
+  assert.equal(image.props.source.path, resolve(root, "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png"));
+  assert.equal(hash(image.props.source.path), "476894c151b4be8c3a74408498ebd8813d378a63205d5d78e584ee79b8b0326c"); // transparent derivative of approved lockup f6b54879…, artwork/colors unchanged
   assert.equal(image.props.accessibilityLabel, "BASOUL OS");
   assert.equal(image.props.resizeMode, "contain");
   assert.equal(image.props.accessible, true);

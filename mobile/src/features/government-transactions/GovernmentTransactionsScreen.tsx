@@ -173,9 +173,9 @@ export function GovernmentTransactionsScreen({
         <View style={{ flex: 1, marginEnd: tokens.space.md }}>
           {/* Approved lockup artwork unchanged; lighten blend drops its
               near-black backdrop so the logo melts into the screen. */}
-          <View style={{ alignSelf: "flex-start", mixBlendMode: "lighten" }}>
+          <View style={{ alignSelf: "flex-start" }}>
             <Image
-              source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup.png")}
+              source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")}
               style={{ width: 220, height: 42 }}
               resizeMode="contain"
               accessible
@@ -399,24 +399,24 @@ export function GovernmentTransactionsScreen({
 
 const styles = StyleSheet.create({
   headerRow: { flexDirection: "row", alignItems: "flex-start", marginTop: tokens.space.md },
-  title: { color: tokens.colors.textPrimary, fontSize: 28, fontWeight: "900", textAlign: "right", marginTop: 6 },
-  subtitle: { color: tokens.colors.muted, textAlign: "right", marginTop: 4 },
+  title: { color: tokens.colors.textPrimary, fontSize: 28, fontWeight: "900", textAlign: "auto", writingDirection: "rtl", marginTop: 6 },
+  subtitle: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", marginTop: 4 },
   backButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: tokens.space.sm },
   backText: { color: tokens.colors.accentText, fontWeight: "800", fontSize: 16 },
   section: { gap: tokens.space.md, marginTop: tokens.space.lg },
-  sectionTitle: { color: tokens.colors.textPrimary, fontSize: 21, fontWeight: "900", textAlign: "right" },
+  sectionTitle: { color: tokens.colors.textPrimary, fontSize: 21, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
   sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: tokens.space.md },
-  sectionTitleInline: { color: tokens.colors.textPrimary, fontSize: 19, fontWeight: "900", textAlign: "right" },
+  sectionTitleInline: { color: tokens.colors.textPrimary, fontSize: 19, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
   refreshButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: tokens.space.sm },
   refreshText: { color: tokens.colors.accentText, fontWeight: "800" },
-  body: { color: tokens.colors.textSecondary, textAlign: "right", lineHeight: 22 },
-  error: { color: tokens.colors.danger, textAlign: "right", lineHeight: 22, marginTop: tokens.space.md },
-  notice: { color: tokens.colors.success, textAlign: "right", lineHeight: 22, marginTop: tokens.space.md },
+  body: { color: tokens.colors.textSecondary, textAlign: "auto", writingDirection: "rtl", lineHeight: 22 },
+  error: { color: tokens.colors.danger, textAlign: "auto", writingDirection: "rtl", lineHeight: 22, marginTop: tokens.space.md },
+  notice: { color: tokens.colors.success, textAlign: "auto", writingDirection: "rtl", lineHeight: 22, marginTop: tokens.space.md },
   card: { gap: tokens.space.sm },
   cardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   requestNumber: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 17, writingDirection: "ltr" },
-  change: { color: tokens.colors.textPrimary, fontWeight: "800", textAlign: "right", fontSize: 16, lineHeight: 24 },
-  raw: { color: tokens.colors.muted, textAlign: "right", lineHeight: 21 },
+  change: { color: tokens.colors.textPrimary, fontWeight: "800", textAlign: "auto", writingDirection: "rtl", fontSize: 16, lineHeight: 24 },
+  raw: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", lineHeight: 21 },
   decisionRow: { flexDirection: "row", gap: tokens.space.md },
   decisionButton: { flex: 1, minHeight: 48 },
   decisionText: { color: tokens.colors.textPrimary, fontWeight: "800" },
