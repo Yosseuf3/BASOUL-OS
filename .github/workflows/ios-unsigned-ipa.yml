@@ -1,6 +1,8 @@
 name: iOS unsigned IPA (AresSign)
 
 on:
+  push:
+    branches: [ci/ios-unsigned-ipa-aressign]
   workflow_dispatch:
 
 permissions:
