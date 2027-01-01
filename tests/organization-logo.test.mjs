@@ -14,6 +14,7 @@ function loadModule(path) {
   runInNewContext(js, { module: compiled, exports: compiled.exports, require: () => { throw new Error("no imports expected"); } });
   return compiled.exports;
 }
+// Synthetic organization id only — no real tenant data in tests.
 const ORG = "11111111-2222-3333-4444-555555555555";
 
 test("logo validation: png/jpg/webp up to 2MB, svg and oversize rejected", () => {
