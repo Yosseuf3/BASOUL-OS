@@ -420,7 +420,7 @@ function App() {
     {screen === "createTask" ? <CreateTaskScreen projects={data.projects} onCancel={() => setScreen("dashboard")} onSubmit={createTask} /> : null}
     {screen === "timeline" ? <TimelineScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "search" ? <GlobalSearchScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
-    {screen === "administration" ? <AdministrationScreen role={organization!.selected!.role} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "administration" ? <AdministrationScreen context={organization!.selected!} role={organization!.selected!.role} onBack={() => setScreen("dashboard")} onOrganizationChanged={() => void refresh()} /> : null}
     {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
     </> : null}
     {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}

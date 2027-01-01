@@ -71,10 +71,14 @@ test("sensitive invitation operations emit audit events", async () => {
   assert.match(sql, /invitation_id/);
 });
 
-test("web mutations use only the secure Edge Function and mobile stays read-only", async () => {
+test("web and mobile mutations use only the secure Edge Function, mobile owner-only", async () => {
   const service = await readFile(new URL("../lib/organizations/administration.ts", import.meta.url), "utf8");
-  const mobile = await readFile(new URL("../mobile/src/features/administration/AdministrationScreen.tsx", import.meta.url), "utf8");
+  const mobile = await readFile(new URL("../mobile/src/services/ownerAdministration.ts", import.meta.url), "utf8");
   assert.match(service, /functions\.invoke\("organization-admin"/);
   assert.doesNotMatch(service, /service_role|SUPABASE_SERVICE/);
-  assert.doesNotMatch(mobile, /invite|change_role|deactivate|remove|revoke/);
+  // Mobile owner administration (2027-01-01) uses the same Edge Function,
+  // revalidating manage_organization before every operation.
+  assert.match(mobile, /functions\.invoke\("organization-admin"/);
+  assert.match(mobile, /validateOrganizationContext\(context, "manage_organization"\)/);
+  assert.doesNotMatch(mobile, /service_role|SUPABASE_SERVICE/);
 });
