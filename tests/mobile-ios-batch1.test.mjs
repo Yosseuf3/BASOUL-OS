@@ -144,6 +144,20 @@ test("biometric lock is opt-in, relocks after the grace period only", () => {
   const account = readFileSync(resolve(root, "mobile/src/features/account/AccountScreen.tsx"), "utf8");
   assert.match(account, /قفل Face ID/);
   assert.doesNotMatch(account, /AsyncStorage|LocalAuthentication/, "account screen stays presentational");
+  // The biometric switch lives in an explicit account-settings section,
+  // before the sign-out control, with the session-persistence promise
+  // stated in plain Arabic (owner request 2027-01-01).
+  const sectionAt = account.indexOf("إعدادات الحساب — الدخول بالخواص الحيوية");
+  const switchAt = account.indexOf("<Switch");
+  const signOutAt = account.indexOf('accessibilityLabel="تسجيل الخروج"');
+  assert.ok(sectionAt >= 0, "explicit biometric account-settings section title");
+  assert.ok(switchAt > sectionAt, "Face ID/fingerprint switch inside that section");
+  assert.ok(signOutAt > switchAt, "biometric section precedes the sign-out button");
+  assert.match(account, /accessibilityRole="switch"/);
+  assert.match(account, /accessibilityLabel="قفل التطبيق بـFace ID أو البصمة"/);
+  assert.match(account, /checked: biometricLockEnabled/, "switch state mirrors the opt-in lock");
+  assert.ok(account.includes("تبقى جلستك نشطة حتى تسجّل الخروج بنفسك"), "session stays active until manual sign-out");
+  assert.match(account, /دون أن يُفرض عليك/, "lock stays optional, never forced");
 });
 
 test("auto-sync preference and undo batch persist per user and organization", async () => {

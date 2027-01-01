@@ -1,6 +1,6 @@
 import type { MobileOrganizationRole } from "../permissions/organization";
 
-export type OrganizationContext = { userId: string; organizationId: string; name: string; role: MobileOrganizationRole };
+export type OrganizationContext = { userId: string; organizationId: string; name: string; role: MobileOrganizationRole; logoUrl?: string | null };
 export type OrganizationSnapshot = { userId: string | null; memberships: OrganizationContext[]; selected: OrganizationContext | null; revision: number };
 type SelectionStorage = { getItem(key: string): Promise<string | null>; setItem(key: string, value: string): Promise<void>; removeItem(key: string): Promise<void> };
 

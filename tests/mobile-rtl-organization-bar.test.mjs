@@ -22,7 +22,8 @@ function loadOrganizationBar() {
     if (name === "react") return react;
     if (name === "react/jsx-runtime") return { jsx: element, jsxs: element, Fragment: "Fragment" };
     if (name === "react-native") return { View: "View", ScrollView: "ScrollView", Text: "Text", TouchableOpacity: "TouchableOpacity", StyleSheet: { create: (styles) => styles } };
-    if (name === "@basoul/yvl-adapter/native") return { basoulYvlNative: { space: { lg: 20, sm: 8, xs: 4, md: 12, xl: 28 }, colors: { border: "#333", textPrimary: "#fff", textSecondary: "#ccc", accentText: "#38B2F6", primary: "#2563EB" }, radius: { md: 10 } } };
+    if (name === "../i18n/language") return { localizedText: (locale, ar, en) => locale === "en" ? en : ar };
+    if (name === "@basoul/yvl-adapter/native") return { basoulYvlNative: { space: { lg: 20, sm: 8, xs: 4, md: 12, xl: 28 }, colors: { border: "#333", surface: "#111", textPrimary: "#fff", textSecondary: "#ccc", accentText: "#38B2F6", primary: "#2563EB" }, radius: { md: 10 } } };
     return new Proxy({}, { get: (_, key) => String(key) });
   };
   const js = ts.transpileModule(readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText;
@@ -82,8 +83,14 @@ test("mobile Arabic UI forces RTL without double-flipped rows", () => {
   }
 });
 
-test("dashboard and government logo use transparent lockup, no blend box on iOS", () => {
-  for (const file of ["mobile/src/features/dashboard/DashboardScreen.tsx", "mobile/src/features/government-transactions/GovernmentTransactionsScreen.tsx"]) {
+test("global header and government logo use transparent lockup, no blend box on iOS", () => {
+  // Owner order 2027-01-01: app logo leads the page first (global header in
+  // App.tsx), organization name/monogram after it; dashboard no longer
+  // repeats the lockup.
+  const app = readFileSync(resolve(root, "mobile/App.tsx"), "utf8");
+  assert.ok(app.indexOf("BASOUL_OS_Lockup_Transparent.png") < app.indexOf("<OrganizationBar"), "app logo precedes organization bar");
+  assert.doesNotMatch(readFileSync(resolve(root, "mobile/src/features/dashboard/DashboardScreen.tsx"), "utf8"), /BASOUL_OS_Lockup_Transparent/);
+  for (const file of ["mobile/App.tsx", "mobile/src/features/government-transactions/GovernmentTransactionsScreen.tsx"]) {
     const src = readFileSync(resolve(root, file), "utf8");
     assert.match(src, /BASOUL_OS_Lockup_Transparent\.png/, file);
     assert.doesNotMatch(src, /mixBlendMode/, `${file}: lighten blend is Android-only and boxes the logo on iOS`);

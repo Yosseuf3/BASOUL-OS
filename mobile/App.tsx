@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, I18nManager, Linking, Platform, SafeAreaView, StatusBar as NativeStatusBar, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, AppState, I18nManager, Image, Linking, Platform, SafeAreaView, StatusBar as NativeStatusBar, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 // Arabic-first mobile UI: force RTL layout so rows start from the right.
 // Text styles use textAlign "auto" + writingDirection "rtl" instead of
@@ -35,6 +35,8 @@ import { GovernmentTransactionsScreen } from "./src/features/government-transact
 import { AccountScreen } from "./src/features/account/AccountScreen";
 import { OrganizationContextStore, type OrganizationContext, type OrganizationSnapshot } from "./src/organizations/context";
 import { OrganizationBar } from "./src/organizations/OrganizationBar";
+import { AppDrawer } from "./src/components/AppDrawer";
+import { languageToggleLabel, localizedText, nextMobileLocale, resolveMobileLocale, MOBILE_LOCALE_STORAGE_KEY, type MobileLocale } from "./src/i18n/language";
 import { accountChanged, losesOrganizationAccess, runOrganizationOperation, safeOperationError } from "./src/organizations/operation";
 import { loadMobileOrganizations } from "./src/services/organizations";
 import { isMobileConfigured, supabase } from "./src/config/supabase";
@@ -81,6 +83,8 @@ function App() {
   const [retryingDrawingId, setRetryingDrawingId] = useState("");
   const [updatingReviewCommentId, setUpdatingReviewCommentId] = useState("");
   const [signingOut, setSigningOut] = useState(false);
+  const [locale, setLocale] = useState<MobileLocale>("ar");
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
   const sessionRevision = useRef(0);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -272,6 +276,8 @@ function App() {
   }
 
   useEffect(() => { if (session) void refresh(); }, [session, refresh]);
+  useEffect(() => { let active = true; void AsyncStorage.getItem(MOBILE_LOCALE_STORAGE_KEY).then((value) => { if (active) setLocale(resolveMobileLocale(value)); }).catch(() => undefined); return () => { active = false; }; }, []);
+  function toggleLocale() { setLocale((current) => { const next = nextMobileLocale(current); void AsyncStorage.setItem(MOBILE_LOCALE_STORAGE_KEY, next).catch(() => undefined); return next; }); }
   useEffect(() => {
     const listener = AppState.addEventListener("change", (state) => { if (state === "active" && session) void refresh(); });
     return () => listener.remove();
@@ -387,8 +393,16 @@ function App() {
 
   return <SafeAreaView style={styles.app}>
     <StatusBar style="light" />
-    <View style={styles.accountBar}><TouchableOpacity accessibilityRole="button" accessibilityLabel="الحساب" onPress={() => setScreen("account")} style={styles.accountButton}><Text style={styles.accountText}>الحساب</Text></TouchableOpacity></View>
-    <OrganizationBar snapshot={organization?.userId === session.user.id ? organization : null} busy={loading} onRefresh={() => void refresh()} onSelect={(id) => { setScreen("dashboard"); void refresh(id); }} />
+    {/* Visual order per owner: app logo leads the page first, then the
+        organization (name + monogram) below it. */}
+    <View style={styles.brandRow}><Image source={require("../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")} style={styles.brandLockup} resizeMode="contain" accessible accessibilityLabel="BASOUL OS" /></View>
+    <View style={styles.accountBar}>
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "فتح القائمة", "Open menu")} accessibilityState={{ expanded: drawerOpen }} onPress={() => setDrawerOpen(true)} style={styles.headerButton}><Text style={styles.menuIcon}>☰</Text></TouchableOpacity>
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")} onPress={toggleLocale} style={styles.headerButton}><Text style={styles.languageText}>🌐 {languageToggleLabel(locale)}</Text></TouchableOpacity>
+      <View style={styles.headerSpacer} />
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "الحساب", "Account")} onPress={() => setScreen("account")} style={styles.accountButton}><Text style={styles.accountText}>{localizedText(locale, "الحساب", "Account")}</Text></TouchableOpacity>
+    </View>
+    <OrganizationBar locale={locale} snapshot={organization?.userId === session.user.id ? organization : null} busy={loading} onRefresh={() => void refresh()} onSelect={(id) => { setScreen("dashboard"); void refresh(id); }} />
     {error ? <View style={styles.errorBar}><Text style={styles.errorText}>{error}</Text><TouchableOpacity onPress={() => setError(null)}><Text style={styles.dismiss}>?</Text></TouchableOpacity></View> : null}
     {organizationReady ? <>
     {screen === "dashboard" ? <DashboardScreen data={data} onNavigate={setScreen} onRefresh={() => void refresh()} refreshing={loading} /> : null}
@@ -405,9 +419,10 @@ function App() {
     </> : null}
     {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}
     <View style={styles.footer}><Text style={styles.version}>{`v${appConfig.expo.version} (${Platform.OS === "ios" ? appConfig.expo.ios.buildNumber : appConfig.expo.android.versionCode})`}</Text></View>
+    <AppDrawer open={drawerOpen} locale={locale} current={screen} organizationName={organization?.userId === session.user.id ? organization.selected?.name ?? null : null} onClose={() => setDrawerOpen(false)} onNavigate={setScreen} />
   </SafeAreaView>;
 }
 
 export default wrapWithSentry(App);
 
-const styles = StyleSheet.create({ app: { flex: 1, backgroundColor: tokens.colors.background }, accountBar: { alignItems: "flex-start", paddingHorizontal: tokens.space.lg, paddingTop: Platform.OS === "android" ? NativeStatusBar.currentHeight ?? 0 : 0 }, accountButton: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: tokens.space.md }, accountText: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" }, center: { flex: 1, backgroundColor: tokens.colors.background, alignItems: "center", justifyContent: "center" }, errorBar: { backgroundColor: tokens.colors.dangerSubtle, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }, errorText: { color: tokens.colors.danger, flex: 1, textAlign: "auto", writingDirection: "rtl" }, dismiss: { color: tokens.colors.danger, fontSize: 24, marginStart: 12 }, footer: { borderTopWidth: 1, borderTopColor: tokens.colors.border, paddingHorizontal: 18, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", backgroundColor: tokens.colors.surface }, version: { color: tokens.colors.muted, fontSize: 11, writingDirection: "ltr" }, bootErrorText: { color: tokens.colors.textPrimary, fontSize: 18, fontWeight: "800", textAlign: "center", writingDirection: "rtl", lineHeight: 28, paddingHorizontal: 24 }, lockErrorText: { color: tokens.colors.danger, textAlign: "center", writingDirection: "rtl", lineHeight: 22, paddingHorizontal: 24, marginTop: 12 }, retryButton: { minHeight: 48, marginTop: 20, paddingHorizontal: 24, justifyContent: "center", borderRadius: 12, backgroundColor: tokens.colors.primary }, retryText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 16 }, lockSignOutButton: { minHeight: 48, marginTop: 12, paddingHorizontal: 24, justifyContent: "center" }, lockSignOutText: { color: tokens.colors.muted, fontWeight: "700" } });
+const styles = StyleSheet.create({ app: { flex: 1, backgroundColor: tokens.colors.background }, brandRow: { alignItems: "flex-start", paddingHorizontal: tokens.space.lg, paddingTop: Platform.OS === "android" ? NativeStatusBar.currentHeight ?? 0 : tokens.space.sm }, brandLockup: { width: 220, height: 42 }, accountBar: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs, paddingHorizontal: tokens.space.lg }, headerButton: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: tokens.space.sm }, menuIcon: { color: tokens.colors.textPrimary, fontSize: tokens.typography.size.xl, fontWeight: "900" }, languageText: { color: tokens.colors.accentText, fontSize: tokens.typography.size.sm, fontWeight: "900" }, headerSpacer: { flex: 1 }, accountButton: { minHeight: 44, minWidth: 44, justifyContent: "center", paddingHorizontal: tokens.space.md }, accountText: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" }, center: { flex: 1, backgroundColor: tokens.colors.background, alignItems: "center", justifyContent: "center" }, errorBar: { backgroundColor: tokens.colors.dangerSubtle, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", alignItems: "center" }, errorText: { color: tokens.colors.danger, flex: 1, textAlign: "auto", writingDirection: "rtl" }, dismiss: { color: tokens.colors.danger, fontSize: 24, marginStart: 12 }, footer: { borderTopWidth: 1, borderTopColor: tokens.colors.border, paddingHorizontal: 18, paddingVertical: 10, flexDirection: "row", justifyContent: "space-between", backgroundColor: tokens.colors.surface }, version: { color: tokens.colors.muted, fontSize: 11, writingDirection: "ltr" }, bootErrorText: { color: tokens.colors.textPrimary, fontSize: 18, fontWeight: "800", textAlign: "center", writingDirection: "rtl", lineHeight: 28, paddingHorizontal: 24 }, lockErrorText: { color: tokens.colors.danger, textAlign: "center", writingDirection: "rtl", lineHeight: 22, paddingHorizontal: 24, marginTop: 12 }, retryButton: { minHeight: 48, marginTop: 20, paddingHorizontal: 24, justifyContent: "center", borderRadius: 12, backgroundColor: tokens.colors.primary }, retryText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 16 }, lockSignOutButton: { minHeight: 48, marginTop: 12, paddingHorizontal: 24, justifyContent: "center" }, lockSignOutText: { color: tokens.colors.muted, fontWeight: "700" } });
