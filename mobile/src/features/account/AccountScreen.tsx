@@ -176,10 +176,10 @@ export function AccountScreen({ email, onBack, onSignOut, signingOut, error }: {
 const styles = StyleSheet.create({
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: tokens.space.lg },
   title: { color: tokens.colors.textPrimary, fontSize: 24, fontWeight: "700" },
-  text: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "right" },
-  body: { color: tokens.colors.textSecondary, textAlign: "right", lineHeight: 24, marginBottom: tokens.space.md },
-  dangerTitle: { color: tokens.colors.danger, fontWeight: "700", textAlign: "right", marginBottom: tokens.space.md },
-  notice: { color: tokens.colors.textSecondary, textAlign: "right", lineHeight: 24, marginTop: tokens.space.md },
-  email: { color: tokens.colors.textSecondary, textAlign: "right", writingDirection: "ltr", marginBottom: tokens.space.md },
-  error: { color: tokens.colors.danger, textAlign: "right" },
+  text: { color: tokens.colors.textPrimary, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" },
+  body: { color: tokens.colors.textSecondary, textAlign: "auto", writingDirection: "rtl", lineHeight: 24, marginBottom: tokens.space.md },
+  dangerTitle: { color: tokens.colors.danger, fontWeight: "700", textAlign: "auto", writingDirection: "rtl", marginBottom: tokens.space.md },
+  notice: { color: tokens.colors.textSecondary, textAlign: "auto", writingDirection: "rtl", lineHeight: 24, marginTop: tokens.space.md },
+  email: { color: tokens.colors.textSecondary, textAlign: "left", writingDirection: "ltr", marginBottom: tokens.space.md },
+  error: { color: tokens.colors.danger, textAlign: "auto", writingDirection: "rtl" },
 });

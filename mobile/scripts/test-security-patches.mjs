@@ -17,12 +17,12 @@ const digest = () => forge.md.sha256.create().update('BASOUL synthetic security 
 test('official forge is semver-compatible with both Expo parents; no local crypto patch', () => {
   assert.equal(require('node-forge/package.json').version, '1.5.0');
   assert.equal(lock.packages['node_modules/node-forge'].version, '1.5.0');
-  assert.equal(lock.packages['node_modules/minimatch'].version, '11.0.8');
+  assert.equal(lock.packages['node_modules/minimatch'].version, '11.0.33');
   assert.equal(lock.packages['node_modules/expo/node_modules/@expo/cli'].dependencies['node-forge'], '^1.3.3');
   assert.equal(lock.packages['node_modules/@expo/code-signing-certificates'].dependencies['node-forge'], '^1.3.3');
   assert.equal(manifest.scripts.postinstall, undefined);
   assert.equal(manifest.overrides['node-forge'], '1.5.0');
-  assert.equal(manifest.overrides['minimatch@^10.2.6'], '11.0.8');
+  assert.equal(manifest.overrides['minimatch@^10.2.6'], '11.0.33');
   assert.equal(lock.packages['node_modules/zod'], undefined);
 });
 
