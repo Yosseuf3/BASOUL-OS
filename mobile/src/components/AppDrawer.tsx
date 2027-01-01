@@ -40,7 +40,7 @@ export function AppDrawer({ open, locale, current, organizationName, onClose, on
 
 const styles = StyleSheet.create({
   overlay: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0, zIndex: 50, flexDirection: "row" },
-  backdrop: { flex: 1, backgroundColor: "rgba(2,6,16,0.62)" },
+  backdrop: { flex: 1, backgroundColor: tokens.colors.background, opacity: 0.72 },
   panel: { width: 288, maxWidth: "84%", backgroundColor: tokens.colors.surface, borderStartWidth: 1, borderColor: tokens.colors.border, paddingHorizontal: tokens.space.md, paddingTop: tokens.space.lg, paddingBottom: tokens.space.md },
   panelHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44 },
   panelTitle: { color: tokens.colors.textPrimary, fontSize: 20, fontWeight: "900", textAlign: "auto" },
