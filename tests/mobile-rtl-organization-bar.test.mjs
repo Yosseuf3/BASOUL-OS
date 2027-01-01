@@ -82,8 +82,20 @@ test("mobile Arabic UI forces RTL without double-flipped rows", () => {
   }
 });
 
-test("dashboard logo blends into the screen background without a box", () => {
-  const dashboard = readFileSync(resolve(root, "mobile/src/features/dashboard/DashboardScreen.tsx"), "utf8");
-  assert.match(dashboard, /BASOUL_OS_Lockup\.png/);
-  assert.match(dashboard, /mixBlendMode: "lighten"/);
+test("dashboard and government logo use transparent lockup, no blend box on iOS", () => {
+  for (const file of ["mobile/src/features/dashboard/DashboardScreen.tsx", "mobile/src/features/government-transactions/GovernmentTransactionsScreen.tsx"]) {
+    const src = readFileSync(resolve(root, file), "utf8");
+    assert.match(src, /BASOUL_OS_Lockup_Transparent\.png/, file);
+    assert.doesNotMatch(src, /mixBlendMode/, `${file}: lighten blend is Android-only and boxes the logo on iOS`);
+  }
+});
+
+test("Arabic text alignment survives the forceRTL restart (no swapped right)", () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(resolve(dir, entry.name)) : [resolve(dir, entry.name)]);
+  for (const path of [resolve(root, "mobile/App.tsx"), ...walk(resolve(root, "mobile/src"))].filter((path) => /\.tsx?$/.test(path))) {
+    for (const line of readFileSync(path, "utf8").split("\n")) {
+      if (line.includes("input:")) continue; // TextInput does not mirror; physical right is correct
+      assert.doesNotMatch(line, /textAlign: "right"/, `${path}: RN swaps left/right under RTL, explicit right lands left after restart`);
+    }
+  }
 });

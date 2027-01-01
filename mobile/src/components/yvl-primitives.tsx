@@ -45,6 +45,6 @@ const styles = StyleSheet.create({
   badgeText: { fontSize: tokens.typography.size.xs, fontWeight: "700" },
   text_neutral: { color: tokens.colors.textSecondary }, text_accent: { color: tokens.colors.accentText },
   text_success: { color: tokens.colors.success }, text_warning: { color: tokens.colors.warning }, text_danger: { color: tokens.colors.danger },
-  feedbackTitle: { color: tokens.colors.textPrimary, fontSize: tokens.typography.size.lg, fontWeight: "700", textAlign: "right" },
-  feedbackDetail: { color: tokens.colors.textSecondary, fontSize: tokens.typography.size.sm, lineHeight: 22, textAlign: "right" },
+  feedbackTitle: { color: tokens.colors.textPrimary, fontSize: tokens.typography.size.lg, fontWeight: "700", textAlign: "auto", writingDirection: "rtl" },
+  feedbackDetail: { color: tokens.colors.textSecondary, fontSize: tokens.typography.size.sm, lineHeight: 22, textAlign: "auto", writingDirection: "rtl" },
 });
