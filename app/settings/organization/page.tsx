@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/components/i18n/language-provider";
-import { loadOrganizationProfileSettings, updateOrganizationProfileSettings } from "@/lib/organizations/settings";
+import { deleteOrganizationLogo, loadOrganizationProfileSettings, updateOrganizationProfileSettings, uploadOrganizationLogo } from "@/lib/organizations/settings";
 import "../../login/login.css";
 
 type GeographyCountry = { name: string; code: string; regions: string[] };
@@ -26,6 +26,9 @@ export default function OrganizationSettingsPage() {
   const [phone, setPhone] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [taxNumber, setTaxNumber] = useState("");
+  const [logoPath, setLogoPath] = useState<string | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [logoBusy, setLogoBusy] = useState(false);
   const [countries, setCountries] = useState<GeographyCountry[]>([]);
   const [cities, setCities] = useState<string[]>([]);
   const [geographyBusy, setGeographyBusy] = useState(true);
@@ -50,6 +53,8 @@ export default function OrganizationSettingsPage() {
         setPhone(settings.phone);
         setContactEmail(settings.contactEmail);
         setTaxNumber(settings.taxNumber);
+        setLogoPath(settings.logoPath);
+        setLogoUrl(settings.logoUrl);
       } catch (cause) {
         if (cause instanceof Error && cause.message === "ORGANIZATION_OWNER_REQUIRED") {
           setError(text("إعدادات المؤسسة متاحة لمالك المؤسسة فقط.", "Organization settings are available to the organization Owner only."));
@@ -112,6 +117,41 @@ export default function OrganizationSettingsPage() {
     setCities([]);
   }
 
+  async function changeLogo(file: File | undefined) {
+    if (!file || logoBusy || !organizationId) return;
+    setLogoBusy(true); setMessage(""); setError("");
+    try {
+      const uploaded = await uploadOrganizationLogo(organizationId, file);
+      setLogoUrl(uploaded.url || URL.createObjectURL(file));
+      setLogoPath(uploaded.path);
+      setMessage(text("تم رفع لوجو المنشأة بنجاح.", "Organization logo uploaded successfully."));
+    } catch (cause) {
+      const code = cause instanceof Error ? cause.message : "";
+      setError(code === "LOGO_TOO_LARGE"
+        ? text("حجم اللوجو أكبر من 2 ميجابايت.", "The logo is larger than 2 MB.")
+        : code === "LOGO_TYPE_UNSUPPORTED" || code === "LOGO_EMPTY"
+          ? text("نوع الملف غير مدعوم. اختر صورة PNG أو JPG أو WebP.", "Unsupported file type. Choose a PNG, JPG, or WebP image.")
+          : text("تعذر رفع اللوجو. تحقق من صلاحيات المالك وحاول مرة أخرى.", "Unable to upload the logo. Verify Owner access and try again."));
+    } finally {
+      setLogoBusy(false);
+    }
+  }
+
+  async function removeLogo() {
+    if (logoBusy || !organizationId) return;
+    setLogoBusy(true); setMessage(""); setError("");
+    try {
+      await deleteOrganizationLogo(organizationId, logoPath);
+      setLogoPath(null);
+      setLogoUrl(null);
+      setMessage(text("تم حذف لوجو المنشأة.", "Organization logo removed."));
+    } catch {
+      setError(text("تعذر حذف اللوجو. تحقق من صلاحيات المالك وحاول مرة أخرى.", "Unable to remove the logo. Verify Owner access and try again."));
+    } finally {
+      setLogoBusy(false);
+    }
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy || !organizationId) return;
@@ -138,6 +178,16 @@ export default function OrganizationSettingsPage() {
       {organizationId ? <form onSubmit={submit} className="basoul-password-form">
         <label><span>{text("اسم المؤسسة", "Organization name")}</span><input value={organizationName} readOnly /></label>
         <label><span>{text("المعرّف", "Slug")}</span><input value={organizationSlug} readOnly /></label>
+        <div className="basoul-organization-logo">
+          <span>{text("لوجو المنشأة", "Organization logo")}</span>
+          {logoUrl ? <img src={logoUrl} alt={text("لوجو المنشأة الحالي", "Current organization logo")} width={96} height={96} style={{ objectFit: "contain", borderRadius: 16, background: "rgba(255,255,255,0.06)", padding: 8 }} /> : <p>{text("لا يوجد لوجو بعد — يظهر أول حرف من اسم المنشأة في التطبيق.", "No logo yet — the app shows the first letter of the organization name.")}</p>}
+          <p>{text("PNG أو JPG أو WebP، حتى 2 ميجابايت. يُفضّل مربعاً بخلفية شفافة. يظهر اللوجو لأعضاء المنشأة فقط.", "PNG, JPG, or WebP, up to 2 MB. Square with a transparent background is best. Visible to organization members only.")}</p>
+          <label>
+            <span>{logoBusy ? text("جارٍ الرفع…", "Uploading…") : logoUrl ? text("استبدال اللوجو", "Replace logo") : text("رفع اللوجو", "Upload logo")}</span>
+            <input type="file" accept="image/png,image/jpeg,image/webp" disabled={logoBusy} onChange={(e) => { void changeLogo(e.target.files?.[0]); e.target.value = ""; }} />
+          </label>
+          {logoUrl ? <button type="button" className="basoul-secondary-button" disabled={logoBusy} onClick={() => void removeLogo()}>{text("حذف اللوجو", "Remove logo")}</button> : null}
+        </div>
         <label><span>{text("الاسم القانوني", "Legal name")}</span><input value={legalName} onChange={(e) => setLegalName(e.target.value)} /></label>
         <label><span>{text("الدولة", "Country")}</span><select required value={countryCode} onChange={(e) => changeCountry(e.target.value)} disabled={geographyBusy || countries.length === 0}>{geographyBusy ? <option value={countryCode}>{text("جارٍ تحميل الدول…", "Loading countries…")}</option> : null}{countries.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}</select></label>
         <label><span>{text("المنطقة / الولاية / المحافظة", "Region / state / province")}</span><select value={region} onChange={(e) => changeRegion(e.target.value)} disabled={!selectedCountry || regions.length === 0}><option value="">{regions.length === 0 ? text("لا يوجد تقسيم إداري مطلوب", "No administrative division required") : text("اختر المنطقة", "Select region")}</option>{regions.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>

@@ -47,10 +47,10 @@ test("drawer lists every real mobile section exactly once, bilingual", () => {
   }
 });
 
-test("organization monogram derives from the real name, no invented logo", () => {
+test("organization monogram derives from the real name as logo fallback", () => {
   const bar = loadModule("mobile/src/organizations/OrganizationBar.tsx", {
     react: { useState: (v) => [v, () => {}] },
-    "react-native": { View: "View", ScrollView: "ScrollView", Text: "Text", TouchableOpacity: "TouchableOpacity", StyleSheet: { create: (s) => s } },
+    "react-native": { View: "View", ScrollView: "ScrollView", Text: "Text", TouchableOpacity: "TouchableOpacity", Image: "Image", StyleSheet: { create: (s) => s } },
     "@basoul/yvl-adapter/native": { basoulYvlNative: { space: { lg: 20, sm: 8, xs: 4, md: 12, xl: 28 }, colors: { border: "#333", surface: "#111", textPrimary: "#fff", textSecondary: "#ccc", accentText: "#38B2F6", primary: "#2563EB" }, radius: { md: 10 } } },
     "../i18n/language": loadModule("mobile/src/i18n/language.ts"),
   });
@@ -59,7 +59,8 @@ test("organization monogram derives from the real name, no invented logo", () =>
   assert.equal(bar.organizationMonogram("  "), "؟");
   const src = read("mobile/src/organizations/OrganizationBar.tsx");
   assert.match(src, /fontSize: 19/); // prominent organization name
-  assert.doesNotMatch(src, /logo_url|Image/); // no logo field exists to render
+  assert.match(src, /selected\.logoUrl/); // real logo renders when present
+  assert.match(src, /organizationMonogram\(selected\.name\)/); // monogram fallback only
 });
 
 test("app header wires menu, language toggle and drawer to existing navigation", () => {
