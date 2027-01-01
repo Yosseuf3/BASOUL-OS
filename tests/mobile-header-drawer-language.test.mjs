@@ -74,4 +74,9 @@ test("app header wires menu, language toggle and drawer to existing navigation",
   assert.match(drawer, /MOBILE_SECTIONS\.map/);
   assert.match(drawer, /onNavigate\(section\.key\); onClose\(\)/);
   assert.doesNotMatch(app + drawer, /row-reverse/);
+  // Single coordinated top bar: controls side, centered lockup, account
+  // side, organization bar after it (owner visual note 2027-01-01).
+  assert.match(app, /styles\.topBar\}/);
+  assert.doesNotMatch(app, /brandRow|accountBar/);
+  assert.ok(app.indexOf("styles.topBar}") < app.indexOf("<OrganizationBar"), "top bar precedes organization bar");
 });

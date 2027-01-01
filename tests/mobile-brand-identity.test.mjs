@@ -129,7 +129,13 @@ test("global header leads with compact accessible original BASOUL OS lockup, org
   assert.match(app, /require\("\.\.\/brand\/basoul\/assets\/product-lockups\/BASOUL_OS_Lockup_Transparent\.png"\)/);
   assert.ok(app.indexOf("BASOUL_OS_Lockup_Transparent.png") < app.indexOf("<OrganizationBar"), "app logo precedes organization bar");
   assert.match(app, /accessibilityLabel="BASOUL OS"/);
-  assert.match(app, /brandLockup: \{ width: 220, height: 42 \}/);
+  assert.match(app, /brandLockup: \{ width: 140, height: 27 \}/);
+  // Owner 2027-01-01: one top bar — menu/language side, lockup centered,
+  // account side — with equal flex zones so centering holds in both locales.
+  assert.match(app, /styles\.topBar\}/);
+  assert.match(app, /topBarSide: \{ flex: 1,/);
+  assert.ok(app.indexOf("languageToggleLabel(locale)") < app.indexOf("BASOUL_OS_Lockup_Transparent.png"), "language/menu side precedes centered lockup");
+  assert.ok(app.indexOf("BASOUL_OS_Lockup_Transparent.png") < app.indexOf('setScreen("account")'), "centered lockup precedes account side");
   assert.equal(hash(resolve(root, "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")), "99f9674f7a389ca9a5d874d1bdd9fb071c382588c3b92dd621dbea0c468efedb"); // transparent derivative of approved lockup f6b54879…, artwork/colors unchanged
   assert.doesNotMatch(readFileSync(resolve(root, "mobile/src/features/dashboard/DashboardScreen.tsx"), "utf8"), /BASOUL_OS_Lockup_Transparent/, "dashboard does not repeat the lockup");
 });
