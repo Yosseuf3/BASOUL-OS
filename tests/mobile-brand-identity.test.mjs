@@ -82,13 +82,13 @@ test("approved action and accent-text pairings preserve readable contrast", () =
   assert.ok(contrast(colors.accentText, colors.surface) >= 4.5);
 });
 
-test("login renders accessible original BASOUL logo without replacing artwork", () => {
+test("login renders accessible approved transparent BASOUL OS lockup without a boxed backdrop", () => {
   const tree = load("mobile/src/features/auth/LoginScreen.tsx").LoginScreen();
   const images = nodes(tree).filter((node) => node.type === "Image");
   assert.equal(images.length, 1);
-  assert.equal(images[0].props.source.path, resolve(root, "brand/basoul/assets/primary-logo/BASOUL_Primary_Logo_Master.png"));
-  assert.equal(hash(images[0].props.source.path), "3643eb9645d50164eeac39e463b887119f4bc1a5ffc77f54d90f5cf9a10de486");
-  assert.equal(images[0].props.accessibilityLabel, "BASOUL");
+  assert.equal(images[0].props.source.path, resolve(root, "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png"));
+  assert.equal(hash(images[0].props.source.path), "99f9674f7a389ca9a5d874d1bdd9fb071c382588c3b92dd621dbea0c468efedb");
+  assert.equal(images[0].props.accessibilityLabel, "BASOUL OS");
   assert.equal(images[0].props.resizeMode, "contain");
   assert.equal(images[0].props.accessible, true);
 });
@@ -141,12 +141,12 @@ test("launcher resolves to the pinned approved artwork and protected Android ide
   assert.ok(appConfig.expo.android.versionCode >= 37, "versionCode must exceed published Play versionCode 36");
 });
 
-test("footer renders version from configuration, not a stale release literal", () => {
+test("footer renders version and build number from configuration, not a stale release literal", () => {
   for (const version of [appConfig.expo.version, "9.8.7"]) {
     const config = { ...appConfig, expo: { ...appConfig.expo, version } };
     const tree = load("mobile/App.tsx", { states: [{ user: { id: "test" } }, false], config }).default();
     const texts = nodes(tree).filter((node) => node.type === "Text").map((node) => [].concat(node.props.children).join(""));
-    assert.ok(texts.includes(`v${version}`));
+    assert.ok(texts.includes(`v${version} (${appConfig.expo.android.versionCode})`), `footer texts: ${texts.join(" | ")}`);
     assert.ok(!texts.some((text) => text.includes("v3.0.2")));
   }
   // Ensure active branding cannot import a legacy logo anywhere in Mobile.

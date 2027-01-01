@@ -2,6 +2,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Screen } from "../../components/Screen";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { Notification } from "../../types/domain";
+import { formatRiyadhDate } from "../../dates/riyadh";
 
 export function NotificationsScreen({ notifications, onBack, onRead }: { notifications: Notification[]; onBack: () => void; onRead: (id: string) => void }) {
   return (
@@ -10,7 +11,7 @@ export function NotificationsScreen({ notifications, onBack, onRead }: { notific
       <Text style={styles.summary}>{notifications.filter((item) => !item.is_read).length} غير مقروء</Text>
       {notifications.length === 0 ? <Text style={styles.empty}>لا توجد إشعارات حاليًا.</Text> : notifications.map((item) => (
         <TouchableOpacity key={item.id} style={[styles.card, !item.is_read && styles.unread]} onPress={() => !item.is_read && onRead(item.id)}>
-          <View style={styles.cardTop}><Text style={styles.priority}>{item.priority === "high" ? "عاجل" : item.priority === "medium" ? "مهم" : "معلومة"}</Text><Text style={styles.date}>{new Intl.DateTimeFormat("ar-SA", { month: "short", day: "numeric" }).format(new Date(item.created_at))}</Text></View>
+          <View style={styles.cardTop}><Text style={styles.priority}>{item.priority === "high" ? "عاجل" : item.priority === "medium" ? "مهم" : "معلومة"}</Text><Text style={styles.date}>{formatRiyadhDate(item.created_at)}</Text></View>
           <Text style={styles.name}>{item.title}</Text>
           {item.message ? <Text style={styles.message}>{item.message}</Text> : null}
           {!item.is_read ? <Text style={styles.hint}>اضغط لتحديده كمقروء</Text> : null}
