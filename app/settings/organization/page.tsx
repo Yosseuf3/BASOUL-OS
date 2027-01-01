@@ -180,7 +180,7 @@ export default function OrganizationSettingsPage() {
         <label><span>{text("المعرّف", "Slug")}</span><input value={organizationSlug} readOnly /></label>
         <div className="basoul-organization-logo">
           <span>{text("لوجو المنشأة", "Organization logo")}</span>
-          {logoUrl ? <img src={logoUrl} alt={text("لوجو المنشأة الحالي", "Current organization logo")} width={96} height={96} style={{ objectFit: "contain", borderRadius: 16, background: "rgba(255,255,255,0.06)", padding: 8 }} /> : <p>{text("لا يوجد لوجو بعد — يظهر أول حرف من اسم المنشأة في التطبيق.", "No logo yet — the app shows the first letter of the organization name.")}</p>}
+          {logoUrl ? <img src={logoUrl} alt={text("لوجو المنشأة الحالي", "Current organization logo")} width={96} height={96} /> : <p>{text("لا يوجد لوجو بعد — يظهر أول حرف من اسم المنشأة في التطبيق.", "No logo yet — the app shows the first letter of the organization name.")}</p>}
           <p>{text("PNG أو JPG أو WebP، حتى 2 ميجابايت. يُفضّل مربعاً بخلفية شفافة. يظهر اللوجو لأعضاء المنشأة فقط.", "PNG, JPG, or WebP, up to 2 MB. Square with a transparent background is best. Visible to organization members only.")}</p>
           <label>
             <span>{logoBusy ? text("جارٍ الرفع…", "Uploading…") : logoUrl ? text("استبدال اللوجو", "Replace logo") : text("رفع اللوجو", "Upload logo")}</span>
