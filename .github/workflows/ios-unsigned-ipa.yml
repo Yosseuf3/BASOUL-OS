@@ -1,0 +1,74 @@
+name: iOS unsigned IPA (AresSign)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+      - name: Pull production env from EAS
+        working-directory: mobile
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::EXPO_TOKEN secret missing; cannot pull EAS production env"; exit 1; fi
+          npx eas-cli@latest env:pull --environment production --non-interactive
+          grep -q '^EXPO_PUBLIC_SUPABASE_URL=' .env.local
+          grep -q '^EXPO_PUBLIC_SUPABASE_ANON_KEY=' .env.local
+          echo "EAS production env pulled (names verified, values not printed)"
+      - name: Expo prebuild iOS
+        working-directory: mobile
+        run: npx expo prebuild --platform ios --clean --no-install
+      - name: Pod install
+        working-directory: mobile/ios
+        run: pod install
+      - name: Archive unsigned (iphoneos arm64)
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(xcodebuild -workspace "$WS" -list -json | python3 -c "import sys,json; s=json.load(sys.stdin)['workspace']['schemes']; print([x for x in s if x!='Pods'][0])")
+          echo "Workspace: $WS  Scheme: $SCHEME"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/App.xcarchive" archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+      - name: Package IPA and verify
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          APP=$(find build/App.xcarchive/Products/Applications -maxdepth 1 -name '*.app' | head -1)
+          test -n "$APP"
+          BIN=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")
+          BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          echo "Bundle ID: $BID"
+          file "$APP/$BIN"
+          file "$APP/$BIN" | grep -q arm64
+          test "$BID" = "com.yosseufradwan.os"
+          rm -rf Payload "BASOUL-OS-unsigned.ipa"
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry "BASOUL-OS-unsigned.ipa" Payload
+          ls -lh "BASOUL-OS-unsigned.ipa"
+          unzip -l "BASOUL-OS-unsigned.ipa" | head -20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basoul-os-unsigned-ipa
+          path: mobile/BASOUL-OS-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
