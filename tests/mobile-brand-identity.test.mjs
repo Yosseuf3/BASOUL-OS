@@ -119,16 +119,17 @@ for (const [platform, behavior] of [["android", "height"], ["ios", "padding"]]) 
   });
 }
 
-test("authenticated dashboard renders compact accessible original BASOUL OS lockup", () => {
-  const tree = load("mobile/src/features/dashboard/DashboardScreen.tsx").DashboardScreen({ data: { projects: [], drawings: [], reviews: [] }, onNavigate() {}, onRefresh() {}, refreshing: false });
-  const image = nodes(tree).find((node) => node.type === "Image");
-  assert.ok(image);
-  assert.equal(image.props.source.path, resolve(root, "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png"));
-  assert.equal(hash(image.props.source.path), "99f9674f7a389ca9a5d874d1bdd9fb071c382588c3b92dd621dbea0c468efedb"); // transparent derivative of approved lockup f6b54879…, artwork/colors unchanged
-  assert.equal(image.props.accessibilityLabel, "BASOUL OS");
-  assert.equal(image.props.resizeMode, "contain");
-  assert.equal(image.props.accessible, true);
-  assert.ok(image.props.style.width <= 220 && image.props.style.height <= 48);
+test("global header leads with compact accessible original BASOUL OS lockup, organization after it", () => {
+  // Owner order 2027-01-01: app logo first at the top of the page, then the
+  // organization. The lockup moved from DashboardScreen into the global
+  // header in App.tsx; artwork and hash are unchanged.
+  const app = readFileSync(resolve(root, "mobile/App.tsx"), "utf8");
+  assert.match(app, /require\("\.\.\/brand\/basoul\/assets\/product-lockups\/BASOUL_OS_Lockup_Transparent\.png"\)/);
+  assert.ok(app.indexOf("BASOUL_OS_Lockup_Transparent.png") < app.indexOf("<OrganizationBar"), "app logo precedes organization bar");
+  assert.match(app, /accessibilityLabel="BASOUL OS"/);
+  assert.match(app, /brandLockup: \{ width: 220, height: 42 \}/);
+  assert.equal(hash(resolve(root, "brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")), "99f9674f7a389ca9a5d874d1bdd9fb071c382588c3b92dd621dbea0c468efedb"); // transparent derivative of approved lockup f6b54879…, artwork/colors unchanged
+  assert.doesNotMatch(readFileSync(resolve(root, "mobile/src/features/dashboard/DashboardScreen.tsx"), "utf8"), /BASOUL_OS_Lockup_Transparent/, "dashboard does not repeat the lockup");
 });
 
 test("launcher resolves to the pinned approved artwork and protected Android identity", () => {
