@@ -1,4 +1,4 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Screen } from "../../components/Screen";
 import { buildExecutiveSnapshot } from "../../decision/executive";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
@@ -10,7 +10,7 @@ export function DashboardScreen({ data, onNavigate, onRefresh, refreshing }: { d
   const snapshot = buildExecutiveSnapshot(data);
   const healthDelta = snapshot.overdueTasks === 0 ? "+6" : `-${Math.min(24, snapshot.overdueTasks * 8)}`;
   return <Screen>
-    <View style={styles.headerRow}><View style={{ flex: 1, marginEnd: tokens.space.md }}>{/* Transparent-background derivative of the approved lockup (artwork/colors unchanged, near-black backdrop removed): blend lighten is Android-only and left a box on iOS. */}<View style={{ alignSelf: "flex-start" }}><Image source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")} style={{ width: 220, height: 42 }} resizeMode="contain" accessible accessibilityLabel="BASOUL OS" /></View><Text style={styles.title}>مركز القيادة</Text></View><TouchableOpacity onPress={onRefresh} style={styles.refresh}><Text style={styles.refreshText}>{refreshing ? "…" : "تحديث"}</Text></TouchableOpacity></View>
+    <View style={styles.headerRow}><View style={{ flex: 1, marginEnd: tokens.space.md }}>{/* Transparent-background derivative of the approved lockup (artwork/colors unchanged, near-black backdrop removed): blend lighten is Android-only and left a box on iOS. */}{/* App lockup now leads the global header in App.tsx, above the organization bar; not repeated here. */}<Text style={styles.title}>مركز القيادة</Text></View><TouchableOpacity onPress={onRefresh} style={styles.refresh}><Text style={styles.refreshText}>{refreshing ? "…" : "تحديث"}</Text></TouchableOpacity></View>
 
     <TouchableOpacity style={styles.search} onPress={() => onNavigate("search")}><Text style={styles.searchText}>بحث شامل في مساحة العمل</Text><Text style={styles.searchIcon}>⌕</Text></TouchableOpacity>
 
