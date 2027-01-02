@@ -53,6 +53,7 @@ test("organization monogram derives from the real name as logo fallback", () => 
     "react-native": { View: "View", ScrollView: "ScrollView", Text: "Text", TouchableOpacity: "TouchableOpacity", Image: "Image", StyleSheet: { create: (s) => s } },
     "@basoul/yvl-adapter/native": { basoulYvlNative: { space: { lg: 20, sm: 8, xs: 4, md: 12, xl: 28 }, colors: { border: "#333", surface: "#111", textPrimary: "#fff", textSecondary: "#ccc", accentText: "#38B2F6", primary: "#2563EB" }, radius: { md: 10 } } },
     "../i18n/language": loadModule("mobile/src/i18n/language.ts"),
+    "../i18n/LocalizedText": { Text: "Text" },
   });
   assert.equal(bar.organizationMonogram("شركة أركان"), "ش");
   assert.equal(bar.organizationMonogram("basoul os"), "B");

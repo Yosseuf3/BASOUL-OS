@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Text } from "../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { localizedText, type MobileLocale } from "../i18n/language";
 import type { OrganizationSnapshot } from "./context";

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Image, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Image, StyleSheet, View } from "react-native";
+import { Text } from "../../i18n/LocalizedText";
 import * as DocumentPicker from "expo-document-picker";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";

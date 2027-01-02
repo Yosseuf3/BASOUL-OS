@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  Alert, Linking, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View,
+  Alert, Linking, ScrollView, StyleSheet, TouchableOpacity, View,
 } from "react-native";
+import { Text, TextInput } from "../../i18n/LocalizedText";
 import * as DocumentPicker from "expo-document-picker";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";

@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Text } from "../../i18n/LocalizedText";
 import { runExecutiveKernel } from "../../executive/executiveKernel";
 import type { SignalSeverity } from "../../executive/types";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";

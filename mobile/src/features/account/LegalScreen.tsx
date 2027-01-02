@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ActivityIndicator, Linking, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Linking, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Text } from "../../i18n/LocalizedText";
 import { WebView, type WebViewNavigation } from "react-native-webview";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { localizedText, type MobileLocale } from "../../i18n/language";

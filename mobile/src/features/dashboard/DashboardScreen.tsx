@@ -1,4 +1,5 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { Text } from "../../i18n/LocalizedText";
 import { Screen } from "../../components/Screen";
 import { buildExecutiveSnapshot } from "../../decision/executive";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
