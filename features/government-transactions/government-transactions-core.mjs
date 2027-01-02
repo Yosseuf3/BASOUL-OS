@@ -365,3 +365,32 @@ export function parseTransactionCsv(text, { existingKeys = new Set() } = {}) {
 export function transactionKey(transaction) {
   return `${transaction.authority}:${transaction.request_number}`;
 }
+
+/**
+ * Serialize transactions to CSV with the same Arabic headers
+ * parseTransactionCsv accepts, so an export round-trips through the
+ * importer (mobile share sheet / web paste). Labels, not raw codes,
+ * matching what the owner reads on both surfaces.
+ */
+export function transactionsToCsv(transactions) {
+  const escapeCell = (value) => {
+    const text = String(value ?? "");
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  const header = ["النوع", "رقم الطلب", "الجهة", "اسم المالك", "الحالة", "تاريخ المهلة", "تاريخ الاستلام", "رابط بلدي", "ملاحظات"];
+  const lines = [header.join(",")];
+  for (const transaction of transactions ?? []) {
+    lines.push([
+      TRANSACTION_TYPE_LABELS[transaction.type] ?? transaction.type ?? "",
+      transaction.request_number ?? "",
+      TRANSACTION_AUTHORITY_LABELS[transaction.authority] ?? transaction.authority ?? "",
+      transaction.owner_name ?? "",
+      TRANSACTION_STATUS_LABELS[transaction.status] ?? transaction.status ?? "",
+      transaction.deadline_at ?? "",
+      transaction.received_date ?? "",
+      transaction.external_url ?? "",
+      transaction.notes ?? "",
+    ].map(escapeCell).join(","));
+  }
+  return `\uFEFF${lines.join("\r\n")}\r\n`;
+}
