@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Image, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";
@@ -13,6 +13,7 @@ import {
 } from "../../services/governmentTransactions";
 import { BaladyWebViewScreen } from "./BaladyWebViewScreen";
 import { syncDeadlineReminders } from "../../services/pushNotifications";
+import { GovernmentCsvImportPanel, GovernmentTransactionEditor } from "./GovernmentTransactionEditor";
 import { loadBaladySyncState, saveBaladySyncState } from "./baladySyncPersistence";
 // Shared pure cores with the web app (Metro watches the repository root):
 // same labels, status mapping, matching and review gate as PR 253/254.
@@ -25,6 +26,7 @@ import {
   deadlineLabel,
   deadlineState,
   filterTransactions,
+  transactionsToCsv,
   type GovernmentTransaction,
 } from "../../../../features/government-transactions/government-transactions-core.mjs";
 import type {
@@ -36,7 +38,7 @@ import type {
 import type { BaladyAssistantRow } from "../../../../features/government-transactions/balady-assistant-core.mjs";
 import { buildBaladyMobileReview } from "../../../../features/government-transactions/balady-mobile-core.mjs";
 
-type Mode = "list" | "balady" | "review";
+type Mode = "list" | "balady" | "review" | "editor";
 
 const KIND_LABELS: Record<BaladySyncReviewItem["kind"], string> = {
   changed: "تغيّرت",
@@ -76,6 +78,9 @@ export function GovernmentTransactionsScreen({
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [mineOnly, setMineOnly] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  // Manual create/edit + CSV (full web parity): null editing = new transaction.
+  const [editing, setEditing] = useState<GovernmentTransaction | null>(null);
+  const [csvOpen, setCsvOpen] = useState(false);
   const visibleTransactions = filterTransactions(transactions, {
     query, status: statusFilter, mineOnly, currentUserId: context.userId,
   });
@@ -206,6 +211,35 @@ export function GovernmentTransactionsScreen({
     } finally {
       setSaving(false);
     }
+  }
+
+  async function exportCsv() {
+    try {
+      await Share.share({
+        title: "المعاملات الحكومية CSV",
+        message: transactionsToCsv(visibleTransactions),
+      });
+    } catch {
+      setError("تعذر مشاركة ملف CSV.");
+    }
+  }
+
+  if (mode === "editor") {
+    return (
+      <Screen>
+        <GovernmentTransactionEditor
+          context={context}
+          transaction={editing}
+          onCancel={() => setMode("list")}
+          onDone={(doneNotice) => {
+            setNotice(doneNotice);
+            setEditing(null);
+            setMode("list");
+            void load();
+          }}
+        />
+      </Screen>
+    );
   }
 
   if (mode === "balady") {
@@ -413,6 +447,42 @@ export function GovernmentTransactionsScreen({
             يفتح بلدي داخل التطبيق لتسجّل دخولك بنفسك، ثم تقرأ حالات طلباتك بضغطة صريحة
             وتراجع «ما تغيّر» قبل أي حفظ.
           </Text>
+          {canUpdate ? (
+            <YvlButton
+              onPress={() => { setEditing(null); setMode("editor"); }}
+              accessibilityLabel="معاملة جديدة يدوياً"
+              style={styles.primaryButton}
+            >
+              <Text style={styles.primaryText}>معاملة جديدة</Text>
+            </YvlButton>
+          ) : null}
+          <View style={styles.decisionRow}>
+            <YvlButton
+              tone="neutral"
+              onPress={() => setCsvOpen((open) => !open)}
+              accessibilityLabel="استيراد CSV"
+              accessibilityState={{ expanded: csvOpen }}
+              style={styles.decisionButton}
+            >
+              <Text style={styles.decisionText}>استيراد CSV</Text>
+            </YvlButton>
+            <YvlButton
+              tone="neutral"
+              onPress={() => void exportCsv()}
+              disabled={visibleTransactions.length === 0}
+              accessibilityLabel="تصدير المعاملات المعروضة CSV"
+              style={styles.decisionButton}
+            >
+              <Text style={styles.decisionText}>تصدير CSV ({visibleTransactions.length})</Text>
+            </YvlButton>
+          </View>
+          {csvOpen ? (
+            <GovernmentCsvImportPanel
+              context={context}
+              transactions={transactions}
+              onImported={(importNotice) => { setNotice(importNotice); void load(); }}
+            />
+          ) : null}
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitleInline}>معاملاتك</Text>
             <TouchableOpacity
@@ -509,6 +579,15 @@ export function GovernmentTransactionsScreen({
                     <Text style={styles.body}>آخر حركة: {transaction.last_movement_text ?? "غير مقروءة"}{transaction.last_movement_at ? ` (${transaction.last_movement_at})` : ""}</Text>
                     <Text style={styles.body}>المهلة: {transaction.deadline_at ?? "بلا مهلة"}</Text>
                     {transaction.notes ? <Text style={styles.body}>ملاحظات: {transaction.notes}</Text> : null}
+                    <YvlButton
+                      tone="neutral"
+                      onPress={() => { setEditing(transaction); setMode("editor"); }}
+                      accessibilityLabel={`تعديل المعاملة ${transaction.request_number} والمرفقات`}
+                    >
+                      <Text style={styles.decisionText}>
+                        {canUpdate ? "تعديل المعاملة والمرفقات" : "عرض المعاملة والمرفقات"}
+                      </Text>
+                    </YvlButton>
                   </View>
                 ) : null}
               </YvlCard>
