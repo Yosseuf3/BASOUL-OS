@@ -1,133 +1,125 @@
-// Pure insights core: derives every figure from real records only.
-// Empty input yields zeroes and hasData=false (no-data state).
+// Shared insights aggregation for web + mobile (display phase 2027-01-02).
+// Pure functions over rows the surfaces already load: every number shown
+// is counted from real records, empty inputs yield zeros/empty series so
+// the UI can say "no data yet" instead of inventing values. No chart
+// library: surfaces render these series as lightweight bars/segments.
 
-export const PROJECT_STATUSES = ["planned", "active", "on_hold", "completed", "cancelled"];
-export const TASK_STATUSES = ["todo", "in_progress", "done"];
-export const NOTIFICATION_PRIORITIES = ["low", "normal", "high", "critical"];
-export const GOVERNMENT_STATUSES = [
-  "draft", "submitted", "under_review", "awaiting_documents", "approved",
-  "rejected", "completed", "expired", "cancelled",
-];
-export const CLOSED_GOVERNMENT_STATUSES = ["approved", "rejected", "completed", "expired", "cancelled"];
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-const list = (value) => (Array.isArray(value) ? value : []);
-const dayOf = (value) => (typeof value === "string" && value.length >= 10 ? value.slice(0, 10) : null);
-const round2 = (value) => Math.round(value * 100) / 100;
-
-function countBy(items, keys, pick) {
-  const counts = Object.fromEntries(keys.map((key) => [key, 0]));
-  for (const item of items) {
-    const key = pick(item);
-    if (Object.prototype.hasOwnProperty.call(counts, key)) counts[key] += 1;
+function distribution(rows, keyOf, order) {
+  const counts = new Map(order.map((key) => [key, 0]));
+  for (const row of rows ?? []) {
+    const key = keyOf(row);
+    if (counts.has(key)) counts.set(key, counts.get(key) + 1);
   }
-  return counts;
+  const total = [...counts.values()].reduce((sum, value) => sum + value, 0);
+  return order.map((key) => ({
+    key,
+    count: counts.get(key),
+    share: total ? counts.get(key) / total : 0,
+  }));
 }
 
-function addDays(day, amount) {
-  const date = new Date(day + "T00:00:00Z");
-  date.setUTCDate(date.getUTCDate() + amount);
-  return date.toISOString().slice(0, 10);
+function parseDate(value) {
+  if (!value) return null;
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? null : time;
 }
 
-export function buildInsights(input = {}) {
-  const now = input.now instanceof Date ? input.now : new Date(input.now ?? Date.now());
-  const today = now.toISOString().slice(0, 10);
-  const weekAhead = addDays(today, 7);
-  const projects = list(input.projects);
-  const tasks = list(input.tasks);
-  const notifications = list(input.notifications);
-  const governmentTransactions = list(input.governmentTransactions);
-  const financeEntries = list(input.financeEntries);
-  const baseCurrency = input.baseCurrency || "SAR";
+export const PROJECT_STATUSES = ["Planning", "Active", "On Hold", "Completed"];
+export const TASK_STATUSES = ["To Do", "In Progress", "Review", "Done"];
+export const NOTIFICATION_PRIORITIES = ["high", "medium", "info"];
 
-  const progressTotal = projects.reduce((sum, project) => {
-    const value = Number(project?.progress);
-    return sum + (Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0);
-  }, 0);
-
-  let overdueTasks = 0;
-  let dueWithin7Days = 0;
-  for (const task of tasks) {
-    if (task?.status === "done") continue;
-    const due = dayOf(task?.dueDate);
-    if (!due) continue;
-    if (due < today) overdueTasks += 1;
-    else if (due <= weekAhead) dueWithin7Days += 1;
-  }
-
-  const unread = notifications.filter((item) => !item?.isRead);
-
-  let governmentOverdue = 0;
-  let governmentNearDeadline = 0;
-  let governmentNoDeadline = 0;
-  for (const transaction of governmentTransactions) {
-    if (CLOSED_GOVERNMENT_STATUSES.includes(transaction?.status)) continue;
-    const deadline = dayOf(transaction?.deadlineAt);
-    if (!deadline) governmentNoDeadline += 1;
-    else if (deadline < today) governmentOverdue += 1;
-    else if (deadline <= weekAhead) governmentNearDeadline += 1;
-  }
-
-  const months = [];
-  for (let offset = 5; offset >= 0; offset -= 1) {
-    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - offset, 1));
-    months.push({ key: date.toISOString().slice(0, 7), income: 0, expenses: 0, net: 0 });
-  }
-  const monthByKey = new Map(months.map((month) => [month.key, month]));
-  let financeHasData = false;
-  for (const entry of financeEntries) {
-    if (entry?.status !== "paid" || entry?.currency !== baseCurrency) continue;
-    const when = dayOf(entry.paidAt) ?? dayOf(entry.date) ?? dayOf(entry.createdAt);
-    const month = when ? monthByKey.get(when.slice(0, 7)) : undefined;
-    const amount = Number(entry.amount);
-    if (!month || !Number.isFinite(amount)) continue;
-    financeHasData = true;
-    if (entry.type === "income") month.income = round2(month.income + amount);
-    else if (entry.type === "expense") month.expenses = round2(month.expenses + amount);
-  }
-  for (const month of months) month.net = round2(month.income - month.expenses);
-  const totalIncome = round2(months.reduce((sum, month) => sum + month.income, 0));
-  const totalExpenses = round2(months.reduce((sum, month) => sum + month.expenses, 0));
-
-  const hasData = projects.length + tasks.length + notifications.length +
-    governmentTransactions.length + financeEntries.length > 0;
-
+export function projectInsights(projects) {
+  const rows = projects ?? [];
+  const withProgress = rows.filter((row) => Number.isFinite(Number(row.progress)));
   return {
-    hasData,
-    projects: {
-      total: projects.length,
-      byStatus: countBy(projects, PROJECT_STATUSES, (item) => item?.status),
-      averageProgress: projects.length ? round2(progressTotal / projects.length) : 0,
-      hasData: projects.length > 0,
-    },
-    tasks: {
-      total: tasks.length,
-      byStatus: countBy(tasks, TASK_STATUSES, (item) => item?.status),
-      overdue: overdueTasks,
-      dueWithin7Days,
-      hasData: tasks.length > 0,
-    },
-    notifications: {
-      total: notifications.length,
-      unread: unread.length,
-      unreadByPriority: countBy(unread, NOTIFICATION_PRIORITIES, (item) => item?.priority),
-      hasData: notifications.length > 0,
-    },
-    government: {
-      total: governmentTransactions.length,
-      byStatus: countBy(governmentTransactions, GOVERNMENT_STATUSES, (item) => item?.status),
-      overdue: governmentOverdue,
-      nearDeadline: governmentNearDeadline,
-      noDeadline: governmentNoDeadline,
-      hasData: governmentTransactions.length > 0,
-    },
-    finance: {
-      currency: baseCurrency,
-      months,
-      totalIncome,
-      totalExpenses,
-      net: round2(totalIncome - totalExpenses),
-      hasData: financeHasData,
-    },
+    total: rows.length,
+    byStatus: distribution(rows, (row) => row.status, PROJECT_STATUSES),
+    averageProgress: withProgress.length
+      ? Math.round(withProgress.reduce((sum, row) => sum + Math.max(0, Math.min(100, Number(row.progress))), 0) / withProgress.length)
+      : null,
   };
+}
+
+export function taskInsights(tasks, now = Date.now()) {
+  const rows = tasks ?? [];
+  const open = rows.filter((row) => row.status !== "Done");
+  let overdue = 0;
+  let dueNext7Days = 0;
+  for (const row of open) {
+    const due = parseDate(row.due_date);
+    if (due === null) continue;
+    if (due < now) overdue += 1;
+    else if (due <= now + 7 * DAY_MS) dueNext7Days += 1;
+  }
+  return {
+    total: rows.length,
+    open: open.length,
+    byStatus: distribution(rows, (row) => row.status, TASK_STATUSES),
+    completionShare: rows.length ? rows.filter((row) => row.status === "Done").length / rows.length : 0,
+    overdue,
+    dueNext7Days,
+  };
+}
+
+export function notificationInsights(notifications) {
+  const rows = notifications ?? [];
+  const unread = rows.filter((row) => !row.is_read);
+  return {
+    total: rows.length,
+    unread: unread.length,
+    unreadByPriority: distribution(unread, (row) => row.priority, NOTIFICATION_PRIORITIES),
+  };
+}
+
+// Government transactions: caller passes the nine status keys in pipeline
+// order; deadlines counted only for rows not in a closed status.
+export function governmentInsights(transactions, statusOrder, closedStatuses, now = Date.now()) {
+  const rows = transactions ?? [];
+  const closed = new Set(closedStatuses ?? []);
+  let overdueDeadlines = 0;
+  let deadlinesNext7Days = 0;
+  let withoutDeadline = 0;
+  for (const row of rows) {
+    if (closed.has(row.status)) continue;
+    const due = parseDate(row.deadline_at);
+    if (due === null) { withoutDeadline += 1; continue; }
+    if (due < now) overdueDeadlines += 1;
+    else if (due <= now + 7 * DAY_MS) deadlinesNext7Days += 1;
+  }
+  return {
+    total: rows.length,
+    byStatus: distribution(rows, (row) => row.status, statusOrder ?? []),
+    overdueDeadlines,
+    deadlinesNext7Days,
+    withoutDeadline,
+  };
+}
+
+// Finance monthly series from raw rows (primary currency only, paid rows),
+// matching financeSummary semantics without depending on it.
+export function financeMonthlyInsights(items, months = 6, now = new Date()) {
+  const rows = items ?? [];
+  const currencyCounts = new Map();
+  for (const row of rows) currencyCounts.set(row.currency ?? "SAR", (currencyCounts.get(row.currency ?? "SAR") ?? 0) + 1);
+  const primaryCurrency = [...currencyCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "SAR";
+  const series = [];
+  for (let offset = months - 1; offset >= 0; offset -= 1) {
+    const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+    series.push({ year: date.getFullYear(), month: date.getMonth(), income: 0, expense: 0 });
+  }
+  for (const row of rows) {
+    if ((row.currency ?? "SAR") !== primaryCurrency || row.status !== "Paid") continue;
+    const time = parseDate(row.transaction_date);
+    if (time === null) continue;
+    const date = new Date(time);
+    const bucket = series.find((entry) => entry.year === date.getFullYear() && entry.month === date.getMonth());
+    if (!bucket) continue;
+    const amount = Math.abs(Number(row.amount) || 0);
+    if (row.type === "Income") bucket.income += amount;
+    else if (row.type === "Expense") bucket.expense += amount;
+  }
+  const max = Math.max(0, ...series.flatMap((entry) => [entry.income, entry.expense]));
+  return { primaryCurrency, monthly: series, maxMonthly: max, hasData: max > 0 };
 }
