@@ -98,7 +98,7 @@ test("push server: own tokens only, RLS, no service-role secret", () => {
   assert.ok(route.includes('.eq("user_id", auth.user.id)'));
   assert.ok(!route.includes("SERVICE_ROLE"));
   const sender = read("lib/push/expo-push-sender.ts");
-  assert.ok(sender.includes("https://exp.host/--/api/v2/push/send"));
+  assert.match(sender, /fetchImpl\("https:\/\/exp\.host\/--\/api\/v2\/push\/send"/);
   assert.ok(!sender.includes("SERVICE_ROLE"));
   const migration = read("supabase/migrations/20270102130000_push_tokens.sql");
   for (const marker of [
