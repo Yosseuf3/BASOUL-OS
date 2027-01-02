@@ -441,13 +441,13 @@ export function GovernmentTransactionsScreen({
               <TouchableOpacity
                 key={status}
                 accessibilityRole="button"
-                accessibilityLabel={status === "all" ? "كل الحالات" : TRANSACTION_STATUS_LABELS[status]}
+                accessibilityLabel={status === "all" ? "كل الحالات" : TRANSACTION_STATUS_LABELS[status as keyof typeof TRANSACTION_STATUS_LABELS]}
                 accessibilityState={{ selected: statusFilter === status }}
                 onPress={() => setStatusFilter(status)}
                 style={[styles.chip, statusFilter === status && styles.chipActive]}
               >
                 <Text style={styles.chipText}>
-                  {status === "all" ? "الكل" : TRANSACTION_STATUS_LABELS[status]}
+                  {status === "all" ? "الكل" : TRANSACTION_STATUS_LABELS[status as keyof typeof TRANSACTION_STATUS_LABELS]}
                 </Text>
               </TouchableOpacity>
             ))}
