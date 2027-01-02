@@ -1,0 +1,35 @@
+/* Approved direction A + finance area B (2027-01-02): executive rings,
+   identity colors only, logical properties so RTL/LTR both read naturally. */
+.bx-insights{display:grid;gap:18px}
+.bx-insights-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bx-insights-stats>div{padding:16px;border-radius:14px;border:1px solid rgba(56,178,246,.12);background:linear-gradient(145deg,rgba(17,24,42,.94),rgba(11,16,32,.97));text-align:center}
+.bx-insights-stats strong{display:block;font-size:28px;color:#fff}
+.bx-insights-stats strong.is-danger{color:#FF5D73}
+.bx-insights-stats strong.is-warning{color:#F4B740}
+.bx-insights-stats strong.is-success{color:#31D19A}
+.bx-insights-stats strong.is-accent{color:#22D3EE}
+.bx-insights-stats span{display:block;margin-top:4px;color:#8E9AB0;font-size:12px}
+.bx-insights-card h3{margin:0 0 10px;font-size:16px;color:#fff}
+.bx-insights-empty{color:#8391A3;margin:8px 0 0}
+.bx-insights-project-layout{display:flex;align-items:center;gap:28px}
+.bx-insights-legend{flex:1;min-width:0}
+.bx-insights-ring{position:relative;flex:none}
+.bx-insights-ring-arc{transition:stroke-dashoffset .8s ease}
+.bx-insights-ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff}
+.bx-insights-ring-center span{color:#8E9AB0;font-size:12px}
+.bx-insights-row{margin-top:12px}
+.bx-insights-row-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;color:#D7E2F2;font-size:13px}
+.bx-insights-row-top i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px}
+.bx-insights-row-top b{color:#8E9AB0}
+.bx-insights-track{height:8px;border-radius:4px;background:rgba(56,178,246,.10);overflow:hidden}
+.bx-insights-fill{height:100%;border-radius:4px;transition:width .65s ease}
+.bx-insights-task-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bx-insights-task-ring{display:grid;justify-items:center;gap:7px;color:#D7E2F2;font-size:12px;text-align:center}
+.bx-insights-area{width:100%;height:150px;display:block;margin-top:10px}
+.bx-insights-months{display:flex;justify-content:space-between;color:#8391A3;font-size:11px;margin-top:6px}
+.bx-insights-legend{color:#8E9AB0;font-size:12px;margin:10px 0 0}
+.bx-insights-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline:10px 5px}
+.bx-insights-legend i.is-income{background:#31D19A}
+.bx-insights-legend i.is-expense{background:#FF5D73}
+@media(max-width:760px){.bx-insights-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-insights-project-layout{flex-direction:column}.bx-insights-task-rings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.bx-insights-ring-arc,.bx-insights-fill{transition:none}}

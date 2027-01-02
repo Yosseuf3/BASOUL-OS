@@ -10,6 +10,7 @@ import { useLanguage } from "@/components/i18n/language-provider";
 import { supabase } from "@/lib/supabase";
 import { resolveUserIdentity } from "@/lib/auth/user-identity";
 import "./dashboard-visual-truth.css";
+import { InsightsPanel } from "@/features/insights/insights-panel";
 
 type QuickAction = "project" | "task" | "client" | "finance" | "knowledge" | "content";
 type Props = { projects: Project[]; tasks: Task[]; clients: Client[]; financeItems: FinanceTransaction[]; activityEvents: ActivityEvent[]; notifications: Notification[]; userName?: string; onNavigate: (target: DecisionTarget) => void; onQuickAction: (action: QuickAction) => void };
@@ -70,6 +71,8 @@ export function DashboardView(props: Props) {
         <MetricCard tone="cyan" icon={<FolderKanban size={20} />} kicker="PROJECTS" value={s.activeProjects} title={text("مشاريع نشطة", "Active projects")} text={s.stalledProjects ? text(`${s.stalledProjects} مشروع يحتاج استعادة الإيقاع.`, `${s.stalledProjects} project(s) need momentum restored.`) : text("المشاريع النشطة تسير دون توقف حرج.", "Active projects are moving without critical stoppages.")} />
         <MetricCard tone="violet" icon={<Wallet size={20} />} kicker="FINANCE" value={netValue} title={text("صافي التدفق", "Net flow")} text={s.pendingPayments ? text(`${s.pendingPayments} معاملات معلقة تحتاج مراجعة.`, `${s.pendingPayments} pending transaction(s) need review.`) : text("جميع المعاملات المالية محدثة.", "All financial transactions are up to date.")} />
       </section>
+
+      <InsightsPanel projects={projects} tasks={tasks} notifications={notifications} financeItems={financeItems} locale={locale} />
 
       <section className="bx-grid-2">
         <article className="bx-panel">

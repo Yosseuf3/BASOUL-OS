@@ -39,6 +39,8 @@ import type {
 } from "../../../../features/government-transactions/balady-sync-core.mjs";
 import type { BaladyAssistantRow } from "../../../../features/government-transactions/balady-assistant-core.mjs";
 import { buildBaladyMobileReview } from "../../../../features/government-transactions/balady-mobile-core.mjs";
+import { InsightBars, InsightStatRow } from "../../components/InsightsCharts";
+import { governmentInsights } from "../../../../features/insights/insights-core.mjs";
 
 type Mode = "list" | "balady" | "review" | "editor";
 
@@ -561,6 +563,14 @@ export function GovernmentTransactionsScreen({
               ))}
             </YvlCard>
           ) : null}
+          {transactions.length > 0 ? (() => { const gov = governmentInsights(transactions, [...TRANSACTION_STATUSES], ["completed", "cancelled", "rejected"]); return <>
+            <InsightStatRow stats={[
+              { label: t("مهل متأخرة", "Overdue deadlines"), value: String(gov.overdueDeadlines), tone: gov.overdueDeadlines ? "danger" : "success" },
+              { label: t("مهل خلال 7 أيام", "Deadlines in 7 days"), value: String(gov.deadlinesNext7Days), tone: gov.deadlinesNext7Days ? "warning" : undefined },
+              { label: t("بلا مهلة", "No deadline"), value: String(gov.withoutDeadline) },
+            ]} />
+            <InsightBars title={t("المعاملات حسب الحالة", "Transactions by status")} emptyText={t("لا معاملات بعد.", "No transactions yet.")} bars={gov.byStatus.filter((entry) => entry.count > 0).map((entry) => ({ ...entry, label: statusLabel(entry.key), color: tokens.colors.accentText }))} />
+          </>; })() : null}
           <TextInput
             value={query}
             onChangeText={setQuery}
