@@ -3,8 +3,9 @@ import { runExecutiveKernel } from "../../executive/executiveKernel";
 import type { SignalSeverity } from "../../executive/types";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { MobileWorkspaceData } from "../../types/domain";
+import { localizedText, type MobileLocale } from "../../i18n/language";
 
-type Props = { data: MobileWorkspaceData; onBack: () => void };
+type Props = { data: MobileWorkspaceData; locale?: MobileLocale; onBack: () => void };
 
 const severityLabel: Record<SignalSeverity, string> = {
   critical: "حرج",
@@ -12,26 +13,33 @@ const severityLabel: Record<SignalSeverity, string> = {
   positive: "مستقر",
   info: "معلومة",
 };
+const severityLabelEn: Record<SignalSeverity, string> = {
+  critical: "Critical",
+  warning: "Attention",
+  positive: "Stable",
+  info: "Info",
+};
 
-export function CommandCenterScreen({ data, onBack }: Props) {
-  const snapshot = runExecutiveKernel(data);
+export function CommandCenterScreen({ data, locale = "ar", onBack }: Props) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
+  const snapshot = runExecutiveKernel(data, Date.now(), locale);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.header}>
-        <View><Text style={styles.eyebrow}>BASOUL · EXECUTIVE KERNEL</Text><Text style={styles.title}>مركز القيادة</Text></View>
-        <TouchableOpacity onPress={onBack}><Text style={styles.back}>رجوع</Text></TouchableOpacity>
+        <View><Text style={styles.eyebrow}>BASOUL · EXECUTIVE KERNEL</Text><Text style={styles.title}>{t("مركز القيادة", "Command center")}</Text></View>
+        <TouchableOpacity onPress={onBack}><Text style={styles.back}>{t("رجوع", "Back")}</Text></TouchableOpacity>
       </View>
 
       <View style={styles.hero}>
-        <Text style={styles.heroLabel}>ماذا يجب أن تفعل الآن؟</Text>
+        <Text style={styles.heroLabel}>{t("ماذا يجب أن تفعل الآن؟", "What should you do now?")}</Text>
         <Text style={styles.heroTitle}>{snapshot.headline}</Text>
         <Text style={styles.heroBrief}>{snapshot.brief}</Text>
-        <Text style={styles.confidence}>ثقة التحليل {snapshot.confidence}%</Text>
+        <Text style={styles.confidence}>{t("ثقة التحليل", "Analysis confidence")} {snapshot.confidence}%</Text>
       </View>
 
       <View style={styles.healthCard}>
-        <Text style={styles.sectionTitle}>صحة مساحة العمل</Text>
+        <Text style={styles.sectionTitle}>{t("صحة مساحة العمل", "Workspace health")}</Text>
         <Text style={styles.healthScore}>{snapshot.health.score}%</Text>
         {snapshot.health.factors.map((factor) => (
           <View key={factor.id} style={styles.factor}>
@@ -41,24 +49,24 @@ export function CommandCenterScreen({ data, onBack }: Props) {
         ))}
       </View>
 
-      <Text style={styles.sectionTitle}>القرارات التنفيذية</Text>
+      <Text style={styles.sectionTitle}>{t("القرارات التنفيذية", "Executive decisions")}</Text>
       {snapshot.signals.map((signal, index) => (
         <View key={signal.id} style={styles.card}>
-          <View style={styles.row}><Text style={styles.badge}>{severityLabel[signal.severity]}</Text><Text style={styles.rank}>#{index + 1}</Text></View>
+          <View style={styles.row}><Text style={styles.badge}>{locale === "en" ? severityLabelEn[signal.severity] : severityLabel[signal.severity]}</Text><Text style={styles.rank}>#{index + 1}</Text></View>
           <Text style={styles.cardTitle}>{signal.title}</Text>
           <Text style={styles.explanation}>{signal.explanation}</Text>
-          <Text style={styles.action}>الإجراء: {signal.recommendedAction}</Text>
+          <Text style={styles.action}>{t("الإجراء:", "Action:")} {signal.recommendedAction}</Text>
         </View>
       ))}
 
-      <Text style={styles.sectionTitle}>المخاطر المتوقعة</Text>
-      {snapshot.risks.length === 0 ? <View style={styles.card}><Text style={styles.cardTitle}>لا توجد مخاطر تنبؤية واضحة حاليًا</Text></View> : null}
+      <Text style={styles.sectionTitle}>{t("المخاطر المتوقعة", "Predicted risks")}</Text>
+      {snapshot.risks.length === 0 ? <View style={styles.card}><Text style={styles.cardTitle}>{t("لا توجد مخاطر تنبؤية واضحة حاليًا", "No clear predictive risks right now")}</Text></View> : null}
       {snapshot.risks.map((risk) => (
         <View key={risk.id} style={styles.card}>
-          <View style={styles.row}><Text style={styles.badge}>{risk.probability}%</Text><Text style={styles.rank}>خلال {risk.horizonDays} أيام</Text></View>
+          <View style={styles.row}><Text style={styles.badge}>{risk.probability}%</Text><Text style={styles.rank}>{t(`خلال ${risk.horizonDays} أيام`, `Within ${risk.horizonDays} days`)}</Text></View>
           <Text style={styles.cardTitle}>{risk.title}</Text>
           <Text style={styles.explanation}>{risk.reason}</Text>
-          <Text style={styles.action}>التخفيف: {risk.mitigation}</Text>
+          <Text style={styles.action}>{t("التخفيف:", "Mitigation:")} {risk.mitigation}</Text>
         </View>
       ))}
     </ScrollView>

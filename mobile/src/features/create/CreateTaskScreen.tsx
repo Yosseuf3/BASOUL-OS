@@ -3,20 +3,22 @@ import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View 
 import { Screen } from "../../components/Screen";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { PriorityLevel, Project } from "../../types/domain";
+import { localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
 
 export type NewTaskInput = { title: string; project_id: string; priority: PriorityLevel; due_date: string | null };
 
-export function CreateTaskScreen({ projects, onCancel, onSubmit }: { projects: Project[]; onCancel: () => void; onSubmit: (input: NewTaskInput) => Promise<void> }) {
+export function CreateTaskScreen({ projects, locale = "ar", onCancel, onSubmit }: { projects: Project[]; locale?: MobileLocale; onCancel: () => void; onSubmit: (input: NewTaskInput) => Promise<void> }) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [title, setTitle] = useState(""); const [projectId, setProjectId] = useState(projects[0]?.id || ""); const [priority, setPriority] = useState<PriorityLevel>("High"); const [dueDate, setDueDate] = useState(""); const [saving, setSaving] = useState(false); const [error, setError] = useState<string | null>(null);
-  async function save() { if (!title.trim() || !projectId) { setError("أدخل عنوان المهمة واختر المشروع."); return; } setSaving(true); setError(null); try { await onSubmit({ title: title.trim(), project_id: projectId, priority, due_date: dueDate.trim() || null }); } catch (cause) { setError(cause instanceof Error ? cause.message : "تعذر إنشاء المهمة."); } finally { setSaving(false); } }
+  async function save() { if (!title.trim() || !projectId) { setError(t("أدخل عنوان المهمة واختر المشروع.", "Enter the task title and choose the project.")); return; } setSaving(true); setError(null); try { await onSubmit({ title: title.trim(), project_id: projectId, priority, due_date: dueDate.trim() || null }); } catch (cause) { setError(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذر إنشاء المهمة.", "The task could not be created.")); } finally { setSaving(false); } }
   return <Screen>
-    <View style={styles.header}><Text style={styles.title}>مهمة جديدة</Text><TouchableOpacity onPress={onCancel} style={styles.outline}><Text style={styles.outlineText}>إلغاء</Text></TouchableOpacity></View>
+    <View style={styles.header}><Text style={styles.title}>{t("مهمة جديدة", "New task")}</Text><TouchableOpacity onPress={onCancel} style={styles.outline}><Text style={styles.outlineText}>{t("إلغاء", "Cancel")}</Text></TouchableOpacity></View>
     <View style={styles.card}>
-      <Text style={styles.label}>عنوان المهمة</Text><TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder="مثال: مراجعة مخططات الواجهة" placeholderTextColor={tokens.colors.muted} textAlign="right" />
-      <Text style={styles.label}>المشروع</Text><View style={styles.options}>{projects.map((project) => <TouchableOpacity key={project.id} onPress={() => setProjectId(project.id)} style={[styles.option, projectId === project.id && styles.selected]}><Text style={[styles.optionText, projectId === project.id && styles.selectedText]} numberOfLines={1}>{project.name}</Text></TouchableOpacity>)}</View>
-      <Text style={styles.label}>الأولوية</Text><View style={styles.options}>{(["Medium", "High", "Critical"] as PriorityLevel[]).map((item) => <TouchableOpacity key={item} onPress={() => setPriority(item)} style={[styles.option, priority === item && styles.selected]}><Text style={[styles.optionText, priority === item && styles.selectedText]}>{item === "Medium" ? "متوسطة" : item === "High" ? "عالية" : "حرجة"}</Text></TouchableOpacity>)}</View>
-      <Text style={styles.label}>تاريخ التسليم (YYYY-MM-DD)</Text><TextInput value={dueDate} onChangeText={setDueDate} style={styles.input} placeholder="2026-08-15" placeholderTextColor={tokens.colors.muted} textAlign="right" />
-      {error ? <Text style={styles.error}>{error}</Text> : null}<TouchableOpacity onPress={save} disabled={saving} style={[styles.save, saving && { opacity: .7 }]}>{saving ? <ActivityIndicator color={tokens.colors.textPrimary} /> : <Text style={styles.saveText}>إنشاء المهمة</Text>}</TouchableOpacity>
+      <Text style={styles.label}>{t("عنوان المهمة", "Task title")}</Text><TextInput value={title} onChangeText={setTitle} style={styles.input} placeholder={t("مثال: مراجعة مخططات الواجهة", "Example: review facade drawings")} placeholderTextColor={tokens.colors.muted} textAlign={locale === "en" ? "left" : "right"} />
+      <Text style={styles.label}>{t("المشروع", "Project")}</Text><View style={styles.options}>{projects.map((project) => <TouchableOpacity key={project.id} onPress={() => setProjectId(project.id)} style={[styles.option, projectId === project.id && styles.selected]}><Text style={[styles.optionText, projectId === project.id && styles.selectedText]} numberOfLines={1}>{project.name}</Text></TouchableOpacity>)}</View>
+      <Text style={styles.label}>{t("الأولوية", "Priority")}</Text><View style={styles.options}>{(["Medium", "High", "Critical"] as PriorityLevel[]).map((item) => <TouchableOpacity key={item} onPress={() => setPriority(item)} style={[styles.option, priority === item && styles.selected]}><Text style={[styles.optionText, priority === item && styles.selectedText]}>{item === "Medium" ? t("متوسطة", "Medium") : item === "High" ? t("عالية", "High") : t("حرجة", "Critical")}</Text></TouchableOpacity>)}</View>
+      <Text style={styles.label}>{t("تاريخ التسليم (YYYY-MM-DD)", "Due date (YYYY-MM-DD)")}</Text><TextInput value={dueDate} onChangeText={setDueDate} style={styles.input} placeholder="2026-08-15" placeholderTextColor={tokens.colors.muted} textAlign={locale === "en" ? "left" : "right"} />
+      {error ? <Text style={styles.error}>{error}</Text> : null}<TouchableOpacity onPress={save} disabled={saving} style={[styles.save, saving && { opacity: .7 }]}>{saving ? <ActivityIndicator color={tokens.colors.textPrimary} /> : <Text style={styles.saveText}>{t("إنشاء المهمة", "Create task")}</Text>}</TouchableOpacity>
     </View>
   </Screen>;
 }
