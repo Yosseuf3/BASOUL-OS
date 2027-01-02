@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Image, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Image, ScrollView, Share, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Text, TextInput } from "../../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";

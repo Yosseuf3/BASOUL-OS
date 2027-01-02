@@ -1,5 +1,6 @@
 import type { PropsWithChildren, ReactNode } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type PressableProps, type TextInputProps, type ViewStyle } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View, type PressableProps, type TextInputProps, type ViewStyle } from "react-native";
+import { Text, TextInput } from "../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 
 export function YvlCard({ children, raised = false, style }: PropsWithChildren<{ raised?: boolean; style?: ViewStyle }>) {

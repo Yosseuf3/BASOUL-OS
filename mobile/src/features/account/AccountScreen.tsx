@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Linking, Share, StyleSheet, Switch, Text, View } from "react-native";
+import { Linking, Share, StyleSheet, Switch, View } from "react-native";
+import { Text } from "../../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlButton, YvlCard, YvlTextInput } from "../../components/yvl-primitives";

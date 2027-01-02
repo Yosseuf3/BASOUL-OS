@@ -46,3 +46,18 @@ test("Arabic-only section bodies stay pinned RTL until localized", () => {
   const ui = readFileSync(resolve(root, "mobile/src/features/sections/section-ui.tsx"), "utf8");
   assert.match(ui, /direction: "rtl"/, "section bodies are Arabic-only; English mode must not flip them");
 });
+
+test("localized text wrapper derives writing direction from the active locale", () => {
+  const wrapper = readFileSync(resolve(root, "mobile/src/i18n/LocalizedText.tsx"), "utf8");
+  assert.match(wrapper, /writingDirection: layoutDirection.locale./, "Text/TextInput must derive writingDirection from locale");
+  assert.match(wrapper, /textAlign: "auto"/, "Text/TextInput must keep automatic alignment");
+  for (const path of mobileFiles) {
+    if (path.endsWith("LocalizedText.tsx")) continue;
+    assert.doesNotMatch(readFileSync(path, "utf8"), /import \{[^}]*\bText(Input)?\b[^}]*\} from "react-native"/, `$${path}: import Text/TextInput from LocalizedText, not react-native`);
+  }
+  const app = readFileSync(resolve(root, "mobile/App.tsx"), "utf8");
+  assert.match(app, /<LocaleProvider locale=.locale.>/, "App exits must provide the active locale");
+  const ui = readFileSync(resolve(root, "mobile/src/features/sections/section-ui.tsx"), "utf8");
+  assert.match(ui, /<LocaleProvider locale="ar">/, "Arabic-only sections must provide the Arabic locale");
+  assert.doesNotMatch(ui, /textAlign="right"/, "section inputs must align from the Arabic locale, not a forced right alignment");
+});

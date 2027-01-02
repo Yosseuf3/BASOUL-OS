@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
+import { Text } from "../../i18n/LocalizedText";
 import type { OrganizationContext } from "../../organizations/context";
 import type { Project } from "../../types/domain";
 import {
