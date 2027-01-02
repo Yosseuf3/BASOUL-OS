@@ -9,9 +9,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// DRAFT for owner gate: BASOUL OS had no published terms before this page.
-// Clauses on content licence, availability, suspension and liability are
-// new legal positions and must be approved by the owner before merge.
+// Owner-approved 2027-01-02 with one amendment: section 5 names provider
+// categories only; provider names stay in the Privacy Policy.
 export default function TermsPage() {
   return (
     <main className="os-legal">
@@ -59,8 +58,8 @@ export default function TermsPage() {
 
       <h2>5. خدمات ومزودون خارجيون</h2>
       <p>
-        تعتمد الخدمة على مزودين خارجيين (منهم Supabase وVercel وSentry
-        وOpenAI عند استخدام مزايا التحليل والمحادثة) كما تفصّل{" "}
+        تعتمد الخدمة على مزودين خارجيين (مزودو استضافة وقواعد بيانات ومراقبة
+        أخطاء، وتحليل عند اختيارك استخدام مزاياه) كما تفصّل{" "}
         <a href="/privacy">سياسة الخصوصية</a>. وحدة المعاملات الحكومية وإضافة
         المتصفح تقرآن صفحات بلدي أعمال التي تفتحها بنفسك بعد تسجيل دخولك هناك؛
         لا نطلب كلمة مرور بلدي ولا نخزنها، وBASOUL OS ليست جهة حكومية ولا
@@ -153,9 +152,10 @@ export default function TermsPage() {
 
         <h2>5. External services and providers</h2>
         <p>
-          The service relies on external providers (including Supabase,
-          Vercel, Sentry, and OpenAI when analysis/conversation features are
-          used), as detailed in the <a href="/privacy">Privacy Policy</a>.
+          The service relies on external providers (hosting, database and
+          error-monitoring providers, and analysis when you choose to use
+          its features), as detailed in the{" "}
+          <a href="/privacy">Privacy Policy</a>.
           The government-transactions module and browser extension read
           Balady Business pages you open yourself after signing in there; we
           never ask for or store your Balady password. BASOUL OS is not a
