@@ -60,7 +60,6 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
     style={styles.search}
     placeholder={placeholder}
     placeholderTextColor={tokens.colors.muted}
-   
     accessibilityLabel={placeholder}
   />;
 }
@@ -175,7 +174,6 @@ export function Field({ label, value, onChange, placeholder, multiline, keyboard
       style={[styles.input, multiline && styles.inputMultiline]}
       placeholder={placeholder}
       placeholderTextColor={tokens.colors.muted}
-     
       multiline={multiline}
       keyboardType={keyboardType ?? "default"}
       maxLength={maxLength}
