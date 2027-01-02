@@ -81,7 +81,7 @@ const FIELD_LABELS_EN: Record<string, string> = {
   lastMovementDate: "Last movement date",
   derivedType: "Type on our side",
 };
-function deadlineLabelEn(state: { kind: string; hoursLeft: number | null }): string {
+function deadlineLabelEn(state: { kind: "none" | "done" | "overdue" | "due_soon" | "ok"; hoursLeft: number | null }): string {
   if (state.kind === "none") return "No deadline";
   if (state.kind === "done") return "Completed";
   const hours = Math.abs(state.hoursLeft ?? 0);
@@ -107,7 +107,7 @@ export function GovernmentTransactionsScreen({
   const statusLabel = (status: string) =>
     locale === "en" ? (STATUS_LABELS_EN[status] ?? status)
       : TRANSACTION_STATUS_LABELS[status as keyof typeof TRANSACTION_STATUS_LABELS];
-  const deadlineText = (state: { kind: string; hoursLeft: number | null }) =>
+  const deadlineText = (state: { kind: "none" | "done" | "overdue" | "due_soon" | "ok"; hoursLeft: number | null }) =>
     locale === "en" ? deadlineLabelEn(state) : deadlineLabel(state);
   const [mode, setMode] = useState<Mode>("list");
   const [transactions, setTransactions] = useState<GovernmentTransaction[]>([]);
