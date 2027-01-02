@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";
@@ -17,8 +17,13 @@ import { loadBaladySyncState, saveBaladySyncState } from "./baladySyncPersistenc
 // same labels, status mapping, matching and review gate as PR 253/254.
 import {
   TRANSACTION_AUTHORITY_LABELS,
+  TRANSACTION_STATUSES,
   TRANSACTION_STATUS_LABELS,
   TRANSACTION_TYPE_LABELS,
+  deadlineAlerts,
+  deadlineLabel,
+  deadlineState,
+  filterTransactions,
   type GovernmentTransaction,
 } from "../../../../features/government-transactions/government-transactions-core.mjs";
 import type {
@@ -64,6 +69,16 @@ export function GovernmentTransactionsScreen({
   const [lastBatch, setLastBatch] = useState<BaladySyncUndoRecord[]>([]);
   const canUpdate = hasMobilePermission(context.role, "update");
   const [syncStateRestored, setSyncStateRestored] = useState(false);
+  // Web parity (2027-01-02): search, status filter, mine-only, deadline
+  // alerts and expandable details — same shared core as the web kanban.
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [mineOnly, setMineOnly] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const visibleTransactions = filterTransactions(transactions, {
+    query, status: statusFilter, mineOnly, currentUserId: context.userId,
+  });
+  const alerts = deadlineAlerts(transactions);
 
   // Restore the persisted auto-sync preference and last undo batch so
   // closing this screen no longer drops either (per user + organization).
@@ -403,13 +418,67 @@ export function GovernmentTransactionsScreen({
               <Text style={styles.refreshText}>{loading ? "…" : "تحديث"}</Text>
             </TouchableOpacity>
           </View>
+          {alerts.length > 0 ? (
+            <YvlCard style={styles.alertCard}>
+              <Text style={styles.alertTitle}>مهل تحتاج انتباهك ({alerts.length})</Text>
+              {alerts.slice(0, 5).map(({ transaction, state }) => (
+                <Text key={transaction.id} style={styles.body}>
+                  {transaction.request_number} — {deadlineLabel(state)}
+                </Text>
+              ))}
+            </YvlCard>
+          ) : null}
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="ابحث برقم الطلب أو العميل أو الخدمة…"
+            placeholderTextColor={tokens.colors.muted}
+            accessibilityLabel="بحث في المعاملات الحكومية"
+            style={styles.searchInput}
+          />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+            {["all", ...TRANSACTION_STATUSES].map((status) => (
+              <TouchableOpacity
+                key={status}
+                accessibilityRole="button"
+                accessibilityLabel={status === "all" ? "كل الحالات" : TRANSACTION_STATUS_LABELS[status]}
+                accessibilityState={{ selected: statusFilter === status }}
+                onPress={() => setStatusFilter(status)}
+                style={[styles.chip, statusFilter === status && styles.chipActive]}
+              >
+                <Text style={styles.chipText}>
+                  {status === "all" ? "الكل" : TRANSACTION_STATUS_LABELS[status]}
+                </Text>
+              </TouchableOpacity>
+            ))}
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="معاملاتي فقط"
+              accessibilityState={{ selected: mineOnly }}
+              onPress={() => setMineOnly((v) => !v)}
+              style={[styles.chip, mineOnly && styles.chipActive]}
+            >
+              <Text style={styles.chipText}>معاملاتي</Text>
+            </TouchableOpacity>
+          </ScrollView>
           {loading ? (
             <ActivityIndicator color={tokens.colors.accentText} size="large" />
           ) : transactions.length === 0 ? (
             <Text style={styles.body}>لا توجد معاملات حكومية في هذه المنظمة بعد.</Text>
+          ) : visibleTransactions.length === 0 ? (
+            <Text style={styles.body}>لا معاملات مطابقة للبحث أو الفلتر الحالي.</Text>
           ) : (
-            transactions.map((transaction) => (
+            visibleTransactions.map((transaction) => {
+              const state = deadlineState(transaction);
+              const expanded = expandedId === transaction.id;
+              return (
               <YvlCard key={transaction.id} style={styles.card}>
+                <TouchableOpacity
+                  accessibilityRole="button"
+                  accessibilityLabel={`تفاصيل الطلب ${transaction.request_number}`}
+                  accessibilityState={{ expanded }}
+                  onPress={() => setExpandedId(expanded ? null : transaction.id)}
+                >
                 <View style={styles.cardTop}>
                   <Text style={styles.requestNumber}>{transaction.request_number}</Text>
                   <YvlBadge tone={transaction.status === "returned" ? "danger" : "neutral"}>
@@ -421,8 +490,24 @@ export function GovernmentTransactionsScreen({
                   {TRANSACTION_TYPE_LABELS[transaction.type]}
                   {transaction.owner_name ? ` · ${transaction.owner_name}` : ""}
                 </Text>
+                {state.kind !== "none" ? (
+                  <Text style={state.kind === "overdue" ? styles.deadlineOverdue : state.kind === "due_soon" ? styles.deadlineSoon : styles.body}>
+                    {deadlineLabel(state)}
+                  </Text>
+                ) : null}
+                </TouchableOpacity>
+                {expanded ? (
+                  <View style={styles.detailBox}>
+                    <Text style={styles.body}>نوع/خدمة المعاملة: {transaction.service_name ?? "غير مقروءة"}</Text>
+                    <Text style={styles.body}>العميل: {transaction.owner_name ?? "غير مقروء"} · المدينة: {transaction.city ?? "غير مقروءة"}</Text>
+                    <Text style={styles.body}>آخر حركة: {transaction.last_movement_text ?? "غير مقروءة"}{transaction.last_movement_at ? ` (${transaction.last_movement_at})` : ""}</Text>
+                    <Text style={styles.body}>المهلة: {transaction.deadline_at ?? "بلا مهلة"}</Text>
+                    {transaction.notes ? <Text style={styles.body}>ملاحظات: {transaction.notes}</Text> : null}
+                  </View>
+                ) : null}
               </YvlCard>
-            ))
+              );
+            })
           )}
         </View>
       )}
@@ -455,4 +540,14 @@ const styles = StyleSheet.create({
   decisionText: { color: tokens.colors.textPrimary, fontWeight: "800" },
   primaryButton: { minHeight: 54 },
   primaryText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 17 },
+  alertCard: { gap: tokens.space.xs, borderColor: tokens.colors.danger },
+  alertTitle: { color: tokens.colors.danger, fontWeight: "900", fontSize: 16, textAlign: "auto", writingDirection: "rtl" },
+  searchInput: { minHeight: 48, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: tokens.space.md, color: tokens.colors.textPrimary, textAlign: "auto", writingDirection: "rtl" },
+  chipRow: { gap: tokens.space.sm, paddingVertical: tokens.space.xs },
+  chip: { minHeight: 40, justifyContent: "center", borderWidth: 1, borderColor: tokens.colors.border, borderRadius: 999, paddingHorizontal: tokens.space.md },
+  chipActive: { borderColor: tokens.colors.primary, backgroundColor: tokens.colors.surface },
+  chipText: { color: tokens.colors.textPrimary, fontWeight: "800" },
+  deadlineOverdue: { color: tokens.colors.danger, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
+  deadlineSoon: { color: tokens.colors.warning, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
+  detailBox: { gap: tokens.space.xs, marginTop: tokens.space.sm },
 });
