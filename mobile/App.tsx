@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, I18nManager, Image, Linking, Platform, SafeAreaView, StatusBar as NativeStatusBar, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, AppState, I18nManager, Image, Linking, Platform, SafeAreaView, StatusBar as NativeStatusBar, StyleSheet, TouchableOpacity, View } from "react-native";
+import { LocaleProvider, Text } from "./src/i18n/LocalizedText";
 
 // Arabic-first mobile UI: forceRTL stays on (native default), and the
 // root container carries direction: layoutDirection(locale) so English
@@ -399,15 +400,15 @@ function App() {
     }
   }
 
-  if (booting) return <View style={[styles.center, { direction: layoutDirection(locale) }]}><StatusBar style="light" /><ActivityIndicator color={tokens.colors.primary} size="large" /></View>;
-  if (bootError) return <View style={[styles.center, { direction: layoutDirection(locale) }]}><StatusBar style="light" /><Text accessibilityRole="alert" style={styles.bootErrorText}>{localizedErrorMessage(bootError, locale)}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "إعادة المحاولة", "Retry")} onPress={() => { setBootError(null); setBooting(true); setBootAttempt((attempt) => attempt + 1); }} style={styles.retryButton}><Text style={styles.retryText}>{localizedText(locale, "إعادة المحاولة", "Retry")}</Text></TouchableOpacity></View>;
-  if (!isMobileConfigured || !session) return <><StatusBar style="light" /><LoginScreen initialError={authLinkError} locale={locale} /></>;
-  if (biometricLocked) return <View style={[styles.center, { direction: layoutDirection(locale) }]}><StatusBar style="light" /><Text style={styles.bootErrorText}>{localizedText(locale, "التطبيق مقفل بـFace ID أو البصمة", "The app is locked with Face ID or fingerprint")}</Text>{biometricError ? <Text accessibilityRole="alert" style={styles.lockErrorText}>{localizedErrorMessage(biometricError, locale)}</Text> : null}<TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "فتح بـFace ID أو البصمة", "Unlock with Face ID or fingerprint")} disabled={biometricBusy} onPress={() => void unlockWithBiometric()} style={styles.retryButton}><Text style={styles.retryText}>{biometricBusy ? localizedText(locale, "جارٍ التحقق…", "Verifying…") : localizedText(locale, "فتح بـFace ID / البصمة", "Unlock with Face ID / fingerprint")}</Text></TouchableOpacity><TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "تسجيل الخروج والدخول بكلمة المرور", "Sign out and sign in with password")} disabled={signingOut} onPress={() => void signOut()} style={styles.lockSignOutButton}><Text style={styles.lockSignOutText}>{localizedText(locale, "تسجيل الخروج والدخول بكلمة المرور", "Sign out and sign in with password")}</Text></TouchableOpacity></View>;
+  if (booting) return <LocaleProvider locale={locale}><View style={[styles.center, { direction: layoutDirection(locale) }]}><StatusBar style="light" /><ActivityIndicator color={tokens.colors.primary} size="large" /></View></LocaleProvider>;
+  if (bootError) return <LocaleProvider locale={locale}><View style={[styles.center, { direction: layoutDirection(locale) }]}><StatusBar style="light" /><Text accessibilityRole="alert" style={styles.bootErrorText}>{localizedErrorMessage(bootError, locale)}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "إعادة المحاولة", "Retry")} onPress={() => { setBootError(null); setBooting(true); setBootAttempt((attempt) => attempt + 1); }} style={styles.retryButton}><Text style={styles.retryText}>{localizedText(locale, "إعادة المحاولة", "Retry")}</Text></TouchableOpacity></View></LocaleProvider>;
+  if (!isMobileConfigured || !session) return <LocaleProvider locale={locale}><StatusBar style="light" /><LoginScreen initialError={authLinkError} locale={locale} /></LocaleProvider>;
+  if (biometricLocked) return <LocaleProvider locale={locale}><View style={[styles.center, { direction: layoutDirection(locale) }]}><StatusBar style="light" /><Text style={styles.bootErrorText}>{localizedText(locale, "التطبيق مقفل بـFace ID أو البصمة", "The app is locked with Face ID or fingerprint")}</Text>{biometricError ? <Text accessibilityRole="alert" style={styles.lockErrorText}>{localizedErrorMessage(biometricError, locale)}</Text> : null}<TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "فتح بـFace ID أو البصمة", "Unlock with Face ID or fingerprint")} disabled={biometricBusy} onPress={() => void unlockWithBiometric()} style={styles.retryButton}><Text style={styles.retryText}>{biometricBusy ? localizedText(locale, "جارٍ التحقق…", "Verifying…") : localizedText(locale, "فتح بـFace ID / البصمة", "Unlock with Face ID / fingerprint")}</Text></TouchableOpacity><TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "تسجيل الخروج والدخول بكلمة المرور", "Sign out and sign in with password")} disabled={signingOut} onPress={() => void signOut()} style={styles.lockSignOutButton}><Text style={styles.lockSignOutText}>{localizedText(locale, "تسجيل الخروج والدخول بكلمة المرور", "Sign out and sign in with password")}</Text></TouchableOpacity></View></LocaleProvider>;
 
   // Render no cached tenant data while validating membership or after user change.
   const organizationReady = organization?.userId === session.user.id && Boolean(organization.selected) && organizationStore.current.isCurrent(organization.revision);
 
-  return <SafeAreaView style={[styles.app, { direction: layoutDirection(locale) }]}>
+  return <LocaleProvider locale={locale}><SafeAreaView style={[styles.app, { direction: layoutDirection(locale) }]}>
     <StatusBar style="light" />
     {/* One coordinated top bar per owner (2027-01-01): menu + language on
         one side, the approved app lockup centered between them and the
@@ -445,7 +446,7 @@ function App() {
     {screen === "account" && !legalKind ? <AccountScreen email={session.user.email} locale={locale} onBack={() => setScreen("dashboard")} onOpenLegal={setLegalKind} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}
     <View style={styles.footer}><Text style={styles.version}>{`v${appConfig.expo.version} (${Platform.OS === "ios" ? appConfig.expo.ios.buildNumber : appConfig.expo.android.versionCode})`}</Text></View>
     <AppDrawer open={drawerOpen} locale={locale} current={screen} organizationName={organization?.userId === session.user.id ? organization.selected?.name ?? null : null} onClose={() => setDrawerOpen(false)} onNavigate={setScreen} />
-  </SafeAreaView>;
+  </SafeAreaView></LocaleProvider>;
 }
 
 export default wrapWithSentry(App);

@@ -1,4 +1,5 @@
-import { Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Text } from "../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { localizedText, type MobileLocale } from "../i18n/language";
 import { MOBILE_SECTIONS, sectionLabel, type MobileSectionKey } from "../navigation/sections";

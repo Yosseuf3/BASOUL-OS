@@ -1,5 +1,6 @@
 import type { PropsWithChildren, ReactNode } from "react";
-import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from "react-native";
+import { LocaleProvider, Text, TextInput } from "../../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 
@@ -14,7 +15,7 @@ export function SectionScreen({ title, subtitle, onBack, children }: PropsWithCh
   subtitle: string;
   onBack: () => void;
 }>) {
-  return <Screen><View style={{ direction: "rtl" }}>
+  return <LocaleProvider locale="ar"><Screen><View style={{ direction: "rtl" }}>
     <View style={styles.header}>
       <View style={styles.headerCopy}>
         <Text style={styles.title}>{title}</Text>
@@ -25,7 +26,7 @@ export function SectionScreen({ title, subtitle, onBack, children }: PropsWithCh
       </TouchableOpacity>
     </View>
     {children}
-  </View></Screen>;
+  </View></Screen></LocaleProvider>;
 }
 
 export function LoadingState() {
@@ -59,7 +60,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
     style={styles.search}
     placeholder={placeholder}
     placeholderTextColor={tokens.colors.muted}
-    textAlign="right"
+   
     accessibilityLabel={placeholder}
   />;
 }
@@ -174,7 +175,7 @@ export function Field({ label, value, onChange, placeholder, multiline, keyboard
       style={[styles.input, multiline && styles.inputMultiline]}
       placeholder={placeholder}
       placeholderTextColor={tokens.colors.muted}
-      textAlign="right"
+     
       multiline={multiline}
       keyboardType={keyboardType ?? "default"}
       maxLength={maxLength}
