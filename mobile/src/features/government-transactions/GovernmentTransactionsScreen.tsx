@@ -138,6 +138,7 @@ export function GovernmentTransactionsScreen({
   // Manual create/edit + CSV (full web parity): null editing = new transaction.
   const [editing, setEditing] = useState<GovernmentTransaction | null>(null);
   const [csvOpen, setCsvOpen] = useState(false);
+  const governmentInsights = useMemo(() => buildInsights({ governmentTransactions: transactions }).government, [transactions]);
   const visibleTransactions = filterTransactions(transactions, {
     query, status: statusFilter, mineOnly, currentUserId: context.userId,
   });

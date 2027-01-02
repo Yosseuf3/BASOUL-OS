@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useLanguage } from "@/lib/language-provider";
+import { useLanguage } from "@/components/i18n/language-provider";
 import type { FinanceTransaction, Notification, Project, Task } from "@/lib/types";
 import { buildInsights } from "./insights-core.mjs";
 import "./insights-panel.css";
