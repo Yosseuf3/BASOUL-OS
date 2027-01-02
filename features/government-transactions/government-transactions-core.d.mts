@@ -131,3 +131,4 @@ export function parseTransactionCsv(
   options?: { existingKeys?: Set<string> },
 ): { rows: GovernmentTransactionInput[]; errors: { line: number; message: string }[] };
 export function transactionKey(transaction: Pick<GovernmentTransaction, "authority" | "request_number">): string;
+export function transactionsToCsv(transactions: GovernmentTransaction[]): string;

@@ -5,13 +5,15 @@ import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { Notification } from "../../types/domain";
 import { formatRiyadhDate } from "../../dates/riyadh";
 import { localizedText, type MobileLocale } from "../../i18n/language";
+import type { OrganizationContext } from "../../organizations/context";
+import { PushSettingsPanel } from "./PushSettingsPanel";
 
 // Web parity (2027-01-02): search, all/unread/priority filters, mark-all,
 // toggle read and delete — same behaviour as features/notifications on web.
 // Screen body follows the app locale (first body extracted to English).
 type Filter = "all" | "unread" | Notification["priority"];
 
-export function NotificationsScreen({ notifications, locale = "ar", onBack, onRead, onToggleRead, onMarkAll, onDelete }: {
+export function NotificationsScreen({ notifications, locale = "ar", onBack, onRead, onToggleRead, onMarkAll, onDelete, context }: {
   notifications: Notification[];
   locale?: MobileLocale;
   onBack: () => void;
@@ -19,6 +21,7 @@ export function NotificationsScreen({ notifications, locale = "ar", onBack, onRe
   onToggleRead?: (notification: Notification) => void;
   onMarkAll?: () => void;
   onDelete?: (id: string) => void;
+  context?: OrganizationContext;
 }) {
   const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [query, setQuery] = useState("");
@@ -43,6 +46,7 @@ export function NotificationsScreen({ notifications, locale = "ar", onBack, onRe
     <Screen>
       <View style={styles.header}><Text style={styles.title}>{t("الإشعارات", "Notifications")}</Text><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>{t("عودة", "Back")}</Text></TouchableOpacity></View>
       <Text style={styles.summary}>{unread} {t("غير مقروء", "unread")}</Text>
+      {context ? <PushSettingsPanel context={context} /> : null}
       {onMarkAll && unread > 0 ? (
         <TouchableOpacity onPress={onMarkAll} style={styles.markAll} accessibilityRole="button" accessibilityLabel={t("تعليم الكل كمقروء", "Mark all as read")}>
           <Text style={styles.markAllText}>{t("تعليم الكل كمقروء", "Mark all as read")}</Text>

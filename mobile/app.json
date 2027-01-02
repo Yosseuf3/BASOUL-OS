@@ -50,6 +50,12 @@
             "backgroundColor": "#0B1020"
           }
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#2563eb"
+        }
       ]
     ],
     "extra": {
