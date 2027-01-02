@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import { Animated, StyleSheet, View } from "react-native";
+import { Text } from "./LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 
 export interface InsightMetric { labelAr: string; labelEn: string; value: number | string; tone?: "accent" | "danger" | "primary"; }

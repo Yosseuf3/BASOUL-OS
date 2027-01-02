@@ -5,7 +5,7 @@ import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";
 import { InsightsCharts } from "../../components/InsightsCharts";
-import { buildInsights } from "../../../features/insights/insights-core.mjs";
+import { buildInsights } from "../../../../features/insights/insights-core.mjs";
 import type { OrganizationContext } from "../../organizations/context";
 import { hasMobilePermission } from "../../permissions/organization";
 import {
@@ -138,7 +138,7 @@ export function GovernmentTransactionsScreen({
   // Manual create/edit + CSV (full web parity): null editing = new transaction.
   const [editing, setEditing] = useState<GovernmentTransaction | null>(null);
   const [csvOpen, setCsvOpen] = useState(false);
-  const governmentInsights = useMemo(() => buildInsights({ governmentTransactions: transactions }).government, [transactions]);
+  const governmentInsights = buildInsights({ governmentTransactions: transactions }).government;
   const visibleTransactions = filterTransactions(transactions, {
     query, status: statusFilter, mineOnly, currentUserId: context.userId,
   });
