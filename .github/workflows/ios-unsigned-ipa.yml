@@ -1,4 +1,4 @@
-  name: iOS unsigned IPA (AresSign)
+name: iOS unsigned IPA (AresSign)
 
 on:
   workflow_dispatch:
