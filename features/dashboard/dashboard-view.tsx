@@ -72,6 +72,8 @@ export function DashboardView(props: Props) {
         <MetricCard tone="violet" icon={<Wallet size={20} />} kicker="FINANCE" value={netValue} title={text("صافي التدفق", "Net flow")} text={s.pendingPayments ? text(`${s.pendingPayments} معاملات معلقة تحتاج مراجعة.`, `${s.pendingPayments} pending transaction(s) need review.`) : text("جميع المعاملات المالية محدثة.", "All financial transactions are up to date.")} />
       </section>
 
+      <InsightsPanel projects={projects} tasks={tasks} notifications={notifications} financeItems={financeItems} locale={locale} />
+
       <section className="bx-grid-2">
         <article className="bx-panel">
           <PanelHead kicker="EXECUTION" title={text("ما يحتاج انتباهك الآن", "What needs your attention now")} action={text("كل المهام", "All tasks")} onClick={() => onNavigate("tasks")} />
@@ -96,7 +98,6 @@ export function DashboardView(props: Props) {
         </article>
       </section>
 
-      <InsightsPanel projects={projects} tasks={tasks} financeItems={financeItems} notifications={notifications} />
       <section className="bx-panel">
         <PanelHead kicker="QUICK ACTIONS" title={text("ابدأ الإجراء مباشرة", "Start an action directly")} />
         <div className="bx-quick">
