@@ -438,7 +438,7 @@ function App() {
     {screen === "search" ? <GlobalSearchScreen data={data} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "administration" ? <AdministrationScreen context={organization!.selected!} role={organization!.selected!.role} locale={locale} onBack={() => setScreen("dashboard")} onOrganizationChanged={() => void refresh()} /> : null}
     {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
-      {Object.entries({clients:ClientsScreen,content:ContentScreen,knowledge:KnowledgeScreen,finance:FinanceScreen,activity:ActivityScreen}).map(([k,C])=>screen===k?<C key={k} context={organization!.selected!} store={sectionStore} onBack={()=>setScreen("dashboard")} />:null)}
+      {screen === "clients" ? <ClientsScreen context={organization!.selected!} projects={data.projects} onBack={() => setScreen("dashboard")} /> : null} {screen === "content" ? <ContentScreen context={organization!.selected!} projects={data.projects} onBack={() => setScreen("dashboard")} /> : null} {screen === "knowledge" ? <KnowledgeScreen context={organization!.selected!} projects={data.projects} onBack={() => setScreen("dashboard")} /> : null} {screen === "finance" ? <FinanceScreen context={organization!.selected!} projects={data.projects} onBack={() => setScreen("dashboard")} /> : null} {screen === "activity" ? <ActivityScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} onNavigate={setScreen} /> : null}
       
     </> : null}
     {screen === "account" && legalKind ? <LegalScreen kind={legalKind} locale={locale} onBack={() => setLegalKind(null)} /> : null}
