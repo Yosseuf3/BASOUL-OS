@@ -7,7 +7,8 @@ import type { OrganizationContext } from "../../organizations/context";
 import { hasMobilePermission, type MobileOrganizationRole } from "../../permissions/organization";
 import { MembersScreen } from "./MembersScreen";
 import { OrganizationSettingsScreen } from "./OrganizationSettingsScreen";
-import { MEMBER_ROLE_LABELS, canOpenOwnerAdministration } from "./ownerAdminCore";
+import { canOpenOwnerAdministration, memberRoleLabel } from "./ownerAdminCore";
+import { localizedText, type MobileLocale } from "../../i18n/language";
 
 type AdministrationView = "hub" | "members" | "settings";
 
@@ -17,21 +18,23 @@ type AdministrationView = "hub" | "members" | "settings";
 // for the owner (manage_organization): a non-owner sees the protected state
 // only, cannot open either screen, and every service call revalidates the
 // owner role from the database before reading or mutating anything.
-export function AdministrationScreen({ context, role, onBack, onOrganizationChanged }: {
+export function AdministrationScreen({ context, role, locale = "ar", onBack, onOrganizationChanged }: {
   context: OrganizationContext;
   role: MobileOrganizationRole;
+  locale?: MobileLocale;
   onBack: () => void;
   onOrganizationChanged?: () => void;
 }) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [view, setView] = useState<AdministrationView>("hub");
   const [settingsDirty, setSettingsDirty] = useState(false);
   const isOwner = canOpenOwnerAdministration(role) && hasMobilePermission(role, "manage_organization");
 
   if (isOwner && view === "members") {
-    return <MembersScreen context={context} onBack={() => setView("hub")} />;
+    return <MembersScreen context={context} locale={locale} onBack={() => setView("hub")} />;
   }
   if (isOwner && view === "settings") {
-    return <OrganizationSettingsScreen context={context}
+    return <OrganizationSettingsScreen context={context} locale={locale}
       onChanged={() => setSettingsDirty(true)}
       onBack={() => {
         setView("hub");
@@ -45,13 +48,13 @@ export function AdministrationScreen({ context, role, onBack, onOrganizationChan
     const body = <>
       <View style={styles.cardRow}>
         <Text selectable style={styles.cardTitle}>{title}</Text>
-        <YvlBadge tone={isOwner ? "accent" : "neutral"}>{isOwner ? "صلاحية المالك" : "محمية"}</YvlBadge>
+        <YvlBadge tone={isOwner ? "accent" : "neutral"}>{isOwner ? t("صلاحية المالك", "Owner permission") : t("محمية", "Protected")}</YvlBadge>
       </View>
       <Text selectable style={styles.description}>{isOwner ? ownerText : protectedText}</Text>
-      {isOwner ? <Text selectable style={styles.openText}>فتح ‹</Text> : null}
+      {isOwner ? <Text selectable style={styles.openText}>{t("فتح ‹", "Open ›")}</Text> : null}
     </>;
     return isOwner
-      ? <Pressable accessibilityRole="button" accessibilityLabel={`فتح ${title}`}
+      ? <Pressable accessibilityRole="button" accessibilityLabel={t(`فتح ${title}`, `Open ${title}`)}
           onPress={() => setView(target)} style={({ pressed }) => pressed && styles.pressed}>
           <YvlCard>{body}</YvlCard>
         </Pressable>
@@ -62,21 +65,21 @@ export function AdministrationScreen({ context, role, onBack, onOrganizationChan
     <View style={styles.header}>
       <View style={styles.heading}>
         <Text selectable style={styles.kicker}>BASOUL · YVL ADMINISTRATION</Text>
-        <Text selectable style={styles.title}>إدارة المؤسسة</Text>
+        <Text selectable style={styles.title}>{t("إدارة المؤسسة", "Organization administration")}</Text>
         <Text selectable style={styles.subtitle}>{context.name}</Text>
       </View>
-      <YvlButton tone="neutral" onPress={onBack}><Text selectable style={styles.backText}>العودة</Text></YvlButton>
+      <YvlButton tone="neutral" onPress={onBack}><Text selectable style={styles.backText}>{t("العودة", "Back")}</Text></YvlButton>
     </View>
     <YvlCard raised>
-      <Text selectable style={styles.label}>الدور الحالي</Text>
-      <YvlBadge tone={role === "owner" ? "accent" : "success"}>{MEMBER_ROLE_LABELS[role]} · {role}</YvlBadge>
+      <Text selectable style={styles.label}>{t("الدور الحالي", "Current role")}</Text>
+      <YvlBadge tone={role === "owner" ? "accent" : "success"}>{memberRoleLabel(role, locale)} · {role}</YvlBadge>
     </YvlCard>
-    {card("members", "إدارة الأعضاء",
-      "الأعضاء والدعوات والأدوار من الجوال مباشرة.",
-      "إدارة الأعضاء من الجوال مقصورة على مالك المؤسسة.")}
-    {card("settings", "إعدادات المؤسسة",
-      "بيانات المؤسسة ولوجوها: عرض وتعديل ورفع من الجوال.",
-      "إعدادات المؤسسة محمية ومقصورة على المالك.")}
+    {card("members", t("إدارة الأعضاء", "Member administration"),
+      t("الأعضاء والدعوات والأدوار من الجوال مباشرة.", "Members, invitations and roles, directly from mobile."),
+      t("إدارة الأعضاء من الجوال مقصورة على مالك المؤسسة.", "Member administration on mobile is restricted to the organization owner."))}
+    {card("settings", t("إعدادات المؤسسة", "Organization settings"),
+      t("بيانات المؤسسة ولوجوها: عرض وتعديل ورفع من الجوال.", "Organization data and logo: view, edit and upload from mobile."),
+      t("إعدادات المؤسسة محمية ومقصورة على المالك.", "Organization settings are protected and restricted to the owner."))}
   </Screen>;
 }
 

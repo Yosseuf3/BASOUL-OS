@@ -4,29 +4,31 @@ import { Screen } from "../../components/Screen";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { MobileWorkspaceData } from "../../types/domain";
 import { formatRiyadhDate, formatRiyadhTime, riyadhDateKey, riyadhToday } from "../../dates/riyadh";
+import { localizedText, type MobileLocale } from "../../i18n/language";
 
 type TimelineItem = { id: string; date: string; time: string; title: string; meta: string; kind: "task" | "project" | "notification"; urgent: boolean };
 
-function displayDate(value: string) {
+function displayDate(value: string, locale: MobileLocale) {
   const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
-  return formatRiyadhDate(date, { weekday: "short", day: "numeric", month: "short" });
+  return formatRiyadhDate(date, { weekday: "short", day: "numeric", month: "short" }, locale);
 }
 
-export function TimelineScreen({ data, onBack }: { data: MobileWorkspaceData; onBack: () => void }) {
+export function TimelineScreen({ data, locale = "ar", onBack }: { data: MobileWorkspaceData; locale?: MobileLocale; onBack: () => void }) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const items = useMemo<TimelineItem[]>(() => {
     const today = riyadhToday();
-    const taskItems = data.tasks.filter((task) => task.status !== "Done" && task.due_date).map((task) => ({ id: `task-${task.id}`, date: task.due_date!, time: "موعد", title: task.title, meta: `${task.priority} · ${task.status}`, kind: "task" as const, urgent: task.due_date! <= today }));
-    const projectItems = data.projects.filter((project) => project.due_date && project.status !== "Completed").map((project) => ({ id: `project-${project.id}`, date: project.due_date!, time: "تسليم", title: project.name, meta: `${project.status} · ${project.progress}%`, kind: "project" as const, urgent: project.due_date! <= today }));
-    const notificationItems = data.notifications.slice(0, 8).map((item) => ({ id: `notification-${item.id}`, date: riyadhDateKey(item.created_at), time: formatRiyadhTime(item.created_at), title: item.title, meta: item.message || "تنبيه تنفيذي", kind: "notification" as const, urgent: item.priority === "high" && !item.is_read }));
+    const taskItems = data.tasks.filter((task) => task.status !== "Done" && task.due_date).map((task) => ({ id: `task-${task.id}`, date: task.due_date!, time: t("موعد", "Due"), title: task.title, meta: `${task.priority} · ${task.status}`, kind: "task" as const, urgent: task.due_date! <= today }));
+    const projectItems = data.projects.filter((project) => project.due_date && project.status !== "Completed").map((project) => ({ id: `project-${project.id}`, date: project.due_date!, time: t("تسليم", "Delivery"), title: project.name, meta: `${project.status} · ${project.progress}%`, kind: "project" as const, urgent: project.due_date! <= today }));
+    const notificationItems = data.notifications.slice(0, 8).map((item) => ({ id: `notification-${item.id}`, date: riyadhDateKey(item.created_at), time: formatRiyadhTime(item.created_at, locale), title: item.title, meta: item.message || t("تنبيه تنفيذي", "Executive alert"), kind: "notification" as const, urgent: item.priority === "high" && !item.is_read }));
     return [...taskItems, ...projectItems, ...notificationItems].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 30);
-  }, [data]);
+  }, [data, locale]);
 
   return <Screen>
-    <View style={styles.header}><View><Text style={styles.kicker}>EXECUTIVE TIMELINE</Text><Text style={styles.title}>الخط الزمني</Text></View><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>عودة</Text></TouchableOpacity></View>
-    <Text style={styles.summary}>المواعيد والتسليمات والتنبيهات في مسار واحد.</Text>
-    {items.length === 0 ? <View style={styles.emptyCard}><Text style={styles.emptyTitle}>لا توجد أحداث قادمة</Text><Text style={styles.empty}>أضف مواعيد للمهام والمشاريع لتظهر هنا.</Text></View> : items.map((item, index) => <View key={item.id} style={styles.row}>
+    <View style={styles.header}><View><Text style={styles.kicker}>EXECUTIVE TIMELINE</Text><Text style={styles.title}>{t("الخط الزمني", "Timeline")}</Text></View><TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>{t("عودة", "Back")}</Text></TouchableOpacity></View>
+    <Text style={styles.summary}>{t("المواعيد والتسليمات والتنبيهات في مسار واحد.", "Deadlines, deliveries and alerts in one stream.")}</Text>
+    {items.length === 0 ? <View style={styles.emptyCard}><Text style={styles.emptyTitle}>{t("لا توجد أحداث قادمة", "No upcoming events")}</Text><Text style={styles.empty}>{t("أضف مواعيد للمهام والمشاريع لتظهر هنا.", "Add due dates to tasks and projects to see them here.")}</Text></View> : items.map((item, index) => <View key={item.id} style={styles.row}>
       <View style={styles.rail}><View style={[styles.dot, item.urgent && styles.dotUrgent]} />{index < items.length - 1 ? <View style={styles.line} /> : null}</View>
-      <View style={[styles.card, item.urgent && styles.cardUrgent]}><View style={styles.cardTop}><Text style={styles.time}>{item.time}</Text><Text style={styles.date}>{displayDate(item.date)}</Text></View><Text style={styles.itemTitle}>{item.title}</Text><Text style={styles.meta}>{item.kind === "task" ? "مهمة" : item.kind === "project" ? "مشروع" : "تنبيه"} · {item.meta}</Text></View>
+      <View style={[styles.card, item.urgent && styles.cardUrgent]}><View style={styles.cardTop}><Text style={styles.time}>{item.time}</Text><Text style={styles.date}>{displayDate(item.date, locale)}</Text></View><Text style={styles.itemTitle}>{item.title}</Text><Text style={styles.meta}>{item.kind === "task" ? t("مهمة", "Task") : item.kind === "project" ? t("مشروع", "Project") : t("تنبيه", "Alert")} · {item.meta}</Text></View>
     </View>)}
   </Screen>;
 }

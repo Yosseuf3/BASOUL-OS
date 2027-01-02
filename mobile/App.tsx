@@ -33,10 +33,11 @@ import { ArchitectureReviewScreen } from "./src/features/architecture/architectu
 import { AdministrationScreen } from "./src/features/administration/AdministrationScreen";
 import { GovernmentTransactionsScreen } from "./src/features/government-transactions/GovernmentTransactionsScreen";
 import { AccountScreen } from "./src/features/account/AccountScreen";
+import { LegalScreen, type LegalDocumentKind } from "./src/features/account/LegalScreen";
 import { OrganizationContextStore, type OrganizationContext, type OrganizationSnapshot } from "./src/organizations/context";
 import { OrganizationBar } from "./src/organizations/OrganizationBar";
 import { AppDrawer } from "./src/components/AppDrawer";
-import { languageToggleLabel, localizedText, nextMobileLocale, resolveMobileLocale, MOBILE_LOCALE_STORAGE_KEY, type MobileLocale } from "./src/i18n/language";
+import { languageToggleLabel, localizedErrorMessage, localizedText, nextMobileLocale, resolveMobileLocale, MOBILE_LOCALE_STORAGE_KEY, type MobileLocale } from "./src/i18n/language";
 import { accountChanged, losesOrganizationAccess, runOrganizationOperation, safeOperationError } from "./src/organizations/operation";
 import { loadMobileOrganizations } from "./src/services/organizations";
 import { isMobileConfigured, supabase } from "./src/config/supabase";
@@ -88,6 +89,7 @@ function App() {
   const [signingOut, setSigningOut] = useState(false);
   const [locale, setLocale] = useState<MobileLocale>("ar");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [legalKind, setLegalKind] = useState<LegalDocumentKind | null>(null);
   const [signOutError, setSignOutError] = useState<string | null>(null);
   const sessionRevision = useRef(0);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -230,7 +232,7 @@ function App() {
     if (biometricBusy) return;
     setBiometricBusy(true); setBiometricError(null);
     try {
-      const result = await authenticateBiometric();
+      const result = await authenticateBiometric(locale);
       if (result.success) {
         setBiometricLocked(false);
       } else if (result.unavailable) {
@@ -264,7 +266,7 @@ function App() {
         setBiometricError("Face ID أو البصمة غير مفعّلة على هذا الجهاز. فعّلها من إعدادات الجهاز أولاً.");
         return;
       }
-      const result = await authenticateBiometric();
+      const result = await authenticateBiometric(locale);
       if (!result.success) {
         setBiometricError("لم يكتمل التحقق، فلم يتغيّر إعداد القفل.");
         return;
@@ -390,9 +392,9 @@ function App() {
   }
 
   if (booting) return <View style={styles.center}><StatusBar style="light" /><ActivityIndicator color={tokens.colors.primary} size="large" /></View>;
-  if (bootError) return <View style={styles.center}><StatusBar style="light" /><Text accessibilityRole="alert" style={styles.bootErrorText}>{bootError}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel="إعادة المحاولة" onPress={() => { setBootError(null); setBooting(true); setBootAttempt((attempt) => attempt + 1); }} style={styles.retryButton}><Text style={styles.retryText}>إعادة المحاولة</Text></TouchableOpacity></View>;
-  if (!isMobileConfigured || !session) return <><StatusBar style="light" /><LoginScreen initialError={authLinkError} /></>;
-  if (biometricLocked) return <View style={styles.center}><StatusBar style="light" /><Text style={styles.bootErrorText}>التطبيق مقفل بـFace ID أو البصمة</Text>{biometricError ? <Text accessibilityRole="alert" style={styles.lockErrorText}>{biometricError}</Text> : null}<TouchableOpacity accessibilityRole="button" accessibilityLabel="فتح بـFace ID أو البصمة" disabled={biometricBusy} onPress={() => void unlockWithBiometric()} style={styles.retryButton}><Text style={styles.retryText}>{biometricBusy ? "جارٍ التحقق…" : "فتح بـFace ID / البصمة"}</Text></TouchableOpacity><TouchableOpacity accessibilityRole="button" accessibilityLabel="تسجيل الخروج والدخول بكلمة المرور" disabled={signingOut} onPress={() => void signOut()} style={styles.lockSignOutButton}><Text style={styles.lockSignOutText}>تسجيل الخروج والدخول بكلمة المرور</Text></TouchableOpacity></View>;
+  if (bootError) return <View style={styles.center}><StatusBar style="light" /><Text accessibilityRole="alert" style={styles.bootErrorText}>{localizedErrorMessage(bootError, locale)}</Text><TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "إعادة المحاولة", "Retry")} onPress={() => { setBootError(null); setBooting(true); setBootAttempt((attempt) => attempt + 1); }} style={styles.retryButton}><Text style={styles.retryText}>{localizedText(locale, "إعادة المحاولة", "Retry")}</Text></TouchableOpacity></View>;
+  if (!isMobileConfigured || !session) return <><StatusBar style="light" /><LoginScreen initialError={authLinkError} locale={locale} /></>;
+  if (biometricLocked) return <View style={styles.center}><StatusBar style="light" /><Text style={styles.bootErrorText}>{localizedText(locale, "التطبيق مقفل بـFace ID أو البصمة", "The app is locked with Face ID or fingerprint")}</Text>{biometricError ? <Text accessibilityRole="alert" style={styles.lockErrorText}>{localizedErrorMessage(biometricError, locale)}</Text> : null}<TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "فتح بـFace ID أو البصمة", "Unlock with Face ID or fingerprint")} disabled={biometricBusy} onPress={() => void unlockWithBiometric()} style={styles.retryButton}><Text style={styles.retryText}>{biometricBusy ? localizedText(locale, "جارٍ التحقق…", "Verifying…") : localizedText(locale, "فتح بـFace ID / البصمة", "Unlock with Face ID / fingerprint")}</Text></TouchableOpacity><TouchableOpacity accessibilityRole="button" accessibilityLabel={localizedText(locale, "تسجيل الخروج والدخول بكلمة المرور", "Sign out and sign in with password")} disabled={signingOut} onPress={() => void signOut()} style={styles.lockSignOutButton}><Text style={styles.lockSignOutText}>{localizedText(locale, "تسجيل الخروج والدخول بكلمة المرور", "Sign out and sign in with password")}</Text></TouchableOpacity></View>;
 
   // Render no cached tenant data while validating membership or after user change.
   const organizationReady = organization?.userId === session.user.id && Boolean(organization.selected) && organizationStore.current.isCurrent(organization.revision);
@@ -415,21 +417,22 @@ function App() {
       </View>
     </View>
     <OrganizationBar locale={locale} snapshot={organization?.userId === session.user.id ? organization : null} busy={loading} onRefresh={() => void refresh()} onSelect={(id) => { setScreen("dashboard"); void refresh(id); }} />
-    {error ? <View style={styles.errorBar}><Text style={styles.errorText}>{error}</Text><TouchableOpacity onPress={() => setError(null)}><Text style={styles.dismiss}>?</Text></TouchableOpacity></View> : null}
+    {error ? <View style={styles.errorBar}><Text style={styles.errorText}>{localizedErrorMessage(error, locale)}</Text><TouchableOpacity onPress={() => setError(null)}><Text style={styles.dismiss}>?</Text></TouchableOpacity></View> : null}
     {organizationReady ? <>
-    {screen === "dashboard" ? <DashboardScreen data={data} onNavigate={setScreen} onRefresh={() => void refresh()} refreshing={loading} /> : null}
-    {screen === "projects" ? <ProjectsScreen projects={data.projects} onBack={() => setScreen("dashboard")} /> : null}
-    {screen === "tasks" ? <TasksScreen tasks={data.tasks} projects={data.projects} onBack={() => setScreen("dashboard")} onCreate={() => setScreen("createTask")} onAdvance={(task) => void advanceTask(task)} /> : null}
+    {screen === "dashboard" ? <DashboardScreen data={data} locale={locale} onNavigate={setScreen} onRefresh={() => void refresh()} refreshing={loading} /> : null}
+    {screen === "projects" ? <ProjectsScreen projects={data.projects} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "tasks" ? <TasksScreen tasks={data.tasks} projects={data.projects} locale={locale} onBack={() => setScreen("dashboard")} onCreate={() => setScreen("createTask")} onAdvance={(task) => void advanceTask(task)} /> : null}
     {screen === "notifications" ? <NotificationsScreen notifications={data.notifications} locale={locale} onBack={() => setScreen("dashboard")} onRead={readNotification} onToggleRead={toggleNotification} onMarkAll={markAllNotifications} onDelete={deleteNotification} /> : null}
-    {screen === "intelligence" ? <CommandCenterScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
-    {screen === "architecture" ? <ArchitectureReviewScreen data={data} onBack={() => setScreen("dashboard")} onConvertFinding={(finding, projectId) => void convertFinding(finding, projectId)} convertingFindingId={convertingFindingId} onDecideFinding={(finding, status) => void decideFinding(finding, status)} decidingFindingId={decidingFindingId} onDecidePlanElement={(elementId, status) => void decidePlanElement(elementId, status)} updatingPlanElementId={updatingPlanElementId} onUpdateReviewComment={(comment, status) => void decideReviewComment(comment, status)} updatingReviewCommentId={updatingReviewCommentId} onUploadDrawing={uploadDrawing} uploadingDrawing={uploadingDrawing} onRetryDrawing={retryDrawing} retryingDrawingId={retryingDrawingId} /> : null}
-    {screen === "createTask" ? <CreateTaskScreen projects={data.projects} onCancel={() => setScreen("dashboard")} onSubmit={createTask} /> : null}
-    {screen === "timeline" ? <TimelineScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
-    {screen === "search" ? <GlobalSearchScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
-    {screen === "administration" ? <AdministrationScreen context={organization!.selected!} role={organization!.selected!.role} onBack={() => setScreen("dashboard")} onOrganizationChanged={() => void refresh()} /> : null}
-    {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "intelligence" ? <CommandCenterScreen data={data} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "architecture" ? <ArchitectureReviewScreen data={data} locale={locale} onBack={() => setScreen("dashboard")} onConvertFinding={(finding, projectId) => void convertFinding(finding, projectId)} convertingFindingId={convertingFindingId} onDecideFinding={(finding, status) => void decideFinding(finding, status)} decidingFindingId={decidingFindingId} onDecidePlanElement={(elementId, status) => void decidePlanElement(elementId, status)} updatingPlanElementId={updatingPlanElementId} onUpdateReviewComment={(comment, status) => void decideReviewComment(comment, status)} updatingReviewCommentId={updatingReviewCommentId} onUploadDrawing={uploadDrawing} uploadingDrawing={uploadingDrawing} onRetryDrawing={retryDrawing} retryingDrawingId={retryingDrawingId} /> : null}
+    {screen === "createTask" ? <CreateTaskScreen projects={data.projects} locale={locale} onCancel={() => setScreen("dashboard")} onSubmit={createTask} /> : null}
+    {screen === "timeline" ? <TimelineScreen data={data} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "search" ? <GlobalSearchScreen data={data} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "administration" ? <AdministrationScreen context={organization!.selected!} role={organization!.selected!.role} locale={locale} onBack={() => setScreen("dashboard")} onOrganizationChanged={() => void refresh()} /> : null}
+    {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
     </> : null}
-    {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}
+    {screen === "account" && legalKind ? <LegalScreen kind={legalKind} locale={locale} onBack={() => setLegalKind(null)} /> : null}
+    {screen === "account" && !legalKind ? <AccountScreen email={session.user.email} locale={locale} onBack={() => setScreen("dashboard")} onOpenLegal={setLegalKind} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}
     <View style={styles.footer}><Text style={styles.version}>{`v${appConfig.expo.version} (${Platform.OS === "ios" ? appConfig.expo.ios.buildNumber : appConfig.expo.android.versionCode})`}</Text></View>
     <AppDrawer open={drawerOpen} locale={locale} current={screen} organizationName={organization?.userId === session.user.id ? organization.selected?.name ?? null : null} onClose={() => setDrawerOpen(false)} onNavigate={setScreen} />
   </SafeAreaView>;
