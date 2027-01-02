@@ -4,8 +4,6 @@ import { Text, TextInput } from "../../i18n/LocalizedText";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 import { YvlBadge, YvlButton, YvlCard } from "../../components/yvl-primitives";
-import { InsightsCharts } from "../../components/InsightsCharts";
-import { buildInsights } from "../../../../features/insights/insights-core.mjs";
 import type { OrganizationContext } from "../../organizations/context";
 import { hasMobilePermission } from "../../permissions/organization";
 import {
@@ -41,6 +39,8 @@ import type {
 } from "../../../../features/government-transactions/balady-sync-core.mjs";
 import type { BaladyAssistantRow } from "../../../../features/government-transactions/balady-assistant-core.mjs";
 import { buildBaladyMobileReview } from "../../../../features/government-transactions/balady-mobile-core.mjs";
+import { InsightBars, InsightStatRow } from "../../components/InsightsCharts";
+import { governmentInsights } from "../../../../features/insights/insights-core.mjs";
 
 type Mode = "list" | "balady" | "review" | "editor";
 
@@ -138,7 +138,6 @@ export function GovernmentTransactionsScreen({
   // Manual create/edit + CSV (full web parity): null editing = new transaction.
   const [editing, setEditing] = useState<GovernmentTransaction | null>(null);
   const [csvOpen, setCsvOpen] = useState(false);
-  const governmentInsights = buildInsights({ governmentTransactions: transactions }).government;
   const visibleTransactions = filterTransactions(transactions, {
     query, status: statusFilter, mineOnly, currentUserId: context.userId,
   });
@@ -554,8 +553,7 @@ export function GovernmentTransactionsScreen({
               <Text style={styles.refreshText}>{loading ? "…" : t("تحديث", "Refresh")}</Text>
             </TouchableOpacity>
           </View>
-          <InsightsCharts locale={locale} titleAr="مؤشرات المعاملات والمهل" titleEn="Transaction and deadline insights" metrics={[{ labelAr: "إجمالي المعاملات", labelEn: "Total transactions", value: governmentInsights.total }, { labelAr: "مهل متأخرة", labelEn: "Overdue deadlines", value: governmentInsights.overdue, tone: "danger" }, { labelAr: "مهل قريبة", labelEn: "Near deadlines", value: governmentInsights.nearDeadline }, { labelAr: "بلا مهلة", labelEn: "No deadline", value: governmentInsights.noDeadline }]} bars={[{ labelAr: "مهل متأخرة", labelEn: "Overdue", value: governmentInsights.overdue, tone: "danger" }, { labelAr: "مهل قريبة", labelEn: "Near deadline", value: governmentInsights.nearDeadline }, { labelAr: "بلا مهلة", labelEn: "No deadline", value: governmentInsights.noDeadline }, { labelAr: "قيد المراجعة", labelEn: "Under review", value: governmentInsights.byStatus.under_review }, { labelAr: "بانتظار مستندات", labelEn: "Awaiting documents", value: governmentInsights.byStatus.awaiting_documents }]} />
-        {alerts.length > 0 ? (
+          {alerts.length > 0 ? (
             <YvlCard style={styles.alertCard}>
               <Text style={styles.alertTitle}>{t("مهل تحتاج انتباهك", "Deadlines needing your attention")} ({alerts.length})</Text>
               {alerts.slice(0, 5).map(({ transaction, state }) => (
@@ -565,6 +563,14 @@ export function GovernmentTransactionsScreen({
               ))}
             </YvlCard>
           ) : null}
+          {transactions.length > 0 ? (() => { const gov = governmentInsights(transactions, [...TRANSACTION_STATUSES], ["completed", "cancelled", "rejected"]); return <>
+            <InsightStatRow stats={[
+              { label: t("مهل متأخرة", "Overdue deadlines"), value: String(gov.overdueDeadlines), tone: gov.overdueDeadlines ? "danger" : "success" },
+              { label: t("مهل خلال 7 أيام", "Deadlines in 7 days"), value: String(gov.deadlinesNext7Days), tone: gov.deadlinesNext7Days ? "warning" : undefined },
+              { label: t("بلا مهلة", "No deadline"), value: String(gov.withoutDeadline) },
+            ]} />
+            <InsightBars title={t("المعاملات حسب الحالة", "Transactions by status")} emptyText={t("لا معاملات بعد.", "No transactions yet.")} bars={gov.byStatus.filter((entry) => entry.count > 0).map((entry) => ({ ...entry, label: statusLabel(entry.key), color: tokens.colors.accentText }))} />
+          </>; })() : null}
           <TextInput
             value={query}
             onChangeText={setQuery}
