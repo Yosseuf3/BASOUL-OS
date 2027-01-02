@@ -14,5 +14,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    {
+      url: "https://os.basoul.net/privacy",
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: "https://os.basoul.net/terms",
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
   ];
 }
