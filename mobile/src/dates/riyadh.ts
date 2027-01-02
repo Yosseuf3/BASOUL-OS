@@ -30,14 +30,15 @@ export function riyadhToday(now: Date = new Date()): string {
 export function formatRiyadhDate(
   value: Date | string | number,
   options: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" },
+  locale: "ar" | "en" = "ar",
 ): string {
   const date = value instanceof Date ? value : new Date(value);
-  return new Intl.DateTimeFormat("ar-SA", { ...options, timeZone: SAUDI_TIME_ZONE }).format(date);
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ar-SA", { ...options, timeZone: SAUDI_TIME_ZONE }).format(date);
 }
 
-export function formatRiyadhTime(value: Date | string | number): string {
+export function formatRiyadhTime(value: Date | string | number, locale: "ar" | "en" = "ar"): string {
   const date = value instanceof Date ? value : new Date(value);
-  return new Intl.DateTimeFormat("ar-SA", {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ar-SA", {
     hour: "2-digit",
     minute: "2-digit",
     timeZone: SAUDI_TIME_ZONE,

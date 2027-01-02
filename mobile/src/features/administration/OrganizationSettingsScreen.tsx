@@ -9,17 +9,20 @@ import {
   deleteOwnerOrganizationLogo, loadOwnerOrganizationSettings, saveOwnerOrganizationSettings,
   uploadOwnerOrganizationLogo, type MobileOrganizationSettings,
 } from "../../services/ownerAdministration";
+import { localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
 
 // Owner-only organization settings on mobile: the same profile fields and
 // real organization logo as the web settings page (app/settings/organization).
 // Name and slug stay read-only, exactly as on the web. The logo uploads to
 // the private organization-logos bucket under the existing storage RLS
 // (members read via signed URLs, owner writes), png/jpg/webp up to 2MB.
-export function OrganizationSettingsScreen({ context, onBack, onChanged }: {
+export function OrganizationSettingsScreen({ context, locale = "ar", onBack, onChanged }: {
   context: OrganizationContext;
+  locale?: MobileLocale;
   onBack: () => void;
   onChanged: () => void;
 }) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [settings, setSettings] = useState<MobileOrganizationSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -33,7 +36,7 @@ export function OrganizationSettingsScreen({ context, onBack, onChanged }: {
   useEffect(() => {
     let alive = true;
     refresh()
-      .catch((cause) => { if (alive) setError(cause instanceof Error ? cause.message : "تعذر تحميل إعدادات المؤسسة."); })
+      .catch((cause) => { if (alive) setError(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذر تحميل إعدادات المؤسسة.", "Organization settings could not be loaded.")); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [refresh]);
@@ -44,7 +47,7 @@ export function OrganizationSettingsScreen({ context, onBack, onChanged }: {
       setNotice(await operation());
       onChanged();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "تعذر تنفيذ العملية.");
+      setError(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذر تنفيذ العملية.", "The operation could not be completed."));
     } finally {
       setBusy(false);
     }
@@ -61,7 +64,7 @@ export function OrganizationSettingsScreen({ context, onBack, onChanged }: {
     await run(async () => {
       const uploaded = await uploadOwnerOrganizationLogo(context, asset);
       setSettings((current) => current ? { ...current, logoPath: uploaded.path, logoUrl: uploaded.url } : current);
-      return "حُدّث لوجو المؤسسة.";
+      return t("حُدّث لوجو المؤسسة.", "The organization logo was updated.");
     });
   };
 
@@ -79,10 +82,10 @@ export function OrganizationSettingsScreen({ context, onBack, onChanged }: {
     <View style={styles.header}>
       <View style={styles.heading}>
         <Text selectable style={styles.kicker}>BASOUL · ADMINISTRATION</Text>
-        <Text selectable style={styles.title}>إعدادات المؤسسة</Text>
-        <Text selectable style={styles.subtitle}>{context.name} · صلاحية المالك</Text>
+        <Text selectable style={styles.title}>{t("إعدادات المؤسسة", "Organization settings")}</Text>
+        <Text selectable style={styles.subtitle}>{context.name} · {t("صلاحية المالك", "Owner permission")}</Text>
       </View>
-      <YvlButton tone="neutral" onPress={onBack}><Text selectable style={styles.backText}>العودة</Text></YvlButton>
+      <YvlButton tone="neutral" onPress={onBack}><Text selectable style={styles.backText}>{t("العودة", "Back")}</Text></YvlButton>
     </View>
 
     {error ? <YvlCard><Text selectable accessibilityRole="alert" style={styles.error}>{error}</Text></YvlCard> : null}
@@ -91,62 +94,62 @@ export function OrganizationSettingsScreen({ context, onBack, onChanged }: {
 
     {!loading && settings ? <>
       <YvlCard raised>
-        <Text selectable style={styles.cardTitle}>لوجو المؤسسة</Text>
+        <Text selectable style={styles.cardTitle}>{t("لوجو المؤسسة", "Organization logo")}</Text>
         <View style={styles.logoRow}>
           {settings.logoUrl
             ? <Image source={{ uri: settings.logoUrl }} style={styles.logo} resizeMode="contain"
-                accessible accessibilityLabel={`لوجو ${settings.organizationName}`} />
+                accessible accessibilityLabel={t(`لوجو ${settings.organizationName}`, `${settings.organizationName} logo`)} />
             : <View style={[styles.logo, styles.logoFallback]}>
                 <Text selectable style={styles.logoInitial}>{settings.organizationName.trim().charAt(0) || "B"}</Text>
               </View>}
           <View style={styles.logoMain}>
-            <Text selectable style={styles.description}>PNG أو JPG أو WebP حتى 2 ميجابايت. يظهر اللوجو للأعضاء في شريط المؤسسة.</Text>
-            <YvlBadge tone={settings.logoPath ? "success" : "neutral"}>{settings.logoPath ? "لوجو مرفوع" : "لا لوجو بعد"}</YvlBadge>
+            <Text selectable style={styles.description}>{t("PNG أو JPG أو WebP حتى 2 ميجابايت. يظهر اللوجو للأعضاء في شريط المؤسسة.", "PNG, JPG or WebP up to 2 MB. The logo appears to members in the organization bar.")}</Text>
+            <YvlBadge tone={settings.logoPath ? "success" : "neutral"}>{settings.logoPath ? t("لوجو مرفوع", "Logo uploaded") : t("لا لوجو بعد", "No logo yet")}</YvlBadge>
           </View>
         </View>
         <View style={styles.actions}>
-          <YvlButton loading={busy} accessibilityLabel={settings.logoPath ? "استبدال لوجو المؤسسة" : "رفع لوجو المؤسسة"}
+          <YvlButton loading={busy} accessibilityLabel={settings.logoPath ? t("استبدال لوجو المؤسسة", "Replace organization logo") : t("رفع لوجو المؤسسة", "Upload organization logo")}
             onPress={() => void pickLogo()}>
-            <Text selectable style={styles.buttonText}>{settings.logoPath ? "استبدال اللوجو" : "رفع اللوجو"}</Text>
+            <Text selectable style={styles.buttonText}>{settings.logoPath ? t("استبدال اللوجو", "Replace logo") : t("رفع اللوجو", "Upload logo")}</Text>
           </YvlButton>
-          {settings.logoPath ? <YvlButton tone="danger" disabled={busy} accessibilityLabel="حذف لوجو المؤسسة"
-            onPress={() => Alert.alert("حذف اللوجو", "سيُحذف لوجو المؤسسة ويعود الحرف الأول مكانه.", [
-              { text: "إلغاء", style: "cancel" },
-              { text: "حذف", style: "destructive", onPress: () => void run(async () => {
+          {settings.logoPath ? <YvlButton tone="danger" disabled={busy} accessibilityLabel={t("حذف لوجو المؤسسة", "Delete organization logo")}
+            onPress={() => Alert.alert(t("حذف اللوجو", "Delete logo"), t("سيُحذف لوجو المؤسسة ويعود الحرف الأول مكانه.", "The organization logo will be deleted and the initial letter will take its place."), [
+              { text: t("إلغاء", "Cancel"), style: "cancel" },
+              { text: t("حذف", "Delete"), style: "destructive", onPress: () => void run(async () => {
                 await deleteOwnerOrganizationLogo(context, settings.logoPath);
                 setSettings((current) => current ? { ...current, logoPath: null, logoUrl: null } : current);
-                return "حُذف لوجو المؤسسة.";
+                return t("حُذف لوجو المؤسسة.", "The organization logo was deleted.");
               }) },
             ])}>
-            <Text selectable style={styles.buttonText}>حذف اللوجو</Text>
+            <Text selectable style={styles.buttonText}>{t("حذف اللوجو", "Delete logo")}</Text>
           </YvlButton> : null}
         </View>
       </YvlCard>
 
       <YvlCard>
-        <Text selectable style={styles.cardTitle}>بيانات المؤسسة</Text>
+        <Text selectable style={styles.cardTitle}>{t("بيانات المؤسسة", "Organization data")}</Text>
         <View style={styles.field}>
-          <Text selectable style={styles.label}>اسم المؤسسة</Text>
-          <YvlTextInput value={settings.organizationName} editable={false} accessibilityLabel="اسم المؤسسة (للقراءة فقط)" />
+          <Text selectable style={styles.label}>{t("اسم المؤسسة", "Organization name")}</Text>
+          <YvlTextInput value={settings.organizationName} editable={false} accessibilityLabel={t("اسم المؤسسة (للقراءة فقط)", "Organization name (read-only)")} />
         </View>
         <View style={styles.field}>
-          <Text selectable style={styles.label}>المعرّف</Text>
-          <YvlTextInput value={settings.organizationSlug} editable={false} accessibilityLabel="معرّف المؤسسة (للقراءة فقط)" style={styles.ltrInput} />
+          <Text selectable style={styles.label}>{t("المعرّف", "Identifier")}</Text>
+          <YvlTextInput value={settings.organizationSlug} editable={false} accessibilityLabel={t("معرّف المؤسسة (للقراءة فقط)", "Organization identifier (read-only)")} style={styles.ltrInput} />
         </View>
-        {field("الاسم القانوني", "legalName")}
-        {field("الدولة (رمز من حرفين)", "countryCode", { ltr: true })}
-        {field("المنطقة / الولاية / المحافظة", "region")}
-        {field("المدينة", "city")}
-        {field("العنوان", "addressLine")}
-        {field("الهاتف", "phone", { ltr: true, keyboardType: "phone-pad" })}
-        {field("بريد المؤسسة", "contactEmail", { ltr: true, keyboardType: "email-address" })}
-        {field("الرقم الضريبي — اختياري", "taxNumber", { ltr: true })}
-        <YvlButton loading={busy} accessibilityLabel="حفظ إعدادات المؤسسة"
+        {field(t("الاسم القانوني", "Legal name"), "legalName")}
+        {field(t("الدولة (رمز من حرفين)", "Country (two-letter code)"), "countryCode", { ltr: true })}
+        {field(t("المنطقة / الولاية / المحافظة", "Region / state / governorate"), "region")}
+        {field(t("المدينة", "City"), "city")}
+        {field(t("العنوان", "Address"), "addressLine")}
+        {field(t("الهاتف", "Phone"), "phone", { ltr: true, keyboardType: "phone-pad" })}
+        {field(t("بريد المؤسسة", "Organization email"), "contactEmail", { ltr: true, keyboardType: "email-address" })}
+        {field(t("الرقم الضريبي — اختياري", "Tax number — optional"), "taxNumber", { ltr: true })}
+        <YvlButton loading={busy} accessibilityLabel={t("حفظ إعدادات المؤسسة", "Save organization settings")}
           onPress={() => void run(async () => {
             await saveOwnerOrganizationSettings(context, settings);
-            return "حُفظت إعدادات المؤسسة.";
+            return t("حُفظت إعدادات المؤسسة.", "Organization settings were saved.");
           })}>
-          <Text selectable style={styles.buttonText}>حفظ الإعدادات</Text>
+          <Text selectable style={styles.buttonText}>{t("حفظ الإعدادات", "Save settings")}</Text>
         </YvlButton>
       </YvlCard>
     </> : null}

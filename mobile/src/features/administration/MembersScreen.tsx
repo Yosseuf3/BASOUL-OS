@@ -10,9 +10,10 @@ import {
   type MobileOrganizationInvitation, type MobileOrganizationMember,
 } from "../../services/ownerAdministration";
 import {
-  MANAGED_MEMBER_ROLES, MEMBER_ROLE_LABELS, MEMBER_STATUS_LABELS, canManageTargetMember,
+  MANAGED_MEMBER_ROLES, canManageTargetMember, memberRoleLabel, memberStatusLabel,
   type ManagedMemberRole,
 } from "./ownerAdminCore";
+import { localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
 
 // Owner-only member administration on mobile, backed by the same
 // organization-admin Edge Function as the web. The service revalidates the
@@ -20,7 +21,8 @@ import {
 // hides actions on the owner themselves and on other owners. Memberships
 // carry no display name/email (same limit as the web table), so members are
 // identified by user id and invitations by email.
-export function MembersScreen({ context, onBack }: { context: OrganizationContext; onBack: () => void }) {
+export function MembersScreen({ context, locale = "ar", onBack }: { context: OrganizationContext; locale?: MobileLocale; onBack: () => void }) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [members, setMembers] = useState<MobileOrganizationMember[]>([]);
   const [invitations, setInvitations] = useState<MobileOrganizationInvitation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,7 +41,7 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
   useEffect(() => {
     let alive = true;
     refresh()
-      .catch((cause) => { if (alive) setError(cause instanceof Error ? cause.message : "تعذر تحميل الأعضاء."); })
+      .catch((cause) => { if (alive) setError(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذر تحميل الأعضاء.", "Members could not be loaded.")); })
       .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, [refresh]);
@@ -50,7 +52,7 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
       setNotice(await operation());
       await refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "تعذر تنفيذ العملية.");
+      setError(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذر تنفيذ العملية.", "The operation could not be completed."));
     } finally {
       setBusy(false);
     }
@@ -58,8 +60,8 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
 
   const confirm = (title: string, detail: string, action: () => Promise<string>) => {
     Alert.alert(title, detail, [
-      { text: "إلغاء", style: "cancel" },
-      { text: "تأكيد", style: "destructive", onPress: () => void run(action) },
+      { text: t("إلغاء", "Cancel"), style: "cancel" },
+      { text: t("تأكيد", "Confirm"), style: "destructive", onPress: () => void run(action) },
     ]);
   };
 
@@ -67,9 +69,9 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
     <View style={styles.chips}>
       {MANAGED_MEMBER_ROLES.map((role) => (
         <Pressable key={role} accessibilityRole="button" accessibilityState={{ selected: value === role, disabled }}
-          accessibilityLabel={`الدور ${MEMBER_ROLE_LABELS[role]}`} disabled={disabled}
+          accessibilityLabel={t(`الدور ${memberRoleLabel(role, locale)}`, `Role ${memberRoleLabel(role, locale)}`)} disabled={disabled}
           onPress={() => onPick(role)} style={[styles.chip, value === role && styles.chipSelected]}>
-          <Text selectable style={[styles.chipText, value === role && styles.chipTextSelected]}>{MEMBER_ROLE_LABELS[role]}</Text>
+          <Text selectable style={[styles.chipText, value === role && styles.chipTextSelected]}>{memberRoleLabel(role, locale)}</Text>
         </Pressable>
       ))}
     </View>
@@ -79,10 +81,10 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
     <View style={styles.header}>
       <View style={styles.heading}>
         <Text selectable style={styles.kicker}>BASOUL · ADMINISTRATION</Text>
-        <Text selectable style={styles.title}>إدارة الأعضاء</Text>
-        <Text selectable style={styles.subtitle}>{context.name} · صلاحية المالك</Text>
+        <Text selectable style={styles.title}>{t("إدارة الأعضاء", "Member administration")}</Text>
+        <Text selectable style={styles.subtitle}>{context.name} · {t("صلاحية المالك", "Owner permission")}</Text>
       </View>
-      <YvlButton tone="neutral" onPress={onBack}><Text selectable style={styles.backText}>العودة</Text></YvlButton>
+      <YvlButton tone="neutral" onPress={onBack}><Text selectable style={styles.backText}>{t("العودة", "Back")}</Text></YvlButton>
     </View>
 
     {error ? <YvlCard><Text selectable accessibilityRole="alert" style={styles.error}>{error}</Text></YvlCard> : null}
@@ -91,47 +93,47 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
 
     {!loading ? <>
       <YvlCard raised>
-        <Text selectable style={styles.cardTitle}>دعوة عضو جديد</Text>
-        <Text selectable style={styles.description}>تصل الدعوة بالبريد، أو تُربط بهوية موجودة وتُقبل عند تسجيل الدخول التالي. لا يمكن دعوة مالك آخر.</Text>
-        <YvlTextInput value={email} onChangeText={setEmail} placeholder="البريد الإلكتروني"
+        <Text selectable style={styles.cardTitle}>{t("دعوة عضو جديد", "Invite a new member")}</Text>
+        <Text selectable style={styles.description}>{t("تصل الدعوة بالبريد، أو تُربط بهوية موجودة وتُقبل عند تسجيل الدخول التالي. لا يمكن دعوة مالك آخر.", "The invitation arrives by email, or is linked to an existing identity and accepted at the next sign-in. Another owner cannot be invited.")}</Text>
+        <YvlTextInput value={email} onChangeText={setEmail} placeholder={t("البريد الإلكتروني", "Email")}
           keyboardType="email-address" autoCapitalize="none" autoCorrect={false}
-          accessibilityLabel="البريد الإلكتروني للعضو المدعو" style={styles.emailInput} />
+          accessibilityLabel={t("البريد الإلكتروني للعضو المدعو", "Invited member email")} style={styles.emailInput} />
         {roleChips(inviteRole, setInviteRole, busy)}
-        <YvlButton loading={busy} disabled={!email.trim()} accessibilityLabel="إرسال الدعوة"
+        <YvlButton loading={busy} disabled={!email.trim()} accessibilityLabel={t("إرسال الدعوة", "Send invitation")}
           onPress={() => void run(async () => {
             const result = await inviteOwnerMember(context, email, inviteRole);
             setEmail("");
             return result.delivery === "email_sent"
-              ? "أُرسلت الدعوة بأمان."
-              : "رُبطت الدعوة بالهوية الموجودة وستُقبل عند تسجيل الدخول التالي.";
+              ? t("أُرسلت الدعوة بأمان.", "The invitation was sent securely.")
+              : t("رُبطت الدعوة بالهوية الموجودة وستُقبل عند تسجيل الدخول التالي.", "The invitation was linked to the existing identity and will be accepted at the next sign-in.");
           })}>
-          <Text selectable style={styles.buttonText}>إرسال الدعوة</Text>
+          <Text selectable style={styles.buttonText}>{t("إرسال الدعوة", "Send invitation")}</Text>
         </YvlButton>
       </YvlCard>
 
       {invitations.length > 0 ? <YvlCard>
-        <Text selectable style={styles.cardTitle}>الدعوات</Text>
+        <Text selectable style={styles.cardTitle}>{t("الدعوات", "Invitations")}</Text>
         {invitations.map((invitation) => <View key={invitation.id} style={styles.row}>
           <View style={styles.rowMain}>
             <Text selectable style={styles.email}>{invitation.email}</Text>
             <Text selectable style={styles.description}>
-              {MEMBER_ROLE_LABELS[invitation.role]} · {MEMBER_STATUS_LABELS[invitation.status] ?? invitation.status}
-              {" · تنتهي "}{new Intl.DateTimeFormat("ar-SA").format(new Date(invitation.expires_at))}
+              {memberRoleLabel(invitation.role, locale)} · {memberStatusLabel(invitation.status, locale)}
+              {t(" · تنتهي ", " · expires ")}{new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ar-SA").format(new Date(invitation.expires_at))}
             </Text>
           </View>
           {invitation.status === "pending" ? <YvlButton tone="neutral" disabled={busy}
-            accessibilityLabel={`إلغاء دعوة ${invitation.email}`}
-            onPress={() => confirm("إلغاء الدعوة", `إلغاء دعوة ${invitation.email}؟`, async () => {
+            accessibilityLabel={t(`إلغاء دعوة ${invitation.email}`, `Revoke invitation ${invitation.email}`)}
+            onPress={() => confirm(t("إلغاء الدعوة", "Revoke invitation"), t(`إلغاء دعوة ${invitation.email}؟`, `Revoke the invitation for ${invitation.email}?`), async () => {
               await revokeOwnerInvitation(context, invitation.id);
-              return "أُلغيت الدعوة.";
+              return t("أُلغيت الدعوة.", "The invitation was revoked.");
             })}>
-            <Text selectable style={styles.backText}>إلغاء</Text>
+            <Text selectable style={styles.backText}>{t("إلغاء", "Revoke")}</Text>
           </YvlButton> : null}
         </View>)}
       </YvlCard> : null}
 
       <YvlCard>
-        <Text selectable style={styles.cardTitle}>الأعضاء ({members.length})</Text>
+        <Text selectable style={styles.cardTitle}>{t("الأعضاء", "Members")} ({members.length})</Text>
         {members.map((member) => {
           const manageable = canManageTargetMember(context.role, context.userId, member);
           return <View key={member.user_id} style={styles.member}>
@@ -139,31 +141,31 @@ export function MembersScreen({ context, onBack }: { context: OrganizationContex
               <View style={styles.rowMain}>
                 <Text selectable style={styles.memberId}>{member.user_id}</Text>
                 <Text selectable style={styles.description}>
-                  {member.user_id === context.userId ? "أنت · " : ""}{MEMBER_STATUS_LABELS[member.status] ?? member.status}
+                  {member.user_id === context.userId ? t("أنت · ", "You · ") : ""}{memberStatusLabel(member.status, locale)}
                 </Text>
               </View>
-              <YvlBadge tone={member.role === "owner" ? "accent" : "success"}>{MEMBER_ROLE_LABELS[member.role]}</YvlBadge>
+              <YvlBadge tone={member.role === "owner" ? "accent" : "success"}>{memberRoleLabel(member.role, locale)}</YvlBadge>
             </View>
             {manageable ? <>
               {roleChips(
                 member.role as ManagedMemberRole,
-                (role) => { if (role !== member.role) void run(async () => { await changeOwnerMemberRole(context, member.user_id, role); return "تغيّر الدور."; }); },
+                (role) => { if (role !== member.role) void run(async () => { await changeOwnerMemberRole(context, member.user_id, role); return t("تغيّر الدور.", "The role was changed."); }); },
                 busy,
               )}
               <View style={styles.actions}>
-                <YvlButton tone="neutral" disabled={busy} accessibilityLabel="تعطيل العضو"
-                  onPress={() => confirm("تعطيل العضو", "سيُوقف وصول هذا العضو إلى المؤسسة.", async () => {
+                <YvlButton tone="neutral" disabled={busy} accessibilityLabel={t("تعطيل العضو", "Suspend member")}
+                  onPress={() => confirm(t("تعطيل العضو", "Suspend member"), t("سيُوقف وصول هذا العضو إلى المؤسسة.", "This member's access to the organization will be suspended."), async () => {
                     await deactivateOwnerMember(context, member.user_id);
-                    return "عُطّل العضو.";
+                    return t("عُطّل العضو.", "The member was suspended.");
                   })}>
-                  <Text selectable style={styles.backText}>تعطيل</Text>
+                  <Text selectable style={styles.backText}>{t("تعطيل", "Suspend")}</Text>
                 </YvlButton>
-                <YvlButton tone="danger" disabled={busy} accessibilityLabel="إزالة العضو"
-                  onPress={() => confirm("إزالة العضو", "ستُزال عضوية هذا العضو نهائياً من المؤسسة.", async () => {
+                <YvlButton tone="danger" disabled={busy} accessibilityLabel={t("إزالة العضو", "Remove member")}
+                  onPress={() => confirm(t("إزالة العضو", "Remove member"), t("ستُزال عضوية هذا العضو نهائياً من المؤسسة.", "This member's membership will be permanently removed from the organization."), async () => {
                     await removeOwnerMember(context, member.user_id);
-                    return "أُزيل العضو.";
+                    return t("أُزيل العضو.", "The member was removed.");
                   })}>
-                  <Text selectable style={styles.buttonText}>إزالة</Text>
+                  <Text selectable style={styles.buttonText}>{t("إزالة", "Remove")}</Text>
                 </YvlButton>
               </View>
             </> : null}

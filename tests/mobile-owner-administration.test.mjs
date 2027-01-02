@@ -54,7 +54,7 @@ test("administration cards are pressable owner entry points, not badges", () => 
   const hub = read("mobile/src/features/administration/AdministrationScreen.tsx");
   assert.match(hub, /hasMobilePermission\(role, "manage_organization"\)/);
   assert.match(hub, /canOpenOwnerAdministration\(role\)/);
-  assert.match(hub, /<Pressable accessibilityRole="button" accessibilityLabel=\{`فتح \$\{title\}`\}/);
+  assert.match(hub, /<Pressable accessibilityRole="button" accessibilityLabel=\{t\(`فتح \$\{title\}`, `Open \$\{title\}`\)\}/);
   assert.match(hub, /onPress=\{\(\) => setView\(target\)\}/);
   assert.match(hub, /isOwner && view === "members"/);
   assert.match(hub, /isOwner && view === "settings"/);

@@ -3,30 +3,32 @@ import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, S
 import { YvlButton, YvlTextInput } from "../../components/yvl-primitives";
 import { isMobileConfigured, supabase } from "../../config/supabase";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
+import { localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
 
-export function LoginScreen({ initialError = null }: { initialError?: string | null } = {}) {
+export function LoginScreen({ initialError = null, locale = "ar" }: { initialError?: string | null; locale?: MobileLocale } = {}) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState<string | null>(initialError);
+  const [message, setMessage] = useState<string | null>(localizedErrorMessage(initialError, locale));
 
   // An auth-link failure can arrive while this screen is already mounted;
   // it must be visible here, not swallowed by the boot flow.
   useEffect(() => {
-    if (initialError) setMessage(initialError);
-  }, [initialError]);
+    if (initialError) setMessage(localizedErrorMessage(initialError, locale));
+  }, [initialError, locale]);
 
   async function signIn() {
     setMessage(null);
 
     if (!supabase) {
-      setMessage("أضف مفاتيح Supabase داخل ملف .env أولًا.");
+      setMessage(t("أضف مفاتيح Supabase داخل ملف .env أولًا.", "Add the Supabase keys to the .env file first."));
       return;
     }
 
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !password) {
-      setMessage("أدخل البريد الإلكتروني وكلمة المرور.");
+      setMessage(t("أدخل البريد الإلكتروني وكلمة المرور.", "Enter your email and password."));
       return;
     }
 
@@ -45,10 +47,10 @@ export function LoginScreen({ initialError = null }: { initialError?: string | n
 
     if (error) {
       const value = error.message.toLowerCase();
-      if (value.includes("invalid login credentials")) setMessage("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
-      else if (value.includes("email not confirmed")) setMessage("البريد الإلكتروني غير مؤكد بعد.");
-      else if (value.includes("rate limit")) setMessage("تمت محاولات كثيرة خلال فترة قصيرة. حاول لاحقًا.");
-      else setMessage("تعذر تسجيل الدخول. تحقق من البيانات والاتصال ثم أعد المحاولة.");
+      if (value.includes("invalid login credentials")) setMessage(t("البريد الإلكتروني أو كلمة المرور غير صحيحة.", "Email or password is incorrect."));
+      else if (value.includes("email not confirmed")) setMessage(t("البريد الإلكتروني غير مؤكد بعد.", "Email is not confirmed yet."));
+      else if (value.includes("rate limit")) setMessage(t("تمت محاولات كثيرة خلال فترة قصيرة. حاول لاحقًا.", "Too many attempts in a short time. Try again later."));
+      else setMessage(t("تعذر تسجيل الدخول. تحقق من البيانات والاتصال ثم أعد المحاولة.", "Sign-in failed. Check your details and connection, then try again."));
     }
   }
 
@@ -57,13 +59,13 @@ export function LoginScreen({ initialError = null }: { initialError?: string | n
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled">
       <View style={styles.hero}>
         <Image source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")} style={styles.logo} resizeMode="contain" accessible accessibilityLabel="BASOUL OS" />
-        <Text style={styles.title}>مركز القيادة معك دائمًا</Text>
-        <Text style={styles.subtitle}>استخدم البريد الإلكتروني وكلمة المرور للوصول إلى مساحة BASOUL.</Text>
+        <Text style={styles.title}>{t("مركز القيادة معك دائمًا", "Your command center, always with you")}</Text>
+        <Text style={styles.subtitle}>{t("استخدم البريد الإلكتروني وكلمة المرور للوصول إلى مساحة BASOUL.", "Use your email and password to reach your BASOUL workspace.")}</Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>تسجيل الدخول</Text>
-        <Text style={styles.label}>البريد الإلكتروني</Text>
+        <Text style={styles.cardTitle}>{t("تسجيل الدخول", "Sign in")}</Text>
+        <Text style={styles.label}>{t("البريد الإلكتروني", "Email")}</Text>
         <YvlTextInput
           value={email}
           onChangeText={setEmail}
@@ -77,7 +79,7 @@ export function LoginScreen({ initialError = null }: { initialError?: string | n
           editable={!loading}
           returnKeyType="next"
         />
-        <Text style={styles.label}>كلمة المرور</Text>
+        <Text style={styles.label}>{t("كلمة المرور", "Password")}</Text>
         <YvlTextInput
           value={password}
           onChangeText={setPassword}
@@ -94,10 +96,10 @@ export function LoginScreen({ initialError = null }: { initialError?: string | n
         />
         {message ? <Text accessibilityRole="alert" style={styles.error}>{message}</Text> : null}
         <YvlButton style={[styles.button, loading && styles.disabled]} onPress={() => void signIn()} disabled={loading}>
-          {loading ? <ActivityIndicator color={tokens.colors.textPrimary} /> : <Text style={styles.buttonText}>تسجيل الدخول</Text>}
+          {loading ? <ActivityIndicator color={tokens.colors.textPrimary} /> : <Text style={styles.buttonText}>{t("تسجيل الدخول", "Sign in")}</Text>}
         </YvlButton>
-        <Text style={styles.help}>مسار التطوير المعتمد: Email + Password. لا يعتمد تسجيل الدخول الأساسي على Magic Link.</Text>
-        <Text style={styles.config}>{isMobileConfigured ? "الاتصال بالمنصة جاهز" : "إعداد Supabase مطلوب"}</Text>
+        <Text style={styles.help}>{t("مسار التطوير المعتمد: Email + Password. لا يعتمد تسجيل الدخول الأساسي على Magic Link.", "Approved development path: Email + Password. Primary sign-in does not rely on Magic Link.")}</Text>
+        <Text style={styles.config}>{isMobileConfigured ? t("الاتصال بالمنصة جاهز", "Platform connection ready") : t("إعداد Supabase مطلوب", "Supabase setup required")}</Text>
       </View>
     </ScrollView>
     </KeyboardAvoidingView>

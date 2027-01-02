@@ -5,10 +5,12 @@ import { Screen } from "../../components/Screen";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { ArchitecturalFinding, ArchitecturalPlanElement, ArchitecturalReviewComment, MobileWorkspaceData } from "../../types/domain";
 import type { MobileDrawingAnalysisResult, MobileFindingDecision } from "../../services/workspace";
+import { localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
 import { Architecture3DWebViewScreen } from "./Architecture3DWebViewScreen";
 
 export function ArchitectureReviewScreen({
   data,
+  locale = "ar",
   onBack,
   onConvertFinding,
   convertingFindingId,
@@ -24,6 +26,7 @@ export function ArchitectureReviewScreen({
   retryingDrawingId,
 }: {
   data: MobileWorkspaceData;
+  locale?: MobileLocale;
   onBack: () => void;
   onConvertFinding: (finding: ArchitecturalFinding, projectId: string) => void;
   convertingFindingId: string;
@@ -38,6 +41,7 @@ export function ArchitectureReviewScreen({
   onRetryDrawing: (drawingId: string) => Promise<MobileDrawingAnalysisResult>;
   retryingDrawingId: string;
 }) {
+  const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const [show3d, setShow3d] = useState(false);
   const [projectId, setProjectId] = useState(data.projects[0]?.id ?? "");
   const [revision, setRevision] = useState("A");
@@ -75,7 +79,7 @@ export function ArchitectureReviewScreen({
 
   async function uploadDrawing() {
     if (!projectId || !selectedFile) {
-      setMessage("اختر المشروع والملف أولًا.");
+      setMessage(t("اختر المشروع والملف أولًا.", "Choose the project and file first."));
       return;
     }
     try {
@@ -89,12 +93,12 @@ export function ArchitectureReviewScreen({
       });
       setSelectedFile(null);
       setMessage(result.analysisStatus === "completed"
-        ? `تم تحليل المخطط بصريًا واستخراج ${result.detectedElements} عنصرًا للمراجعة.`
+        ? t(`تم تحليل المخطط بصريًا واستخراج ${result.detectedElements} عنصرًا للمراجعة.`, `The drawing was analyzed visually and ${result.detectedElements} element(s) extracted for review.`)
         : result.failureCode === "quota_exceeded"
-          ? "تم حفظ المخطط. فعّل رصيد OpenAI API ثم أعد التحليل دون رفع الملف مرة أخرى."
-          : "تم حفظ المخطط، لكن لم تُكتشف عناصر موثوقة. استخدم ملفًا أوضح أو PDF متجهيًا.");
+          ? t("تم حفظ المخطط. فعّل رصيد OpenAI API ثم أعد التحليل دون رفع الملف مرة أخرى.", "The drawing was saved. Activate OpenAI API credit, then re-run analysis without uploading again.")
+          : t("تم حفظ المخطط، لكن لم تُكتشف عناصر موثوقة. استخدم ملفًا أوضح أو PDF متجهيًا.", "The drawing was saved, but no reliable elements were detected. Use a clearer file or a vector PDF."));
     } catch (cause) {
-      setMessage(cause instanceof Error ? cause.message : "تعذر رفع المخطط.");
+      setMessage(cause instanceof Error ? (localizedErrorMessage(cause.message, locale) ?? cause.message) : t("تعذر رفع المخطط.", "The drawing could not be uploaded."));
     }
   }
 
@@ -103,12 +107,12 @@ export function ArchitectureReviewScreen({
     try {
       const result = await onRetryDrawing(drawingId);
       setMessage(result.analysisStatus === "completed"
-        ? `اكتمل التحليل واكتُشف ${result.detectedElements} عنصرًا للمراجعة.`
+        ? t(`اكتمل التحليل واكتُشف ${result.detectedElements} عنصرًا للمراجعة.`, `Analysis complete; ${result.detectedElements} element(s) detected for review.`)
         : result.failureCode === "quota_exceeded"
-          ? "رصيد OpenAI API غير متاح بعد. يمكنك إعادة المحاولة لاحقًا دون رفع الملف."
-          : "اكتملت المحاولة، لكن لم تُكتشف عناصر موثوقة.");
+          ? t("رصيد OpenAI API غير متاح بعد. يمكنك إعادة المحاولة لاحقًا دون رفع الملف.", "OpenAI API credit is not available yet. You can retry later without uploading the file.")
+          : t("اكتملت المحاولة، لكن لم تُكتشف عناصر موثوقة.", "The attempt completed, but no reliable elements were detected."));
     } catch (cause) {
-      setMessage(cause instanceof Error ? cause.message : "تعذرت إعادة تحليل المخطط.");
+      setMessage(cause instanceof Error ? (localizedErrorMessage(cause.message, locale) ?? cause.message) : t("تعذرت إعادة تحليل المخطط.", "The drawing could not be re-analyzed."));
     }
   }
 
@@ -119,14 +123,14 @@ export function ArchitectureReviewScreen({
   return (
     <Screen>
       <View style={styles.header}>
-        <View><Text style={styles.kicker}>YAI · MOBILE REVIEW</Text><Text selectable style={styles.title}>المراجعة المعمارية</Text></View>
-        <TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>رجوع</Text></TouchableOpacity>
+        <View><Text style={styles.kicker}>YAI · MOBILE REVIEW</Text><Text selectable style={styles.title}>{t("المراجعة المعمارية", "Architectural review")}</Text></View>
+        <TouchableOpacity onPress={onBack} style={styles.back}><Text style={styles.backText}>{t("رجوع", "Back")}</Text></TouchableOpacity>
       </View>
 
       <View style={styles.metrics}>
-        <Metric value={String(openFindings.length)} label="تحتاج قرارًا" />
-        <Metric value={String(acceptedCount)} label="معتمدة" />
-        <Metric value={String(completedCount)} label="مغلقة" />
+        <Metric value={String(openFindings.length)} label={t("تحتاج قرارًا", "Need a decision")} />
+        <Metric value={String(acceptedCount)} label={t("معتمدة", "Accepted")} />
+        <Metric value={String(completedCount)} label={t("مغلقة", "Closed")} />
       </View>
 
       <TouchableOpacity
@@ -140,8 +144,8 @@ export function ArchitectureReviewScreen({
       </TouchableOpacity>
 
       <View style={styles.uploadCard}>
-        <Text selectable style={styles.sectionTitleInline}>رفع مخطط للمراجعة</Text>
-        <Text selectable style={styles.uploadHint}>PDF أو PNG أو JPG أو WebP، بحد أقصى 50 MB.</Text>
+        <Text selectable style={styles.sectionTitleInline}>{t("رفع مخطط للمراجعة", "Upload a drawing for review")}</Text>
+        <Text selectable style={styles.uploadHint}>{t("PDF أو PNG أو JPG أو WebP، بحد أقصى 50 MB.", "PDF, PNG, JPG or WebP, up to 50 MB.")}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.projectChoices}>
           {data.projects.map((project) => (
             <TouchableOpacity
@@ -158,13 +162,13 @@ export function ArchitectureReviewScreen({
             value={revision}
             onChangeText={setRevision}
             maxLength={12}
-            placeholder="الإصدار A"
+            placeholder={t("الإصدار A", "Revision A")}
             placeholderTextColor={tokens.colors.muted}
             style={styles.revisionInput}
             textAlign="right"
           />
           <TouchableOpacity style={styles.fileButton} onPress={() => void chooseDrawing()}>
-            <Text style={styles.fileButtonText}>{selectedFile ? "تغيير الملف" : "اختيار ملف"}</Text>
+            <Text style={styles.fileButtonText}>{selectedFile ? t("تغيير الملف", "Change file") : t("اختيار ملف", "Choose file")}</Text>
           </TouchableOpacity>
         </View>
         {selectedFile ? <Text selectable style={styles.fileName}>{selectedFile.name}</Text> : null}
@@ -173,63 +177,63 @@ export function ArchitectureReviewScreen({
           disabled={!projectId || !selectedFile || uploadingDrawing}
           onPress={() => void uploadDrawing()}
         >
-          <Text style={styles.uploadButtonText}>{uploadingDrawing ? "جارٍ الرفع والتحليل" : "رفع وتحليل المخطط"}</Text>
+          <Text style={styles.uploadButtonText}>{uploadingDrawing ? t("جارٍ الرفع والتحليل", "Uploading and analyzing") : t("رفع وتحليل المخطط", "Upload and analyze drawing")}</Text>
         </TouchableOpacity>
         {message ? <Text selectable style={styles.uploadMessage}>{message}</Text> : null}
       </View>
 
-      <Text style={styles.sectionTitle}>المخططات المحفوظة</Text>
+      <Text style={styles.sectionTitle}>{t("المخططات المحفوظة", "Saved drawings")}</Text>
       {data.drawings.length === 0 ? (
-        <View style={styles.empty}><Text selectable style={styles.emptyTitle}>لا توجد مخططات محفوظة</Text><Text selectable style={styles.emptyText}>ارفع أول مخطط لتشغيل المراجعة المعمارية.</Text></View>
+        <View style={styles.empty}><Text selectable style={styles.emptyTitle}>{t("لا توجد مخططات محفوظة", "No saved drawings")}</Text><Text selectable style={styles.emptyText}>{t("ارفع أول مخطط لتشغيل المراجعة المعمارية.", "Upload the first drawing to run architectural review.")}</Text></View>
       ) : data.drawings.map((drawing) => (
         <View key={drawing.id} style={styles.drawingCard}>
           <View style={styles.reviewInfo}>
             <Text selectable style={styles.reviewTitle}>{drawing.name}</Text>
-            <Text selectable style={styles.meta}>الإصدار {drawing.revision} · {drawing.format.toUpperCase()}</Text>
+            <Text selectable style={styles.meta}>{t("الإصدار", "Revision")} {drawing.revision} · {drawing.format.toUpperCase()}</Text>
           </View>
           <TouchableOpacity
             disabled={Boolean(retryingDrawingId)}
             style={[styles.retryButton, retryingDrawingId === drawing.id && styles.uploadButtonDisabled]}
             onPress={() => void retryDrawing(drawing.id)}
           >
-            <Text style={styles.retryButtonText}>{retryingDrawingId === drawing.id ? "جارٍ التحليل" : "إعادة التحليل"}</Text>
+            <Text style={styles.retryButtonText}>{retryingDrawingId === drawing.id ? t("جارٍ التحليل", "Analyzing") : t("إعادة التحليل", "Re-analyze")}</Text>
           </TouchableOpacity>
         </View>
       ))}
 
-      <Text style={styles.sectionTitle}>فهم عناصر المخطط</Text>
+      <Text style={styles.sectionTitle}>{t("فهم عناصر المخطط", "Drawing element understanding")}</Text>
       <View style={styles.elementSummary}>
-        <Metric value={String(data.planElements.length)} label="مكتشف" />
-        <Metric value={String(confirmedElementCount)} label="مؤكد" />
+        <Metric value={String(data.planElements.length)} label={t("مكتشف", "Detected")} />
+        <Metric value={String(confirmedElementCount)} label={t("مؤكد", "Confirmed")} />
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.elementFilters}>
         {(["all", "room", "dimension", "wall", "opening", "label"] as const).map((filter) => (
           <TouchableOpacity key={filter} onPress={() => setElementFilter(filter)} style={[styles.elementFilter, elementFilter === filter && styles.elementFilterActive]}>
-            <Text style={[styles.elementFilterText, elementFilter === filter && styles.elementFilterTextActive]}>{filter === "all" ? "الكل" : planElementTypeLabels[filter]}</Text>
+            <Text style={[styles.elementFilterText, elementFilter === filter && styles.elementFilterTextActive]}>{filter === "all" ? t("الكل", "All") : (locale === "en" ? planElementTypeLabelsEn[filter] : planElementTypeLabels[filter])}</Text>
           </TouchableOpacity>
         ))}
       </ScrollView>
       {data.planElements.length === 0 ? (
         <View style={styles.empty}>
-          <Text selectable style={styles.emptyTitle}>لا توجد عناصر مخطط منظمة بعد</Text>
-          <Text selectable style={styles.emptyText}>أضف العناصر أو صححها من الويب، ثم اعتمد النتائج هنا أثناء المراجعة الميدانية.</Text>
+          <Text selectable style={styles.emptyTitle}>{t("لا توجد عناصر مخطط منظمة بعد", "No structured drawing elements yet")}</Text>
+          <Text selectable style={styles.emptyText}>{t("أضف العناصر أو صححها من الويب، ثم اعتمد النتائج هنا أثناء المراجعة الميدانية.", "Add or correct elements on the web, then approve results here during field review.")}</Text>
         </View>
       ) : visiblePlanElements.length === 0 ? (
-        <View style={styles.empty}><Text selectable style={styles.emptyTitle}>لا توجد نتائج مطابقة</Text><Text selectable style={styles.emptyText}>غيّر نوع العنصر لعرض بقية النتائج.</Text></View>
+        <View style={styles.empty}><Text selectable style={styles.emptyTitle}>{t("لا توجد نتائج مطابقة", "No matching results")}</Text><Text selectable style={styles.emptyText}>{t("غيّر نوع العنصر لعرض بقية النتائج.", "Change the element type to see the rest.")}</Text></View>
       ) : visiblePlanElements.map((element) => (
         <View key={element.id} style={styles.elementCard}>
           <View style={styles.elementTop}>
-            <Text style={styles.elementStatus}>{planElementStatusLabels[element.status]}</Text>
-            <Text selectable style={styles.elementTitle}>{element.label || planElementTypeLabels[element.element_type]}</Text>
+            <Text style={styles.elementStatus}>{locale === "en" ? planElementStatusLabelsEn[element.status] : planElementStatusLabels[element.status]}</Text>
+            <Text selectable style={styles.elementTitle}>{element.label || (locale === "en" ? planElementTypeLabelsEn[element.element_type] : planElementTypeLabels[element.element_type])}</Text>
           </View>
           <Text selectable style={styles.meta}>
-            {drawingNames.get(element.drawing_id) || "مخطط معماري"} · {planElementTypeLabels[element.element_type]}
+            {drawingNames.get(element.drawing_id) || t("مخطط معماري", "Architectural drawing")} · {locale === "en" ? planElementTypeLabelsEn[element.element_type] : planElementTypeLabels[element.element_type]}
           </Text>
           {element.value ? <Text selectable style={styles.elementValue}>{element.value}{element.unit ? ` ${element.unit}` : ""}</Text> : null}
           {element.geometry?.page ? <Text selectable style={styles.elementLocation}>
-            الصفحة {element.geometry.page}
-            {typeof element.geometry.x === "number" && typeof element.geometry.y === "number" ? ` · موضع ${Math.round(element.geometry.x)}, ${Math.round(element.geometry.y)}` : ""}
-            {typeof element.geometry.width === "number" && typeof element.geometry.height === "number" ? ` · حجم ${Math.round(element.geometry.width)}×${Math.round(element.geometry.height)}` : ""}
+            {t("الصفحة", "Page")} {element.geometry.page}
+            {typeof element.geometry.x === "number" && typeof element.geometry.y === "number" ? t(` · موضع ${Math.round(element.geometry.x)}, ${Math.round(element.geometry.y)}`, ` · position ${Math.round(element.geometry.x)}, ${Math.round(element.geometry.y)}`) : ""}
+            {typeof element.geometry.width === "number" && typeof element.geometry.height === "number" ? t(` · حجم ${Math.round(element.geometry.width)}×${Math.round(element.geometry.height)}`, ` · size ${Math.round(element.geometry.width)}×${Math.round(element.geometry.height)}`) : ""}
           </Text> : null}
           {element.geometry?.kind !== "wall_gap" && element.geometry?.start && element.geometry?.end ? (
             <Text selectable style={styles.elementGeometry}>
@@ -238,52 +242,52 @@ export function ArchitectureReviewScreen({
           ) : null}
           {element.geometry?.kind === "paired_lines" && element.geometry.centerline ? (
             <Text selectable style={styles.elementGeometry}>
-              محور الجدار: ({element.geometry.centerline.start.x}, {element.geometry.centerline.start.y}) ← ({element.geometry.centerline.end.x}, {element.geometry.centerline.end.y})
-              {"\n"}السماكة المرشحة: {element.geometry.thickness} pt · التداخل {Math.round((element.geometry.overlapRatio ?? 0) * 100)}%
+              {t("محور الجدار:", "Wall centerline:")} ({element.geometry.centerline.start.x}, {element.geometry.centerline.start.y}) ← ({element.geometry.centerline.end.x}, {element.geometry.centerline.end.y})
+              {"\n"}{t("السماكة المرشحة:", "Candidate thickness:")} {element.geometry.thickness} pt · {t("التداخل", "overlap")} {Math.round((element.geometry.overlapRatio ?? 0) * 100)}%
             </Text>
           ) : null}
           {element.geometry?.kind === "wall_gap" && element.geometry.start && element.geometry.end ? (
             <Text selectable style={styles.elementGeometry}>
-              فجوة مرشحة: ({element.geometry.start.x}, {element.geometry.start.y}) ← ({element.geometry.end.x}, {element.geometry.end.y})
-              {"\n"}العرض المرشح: {element.geometry.width} pt · سماكة الجدار المرجعية {element.geometry.averageWallThickness} pt
+              {t("فجوة مرشحة:", "Candidate gap:")} ({element.geometry.start.x}, {element.geometry.start.y}) ← ({element.geometry.end.x}, {element.geometry.end.y})
+              {"\n"}{t("العرض المرشح:", "Candidate width:")} {element.geometry.width} pt · {t("سماكة الجدار المرجعية", "reference wall thickness")} {element.geometry.averageWallThickness} pt
             </Text>
           ) : null}
           <Text selectable style={styles.elementEvidence}>
-            المصدر: {element.source === "manual" ? "إدخال بشري" : "اكتشاف آلي"} · الثقة {element.confidence_score}%
+            {t("المصدر:", "Source:")} {element.source === "manual" ? t("إدخال بشري", "Human entry") : t("اكتشاف آلي", "Machine detection")} · {t("الثقة", "confidence")} {element.confidence_score}%
           </Text>
           {element.status === "detected" ? (
             <View style={styles.decisionRow}>
-              <TouchableOpacity disabled={updatingPlanElementId === element.id} style={[styles.decisionButton, styles.acceptButton]} onPress={() => onDecidePlanElement(element.id, "confirmed")}><Text style={styles.decisionText}>تأكيد</Text></TouchableOpacity>
-              <TouchableOpacity disabled={updatingPlanElementId === element.id} style={styles.decisionButton} onPress={() => onDecidePlanElement(element.id, "rejected")}><Text style={styles.decisionText}>رفض</Text></TouchableOpacity>
+              <TouchableOpacity disabled={updatingPlanElementId === element.id} style={[styles.decisionButton, styles.acceptButton]} onPress={() => onDecidePlanElement(element.id, "confirmed")}><Text style={styles.decisionText}>{t("تأكيد", "Confirm")}</Text></TouchableOpacity>
+              <TouchableOpacity disabled={updatingPlanElementId === element.id} style={styles.decisionButton} onPress={() => onDecidePlanElement(element.id, "rejected")}><Text style={styles.decisionText}>{t("رفض", "Reject")}</Text></TouchableOpacity>
             </View>
           ) : null}
         </View>
       ))}
 
-      <Text style={styles.sectionTitle}>سجل المراجعة المكانية</Text>
+      <Text style={styles.sectionTitle}>{t("سجل المراجعة المكانية", "Spatial review log")}</Text>
       {visibleReviewComments.length === 0 ? (
         <View style={styles.empty}>
-          <Text selectable style={styles.emptyTitle}>لا توجد ملاحظات ميدانية لهذا المشروع</Text>
-          <Text selectable style={styles.emptyText}>أضف ملاحظة من المخطط على الويب، وستظهر هنا فور المزامنة لاتخاذ القرار في الموقع.</Text>
+          <Text selectable style={styles.emptyTitle}>{t("لا توجد ملاحظات ميدانية لهذا المشروع", "No field notes for this project")}</Text>
+          <Text selectable style={styles.emptyText}>{t("أضف ملاحظة من المخطط على الويب، وستظهر هنا فور المزامنة لاتخاذ القرار في الموقع.", "Add a note from the drawing on the web; it appears here as soon as it syncs, for on-site decisions.")}</Text>
         </View>
       ) : visibleReviewComments.map((comment) => (
         <View key={comment.id} style={[styles.commentCard, comment.status === "resolved" && styles.commentResolved]}>
           <View style={styles.commentTop}>
             <Text style={[styles.commentStatus, comment.status === "resolved" && styles.commentStatusResolved]}>
-              {comment.status === "resolved" ? "تمت المعالجة" : "تحتاج متابعة"}
+              {comment.status === "resolved" ? t("تمت المعالجة", "Resolved") : t("تحتاج متابعة", "Needs follow-up")}
             </Text>
             <Text selectable style={styles.commentTitle}>
-              {drawingNames.get(comment.drawing_id) || "مخطط معماري"}
+              {drawingNames.get(comment.drawing_id) || t("مخطط معماري", "Architectural drawing")}
             </Text>
           </View>
           <Text selectable style={styles.commentBody}>{comment.body}</Text>
           <Text selectable style={styles.commentLocation}>
-            {comment.page_number ? `الصفحة ${comment.page_number}` : "المخطط"}
-            {comment.plan_element_id ? " · مرتبطة بعنصر" : ""}
-            {comment.finding_id ? " · مرتبطة بملاحظة تحليل" : ""}
+            {comment.page_number ? t(`الصفحة ${comment.page_number}`, `Page ${comment.page_number}`) : t("المخطط", "Drawing")}
+            {comment.plan_element_id ? t(" · مرتبطة بعنصر", " · linked to an element") : ""}
+            {comment.finding_id ? t(" · مرتبطة بملاحظة تحليل", " · linked to an analysis finding") : ""}
           </Text>
           <Text selectable style={styles.commentDate}>
-            {new Date(comment.created_at).toLocaleString("ar-SA")}
+            {new Date(comment.created_at).toLocaleString(locale === "en" ? "en-GB" : "ar-SA")}
           </Text>
           <TouchableOpacity
             disabled={updatingReviewCommentId === comment.id}
@@ -292,39 +296,39 @@ export function ArchitectureReviewScreen({
           >
             <Text style={styles.commentActionText}>
               {updatingReviewCommentId === comment.id
-                ? "جارٍ الحفظ"
-                : comment.status === "open" ? "تعليم كمعالجة" : "إعادة فتح"}
+                ? t("جارٍ الحفظ", "Saving")
+                : comment.status === "open" ? t("تعليم كمعالجة", "Mark resolved") : t("إعادة فتح", "Reopen")}
             </Text>
           </TouchableOpacity>
         </View>
       ))}
 
-      <Text style={styles.sectionTitle}>سجل جلسات المراجعة</Text>
+      <Text style={styles.sectionTitle}>{t("سجل جلسات المراجعة", "Review session log")}</Text>
       {data.reviews.length === 0 ? (
-        <View style={styles.empty}><Text selectable style={styles.emptyTitle}>لا توجد جلسة مراجعة بعد</Text><Text selectable style={styles.emptyText}>ارفع مخططًا من مشروع نشط لبدء التحليل المعماري.</Text></View>
+        <View style={styles.empty}><Text selectable style={styles.emptyTitle}>{t("لا توجد جلسة مراجعة بعد", "No review session yet")}</Text><Text selectable style={styles.emptyText}>{t("ارفع مخططًا من مشروع نشط لبدء التحليل المعماري.", "Upload a drawing from an active project to start architectural analysis.")}</Text></View>
       ) : data.reviews.map((review) => (
         <View key={review.id} style={styles.reviewCard}>
           <View style={styles.reviewTop}>
-            <View><Text selectable style={styles.health}>{review.plan_health}%</Text><Text style={styles.healthLabel}>صحة المخطط</Text></View>
+            <View><Text selectable style={styles.health}>{review.plan_health}%</Text><Text style={styles.healthLabel}>{t("صحة المخطط", "Drawing health")}</Text></View>
             <View style={styles.reviewInfo}>
-              <Text selectable style={styles.reviewTitle}>{projectNames.get(review.project_id) || "مشروع"}</Text>
-              <Text selectable style={styles.meta}>{drawingNames.get(review.drawing_id) || "مخطط معماري"}</Text>
+              <Text selectable style={styles.reviewTitle}>{projectNames.get(review.project_id) || t("مشروع", "Project")}</Text>
+              <Text selectable style={styles.meta}>{drawingNames.get(review.drawing_id) || t("مخطط معماري", "Architectural drawing")}</Text>
             </View>
           </View>
           <View style={styles.findings}>
             {review.architectural_review_findings.map((finding) => (
               <View key={finding.id} style={[styles.finding, finding.severity === "critical" && styles.critical]}>
-                <View style={styles.findingTop}><Text style={styles.confidence}>{finding.confidence_score}% ثقة</Text><Text selectable style={styles.findingTitle}>{finding.title}</Text></View>
+                <View style={styles.findingTop}><Text style={styles.confidence}>{finding.confidence_score}% {t("ثقة", "confidence")}</Text><Text selectable style={styles.findingTitle}>{finding.title}</Text></View>
                 <Text selectable style={styles.findingDescription}>{finding.description}</Text>
-                <Text selectable style={styles.recommendation}>التوصية: {finding.recommendation}</Text>
-                {finding.evidence?.length ? <Text selectable style={styles.evidence}>الأدلة: {finding.evidence.map((item) => `${item.observation}${item.value == null ? "" : ` (${String(item.value)})`}`).join(" · ")}</Text> : null}
-                <Text selectable style={styles.statusLabel}>الحالة: {statusLabels[finding.status]}</Text>
+                <Text selectable style={styles.recommendation}>{t("التوصية:", "Recommendation:")} {finding.recommendation}</Text>
+                {finding.evidence?.length ? <Text selectable style={styles.evidence}>{t("الأدلة:", "Evidence:")} {finding.evidence.map((item) => `${item.observation}${item.value == null ? "" : ` (${String(item.value)})`}`).join(" · ")}</Text> : null}
+                <Text selectable style={styles.statusLabel}>{t("الحالة:", "Status:")} {locale === "en" ? statusLabelsEn[finding.status] : statusLabels[finding.status]}</Text>
                 {finding.status === "open" ? <View style={styles.decisionRow}>
-                  <TouchableOpacity disabled={decidingFindingId === finding.id} style={[styles.decisionButton, styles.acceptButton]} onPress={() => onDecideFinding(finding, "accepted")}><Text style={styles.decisionText}>اعتماد</Text></TouchableOpacity>
-                  <TouchableOpacity disabled={decidingFindingId === finding.id} style={styles.decisionButton} onPress={() => onDecideFinding(finding, "rejected")}><Text style={styles.decisionText}>رفض</Text></TouchableOpacity>
+                  <TouchableOpacity disabled={decidingFindingId === finding.id} style={[styles.decisionButton, styles.acceptButton]} onPress={() => onDecideFinding(finding, "accepted")}><Text style={styles.decisionText}>{t("اعتماد", "Accept")}</Text></TouchableOpacity>
+                  <TouchableOpacity disabled={decidingFindingId === finding.id} style={styles.decisionButton} onPress={() => onDecideFinding(finding, "rejected")}><Text style={styles.decisionText}>{t("رفض", "Reject")}</Text></TouchableOpacity>
                 </View> : null}
                 {finding.status === "accepted" ? <View style={styles.decisionRow}>
-                  <TouchableOpacity disabled={decidingFindingId === finding.id} style={[styles.decisionButton, styles.resolveButton]} onPress={() => onDecideFinding(finding, "resolved")}><Text style={styles.decisionText}>تمت المعالجة</Text></TouchableOpacity>
+                  <TouchableOpacity disabled={decidingFindingId === finding.id} style={[styles.decisionButton, styles.resolveButton]} onPress={() => onDecideFinding(finding, "resolved")}><Text style={styles.decisionText}>{t("تمت المعالجة", "Resolved")}</Text></TouchableOpacity>
                 </View> : null}
                 <TouchableOpacity
                   style={[styles.taskButton, finding.status === "converted_to_task" && styles.taskButtonDone]}
@@ -332,7 +336,7 @@ export function ArchitectureReviewScreen({
                   onPress={() => onConvertFinding(finding, review.project_id)}
                 >
                   <Text style={styles.taskButtonText}>
-                    {finding.status === "converted_to_task" ? "تم إنشاء مهمة" : convertingFindingId === finding.id ? "جارٍ الإنشاء" : "تحويل إلى مهمة"}
+                    {finding.status === "converted_to_task" ? t("تم إنشاء مهمة", "Task created") : convertingFindingId === finding.id ? t("جارٍ الإنشاء", "Creating") : t("تحويل إلى مهمة", "Convert to task")}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -365,6 +369,29 @@ const planElementStatusLabels: Record<ArchitecturalPlanElement["status"], string
   confirmed: "مؤكد",
   corrected: "مصحح بشريًا",
   rejected: "مرفوض",
+};
+
+const statusLabelsEn: Record<ArchitecturalFinding["status"], string> = {
+  open: "Awaiting decision",
+  accepted: "Accepted",
+  rejected: "Rejected",
+  resolved: "Resolved",
+  converted_to_task: "Converted to task",
+};
+
+const planElementTypeLabelsEn: Record<ArchitecturalPlanElement["element_type"], string> = {
+  wall: "Wall",
+  opening: "Opening",
+  room: "Room",
+  label: "Label",
+  dimension: "Dimension",
+};
+
+const planElementStatusLabelsEn: Record<ArchitecturalPlanElement["status"], string> = {
+  detected: "Awaiting verification",
+  confirmed: "Confirmed",
+  corrected: "Human-corrected",
+  rejected: "Rejected",
 };
 
 function Metric({ value, label }: { value: string; label: string }) {

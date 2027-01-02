@@ -1,4 +1,5 @@
 import type { MobileOrganizationRole } from "../../permissions/organization";
+import type { MobileLocale } from "../../i18n/language";
 
 // Pure owner-administration rules for mobile, mirroring the web contract:
 // - lib/organizations/rbac.ts: organization.update is owner-only and
@@ -17,6 +18,21 @@ export const MEMBER_STATUS_LABELS: Record<string, string> = {
   active: "نشط", invited: "تمت الدعوة", suspended: "موقوف",
   pending: "قيد الانتظار", accepted: "مقبولة", expired: "منتهية", revoked: "ملغاة",
 };
+
+export const MEMBER_ROLE_LABELS_EN: Record<MobileOrganizationRole, string> = {
+  owner: "Owner", admin: "Admin", member: "Member", viewer: "Viewer",
+};
+export const MEMBER_STATUS_LABELS_EN: Record<string, string> = {
+  active: "Active", invited: "Invited", suspended: "Suspended",
+  pending: "Pending", accepted: "Accepted", expired: "Expired", revoked: "Revoked",
+};
+
+export function memberRoleLabel(role: MobileOrganizationRole, locale: MobileLocale = "ar"): string {
+  return locale === "en" ? MEMBER_ROLE_LABELS_EN[role] : MEMBER_ROLE_LABELS[role];
+}
+export function memberStatusLabel(status: string, locale: MobileLocale = "ar"): string {
+  return (locale === "en" ? MEMBER_STATUS_LABELS_EN[status] : MEMBER_STATUS_LABELS[status]) ?? status;
+}
 
 // Strict owner guard for the mobile administration surfaces: a non-owner
 // (including admin, who keeps manage_members on the web) neither sees the
@@ -66,7 +82,13 @@ export function organizationLogoSiblingPaths(organizationId: string, keepPath: s
     .filter((path) => path !== keepPath);
 }
 
-export function logoErrorMessage(code: string): string {
+export function logoErrorMessage(code: string, locale: MobileLocale = "ar"): string {
+  if (locale === "en") {
+    if (code === "LOGO_TYPE_UNSUPPORTED") return "Unsupported image type. Choose PNG, JPG or WebP.";
+    if (code === "LOGO_TOO_LARGE") return "The logo is larger than 2 MB.";
+    if (code === "LOGO_EMPTY") return "The selected file is empty.";
+    return "The logo could not be uploaded.";
+  }
   if (code === "LOGO_TYPE_UNSUPPORTED") return "نوع الصورة غير مدعوم. اختر PNG أو JPG أو WebP.";
   if (code === "LOGO_TOO_LARGE") return "حجم اللوجو أكبر من 2 ميجابايت.";
   if (code === "LOGO_EMPTY") return "الملف المختار فارغ.";

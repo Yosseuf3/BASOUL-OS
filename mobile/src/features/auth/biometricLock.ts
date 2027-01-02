@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as LocalAuthentication from "expo-local-authentication";
+import { localizedText, type MobileLocale } from "../../i18n/language";
 
 // Optional biometric app lock (Face ID / fingerprint). It is never forced:
 // the user enables it from the account screen, and only after a successful
@@ -40,13 +41,13 @@ export type BiometricAuthResult =
   | { success: true }
   | { success: false; unavailable: boolean };
 
-export async function authenticateBiometric(): Promise<BiometricAuthResult> {
+export async function authenticateBiometric(locale: MobileLocale = "ar"): Promise<BiometricAuthResult> {
   if (!(await isBiometricAvailable())) return { success: false, unavailable: true };
   try {
     const result = await LocalAuthentication.authenticateAsync({
-      promptMessage: "تحقق بهويتك لفتح BASOUL",
-      cancelLabel: "إلغاء",
-      fallbackLabel: "استخدام رمز الجهاز",
+      promptMessage: localizedText(locale, "تحقق بهويتك لفتح BASOUL", "Verify your identity to open BASOUL"),
+      cancelLabel: localizedText(locale, "إلغاء", "Cancel"),
+      fallbackLabel: localizedText(locale, "استخدام رمز الجهاز", "Use device passcode"),
       disableDeviceFallback: false,
     });
     return result.success
