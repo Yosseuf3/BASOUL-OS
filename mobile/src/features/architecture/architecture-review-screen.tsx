@@ -5,6 +5,7 @@ import { Screen } from "../../components/Screen";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { ArchitecturalFinding, ArchitecturalPlanElement, ArchitecturalReviewComment, MobileWorkspaceData } from "../../types/domain";
 import type { MobileDrawingAnalysisResult, MobileFindingDecision } from "../../services/workspace";
+import { Architecture3DWebViewScreen } from "./Architecture3DWebViewScreen";
 
 export function ArchitectureReviewScreen({
   data,
@@ -37,6 +38,7 @@ export function ArchitectureReviewScreen({
   onRetryDrawing: (drawingId: string) => Promise<MobileDrawingAnalysisResult>;
   retryingDrawingId: string;
 }) {
+  const [show3d, setShow3d] = useState(false);
   const [projectId, setProjectId] = useState(data.projects[0]?.id ?? "");
   const [revision, setRevision] = useState("A");
   const [selectedFile, setSelectedFile] = useState<DocumentPicker.DocumentPickerAsset | null>(null);
@@ -110,6 +112,10 @@ export function ArchitectureReviewScreen({
     }
   }
 
+  if (show3d) {
+    return <Architecture3DWebViewScreen onBack={() => setShow3d(false)} />;
+  }
+
   return (
     <Screen>
       <View style={styles.header}>
@@ -122,6 +128,16 @@ export function ArchitectureReviewScreen({
         <Metric value={String(acceptedCount)} label="معتمدة" />
         <Metric value={String(completedCount)} label="مغلقة" />
       </View>
+
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityLabel="فتح المشهد ثلاثي الأبعاد المحفوظ بنفس خدمة الويب"
+        onPress={() => setShow3d(true)}
+        style={styles.threeDButton}
+      >
+        <Text style={styles.threeDButtonText}>المشهد ثلاثي الأبعاد المحفوظ — نفس خدمة الويب كاملة</Text>
+        <Text style={styles.threeDButtonHint}>عارض ومحرر Pascal نفسه بمشهد منظمتك: تدوير وتقريب باللمس، تعديل وحفظ كما على الويب.</Text>
+      </TouchableOpacity>
 
       <View style={styles.uploadCard}>
         <Text selectable style={styles.sectionTitleInline}>رفع مخطط للمراجعة</Text>
@@ -439,4 +455,8 @@ const styles = StyleSheet.create({
   taskButton: { alignSelf: "flex-start", borderWidth: 1, borderColor: tokens.colors.primary, borderRadius: tokens.radius.sm, paddingHorizontal: 12, paddingVertical: 9, marginTop: 10 },
   taskButtonDone: { borderColor: tokens.colors.success, opacity: .7 },
   taskButtonText: { color: tokens.colors.accentText, fontWeight: "900", fontSize: 11 },
+
+  threeDButton: { backgroundColor: tokens.colors.surface, borderColor: tokens.colors.primary, borderWidth: 1, borderRadius: tokens.radius.md, padding: tokens.space.lg, marginTop: tokens.space.md, minHeight: 56, justifyContent: "center" },
+  threeDButtonText: { color: tokens.colors.text, fontSize: 17, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
+  threeDButtonHint: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", lineHeight: 21, marginTop: 4 },
 });
