@@ -249,8 +249,11 @@ export default function WelcomePage() {
       </section>
 
       <footer className="os-welcome-footer">
-        <a href="https://legal.basoul.net/privacy/">
+        <a href="/privacy">
           {text("سياسة الخصوصية", "Privacy policy")}
+        </a>
+        <a href="/terms">
+          {text("شروط الاستخدام", "Terms of use")}
         </a>
         <a href="https://legal.basoul.net/account-deletion/">
           {text("حذف الحساب", "Delete account")}

@@ -6,6 +6,8 @@ import { supabase } from "@/lib/supabase";
 
 const PUBLIC_PATHS = new Set([
   "/welcome",
+  "/privacy",
+  "/terms",
   "/login",
   "/signup",
   "/forgot-password",

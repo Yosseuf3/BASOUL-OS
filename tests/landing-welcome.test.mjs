@@ -8,7 +8,8 @@ test("welcome landing is public and honest about closed testing", () => {
   const page = read("app/welcome/page.tsx");
   assert.match(page, /اختبار مغلق/);
   assert.match(page, /closed testing/i);
-  assert.match(page, /legal\.basoul\.net\/privacy/);
+  assert.match(page, /href="\/privacy"/);
+  assert.match(page, /href="\/terms"/);
   assert.match(page, /legal\.basoul\.net\/account-deletion/);
   assert.doesNotMatch(page, /raw\.githubusercontent\.com/);
   assert.match(page, /BASOUL_Primary_Logo_Master\.png/);
@@ -22,7 +23,7 @@ test("session gate sends signed-out root visitors to welcome, app stays gated", 
 
 test("robots and sitemap expose only the public landing", () => {
   const robots = read("app/robots.ts");
-  assert.match(robots, /allow: \["\/welcome", "\/sitemap\.xml"\]/);
+  assert.match(robots, /allow: \["\/welcome", "\/privacy", "\/terms", "\/sitemap\.xml"\]/);
   assert.match(robots, /disallow: "\/"/);
   const sitemap = read("app/sitemap.ts");
   assert.match(sitemap, /https:\/\/os\.basoul\.net\/welcome/);
@@ -85,4 +86,22 @@ test("welcome product preview is a declared simulation, not a fake screenshot", 
   assert.match(page, /declared illustrative simulation/i);
   assert.match(page, /ليست لقطة من حساب حقيقي/);
   assert.match(page, /not a screenshot of a real account/i);
+});
+
+test("legal pages are public, in the sitemap, and match actual data handling", () => {
+  const template = read("app/template.tsx");
+  assert.match(template, /"\/privacy"/);
+  assert.match(template, /"\/terms"/);
+  const sitemap = read("app/sitemap.ts");
+  assert.match(sitemap, /https:\/\/os\.basoul\.net\/privacy/);
+  assert.match(sitemap, /https:\/\/os\.basoul\.net\/terms/);
+  const privacy = read("app/privacy/page.tsx");
+  for (const provider of ["Supabase", "Vercel", "Sentry", "OpenAI"]) {
+    assert.match(privacy, new RegExp(provider));
+  }
+  assert.match(privacy, /المعاملات الحكومية/);
+  assert.match(privacy, /لا يتضمن.*إعلاني|معرّف إعلاني/);
+  const terms = read("app/terms/page.tsx");
+  assert.match(terms, /اختبار مغلق/);
+  assert.match(terms, /18/);
 });
