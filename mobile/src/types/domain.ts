@@ -129,3 +129,26 @@ export type MobileWorkspaceData = {
   planElements: ArchitecturalPlanElement[];
   reviewComments: ArchitecturalReviewComment[];
 };
+
+// Clients / content / knowledge / finance / activity rows mirror the web
+// types (lib/types.ts) via the shared sections core, so both surfaces
+// read and write the same shape.
+export type {
+  ActivityAction,
+  ActivityEvent,
+  ActivityModule,
+  Client,
+  ClientInput,
+  ClientStatus,
+  ContentInput,
+  ContentItem,
+  ContentPlatform,
+  ContentStatus,
+  FinanceStatus,
+  FinanceTransaction,
+  FinanceTransactionInput,
+  FinanceTransactionType,
+  KnowledgeInput,
+  KnowledgeItem,
+  KnowledgeType,
+} from "../../../features/sections/sections-core.mjs";

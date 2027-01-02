@@ -32,8 +32,14 @@ import { GlobalSearchScreen } from "./src/features/search/GlobalSearchScreen";
 import { ArchitectureReviewScreen } from "./src/features/architecture/architecture-review-screen";
 import { AdministrationScreen } from "./src/features/administration/AdministrationScreen";
 import { GovernmentTransactionsScreen } from "./src/features/government-transactions/GovernmentTransactionsScreen";
+import { addNotificationTapListener } from "./src/services/pushNotifications";
 import { AccountScreen } from "./src/features/account/AccountScreen";
 import { LegalScreen, type LegalDocumentKind } from "./src/features/account/LegalScreen";
+import { ActivityScreen } from "./src/features/sections/ActivityScreen";
+import { ClientsScreen } from "./src/features/sections/ClientsScreen";
+import { ContentScreen } from "./src/features/sections/ContentScreen";
+import { FinanceScreen } from "./src/features/sections/FinanceScreen";
+import { KnowledgeScreen } from "./src/features/sections/KnowledgeScreen";
 import { OrganizationContextStore, type OrganizationContext, type OrganizationSnapshot } from "./src/organizations/context";
 import { OrganizationBar } from "./src/organizations/OrganizationBar";
 import { AppDrawer } from "./src/components/AppDrawer";
@@ -68,7 +74,7 @@ if (typeof SplashScreen.preventAutoHideAsync === "function") {
 }
 
 const emptyData: MobileWorkspaceData = { projects: [], tasks: [], notifications: [], drawings: [], reviews: [], planElements: [], reviewComments: [] };
-type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "governmentTransactions" | "account";
+type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "governmentTransactions" | "clients" | "content" | "knowledge" | "finance" | "activity" | "account";
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -90,6 +96,8 @@ function App() {
   const [locale, setLocale] = useState<MobileLocale>("ar");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [legalKind, setLegalKind] = useState<LegalDocumentKind | null>(null);
+  // Deadline-notification tap opens government transactions.
+  useEffect(() => addNotificationTapListener(() => setScreen("governmentTransactions")), []);
   const [signOutError, setSignOutError] = useState<string | null>(null);
   const sessionRevision = useRef(0);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -430,6 +438,8 @@ function App() {
     {screen === "search" ? <GlobalSearchScreen data={data} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "administration" ? <AdministrationScreen context={organization!.selected!} role={organization!.selected!.role} locale={locale} onBack={() => setScreen("dashboard")} onOrganizationChanged={() => void refresh()} /> : null}
     {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} locale={locale} onBack={() => setScreen("dashboard")} /> : null}
+      {Object.entries({clients:ClientsScreen,content:ContentScreen,knowledge:KnowledgeScreen,finance:FinanceScreen,activity:ActivityScreen}).map(([k,C])=>screen===k?<C key={k} context={organization!.selected!} store={sectionStore} onBack={()=>setScreen("dashboard")} />:null)}
+      
     </> : null}
     {screen === "account" && legalKind ? <LegalScreen kind={legalKind} locale={locale} onBack={() => setLegalKind(null)} /> : null}
     {screen === "account" && !legalKind ? <AccountScreen email={session.user.email} locale={locale} onBack={() => setScreen("dashboard")} onOpenLegal={setLegalKind} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}

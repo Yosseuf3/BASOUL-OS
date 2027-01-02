@@ -70,6 +70,7 @@ function harness(client, workspace = async () => fixture, memberships = async (u
       if (name.endsWith("/organizations/context")) return load("mobile/src/organizations/context.ts");
       if (name.endsWith("/organizations/operation")) return load("mobile/src/organizations/operation.ts");
       if (name.endsWith("/services/organizations")) return { loadMobileOrganizations: memberships };
+      if (name.endsWith("/services/pushNotifications")) return { addNotificationTapListener: () => () => {} };
       if (name.endsWith("/OrganizationBar")) return load("mobile/src/organizations/OrganizationBar.tsx");
       if (name.endsWith("/AppDrawer")) return load("mobile/src/components/AppDrawer.tsx");
       if (name.endsWith("/i18n/language")) return load("mobile/src/i18n/language.ts");
