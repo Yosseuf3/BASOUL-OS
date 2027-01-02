@@ -96,7 +96,7 @@ export function ArchitectureReviewScreen({
           ? t("تم حفظ المخطط. فعّل رصيد OpenAI API ثم أعد التحليل دون رفع الملف مرة أخرى.", "The drawing was saved. Activate OpenAI API credit, then re-run analysis without uploading again.")
           : t("تم حفظ المخطط، لكن لم تُكتشف عناصر موثوقة. استخدم ملفًا أوضح أو PDF متجهيًا.", "The drawing was saved, but no reliable elements were detected. Use a clearer file or a vector PDF."));
     } catch (cause) {
-      setMessage(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذر رفع المخطط.", "The drawing could not be uploaded."));
+      setMessage(cause instanceof Error ? (localizedErrorMessage(cause.message, locale) ?? cause.message) : t("تعذر رفع المخطط.", "The drawing could not be uploaded."));
     }
   }
 
@@ -110,7 +110,7 @@ export function ArchitectureReviewScreen({
           ? t("رصيد OpenAI API غير متاح بعد. يمكنك إعادة المحاولة لاحقًا دون رفع الملف.", "OpenAI API credit is not available yet. You can retry later without uploading the file.")
           : t("اكتملت المحاولة، لكن لم تُكتشف عناصر موثوقة.", "The attempt completed, but no reliable elements were detected."));
     } catch (cause) {
-      setMessage(cause instanceof Error ? localizedErrorMessage(cause.message, locale) : t("تعذرت إعادة تحليل المخطط.", "The drawing could not be re-analyzed."));
+      setMessage(cause instanceof Error ? (localizedErrorMessage(cause.message, locale) ?? cause.message) : t("تعذرت إعادة تحليل المخطط.", "The drawing could not be re-analyzed."));
     }
   }
 
