@@ -151,7 +151,7 @@ async function saveSectionRow<T extends { id: string }>(
       .single();
     if (error) throw error;
     if (!data) throw new Error("تعذر تحديث العنصر؛ قد يكون من إنشاء عضو آخر.");
-    return data as T;
+    return data as unknown as T;
   }
   const { data, error } = await client
     .from(table)
@@ -159,7 +159,7 @@ async function saveSectionRow<T extends { id: string }>(
     .select(columns)
     .single();
   if (error) throw error;
-  return data as T;
+  return data as unknown as T;
 }
 
 export async function saveMobileClient(context: OrganizationContext, raw: RawClientInput, current?: Client | null): Promise<Client> {
