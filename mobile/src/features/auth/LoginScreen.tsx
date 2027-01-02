@@ -3,7 +3,7 @@ import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, ScrollView, S
 import { YvlButton, YvlTextInput } from "../../components/yvl-primitives";
 import { isMobileConfigured, supabase } from "../../config/supabase";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
-import { localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
+import { layoutDirection, localizedErrorMessage, localizedText, type MobileLocale } from "../../i18n/language";
 
 export function LoginScreen({ initialError = null, locale = "ar" }: { initialError?: string | null; locale?: MobileLocale } = {}) {
   const t = (ar: string, en: string) => localizedText(locale, ar, en);
@@ -56,7 +56,7 @@ export function LoginScreen({ initialError = null, locale = "ar" }: { initialErr
 
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "ios" ? "padding" : "height"}>
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.content, { direction: layoutDirection(locale) }]} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled">
       <View style={styles.hero}>
         <Image source={require("../../../../brand/basoul/assets/product-lockups/BASOUL_OS_Lockup_Transparent.png")} style={styles.logo} resizeMode="contain" accessible accessibilityLabel="BASOUL OS" />
         <Text style={styles.title}>{t("مركز القيادة معك دائمًا", "Your command center, always with you")}</Text>
@@ -75,7 +75,7 @@ export function LoginScreen({ initialError = null, locale = "ar" }: { initialErr
           placeholder="name@example.com"
           placeholderTextColor={tokens.colors.muted}
           style={styles.input}
-          textAlign="right"
+          textAlign={locale === "en" ? "left" : "right"}
           editable={!loading}
           returnKeyType="next"
         />
@@ -89,7 +89,7 @@ export function LoginScreen({ initialError = null, locale = "ar" }: { initialErr
           placeholder="••••••••"
           placeholderTextColor={tokens.colors.muted}
           style={styles.input}
-          textAlign="right"
+          textAlign={locale === "en" ? "left" : "right"}
           editable={!loading}
           onSubmitEditing={() => void signIn()}
           returnKeyType="done"
@@ -108,16 +108,16 @@ export function LoginScreen({ initialError = null, locale = "ar" }: { initialErr
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: tokens.colors.background },
-  content: { flexGrow: 1, padding: tokens.space.lg, direction: "rtl" },
+  content: { flexGrow: 1, padding: tokens.space.lg },
   hero: { marginTop: tokens.space.xl, marginBottom: tokens.space.xl },
   logo: { width: "100%", maxWidth: 320, height: 56, alignSelf: "flex-start" },
-  title: { color: tokens.colors.text, fontSize: 34, fontWeight: "900", textAlign: "auto", writingDirection: "rtl", marginTop: tokens.space.sm, lineHeight: 46 },
-  subtitle: { color: tokens.colors.muted, fontSize: 16, lineHeight: 26, textAlign: "auto", writingDirection: "rtl", marginTop: tokens.space.sm },
+  title: { color: tokens.colors.text, fontSize: 34, fontWeight: "900", textAlign: "auto", marginTop: tokens.space.sm, lineHeight: 46 },
+  subtitle: { color: tokens.colors.muted, fontSize: 16, lineHeight: 26, textAlign: "auto", marginTop: tokens.space.sm },
   card: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.lg, padding: tokens.space.lg },
-  cardTitle: { color: tokens.colors.text, fontSize: 24, fontWeight: "900", textAlign: "auto", writingDirection: "rtl", marginBottom: tokens.space.lg },
-  label: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", marginBottom: 7, fontWeight: "700" },
+  cardTitle: { color: tokens.colors.text, fontSize: 24, fontWeight: "900", textAlign: "auto", marginBottom: tokens.space.lg },
+  label: { color: tokens.colors.muted, textAlign: "auto", marginBottom: 7, fontWeight: "700" },
   input: { color: tokens.colors.text, backgroundColor: tokens.colors.background, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: tokens.space.md, paddingVertical: 14, marginBottom: tokens.space.md },
-  error: { color: tokens.colors.danger, textAlign: "auto", writingDirection: "rtl", lineHeight: 21, marginBottom: tokens.space.md },
+  error: { color: tokens.colors.danger, textAlign: "auto", lineHeight: 21, marginBottom: tokens.space.md },
   button: { backgroundColor: tokens.colors.primary, borderRadius: tokens.radius.md, padding: tokens.space.md, alignItems: "center" },
   disabled: { opacity: 0.7 },
   buttonText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 17 },

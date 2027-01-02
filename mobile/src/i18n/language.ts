@@ -19,6 +19,19 @@ export function nextMobileLocale(locale: MobileLocale): MobileLocale {
   return locale === "ar" ? "en" : "ar";
 }
 
+// Layout direction for the whole app tree. Arabic is RTL, English is full
+// LTR. Applied as the `direction` style on the root container (App.tsx,
+// LoginScreen) so rows, start/end spacing and text start edges follow the
+// active language without a native restart. Text styles keep
+// textAlign "auto" with NO forced writingDirection: alignment then follows
+// each string's own language, so English sits on the left with its period
+// at the end, Arabic on the right, and user-authored content keeps its
+// natural direction in both locales (owner device note 2027-01-02: forced
+// writingDirection "rtl" pinned English to the right with the period first).
+export function layoutDirection(locale: MobileLocale): "rtl" | "ltr" {
+  return locale === "en" ? "ltr" : "rtl";
+}
+
 // Same call shape as the web provider's text(ar, en).
 export function localizedText(locale: MobileLocale, ar: string, en: string): string {
   return locale === "en" ? en : ar;

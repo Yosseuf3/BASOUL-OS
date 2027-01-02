@@ -4,15 +4,17 @@ import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import { Screen } from "../../components/Screen";
 
 // Shared building blocks for the five section screens, in the same visual
-// language as TasksScreen / CreateTaskScreen (tokens only, RTL text via
-// textAlign "auto" + writingDirection "rtl", inputs keep physical right).
+// language as TasksScreen / CreateTaskScreen (tokens only). These bodies
+// are Arabic-only until localized, so SectionScreen pins direction "rtl"
+// locally: English mode must not flip their layout under Arabic text.
+// Remove the pin when the sections receive locale.
 
 export function SectionScreen({ title, subtitle, onBack, children }: PropsWithChildren<{
   title: string;
   subtitle: string;
   onBack: () => void;
 }>) {
-  return <Screen>
+  return <Screen><View style={{ direction: "rtl" }}>
     <View style={styles.header}>
       <View style={styles.headerCopy}>
         <Text style={styles.title}>{title}</Text>
@@ -23,7 +25,7 @@ export function SectionScreen({ title, subtitle, onBack, children }: PropsWithCh
       </TouchableOpacity>
     </View>
     {children}
-  </Screen>;
+  </View></Screen>;
 }
 
 export function LoadingState() {
@@ -228,10 +230,10 @@ export const sectionStyles = StyleSheet.create({
   cardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   badge: { color: tokens.colors.accentText, fontWeight: "900" },
   badgeSuccess: { color: tokens.colors.success, fontWeight: "800" },
-  name: { color: tokens.colors.text, fontSize: 20, fontWeight: "900", textAlign: "auto", writingDirection: "rtl", marginTop: 10 },
-  body: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", marginTop: 5, lineHeight: 21 },
+  name: { color: tokens.colors.text, fontSize: 20, fontWeight: "900", textAlign: "auto", marginTop: 10 },
+  body: { color: tokens.colors.muted, textAlign: "auto", marginTop: 5, lineHeight: 21 },
   metaRow: { flexDirection: "row", justifyContent: "space-between", marginTop: 12 },
-  meta: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl" },
+  meta: { color: tokens.colors.muted, textAlign: "auto" },
   toolbar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginVertical: tokens.space.md },
   count: { color: tokens.colors.muted, fontWeight: "800" },
 });
@@ -239,24 +241,24 @@ export const sectionStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   header: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", marginTop: tokens.space.md, marginBottom: tokens.space.md },
   headerCopy: { flex: 1 },
-  title: { color: tokens.colors.text, fontSize: 32, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
-  subtitle: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", marginTop: 4 },
+  title: { color: tokens.colors.text, fontSize: 32, fontWeight: "900", textAlign: "auto" },
+  subtitle: { color: tokens.colors.muted, textAlign: "auto", marginTop: 4 },
   outline: { borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: 14, paddingVertical: 9 },
   outlineText: { color: tokens.colors.accentText, fontWeight: "800" },
   center: { paddingVertical: tokens.space.xl, alignItems: "center" },
   card: { backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.lg, padding: tokens.space.lg, marginBottom: tokens.space.md },
   confirmCard: { borderColor: tokens.colors.dangerBorder },
-  confirmTitle: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
-  confirmText: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", marginTop: 6, lineHeight: 21 },
-  empty: { color: tokens.colors.muted, textAlign: "center", writingDirection: "rtl" },
-  error: { color: tokens.colors.danger, textAlign: "auto", writingDirection: "rtl", marginTop: 10, lineHeight: 21 },
+  confirmTitle: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "auto" },
+  confirmText: { color: tokens.colors.muted, textAlign: "auto", marginTop: 6, lineHeight: 21 },
+  empty: { color: tokens.colors.muted, textAlign: "center" },
+  error: { color: tokens.colors.danger, textAlign: "auto", marginTop: 10, lineHeight: 21 },
   retry: { alignSelf: "center", marginTop: 14, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: 16, paddingVertical: 10 },
   retryText: { color: tokens.colors.accentText, fontWeight: "800" },
   search: { color: tokens.colors.text, backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: 14, paddingVertical: 12, marginBottom: tokens.space.md },
   summaryRow: { flexDirection: "row", gap: 8, marginBottom: tokens.space.md },
   summaryCell: { flex: 1, backgroundColor: tokens.colors.surface, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingVertical: 10, alignItems: "center" },
   summaryValue: { color: tokens.colors.text, fontSize: 18, fontWeight: "900" },
-  summaryLabel: { color: tokens.colors.muted, fontSize: 11, fontWeight: "700", textAlign: "center", writingDirection: "rtl", marginTop: 2 },
+  summaryLabel: { color: tokens.colors.muted, fontSize: 11, fontWeight: "700", textAlign: "center", marginTop: 2 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: tokens.space.md },
   chip: { borderWidth: 1, borderColor: tokens.colors.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
   chipActive: { backgroundColor: tokens.colors.primary, borderColor: tokens.colors.primary },
@@ -269,19 +271,19 @@ const styles = StyleSheet.create({
   actionText: { color: tokens.colors.accentText, fontWeight: "800" },
   deleteButton: { borderColor: tokens.colors.dangerBorder },
   deleteText: { color: tokens.colors.danger },
-  formTitle: { color: tokens.colors.text, fontSize: 20, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
+  formTitle: { color: tokens.colors.text, fontSize: 20, fontWeight: "900", textAlign: "auto" },
   formActions: { flexDirection: "row", gap: 8, marginTop: 18, alignItems: "stretch" },
   save: { flex: 1, backgroundColor: tokens.colors.primary, borderRadius: tokens.radius.md, padding: 14, alignItems: "center", justifyContent: "center" },
   saveBusy: { opacity: 0.7 },
   saveText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 16 },
-  label: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", fontWeight: "800", marginBottom: 8, marginTop: 12 },
+  label: { color: tokens.colors.muted, textAlign: "auto", fontWeight: "800", marginBottom: 8, marginTop: 12 },
   input: { color: tokens.colors.text, backgroundColor: tokens.colors.background, borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, paddingHorizontal: 14, paddingVertical: 12 },
   inputMultiline: { minHeight: 88, textAlignVertical: "top" },
   options: { gap: 8 },
   option: { borderWidth: 1, borderColor: tokens.colors.border, borderRadius: tokens.radius.md, padding: 11 },
   optionActive: { backgroundColor: tokens.colors.primary, borderColor: tokens.colors.primary },
-  optionText: { color: tokens.colors.text, textAlign: "auto", writingDirection: "rtl", fontWeight: "700" },
+  optionText: { color: tokens.colors.text, textAlign: "auto", fontWeight: "700" },
   optionTextActive: { color: tokens.colors.textPrimary },
   toggle: { marginTop: 14 },
-  meta: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", marginTop: 4 },
+  meta: { color: tokens.colors.muted, textAlign: "auto", marginTop: 4 },
 });
