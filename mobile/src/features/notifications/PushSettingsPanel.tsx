@@ -117,14 +117,14 @@ export function PushSettingsPanel({ context }: { context: OrganizationContext })
 
 const styles = StyleSheet.create({
   panel: { backgroundColor: tokens.colors.surface, borderColor: tokens.colors.primary, borderWidth: 1, borderRadius: tokens.radius.md, padding: tokens.space.lg, marginBottom: tokens.space.lg },
-  title: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
-  body: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", lineHeight: 22, marginTop: tokens.space.sm },
+  title: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "auto" },
+  body: { color: tokens.colors.muted, textAlign: "auto", lineHeight: 22, marginTop: tokens.space.sm },
   actions: { flexDirection: "row", gap: tokens.space.sm, marginTop: tokens.space.md },
   primary: { minHeight: 48, justifyContent: "center", borderRadius: tokens.radius.md, backgroundColor: tokens.colors.primary, paddingHorizontal: tokens.space.lg },
   primaryText: { color: tokens.colors.text, fontWeight: "900" },
   secondary: { minHeight: 48, justifyContent: "center", borderRadius: tokens.radius.md, borderWidth: 1, borderColor: tokens.colors.border, paddingHorizontal: tokens.space.lg },
   secondaryText: { color: tokens.colors.accentText, fontWeight: "800" },
   disabled: { opacity: 0.6 },
-  notice: { color: tokens.colors.success, textAlign: "auto", writingDirection: "rtl", lineHeight: 21, marginTop: tokens.space.sm },
-  limit: { color: tokens.colors.warning, textAlign: "auto", writingDirection: "rtl", lineHeight: 20, fontSize: 12, marginTop: tokens.space.md },
+  notice: { color: tokens.colors.success, textAlign: "auto", lineHeight: 21, marginTop: tokens.space.sm },
+  limit: { color: tokens.colors.warning, textAlign: "auto", lineHeight: 20, fontSize: 12, marginTop: tokens.space.md },
 });

@@ -96,7 +96,7 @@ test("login renders accessible approved transparent BASOUL OS lockup without a b
 });
 
 for (const [platform, behavior] of [["android", "height"], ["ios", "padding"]]) {
-  test(`Login uses a keyboard-bounded, naturally growing RTL scroll form on ${platform}`, () => {
+  test(`Login uses a keyboard-bounded, naturally growing locale-directed scroll form on ${platform}`, () => {
     const tree = load("mobile/src/features/auth/LoginScreen.tsx", { platform, states: ["", "", false, "validation error"] }).LoginScreen();
     assert.equal(tree.type, "KeyboardAvoidingView");
     assert.equal(tree.props.behavior, behavior);
@@ -107,9 +107,9 @@ for (const [platform, behavior] of [["android", "height"], ["ios", "padding"]]) 
     assert.equal(scroll.props.style.flex, 1);
     assert.equal(scroll.props.keyboardShouldPersistTaps, "handled", "Login tap must reach the button while IME stays open");
     assert.equal(scroll.props.contentInsetAdjustmentBehavior, "automatic");
-    assert.equal(scroll.props.contentContainerStyle.flexGrow, 1);
-    for (const key of ["height", "maxHeight", "flex", "flexShrink"]) assert.equal(scroll.props.contentContainerStyle[key], undefined, `Do not constrain content with ${key}`);
-    assert.equal(scroll.props.contentContainerStyle.direction, "rtl");
+    const contentStyle = Object.assign({}, ...[].concat(scroll.props.contentContainerStyle));    assert.equal(contentStyle.flexGrow, 1);
+    for (const key of ["height", "maxHeight", "flex", "flexShrink"]) assert.equal(contentStyle[key], undefined, `Do not constrain content with ${key}`);
+    assert.equal(contentStyle.direction, "rtl", "Arabic login stays RTL"); const englishScroll = load("mobile/src/features/auth/LoginScreen.tsx", { platform, states: ["", "", false, null] }).LoginScreen({ locale: "en" }).props.children; const englishStyle = Object.assign({}, ...[].concat(englishScroll.props.contentContainerStyle)); assert.equal(englishStyle.flexGrow, 1); assert.equal(englishStyle.direction, "ltr", "English login is full LTR");
     const form = nodes(scroll);
     const inputs = form.filter((node) => node.props?.onChangeText);
     assert.equal(inputs.length, 2);

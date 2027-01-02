@@ -141,11 +141,11 @@ const styles = StyleSheet.create({
   backButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: tokens.space.sm },
   backText: { color: tokens.colors.accentText, fontWeight: "800", fontSize: 16 },
   barText: { flex: 1 },
-  barTitle: { color: tokens.colors.textPrimary, fontWeight: "900", textAlign: "auto", writingDirection: "rtl", fontSize: 17 },
+  barTitle: { color: tokens.colors.textPrimary, fontWeight: "900", textAlign: "auto", fontSize: 17 },
   host: { color: tokens.colors.muted, textAlign: "left", writingDirection: "ltr", fontSize: 12, marginTop: 2 },
   hint: {
     color: tokens.colors.textSecondary,
-    textAlign: "auto", writingDirection: "rtl",
+    textAlign: "auto",
     lineHeight: 21,
     paddingHorizontal: tokens.space.lg,
     paddingBottom: tokens.space.sm,
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   webView: { flex: 1, backgroundColor: tokens.colors.surface },
   notice: {
     color: tokens.colors.warning,
-    textAlign: "auto", writingDirection: "rtl",
+    textAlign: "auto",
     lineHeight: 21,
     paddingHorizontal: tokens.space.lg,
     paddingVertical: tokens.space.sm,
@@ -161,5 +161,5 @@ const styles = StyleSheet.create({
   footer: { padding: tokens.space.lg, gap: tokens.space.sm, borderTopWidth: 1, borderTopColor: tokens.colors.border },
   readButton: { minHeight: 52 },
   readText: { color: tokens.colors.textPrimary, fontWeight: "900", fontSize: 17 },
-  footerHint: { color: tokens.colors.muted, textAlign: "auto", writingDirection: "rtl", lineHeight: 20, fontSize: 12 },
+  footerHint: { color: tokens.colors.muted, textAlign: "auto", lineHeight: 20, fontSize: 12 },
 });
