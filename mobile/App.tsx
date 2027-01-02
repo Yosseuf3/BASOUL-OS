@@ -33,6 +33,11 @@ import { ArchitectureReviewScreen } from "./src/features/architecture/architectu
 import { AdministrationScreen } from "./src/features/administration/AdministrationScreen";
 import { GovernmentTransactionsScreen } from "./src/features/government-transactions/GovernmentTransactionsScreen";
 import { AccountScreen } from "./src/features/account/AccountScreen";
+import { ActivityScreen } from "./src/features/sections/ActivityScreen";
+import { ClientsScreen } from "./src/features/sections/ClientsScreen";
+import { ContentScreen } from "./src/features/sections/ContentScreen";
+import { FinanceScreen } from "./src/features/sections/FinanceScreen";
+import { KnowledgeScreen } from "./src/features/sections/KnowledgeScreen";
 import { OrganizationContextStore, type OrganizationContext, type OrganizationSnapshot } from "./src/organizations/context";
 import { OrganizationBar } from "./src/organizations/OrganizationBar";
 import { AppDrawer } from "./src/components/AppDrawer";
@@ -67,7 +72,7 @@ if (typeof SplashScreen.preventAutoHideAsync === "function") {
 }
 
 const emptyData: MobileWorkspaceData = { projects: [], tasks: [], notifications: [], drawings: [], reviews: [], planElements: [], reviewComments: [] };
-type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "governmentTransactions" | "account";
+type ScreenName = "dashboard" | "projects" | "tasks" | "notifications" | "intelligence" | "architecture" | "createTask" | "timeline" | "search" | "administration" | "governmentTransactions" | "clients" | "content" | "knowledge" | "finance" | "activity" | "account";
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -428,6 +433,11 @@ function App() {
     {screen === "search" ? <GlobalSearchScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "administration" ? <AdministrationScreen context={organization!.selected!} role={organization!.selected!.role} onBack={() => setScreen("dashboard")} onOrganizationChanged={() => void refresh()} /> : null}
     {screen === "governmentTransactions" ? <GovernmentTransactionsScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "clients" ? <ClientsScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "content" ? <ContentScreen context={organization!.selected!} projects={data.projects} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "knowledge" ? <KnowledgeScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "finance" ? <FinanceScreen context={organization!.selected!} projects={data.projects} onBack={() => setScreen("dashboard")} /> : null}
+    {screen === "activity" ? <ActivityScreen context={organization!.selected!} onBack={() => setScreen("dashboard")} onNavigate={setScreen} /> : null}
     </> : null}
     {screen === "account" ? <AccountScreen email={session.user.email} onBack={() => setScreen("dashboard")} onSignOut={signOut} signingOut={signingOut} error={signOutError} biometricLockEnabled={biometricEnabled} biometricBusy={biometricBusy} biometricError={biometricError} onToggleBiometricLock={() => void toggleBiometricLock()} /> : null}
     <View style={styles.footer}><Text style={styles.version}>{`v${appConfig.expo.version} (${Platform.OS === "ios" ? appConfig.expo.ios.buildNumber : appConfig.expo.android.versionCode})`}</Text></View>
