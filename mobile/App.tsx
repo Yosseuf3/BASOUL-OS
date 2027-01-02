@@ -32,6 +32,7 @@ import { GlobalSearchScreen } from "./src/features/search/GlobalSearchScreen";
 import { ArchitectureReviewScreen } from "./src/features/architecture/architecture-review-screen";
 import { AdministrationScreen } from "./src/features/administration/AdministrationScreen";
 import { GovernmentTransactionsScreen } from "./src/features/government-transactions/GovernmentTransactionsScreen";
+import { addNotificationTapListener } from "./src/services/pushNotifications";
 import { AccountScreen } from "./src/features/account/AccountScreen";
 import { OrganizationContextStore, type OrganizationContext, type OrganizationSnapshot } from "./src/organizations/context";
 import { OrganizationBar } from "./src/organizations/OrganizationBar";
@@ -88,6 +89,8 @@ function App() {
   const [signingOut, setSigningOut] = useState(false);
   const [locale, setLocale] = useState<MobileLocale>("ar");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Deadline-notification tap opens government transactions.
+  useEffect(() => addNotificationTapListener(() => setScreen("governmentTransactions")), []);
   const [signOutError, setSignOutError] = useState<string | null>(null);
   const sessionRevision = useRef(0);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -420,7 +423,7 @@ function App() {
     {screen === "dashboard" ? <DashboardScreen data={data} onNavigate={setScreen} onRefresh={() => void refresh()} refreshing={loading} /> : null}
     {screen === "projects" ? <ProjectsScreen projects={data.projects} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "tasks" ? <TasksScreen tasks={data.tasks} projects={data.projects} onBack={() => setScreen("dashboard")} onCreate={() => setScreen("createTask")} onAdvance={(task) => void advanceTask(task)} /> : null}
-    {screen === "notifications" ? <NotificationsScreen notifications={data.notifications} locale={locale} onBack={() => setScreen("dashboard")} onRead={readNotification} onToggleRead={toggleNotification} onMarkAll={markAllNotifications} onDelete={deleteNotification} /> : null}
+    {screen === "notifications" ? <NotificationsScreen notifications={data.notifications} locale={locale} onBack={() => setScreen("dashboard")} onRead={readNotification} onToggleRead={toggleNotification} onMarkAll={markAllNotifications} onDelete={deleteNotification} context={organization!.selected!} /> : null}
     {screen === "intelligence" ? <CommandCenterScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "architecture" ? <ArchitectureReviewScreen data={data} onBack={() => setScreen("dashboard")} onConvertFinding={(finding, projectId) => void convertFinding(finding, projectId)} convertingFindingId={convertingFindingId} onDecideFinding={(finding, status) => void decideFinding(finding, status)} decidingFindingId={decidingFindingId} onDecidePlanElement={(elementId, status) => void decidePlanElement(elementId, status)} updatingPlanElementId={updatingPlanElementId} onUpdateReviewComment={(comment, status) => void decideReviewComment(comment, status)} updatingReviewCommentId={updatingReviewCommentId} onUploadDrawing={uploadDrawing} uploadingDrawing={uploadingDrawing} onRetryDrawing={retryDrawing} retryingDrawingId={retryingDrawingId} /> : null}
     {screen === "createTask" ? <CreateTaskScreen projects={data.projects} onCancel={() => setScreen("dashboard")} onSubmit={createTask} /> : null}

@@ -12,6 +12,7 @@ import {
   undoMobileBaladySyncBatch,
 } from "../../services/governmentTransactions";
 import { BaladyWebViewScreen } from "./BaladyWebViewScreen";
+import { syncDeadlineReminders } from "../../services/pushNotifications";
 import { GovernmentCsvImportPanel, GovernmentTransactionEditor } from "./GovernmentTransactionEditor";
 import { loadBaladySyncState, saveBaladySyncState } from "./baladySyncPersistence";
 // Shared pure cores with the web app (Metro watches the repository root):
@@ -113,7 +114,12 @@ export function GovernmentTransactionsScreen({
     setLoading(true);
     setError(null);
     try {
-      setTransactions(await listMobileGovernmentTransactions(context));
+      const rows = await listMobileGovernmentTransactions(context);
+      setTransactions(rows);
+      // Keep on-device deadline reminders in step with the acting
+      // organization's transactions (no-op until the user enables them;
+      // also clears a previous organization's reminders on switch).
+      void syncDeadlineReminders(rows).catch(() => undefined);
     } catch {
       setError("تعذر تحميل المعاملات. تحقق من الاتصال ثم حاول مرة أخرى.");
     } finally {
