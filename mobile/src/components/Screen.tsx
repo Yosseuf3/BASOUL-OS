@@ -13,5 +13,7 @@ export function Screen({ children }: PropsWithChildren) {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: tokens.colors.background },
   scroll: { flexGrow: 1 },
-  content: { flex: 1, padding: tokens.space.lg, direction: "rtl" },
+  // No direction here: inherits layoutDirection(locale) from the App root,
+  // so English screens lay out LTR and Arabic screens RTL.
+  content: { flex: 1, padding: tokens.space.lg },
 });

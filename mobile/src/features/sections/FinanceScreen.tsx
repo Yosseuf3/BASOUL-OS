@@ -248,7 +248,7 @@ function FinanceForm({ item, projects, clients, onCancel, onSave }: {
 }
 
 const styles = StyleSheet.create({
-  insightTitle: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "auto", writingDirection: "rtl" },
+  insightTitle: { color: tokens.colors.text, fontSize: 18, fontWeight: "900", textAlign: "auto" },
   chart: { flexDirection: "row", alignItems: "flex-end", height: 140, gap: 8, marginTop: tokens.space.md },
   chartMonth: { flex: 1, alignItems: "center", height: "100%", justifyContent: "flex-end" },
   bars: { flexDirection: "row", alignItems: "flex-end", gap: 3, height: 112 },
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   chartLabel: { color: tokens.colors.muted, fontSize: 11, marginTop: 6 },
   category: { marginTop: 12 },
   categoryTop: { flexDirection: "row", justifyContent: "space-between" },
-  categoryName: { color: tokens.colors.text, fontWeight: "800", textAlign: "auto", writingDirection: "rtl" },
+  categoryName: { color: tokens.colors.text, fontWeight: "800", textAlign: "auto" },
   track: { height: 7, backgroundColor: tokens.colors.background, borderRadius: 5, overflow: "hidden", marginTop: 6 },
   fill: { height: "100%", backgroundColor: tokens.colors.primary },
   income: { color: tokens.colors.success, fontWeight: "900", fontSize: 17 },
