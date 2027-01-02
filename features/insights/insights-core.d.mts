@@ -23,3 +23,14 @@ export interface InsightsInput {
   financeEntries?: Array<{ status?: string; currency?: string; type?: string; amount?: number; paidAt?: string | null; date?: string | null; createdAt?: string | null }>;
 }
 export function buildInsights(input?: InsightsInput): Insights;
+export interface DistributionEntry { key: string; count: number; share: number; }
+export interface ProjectInsights { total: number; byStatus: DistributionEntry[]; averageProgress: number | null; activeCount: number; completedCount: number; }
+export interface TaskInsights { total: number; byStatus: DistributionEntry[]; completionShare: number | null; overdue: number; dueNext7Days: number; }
+export interface NotificationInsights { total: number; unread: number; byPriority: DistributionEntry[]; }
+export interface GovernmentInsights { total: number; byStatus: DistributionEntry[]; overdueDeadlines: number; deadlinesNext7Days: number; withoutDeadline: number; }
+export interface FinanceMonthlyInsights { primaryCurrency: string; monthly: Array<{ year: number; month: number; income: number; expense: number }>; maxMonthly: number; hasData: boolean; }
+export function projectInsights<T extends object>(projects?: readonly T[] | null): ProjectInsights;
+export function taskInsights<T extends object>(tasks?: readonly T[] | null, now?: Date | string | number): TaskInsights;
+export function notificationInsights<T extends object>(notifications?: readonly T[] | null): NotificationInsights;
+export function governmentInsights<T extends object>(transactions?: readonly T[] | null, statusOrder?: readonly string[], closedStatuses?: readonly string[], now?: Date | string | number): GovernmentInsights;
+export function financeMonthlyInsights<T extends object>(items?: readonly T[] | null, months?: number, now?: Date | string | number): FinanceMonthlyInsights;
