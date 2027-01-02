@@ -292,6 +292,38 @@ export async function markMobileNotificationRead(context: OrganizationContext, n
   if (error) throw error;
 }
 
+// Web parity (2027-01-02): mark-all, toggle-read and delete, each scoped
+// to the signed-in user + selected organization exactly like mark-read.
+export async function markAllMobileNotificationsRead(context: OrganizationContext): Promise<void> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  await validateOrganizationContext(context, "update");
+  const { error } = await supabase
+    .from("notifications")
+    .update({ is_read: true, read_at: new Date().toISOString() })
+    .eq("organization_id", context.organizationId).eq("user_id", context.userId).eq("is_read", false);
+  if (error) throw error;
+}
+
+export async function toggleMobileNotificationRead(context: OrganizationContext, notification: Notification): Promise<void> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  await validateOrganizationContext(context, "update");
+  const { error } = await supabase
+    .from("notifications")
+    .update({ is_read: !notification.is_read, read_at: notification.is_read ? null : new Date().toISOString() })
+    .eq("id", notification.id).eq("organization_id", context.organizationId).eq("user_id", context.userId).select("id").single();
+  if (error) throw error;
+}
+
+export async function deleteMobileNotification(context: OrganizationContext, notificationId: string): Promise<void> {
+  if (!supabase) throw new Error("Supabase is not configured.");
+  await validateOrganizationContext(context, "update");
+  const { error } = await supabase
+    .from("notifications")
+    .delete()
+    .eq("id", notificationId).eq("organization_id", context.organizationId).eq("user_id", context.userId).select("id").single();
+  if (error) throw error;
+}
+
 export async function createMobileTask(context: OrganizationContext, input: { title: string; project_id: string; priority: string; due_date: string | null }): Promise<void> {
   if (!supabase) throw new Error("Supabase is not configured.");
   await validateOrganizationContext(context, "create");

@@ -46,7 +46,10 @@ import {
   convertMobileFindingToTask,
   createMobileTask,
   loadMobileWorkspace,
+  deleteMobileNotification,
+  markAllMobileNotificationsRead,
   markMobileNotificationRead,
+  toggleMobileNotificationRead,
   retryMobileDrawingAnalysis,
   updateMobileFindingDecision,
   updateMobilePlanElementStatus,
@@ -54,7 +57,7 @@ import {
   uploadMobileDrawing,
   type MobileFindingDecision,
 } from "./src/services/workspace";
-import type { ArchitecturalFinding, ArchitecturalReviewComment, MobileWorkspaceData, Task } from "./src/types/domain";
+import type { ArchitecturalFinding, ArchitecturalReviewComment, MobileWorkspaceData, Notification, Task } from "./src/types/domain";
 
 // Keep the configured dark splash (approved transparent lockup, no white
 // flash) up until boot resolves to login, workspace, lock, or a visible
@@ -313,6 +316,9 @@ function App() {
       });
   }
   async function readNotification(id: string) { try { await operate((context) => markMobileNotificationRead(context, id)); } catch { /* Error displayed only for the current context. */ } }
+  async function markAllNotifications() { try { await operate((context) => markAllMobileNotificationsRead(context)); } catch { /* Error displayed only for the current context. */ } }
+  async function toggleNotification(notification: Notification) { try { await operate((context) => toggleMobileNotificationRead(context, notification)); } catch { /* Error displayed only for the current context. */ } }
+  async function deleteNotification(id: string) { try { await operate((context) => deleteMobileNotification(context, id)); } catch { /* Error displayed only for the current context. */ } }
   async function createTask(input: NewTaskInput) { await operate((context) => createMobileTask(context, input), () => setScreen("tasks")); }
   async function advanceTask(task: Task) { try { await operate((context) => advanceMobileTask(context, task)); } catch { /* Error displayed by operate. */ } }
   async function convertFinding(finding: ArchitecturalFinding, projectId: string) {
@@ -414,7 +420,7 @@ function App() {
     {screen === "dashboard" ? <DashboardScreen data={data} onNavigate={setScreen} onRefresh={() => void refresh()} refreshing={loading} /> : null}
     {screen === "projects" ? <ProjectsScreen projects={data.projects} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "tasks" ? <TasksScreen tasks={data.tasks} projects={data.projects} onBack={() => setScreen("dashboard")} onCreate={() => setScreen("createTask")} onAdvance={(task) => void advanceTask(task)} /> : null}
-    {screen === "notifications" ? <NotificationsScreen notifications={data.notifications} onBack={() => setScreen("dashboard")} onRead={readNotification} /> : null}
+    {screen === "notifications" ? <NotificationsScreen notifications={data.notifications} locale={locale} onBack={() => setScreen("dashboard")} onRead={readNotification} onToggleRead={toggleNotification} onMarkAll={markAllNotifications} onDelete={deleteNotification} /> : null}
     {screen === "intelligence" ? <CommandCenterScreen data={data} onBack={() => setScreen("dashboard")} /> : null}
     {screen === "architecture" ? <ArchitectureReviewScreen data={data} onBack={() => setScreen("dashboard")} onConvertFinding={(finding, projectId) => void convertFinding(finding, projectId)} convertingFindingId={convertingFindingId} onDecideFinding={(finding, status) => void decideFinding(finding, status)} decidingFindingId={decidingFindingId} onDecidePlanElement={(elementId, status) => void decidePlanElement(elementId, status)} updatingPlanElementId={updatingPlanElementId} onUpdateReviewComment={(comment, status) => void decideReviewComment(comment, status)} updatingReviewCommentId={updatingReviewCommentId} onUploadDrawing={uploadDrawing} uploadingDrawing={uploadingDrawing} onRetryDrawing={retryDrawing} retryingDrawingId={retryingDrawingId} /> : null}
     {screen === "createTask" ? <CreateTaskScreen projects={data.projects} onCancel={() => setScreen("dashboard")} onSubmit={createTask} /> : null}
