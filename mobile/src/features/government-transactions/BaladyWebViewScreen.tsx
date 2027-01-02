@@ -85,7 +85,7 @@ export function BaladyWebViewScreen({
         {loading ? <ActivityIndicator color={tokens.colors.accentText} /> : null}
       </View>
       <Text style={styles.hint}>
-        {t("سجّل دخولك في بلدي كما تفعل في المتصفح (نفاذ/رمز التحقق يبقيان داخل بلدي)، وافتح قائمة «طلباتي»، ثم اضغط «قراءة الطلبات». لا يُقرأ شيء قبل ضغطتك، ولا تُحفظ كلمة مرورك.", "Sign in to Balady as you do in the browser (Nafath/verification code stay inside Balady), open the \u201cMy requests\u201d list, then tap \u201cRead requests\u201d. Nothing is read before your tap, and your password is never stored.")}
+        {t("سجّل دخولك في بلدي كما تفعل في المتصفح (نفاذ/رمز التحقق يبقيان داخل بلدي)، وافتح قائمة «طلباتي»، ثم اضغط «قراءة الطلبات». لا يُقرأ شيء قبل ضغطتك، ولا تُحفظ كلمة مرورك.", "Sign in to Balady as you do in the browser (Nafath/verification code stay inside Balady), open the \u201cMy requests\u201d list, then tap \u201cRead requests\u201d. Nothing is read before your tap, and your sign-in details are never stored.")}
       </Text>
       <WebView
         ref={webView}
