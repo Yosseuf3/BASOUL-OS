@@ -1,6 +1,7 @@
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { Text } from "../../i18n/LocalizedText";
 import { Screen } from "../../components/Screen";
+import { InsightsCharts } from "../../components/InsightsCharts";
 import { buildExecutiveSnapshot } from "../../decision/executive";
 import { basoulYvlNative as tokens } from "@basoul/yvl-adapter/native";
 import type { MobileWorkspaceData } from "../../types/domain";
@@ -11,7 +12,7 @@ type Destination = "projects" | "tasks" | "notifications" | "intelligence" | "ar
 export function DashboardScreen({ data, locale = "ar", onNavigate, onRefresh, refreshing }: { data: MobileWorkspaceData; locale?: MobileLocale; onNavigate: (screen: Destination) => void; onRefresh: () => void; refreshing: boolean }) {
   const t = (ar: string, en: string) => localizedText(locale, ar, en);
   const snapshot = buildExecutiveSnapshot(data, locale);
-  const healthDelta = snapshot.overdueTasks === 0 ? "+6" : `-${Math.min(24, snapshot.overdueTasks * 8)}`;
+  const healthDelta = String(snapshot.overdueTasks);
   return <Screen>
     <View style={styles.headerRow}><View style={{ flex: 1, marginEnd: tokens.space.md }}>{/* Transparent-background derivative of the approved lockup (artwork/colors unchanged, near-black backdrop removed): blend lighten is Android-only and left a box on iOS. */}{/* App lockup now leads the global header in App.tsx, above the organization bar; not repeated here. */}<Text style={styles.title}>{t("مركز القيادة", "Command center")}</Text></View><TouchableOpacity onPress={onRefresh} style={styles.refresh}><Text style={styles.refreshText}>{refreshing ? "…" : t("تحديث", "Refresh")}</Text></TouchableOpacity></View>
 
@@ -19,11 +20,12 @@ export function DashboardScreen({ data, locale = "ar", onNavigate, onRefresh, re
 
     <View style={styles.brief}><View style={styles.briefTop}><Text style={styles.label}>{t("ماذا أفعل الآن؟", "What should I do now?")}</Text><Text style={styles.confidence}>{t("ثقة التحليل", "Analysis confidence")} {snapshot.confidence}%</Text></View><Text style={styles.briefTitle}>{snapshot.headline}</Text><Text style={styles.body}>{snapshot.summary}</Text></View>
 
-    <View style={styles.healthCard}><View><Text style={styles.healthDelta}>{healthDelta} {t("منذ آخر مراجعة", "since last review")}</Text><Text style={styles.healthReason}>{snapshot.overdueTasks === 0 ? t("لا توجد مهام متأخرة", "No overdue tasks") : t(`${snapshot.overdueTasks} مهمة متأخرة تؤثر على الأداء`, `${snapshot.overdueTasks} overdue task(s) affecting performance`)}</Text></View><View><Text style={styles.healthValue}>{snapshot.health}%</Text><Text style={styles.healthLabel}>{t("صحة مساحة العمل", "Workspace health")}</Text></View></View>
+    <View style={styles.healthCard}><View><Text style={styles.healthDelta}>{healthDelta} {t("مهام متأخرة", "overdue tasks")}</Text><Text style={styles.healthReason}>{snapshot.overdueTasks === 0 ? t("لا توجد مهام متأخرة", "No overdue tasks") : t(`${snapshot.overdueTasks} مهمة متأخرة تؤثر على الأداء`, `${snapshot.overdueTasks} overdue task(s) affecting performance`)}</Text></View><View><Text style={styles.healthValue}>{snapshot.health}%</Text><Text style={styles.healthLabel}>{t("صحة مساحة العمل", "Workspace health")}</Text></View></View>
 
     <View style={styles.metrics}><Metric value={String(snapshot.activeProjects)} label={t("مشاريع نشطة", "Active projects")} /><Metric value={String(snapshot.openTasks)} label={t("مهام مفتوحة", "Open tasks")} /></View>
 
-    <Text style={styles.sectionTitle}>{t("إجراءات سريعة", "Quick actions")}</Text>
+    <InsightsCharts locale={locale} titleAr="الرسوم والمؤشرات" titleEn="Insights" metrics={[{ labelAr: "مشاريع نشطة", labelEn: "Active projects", value: snapshot.activeProjects }, { labelAr: "مهام متأخرة", labelEn: "Overdue tasks", value: snapshot.overdueTasks, tone: "danger" }, { labelAr: "مهام مفتوحة", labelEn: "Open tasks", value: snapshot.openTasks }, { labelAr: "تركيز اليوم", labelEn: "Today focus", value: snapshot.focusTasks.length }]} bars={[{ labelAr: "مشاريع نشطة", labelEn: "Active projects", value: snapshot.activeProjects }, { labelAr: "مهام مفتوحة", labelEn: "Open tasks", value: snapshot.openTasks }, { labelAr: "مهام متأخرة", labelEn: "Overdue tasks", value: snapshot.overdueTasks, tone: "danger" }]} />
+      <Text style={styles.sectionTitle}>{t("إجراءات سريعة", "Quick actions")}</Text>
     <View style={styles.quickGrid}><Quick title={t("+ مهمة", "+ Task")} meta={t("إنشاء وتنفيذ", "Create and execute")} onPress={() => onNavigate("createTask")} /><Quick title={t("الخط الزمني", "Timeline")} meta={t("المواعيد والأحداث", "Deadlines and events")} onPress={() => onNavigate("timeline")} /></View>
 
     <View style={styles.sectionHeader}><Text style={styles.sectionTitleInline}>{t("تركيز اليوم", "Today's focus")}</Text><TouchableOpacity onPress={() => onNavigate("tasks")}><Text style={styles.link}>{t("عرض المهام", "View tasks")}</Text></TouchableOpacity></View>

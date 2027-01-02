@@ -10,6 +10,7 @@ import { useLanguage } from "@/components/i18n/language-provider";
 import { supabase } from "@/lib/supabase";
 import { resolveUserIdentity } from "@/lib/auth/user-identity";
 import "./dashboard-visual-truth.css";
+import { InsightsPanel } from "@/features/insights/insights-panel";
 
 type QuickAction = "project" | "task" | "client" | "finance" | "knowledge" | "content";
 type Props = { projects: Project[]; tasks: Task[]; clients: Client[]; financeItems: FinanceTransaction[]; activityEvents: ActivityEvent[]; notifications: Notification[]; userName?: string; onNavigate: (target: DecisionTarget) => void; onQuickAction: (action: QuickAction) => void };
@@ -95,6 +96,7 @@ export function DashboardView(props: Props) {
         </article>
       </section>
 
+      <InsightsPanel projects={projects} tasks={tasks} financeItems={financeItems} notifications={notifications} />
       <section className="bx-panel">
         <PanelHead kicker="QUICK ACTIONS" title={text("ابدأ الإجراء مباشرة", "Start an action directly")} />
         <div className="bx-quick">
